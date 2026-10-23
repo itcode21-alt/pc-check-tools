@@ -8,3 +8,6 @@ scripts/output/
 .env
 .DS_Store
 community-cases-worker/.wrangler/
+
+# Local MCP config
+.mcp.json
