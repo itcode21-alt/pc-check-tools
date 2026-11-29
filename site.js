@@ -93,6 +93,15 @@
         return `<details class="nav-dropdown${hasCurrentChild ? " is-current" : ""}"><summary>${item.label}<span aria-hidden="true">⌄</span></summary><div class="nav-dropdown-panel">${links}</div></details>`;
       }).join("");
 
+      // 영문판 안내: 영문 짝이 있는 페이지는 그 짝으로, 없으면 영문 홈으로 보낸다(hreflang 신호와 같은 주소).
+      const enAlt = document.querySelector('link[rel="alternate"][hreflang="en"]');
+      const enLink = document.createElement("a");
+      enLink.href = enAlt ? enAlt.getAttribute("href") : "/en/";
+      enLink.hreflang = "en";
+      enLink.lang = "en";
+      enLink.textContent = "English";
+      nav.appendChild(enLink);
+
       nav.addEventListener("toggle", (event) => {
         if (!(event.target instanceof HTMLDetailsElement) || !event.target.open) return;
         nav.querySelectorAll("details[open]").forEach((dropdown) => {
