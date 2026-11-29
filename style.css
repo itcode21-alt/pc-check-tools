@@ -5813,3 +5813,8 @@ body:has(.hero-home) .hero-home { padding-left: 48px; padding-right: 48px; }
 
 /* 영문판 헤더: 긴 사이트 이름이 넓은 화면에서 두 줄로 꺾이지 않게 한 줄로 둔다(좁은 화면은 한국어 페이지처럼 줄바꿈, 드롭다운 메뉴와 모바일 햄버거는 en-chrome.js가 그린다). */
 @media (min-width: 681px) { html[lang="en"] .brand-name-main { white-space: nowrap; } }
+
+/* 광고 칸 위·아래 간격(2026-11-28, 우연한 클릭 방지). 광고 바로 옆에 링크·카드·클릭 가능한 이미지가 붙으면 손가락으로 잘못 누르기 쉬워
+   모든 광고(.ad-unit)의 위아래 여백을 48px로 통일한다(손가락 터치 목표 크기 약 44~48px 기준, 우리 기준이며 Google 규정 값이 아님).
+   광고 칸의 인라인 margin:20px 0 보다 우선하도록 !important를 쓴다. 측정: docs-internal/ad-spacing-audit.py */
+.ad-unit { margin-top: 48px !important; margin-bottom: 48px !important; }
