@@ -3948,6 +3948,31 @@ const gameErrors = [
     lastUpdated: "2026-11-23"
   },
   {
+    id: "battlenet-agent-1389",
+    game: "Battle.net",
+    category: "런처/설치",
+    errorCode: "BLZBNTAGT00001389",
+    title: "Battle.net 설치·패치에 필요한 파일을 내려받지 못하는 문제",
+    overview: "Battle.net 데스크톱 앱에서 설치 또는 패치에 필요한 파일을 다운로드할 수 없을 때 \"으악! 뭔가 고장난 것 같습니다. 한 번 더 시도해 보세요.\"와 함께 표시되는 코드입니다. 네트워크·게임 파일·보안 프로그램·백그라운드 프로그램 순서로 확인합니다.",
+    causes: [
+      "Battle.net 에이전트(Agent.exe)가 아직 종료되지 않은 상태에서 앱을 다시 실행한 경우",
+      "무선 또는 느린 인터넷 등 네트워크 연결이 불안정한 경우",
+      "게임 파일이 손상된 경우",
+      "보안 프로그램이나 다른 백그라운드 프로그램이 Blizzard 프로그램과 충돌하는 경우"
+    ],
+    solutions: [
+      "**1단계 - 에이전트 종료 확인 후 재시작 (Blizzard 공식 안내):**\n① Blizzard는 Battle.net 앱을 종료하고 다시 실행하기 전에 Agent.exe가 작업 관리자에서 사라질 때까지 기다리라고 안내합니다.\n② 그래도 계속되면 컴퓨터를 다시 시작한 뒤 재시도합니다.",
+      "**2단계 - 네트워크 최적화 (Blizzard 공식 안내):**\n① 무선이나 느린 인터넷을 쓰고 있다면 네트워크 연결 문제를 배제하기 위해 인터넷 연결을 최적화하라고 안내합니다.",
+      "**3단계 - 게임 복구 기능 실행 (Blizzard 공식 안내):**\n① 손상된 게임 파일을 복구하기 위해 Battle.net 앱의 게임 복구 기능('스캔 및 복구')을 실행합니다.",
+      "**4단계 - 보안 프로그램 예외 설정 (Blizzard 공식 안내):**\n① 보안 프로그램의 예외 항목에 Blizzard 프로그램을 추가해 실행을 허용합니다.",
+      "**5단계 - 백그라운드 프로그램 종료와 바이러스 검사 (Blizzard 공식 안내):**\n① 다른 프로그램과의 충돌을 해결하기 위해 백그라운드 프로그램을 종료합니다.\n② 바이러스나 멀웨어 감염을 제거하기 위해 바이러스 검사를 실행합니다.\n③ 위 단계로 해결되지 않으면 Blizzard는 기술 지원 포럼을 이용하라고 안내합니다."
+    ],
+    officialSource: { title: "BLZBNTAGT00001389 - 블리자드 고객지원", url: "https://kr.support.blizzard.com/ko/help/article/316711" },
+    communityReports: [],
+    keywords: ["Battle.net", "배틀넷", "BLZBNTAGT00001389", "으악 뭔가 고장난 것 같습니다", "다운로드 실패", "패치 실패", "Agent.exe"],
+    lastUpdated: "2026-11-29"
+  },
+  {
     id: "steam-missing-executable",
     game: "Steam",
     category: "실행/파일",
@@ -5546,6 +5571,67 @@ const gameErrors = [
     lastUpdated: "2026-11-23"
   },
 
+  {
+    id: "aion2-exe-0xe0000015",
+    game: "아이온2",
+    category: "실행/설치",
+    errorCode: "Aion2.exe - 0xE0000015",
+    title: "실행 중 \"Aion2.exe - 0xE0000015\" 오류 팝업이 뜨는 문제",
+    overview: "아이온2를 실행할 때 팝업 메시지로 에러 코드 [Aion2.exe - 0xE0000015]가 표시되는 경우입니다. 공식 통합 안내는 원인을 따로 설명하지 않고 조치 방법만 안내합니다.",
+    causes: [
+      "공식 통합 안내에는 이 코드의 원인 설명이 없습니다(조치 방법만 안내)"
+    ],
+    solutions: [
+      "**1단계 - 클라이언트 강제 종료 후 재실행 (엔씨 공식 안내):**\n① 작업 관리자(Ctrl + Shift + Esc)를 실행합니다.\n② 프로세스 목록에서 실행 중인 게임 클라이언트를 찾아 강제 종료합니다.\n③ 게임을 다시 실행합니다.",
+      "**2단계 - 반복되면 1:1 문의 (엔씨 공식 안내):**\n① 같은 증상이 계속되면 고객지원에서 1:1 문의를 접수합니다.\n② 컴퓨터 사양과 화면에 나온 경고 메시지를 함께 첨부하면 확인이 빠릅니다."
+    ],
+    officialSource: { title: "아이온2 공식 공지 [안내] 게임 설치 및 실행 불가 현상 관련 통합 안내", url: "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=69199d1cea4d6621c8192a88" },
+    communityReports: [],
+    keywords: ["아이온2", "AION2", "0xE0000015", "Aion2.exe", "에러 코드"],
+    lastUpdated: "2026-11-29"
+  },
+  {
+    id: "aion2-c202-popup",
+    game: "아이온2",
+    category: "실행/설치",
+    errorCode: "??? [C:202]",
+    title: "퍼플에서 실행할 때 \"??? [C:202]\" 팝업이 뜨며 게임이 실행되지 않는 문제",
+    overview: "PC 퍼플 런처에서 아이온2를 실행할 때 \"??? [C:202]\" 팝업이 표시되며 게임이 정상 실행되지 않는 경우입니다. 공식 통합 안내는 퍼플의 파일 검사를 먼저 시도하라고 안내합니다.",
+    causes: [
+      "공식 통합 안내에는 이 팝업의 원인 설명이 없습니다(파일 검사만 안내)"
+    ],
+    solutions: [
+      "**1단계 - 퍼플에서 파일 검사 실행 (엔씨 공식 안내):**\n① 퍼플을 실행하고 AION2를 선택합니다.\n② 우측 하단의 \"파일 검사 및 게임 설정\"을 엽니다.\n③ \"파일 검사 실행\" 버튼을 누르고 검사가 끝나길 기다립니다.",
+      "**2단계 - 해결되지 않으면 1:1 문의 (엔씨 공식 안내):**\n① 파일 검사 후에도 같은 팝업이 뜨면 고객지원에서 1:1 문의를 접수합니다.\n② 컴퓨터 사양과 화면에 나온 경고 메시지를 함께 첨부합니다."
+    ],
+    officialSource: { title: "아이온2 공식 공지 [안내] 게임 설치 및 실행 불가 현상 관련 통합 안내", url: "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=69199d1cea4d6621c8192a88" },
+    communityReports: [],
+    keywords: ["아이온2", "AION2", "C:202", "퍼플", "파일 검사", "알 수 없는 팝업"],
+    lastUpdated: "2026-11-29"
+  },
+  {
+    id: "aion2-device-registration-invalid",
+    game: "아이온2",
+    category: "로그인/계정",
+    errorCode: "기기 등록 정보가 유효하지 않습니다",
+    title: "접속할 때마다 \"기기 등록 정보가 유효하지 않습니다\"가 뜨며 기기를 다시 등록해야 하는 문제",
+    overview: "이미 기기 등록 서비스에 등록한 PC인데도 \"기기 등록 정보가 유효하지 않습니다.\" 메시지가 뜨며 접속할 때마다 기기를 새로 등록해야 하는 현상입니다. 공식 통합 안내는 PC의 MAC 주소가 바뀌는 환경인지 점검하라고 안내합니다. 아이온2는 PC에서 플레이하려면 실명 인증과 보안 서비스(기기 등록)가 필수입니다.",
+    causes: [
+      "MAC 주소 변경 프로그램(예: MAC Address Changer, Technitium MAC Address Changer, etherchange)을 사용 중인 경우",
+      "Wi-Fi의 \"임의 하드웨어 주소\" 옵션이 켜져 있는 경우",
+      "네트워크 어댑터의 Network Address(Locally Administered Address) 값이 지정되어 MAC 주소가 변하는 경우"
+    ],
+    solutions: [
+      "**1단계 - MAC 주소 변경 프로그램 확인 (엔씨 공식 안내):**\n① MAC 주소 변경 프로그램이 설치되어 있거나 작업 관리자에서 실행 중인지 확인합니다.\n② 사용 중이라면 종료하는 것을 권장합니다.",
+      "**2단계 - Wi-Fi 임의 하드웨어 주소 끄기 (엔씨 공식 안내):**\n① Wi-Fi를 쓰는 PC라면 설정 → 네트워크 및 인터넷 → Wi-Fi로 이동합니다.\n② \"임의 하드웨어 주소\" 옵션이 \"켬\"이면 \"끔\"으로 바꿉니다.",
+      "**3단계 - 네트워크 어댑터의 MAC 주소 옵션 확인 (엔씨 공식 안내):**\n① Windows 키 + X → 장치 관리자 → 네트워크 어댑터에서 사용 중인 어댑터(예: Realtek PCIe GbE Family Controller, Intel(R) Wi-Fi 6)를 확인합니다.\n② 어댑터를 우클릭 → 속성 → 고급 탭에서 \"Network Address\" 또는 \"Locally Administered Address\"를 선택합니다.\n③ 값이 \"없음\"이어야 MAC 주소가 변하지 않아 접속 때마다 기기 등록을 다시 확인하지 않습니다.",
+      "**4단계 - 지속되면 1:1 문의 (엔씨 공식 안내):**\n① 위 내용을 확인한 뒤에도 같은 현상이 계속되면 고객지원에서 1:1 문의를 접수합니다.\n② 컴퓨터 사양과 화면에 나온 경고 메시지를 함께 첨부합니다."
+    ],
+    officialSource: { title: "아이온2 공식 공지 [안내] 게임 설치 및 실행 불가 현상 관련 통합 안내", url: "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=69199d1cea4d6621c8192a88" },
+    communityReports: [],
+    keywords: ["아이온2", "AION2", "기기 등록", "기기 등록 정보가 유효하지 않습니다", "MAC 주소", "보안 서비스"],
+    lastUpdated: "2026-11-29"
+  },
   {
     id: "mc-exit-code-1",
     game: "마인크래프트",
