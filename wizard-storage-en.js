@@ -111,6 +111,7 @@
         { t: "Disk Management shows \"Not Initialized\" or \"Unallocated\"", icon: "drive", next: "r_uninit" },
         { t: "An SD card or memory card is not detected", icon: "usb", next: "r_card" },
         { t: "I try to safely remove external storage and it says it is in use", icon: "lock", next: "r_eject" },
+        { t: "My files suddenly will not open and a message tells me to contact someone to recover them", icon: "lock", next: "r_ransom" },
         { t: "I want to check whether my SSD is healthy", icon: "pulse", next: "r_ssd" },
       ],
     },
@@ -429,6 +430,18 @@
           ],
         },
         LIMIT("If files will not open or the device is not detected after you pulled it out, it is safer not to touch the data and to ask for help."),
+      ],
+    },
+    r_ransom: {
+      mode: "visit",
+      title: "If files will not open and a message tells you to contact someone, disconnect from the network first",
+      lead: "Stopping the damage from spreading comes before trying to save the files. Ransomware tries to encrypt shared folders, external drives and a NAS that the PC can reach (based on this site's guide, which summarises KISA and CISA advice).",
+      warn: "Do not pay the ransom or contact the address in the message first. Do not format or reinstall either. The cause and the clues for recovery would be lost.",
+      steps: [
+        {"t": "Disconnect this PC from the network and unplug storage", "tools": [], "how": ["Unplug the network cable and turn off Wi-Fi. On a laptop you can use the wireless switch or airplane mode.", "Disconnect any USB sticks and external hard drives. If a backup drive was plugged in, pull it out first.", "Do not switch the power off. A news report on the KISA guidance says to cut the network and disconnect external storage but not to power down, and the US CISA checklist says to power off only when there is no other way to disconnect the PC from the network.", "Check whether other PCs in the same office show the same message or files with strange extensions."]},
+        {"t": "Keep the message and clues exactly as they are", "tools": [], "how": ["Photograph the screen showing the message and the list of files that will not open. KISA advises submitting this material to KISA or the police when you ask for help.", "Write down the new file extension and the contact details in the message (email address, website address) exactly as shown.", "Note when you first noticed the problem and what you did just before (opened an email attachment, a downloaded file, a remote connection), as far as you remember.", "Do not close the message window, rename files or tidy anything up. The current state is the best clue."]},
+        {"t": "Protect backups and shared folders", "tools": [], "how": ["Do not plug a backup external drive back into the infected PC. Even good backups can be encrypted.", "Even if a NAS backup on the same network can still be reached, it is safer to take it off the network for now.", "If the NAS admin screen lets you disable the infected PC's account or make shared folders read-only, do that. If you do not know how, disconnect the NAS from the network for the time being.", "Also disable the accounts the infected PC used and any remote access (VPN, Remote Desktop).", "Look at whether recently changed file names in shared folders on other PCs look strange, but do not open suspicious files."]},
+        {"t": "Report it, ask for advice and find out about recovery", "tools": [], "how": ["In Korea you can report and ask for advice at 118 or KISA's Internet Protection Nara (KrCERT). That contact information is based on 2021 government guidance, so check the current guidance on its website before calling. Have the screen photos from the earlier step ready.", "For some types a free recovery tool can be found through No More Ransom and the KISA encryption site. Not every type can be recovered, and the KISA manual advises copying the encrypted files to separate storage before using any tool.", "If you have a backup that was kept disconnected, first find and block the way in (an email attachment, a remote access account and so on) and only then restore. CISA warns against rebuilding from backup before the infection path is found."]},
       ],
     },
     r_ssd: {
