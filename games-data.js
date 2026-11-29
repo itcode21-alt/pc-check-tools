@@ -2803,17 +2803,10 @@ const gameErrors = [
     category: "그래픽/성능",
     errorCode: "그래픽 업데이트 이후 프레임 저하",
     title: "그래픽 업데이트 이후 프레임이 눈에 띄게 떨어지는 문제",
-    overview: "시즌 패치나 그래픽 업데이트 이후 이전보다 프레임이 저하되는 현상으로, CPU 병목이 원인인 경우 오히려 그래픽 옵션을 높이는 것이 도움이 될 수 있습니다.",
-    causes: [
-      "동적 해상도·수직 동기화 등 설정이 최근 업데이트로 변경된 경우",
-      "CPU 병목 상태에서 낮은 그래픽 설정이 오히려 역효과를 내는 경우"
-    ],
-    solutions: [
-      "**1단계 - 기본 그래픽 설정 최적화:**\n① 전체 화면 모드 사용, 동적 해상도 비활성화, 수직 동기화·삼중 버퍼링·NVIDIA Reflex 비활성화",
-      "**2단계 - CPU 병목 시 옵션 조정:**\n① CPU 병목이 의심되면 그래픽 옵션을 중 이상으로 높여 GPU로 병목 지점을 옮기는 방법 시도",
-      "**3단계 - 드라이버 클린 재설치:**\n① DDU(Display Driver Uninstaller)로 기존 드라이버를 완전히 제거한 뒤 재설치"
-    ],
-    officialSource: {"title":"Overwatch 2 심각한 프레임 저하 및 끊김 문제 문의(최근 Windows 업데이트/시즌 패치 이후) | Overwatch Forums","url":"https://kr.forums.blizzard.com/ko/overwatch/t/overwatch-2-%EC%8B%AC%EA%B0%81%ED%95%9C-%ED%94%84%EB%A0%88%EC%9E%84-%EC%A0%80%ED%95%98-%EB%B0%8F-%EB%81%8A%EA%B9%80-%EB%AC%B8%EC%A0%9C-%EB%AC%B8%EC%9D%98-%EC%B5%9C%EA%B7%BC-windows-%EC%97%85%EB%8D%B0%EC%9D%B4%ED%8A%B8%EC%8B%9C%EC%A6%8C-%ED%8C%A8%EC%B9%98-%EC%9D%B4%ED%9B%84/70077"},
+    overview: "최근 업데이트나 시즌 패치 뒤 오버워치 2 프레임이 크게 떨어지는 문제입니다. 이 카드의 출처는 블리자드의 공식 해결 문서가 아니라 블리자드 포럼의 한 이용자가 올린 문의 글(2026년 4월)이며, 공식 해결책이 확정된 것이 아닙니다. 그 글에서 이용자는 드라이버 버전에 따라 일부 영향이 있었지만 롤백만으로는 이전 수준까지 돌아오지 않았다고 보고합니다.",
+    causes: ["특정 그래픽 드라이버 버전에서 성능이 나빠졌다는 이용자 보고가 있음 (포럼 글: 595.79에서 악화, 591.86으로 롤백 시 일부 회복)", "Windows 업데이트나 시즌 패치 이후 시작됐다는 체감 보고 — 원인은 확인되지 않음 (포럼 글, 공식 확정 아님)", "공식 원인과 해결책은 블리자드 문서로 확인하지 못했습니다."],
+    solutions: ["**1단계 - 문서 외 일반 점검: 그래픽 드라이버 버전 비교:**\n① 최근 업데이트한 드라이버 이후 시작됐다면 이전 안정 버전으로 롤백해 비교(포럼 글의 이용자는 일부 회복을 보고했지만 완전 회복은 아님)\n② 드라이버를 완전히 제거하고 다시 설치하려면 DDU 같은 도구를 쓰는 방법이 있으나 순서와 주의사항을 확인하고 진행", "**2단계 - 문서 외 일반 점검: 게임·화면 설정 점검:**\n① 전체 화면 모드, 동적 해상도, 수직 동기화, 해상도·주사율 설정을 확인하고 하나씩 바꿔 비교\n② 모니터 주사율과 게임의 프레임 제한 설정이 맞는지 확인", "**3단계 - 문서 외 일반 점검: 병목 여부 확인:**\n① 작업 관리자 또는 모니터링 도구로 GPU 사용률이 낮은데 프레임이 낮은지 확인. 이 경우 CPU·메모리·백그라운드 프로그램 쪽을 먼저 점검", "**4단계 - 블리자드 지원 문의:**\n① 위 점검으로 해결되지 않으면 PC 사양, 드라이버 버전, 증상 시작 시점을 정리해 블리자드 기술 지원에 문의"],
+    officialSource: {"title": "Overwatch Forums 이용자 문의 글(공식 해결 문서 아님)", "url": "https://kr.forums.blizzard.com/ko/overwatch/t/overwatch-2-%EC%8B%AC%EA%B0%81%ED%95%9C-%ED%94%84%EB%A0%88%EC%9E%84-%EC%A0%80%ED%95%98-%EB%B0%8F-%EB%81%8A%EA%B9%80-%EB%AC%B8%EC%A0%9C-%EB%AC%B8%EC%9D%98-%EC%B5%9C%EA%B7%BC-windows-%EC%97%85%EB%8D%B0%EC%9D%B4%ED%8A%B8%EC%8B%9C%EC%A6%8C-%ED%8C%A8%EC%B9%98-%EC%9D%B4%ED%9B%84/70077"},
     communityReports: [
       { summary: "Overwatch 2 심각한 프레임 저하 문의를 다룬 블리자드 공식 포럼 게시글.", url: "https://kr.forums.blizzard.com/ko/overwatch/t/overwatch-2-%EC%8B%AC%EA%B0%81%ED%95%9C-%ED%94%84%EB%A0%88%EC%9E%84-%EC%A0%80%ED%95%98-%EB%B0%8F-%EB%81%8A%EA%B9%80-%EB%AC%B8%EC%A0%9C-%EB%AC%B8%EC%9D%98-%EC%B5%9C%EA%B7%BC-windows-%EC%97%85%EB%8D%B0%EC%9D%B4%ED%8A%B8%EC%8B%9C%EC%A6%8C-%ED%8C%A8%EC%B9%98-%EC%9D%B4%ED%9B%84/70077" }
     ],
@@ -2823,7 +2816,7 @@ const gameErrors = [
       "그래픽 업데이트",
       "최적화"
     ],
-    lastUpdated: "2026-07-15"
+    lastUpdated: "2026-11-29"
   },
   {
     id: "overwatch2-mic-not-recognized",
@@ -3427,24 +3420,14 @@ const gameErrors = [
     game: "발로란트",
     category: "보안/안티치트",
     errorCode: "VAN 9003",
-    title: "VAN 9003 오류로 Secure Boot·TPM 확인이 필요한 문제",
-    overview: "Windows 11에서 발로란트가 Secure Boot 또는 TPM 2.0 조건을 충족하지 못했다고 판단할 때 표시되는 Vanguard 제한 오류입니다. BIOS 값을 바로 바꾸기보다 현재 부팅 모드와 시스템 디스크 형식을 먼저 확인해야 합니다.",
-    causes: [
-      "BIOS 모드가 Legacy/CSM이고 UEFI로 부팅하지 않는 경우",
-      "Secure Boot가 꺼져 있거나 기본 키가 등록되지 않은 경우",
-      "TPM 2.0이 비활성화되었거나 Windows에서 준비 상태로 인식되지 않는 경우",
-      "메인보드 BIOS가 오래되어 Vanguard의 보안 요구사항을 충족하지 못하는 경우"
-    ],
-    solutions: [
-      "**1단계 - 현재 상태 확인:**\n① Win+R → msinfo32를 실행\n② BIOS 모드가 UEFI인지, 보안 부팅 상태가 켜짐인지 기록\n③ Win+R → tpm.msc를 실행해 TPM이 준비 상태인지 확인",
-      "**2단계 - 디스크 형식 확인:**\n① 디스크 관리에서 Windows가 설치된 디스크의 속성 → 볼륨을 열어 파티션 형식을 확인\n② Legacy/MBR 환경이라면 백업 후 UEFI/GPT 전환 가능 여부를 먼저 검토",
-      "**3단계 - BIOS 설정 변경:**\n① 메인보드 제조사의 설명서에 따라 UEFI, Secure Boot, TPM(AMD fTPM 또는 Intel PTT)을 설정\n② 설정 전 BitLocker 복구 키를 확보하고, 부팅 불가 위험이 있으면 제조사 지원을 이용",
-      "**4단계 - BIOS 업데이트 후 재확인:**\n① 정확한 메인보드 모델의 공식 BIOS만 사용\n② 업데이트가 끝나면 Windows에서 msinfo32와 tpm.msc 상태를 다시 확인"
-    ],
-    officialSource: { title: "Riot Support: Vanguard Restrictions", url: "https://support-valorant.riotgames.com/hc/en-us/articles/22291331362067-Vanguard-Restrictions" },
+    title: "VAN 9003 오류로 보안 부팅(Secure Boot)이 필요한 문제",
+    overview: "Riot 고객지원의 VAN 9003 문서(2026-05-12)는 이 오류를 '뱅가드에서 시스템에 보안 부팅(Secure Boot)이 필요하다고 표시'하는 것이라고 설명합니다. 이 버전의 뱅가드는 보안 부팅이 활성화되어야 하며, 해결은 Riot의 보안 부팅 안내(2026-05-30)를 따릅니다. TPM 2.0 요구는 이 코드가 아니라 VAN 9001의 안내입니다.",
+    causes: ["보안 부팅이 사용자의 시스템에서 활성화되어 있지 않음 (Riot VAN 9003 문서)", "BIOS 모드가 UEFI가 아닌 Legacy이거나 보안 부팅이 꺼져 있는 경우 (Riot 보안 부팅 안내의 확인 항목)", "디스크가 GPT가 아닌 MBR이라 UEFI로 전환할 수 없는 경우 (Riot 보안 부팅 안내)"],
+    solutions: ["**1단계 - 보안 부팅 상태 확인 (Riot 공식 안내):**\n① Win+R → msinfo32 → 시스템 정보에서 'BIOS 모드'가 UEFI, '보안 부팅 상태'가 켜짐인지 확인", "**2단계 - Legacy 사용자는 디스크 먼저 전환 (Riot 공식 안내):**\n① BIOS가 Legacy이고 디스크가 MBR이면 BIOS를 UEFI로 바꾸기 전에 MBR을 GPT로 전환해야 함. 순서를 바꾸면 Windows가 부팅되지 않을 수 있음\n② 전환 조건: Windows 10 1703 이상, MBR 파티션 3개 이하, 64비트, BitLocker·암호화 꺼짐, 듀얼 부팅 아님, BIOS가 UEFI 지원, 보안 부팅 꺼짐 상태\n③ 반드시 백업 후 진행. 관리자 명령 프롬프트에서 mbr2gpt /validate /allowFullOS 로 검사하고 통과하면 mbr2gpt /convert /allowFullOS 실행(문서는 재부팅 전에 BIOS를 UEFI로 전환하라고 안내)", "**3단계 - BIOS에서 보안 부팅 켜기 (Riot 공식 안내):**\n① 설정 → 시스템 → 복구 → 고급 시작 → 지금 다시 시작 → 문제 해결 → 고급 옵션 → UEFI 펌웨어 설정으로 BIOS 진입(또는 부팅 시 Del·F2·F10)\n② 부팅 모드를 Legacy/CSM에서 UEFI로 바꾸고, 보안 부팅을 활성화한 뒤 저장하고 종료\n③ 정확한 메뉴는 제조사마다 다르므로 PC·메인보드 제조사 설명서를 따를 것", "**4단계 - 활성화 확인 (Riot 공식 안내):**\n① Windows에서 msinfo32로 BIOS 모드 UEFI, 보안 부팅 상태 켜짐을 다시 확인", "**5단계 - 보안 부팅이 회색이거나 켜져도 오류가 날 때 (Riot 공식 안내):**\n① Riot의 보안 부팅 안내에 '회색으로 표시되거나 켜지지 않을 때', '켜져 있는데도 오류가 날 때', '보안 부팅 키 초기화' 문서가 따로 있으니 그 문서를 확인."],
+    officialSource: {"title": "Riot Support: VAN 9003 오류", "url": "https://support.riotgames.com/riot/client/error-van-9003"},
     communityReports: [],
     keywords: ["발로란트", "VAN9003", "Secure Boot", "TPM 2.0", "UEFI"],
-    lastUpdated: "2026-07-28"
+    lastUpdated: "2026-11-29"
   },
   {
     id: "valorant-van-1067",
@@ -6099,23 +6082,13 @@ const gameErrors = [
     category: "실행/크래시",
     errorCode: "응용 프로그램에 예기치 않은 오류가 발생했습니다",
     title: "플레이 도중 '응용 프로그램에 예기치 않은 오류' 메시지와 함께 게임이 튕기는 문제",
-    overview: "캠페인이나 대전 도중 갑자기 '응용 프로그램에 예기치 않은 오류가 발생했습니다' 메시지와 함께 게임이 종료되는 경우입니다. 그래픽 드라이버 충돌, 손상된 게임 파일, 배경 프로그램 간섭 등 여러 원인이 있어 순서대로 좁혀가야 합니다.",
-    causes: [
-      "그래픽 드라이버가 최신이 아니거나 최근 업데이트와 호환성 문제가 있는 경우",
-      "게임 파일 일부가 손상된 경우",
-      "녹화·오버레이·방송 프로그램이 게임과 충돌하는 경우",
-      "오버클럭 설정이나 발열로 하드웨어가 불안정한 경우"
-    ],
-    solutions: [
-      "**1단계 - 그래픽 드라이버 확인:**\n① 최신 드라이버로 업데이트하거나, 최근 업데이트 직후 시작됐다면 이전 안정 버전과 비교\n② 업데이트 후 재부팅 필수",
-      "**2단계 - 게임 파일 검사·복구:**\n① Battle.net → 스타크래프트 II 선택 → 설정 → 검사 및 복구 실행\n② 복구 완료 후 재시작",
-      "**3단계 - 배경 프로그램 정리:**\n① 녹화·방송·오버레이 프로그램을 모두 끄고 재현 여부 비교\n② 하나씩 다시 켜며 어떤 프로그램이 영향을 주는지 확인",
-      "**4단계 - 하드웨어 안정성 확인:**\n① 오버클럭·XMP 설정을 기본값으로 되돌려 비교\n② 계속되면 이벤트 뷰어에서 크래시 시점의 오류 기록을 확인해 원인 범위를 좁히기"
-    ],
-    officialSource: { title: "Starcraft Forums: 필독 스타 모든오류 해결법 총 정리", url: "https://kr.forums.blizzard.com/ko/starcraft/t/%ED%95%84%EB%8F%85-%EC%8A%A4%ED%83%80-%EB%AA%A8%EB%93%A0%EC%98%A4%EB%A5%98-%ED%95%B4%EA%B2%B0%EB%B2%95-%EC%B4%9D-%EC%A0%95%EB%A6%AC/6659" },
+    overview: "'응용 프로그램에 예기치 않은 오류가 발생했습니다' 메시지와 함께 게임이 켜지지 않거나 멈추거나 꺼지는 문제입니다. 이 카드의 출처는 블리자드 공식 문서가 아니라 블리자드 포럼의 한 이용자(2023년)가 올린 정리 글입니다. 그 글은 원인을 윈도우에 자동 설치된 OneDrive의 문서 폴더 백업으로 설명하며, 공식 확인된 내용은 아닙니다.",
+    causes: ["OneDrive가 문서 폴더(Starcraft 폴더 포함)를 자동 백업하면서 폴더를 '온라인에서만 사용 가능' 상태로 만들어 게임이 정상 구동되지 않는다는 이용자 설명 (포럼 글, 공식 미확인)", "그 밖의 원인(드라이버, 파일 손상, 다른 프로그램 간섭)은 이 글에 없고, 일반적으로 확인하는 항목입니다(문서 외)."],
+    solutions: ["**1단계 - 이용자 글의 해결법: OneDrive 폴더 상태 확인 (포럼 글, 공식 미확인):**\n① 시작 → 검색창에 OneDrive 검색 후 열기 → 문서 → Starcraft 폴더를 우클릭 → '항상 이 장치에 유지'\n② OneDrive를 쓰지 않는 경우의 방법도 글에 따로 적혀 있으니 원문을 참고(이 사이트는 그 부분을 확인하지 못함)", "**2단계 - 문서 외 일반 점검: 게임 파일 복구:**\n① Battle.net 앱에서 게임 복구 기능을 실행(블리자드의 접속 문제 문서가 안내하는 일반 복구 기능)", "**3단계 - 문서 외 일반 점검: 그래픽 드라이버와 백그라운드 프로그램:**\n① 그래픽 드라이버를 업데이트하거나 최근 업데이트 직후 시작됐다면 이전 버전과 비교\n② 녹화·방송·오버레이 프로그램을 끄고 비교", "**4단계 - 해결되지 않을 때:**\n① 블리자드 지원 문서와 포럼에서 같은 증상을 확인하고, 방법을 다 시도했다면 블리자드에 문의"],
+    officialSource: {"title": "Starcraft Forums 이용자 글 '필독 스타 모든오류 해결법 총 정리' (공식 문서 아님)", "url": "https://kr.forums.blizzard.com/ko/starcraft/t/%ED%95%84%EB%8F%85-%EC%8A%A4%ED%83%80-%EB%AA%A8%EB%93%A0%EC%98%A4%EB%A5%98-%ED%95%B4%EA%B2%B0%EB%B2%95-%EC%B4%9D-%EC%A0%95%EB%A6%AC/6659"},
     communityReports: [],
     keywords: ["스타크래프트2", "응용 프로그램 예기치 않은 오류", "게임 튕김", "크래시", "starcraft2 crash"],
-    lastUpdated: "2026-09-24"
+    lastUpdated: "2026-11-29"
   },
   {
     id: "starcraft-maintenance-check",

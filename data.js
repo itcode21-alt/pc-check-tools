@@ -4,16 +4,17 @@ window.SITE_DATA = {
   errorCodes: [
     {
       code: "0x800F0983",
-      title: "CBS 매니페스트 손상 오류",
-      overview: "누적 업데이트 설치 도중 구성 요소 기반 서비스(CBS) 매니페스트가 손상되었거나 일치하지 않을 때 나타나는 코드로, 설치가 진행되다 특정 지점에서 롤백되는 증상으로 이어집니다.",
-      summary: "누적 업데이트 설치 중 CBS 매니페스트 손상으로 설치가 롤백될 때 나타나는 코드입니다.",
-      causes: ["구성 요소 저장소(WinSxS)의 매니페스트 정보가 손상되었거나 이전 업데이트와 충돌하는 경우", "이전 업데이트가 중간에 실패하거나 강제 종료되어 잔여 파일이 남아있는 경우", "디스크 오류로 업데이트 패키지 파일 일부가 손상된 경우", "타사 최적화 프로그램이 시스템 파일을 임의로 수정하거나 삭제한 경우", "장기간 업데이트를 미뤄 여러 버전 차이가 누적된 경우"],
-      checks: ["명령 프롬프트(관리자)에서 DISM /Online /Cleanup-Image /ScanHealth로 손상 여부를 확인하세요. DISM 검사에서 손상이 나오면 복구 단계로 가고, 정상이면 캐시 문제를 먼저 봅니다.", "손상이 확인되면 DISM /Online /Cleanup-Image /RestoreHealth로 복구한 뒤 sfc /scannow를 실행하세요.", "Windows Update 서비스를 중지하고 SoftwareDistribution·catroot2 폴더 이름을 바꿔 캐시를 초기화하세요. 캐시 초기화 후에도 같은 업데이트가 실패하면 캐시는 원인이 아니므로 CBS.log 확인으로 넘어갑니다.", "복구 후에도 실패하면 업데이트 어시스턴트나 미디어 생성 도구로 최신 버전을 수동 설치해 보세요.", "반복된다면 이벤트 뷰어의 CBS 로그(%windir%\\Logs\\CBS\\CBS.log)에서 구체적으로 손상된 구성 요소를 확인하세요."],
+      title: "Windows Update 설치 실패(구성 요소 저장소 문제로 보고되는 오류)",
+      overview: "0x800F0983의 공식 정의는 Microsoft Learn의 Windows Update 오류 목록과 'Common Windows Update errors', 'Fix Windows Update corruptions' 문서에서 찾지 못했습니다. 이전에 이 페이지가 단정하던 'CBS 매니페스트 손상' 설명도 문서로 확인되지 않아 뺐습니다. Microsoft Q&A 답변들은 구성 요소 저장소 문제나 업데이트 캐시 문제로 보고 DISM 복구와 SFC를 권하지만, 이는 커뮤니티 답변입니다.",
+      summary: "0x800F0983의 공식 정의는 Microsoft Learn의 Windows Update 오류 목록과 'Common Windows Update errors', 'Fix Windows Update corruptions' 문서에서 찾지 못했습니다. 이전에 이 페이지가 단정하던 'CBS 매니페스트 손상' 설명도 문서로 확인되지 않아 뺐습니다. Microsoft Q&A 답변들은 구성 요소 저장소 문제나 업데이트 캐시 문제로 보고 DISM 복구와 SFC를 권하지만, 이는 커뮤니티 답변입니다.",
+      causes: ["공식 정의는 확인하지 못했습니다.", "구성 요소 저장소(WinSxS) 문제로 보고하는 Microsoft Q&A 답변이 많습니다(커뮤니티 답변, 문서 외).", "업데이트 캐시 문제나 시스템 파일 손상으로 보고되는 경우도 있습니다(커뮤니티 답변, 문서 외)."],
+      checks: ["Microsoft의 업데이트 손상 일반 복구 문서 순서를 따르세요: 관리자 명령 프롬프트에서 DISM /Online /Cleanup-Image /RestoreHealth를 실행한 뒤 sfc /scannow를 실행합니다.", "문서 외 일반 점검: 설정 → 시스템 → 문제 해결 → 기타 문제 해결사에서 Windows Update 문제 해결사를 실행하세요.", "문서 외 일반 점검: Windows Update 캐시(SoftwareDistribution 등)를 초기화하는 방법이 흔히 쓰이지만, 폴더 이름을 바꾸기 전에 서비스를 중지해야 하므로 신중히 진행하세요.", "문서 외 일반 점검: 반복되면 설정 → Windows 업데이트 → 업데이트 기록에서 실패한 KB 번호를 적어 두고 Microsoft 업데이트 카탈로그에서 해당 KB를 받아 수동 설치해 보세요.", "문서 외 일반 점검: 그래도 안 되면 %windir%\\Logs\\CBS\\CBS.log에서 실패 시각의 구성 요소 이름을 확인하고, 최후 수단으로 복구 설치를 검토하세요(중요 파일 백업 후)."],
       link: "error-code-0x800f0983.html",
-      detailPage: "error-code-0x800f0983.html", narrative: "누적 업데이트를 설치하는 도중 구성 요소 저장소(CBS)의 매니페스트 정보가 맞지 않으면 설치가 롤백되면서 이 코드가 나옵니다. 이전 업데이트가 중간에 끊겼거나 저장소 파일이 손상된 것이 원인이라, 업데이트를 다시 시도하기 전에 DISM으로 저장소를 복구하는 것이 먼저입니다. 같은 KB에서 반복된다면 CBS.log에서 실패한 구성 요소를 확인하세요.", faq: [{"q": "업데이트를 계속 재시도해도 괜찮은가요?", "a": "이 문제(0x800F0983)로 반복 실패한다면 무한정 재시도하기보다 DISM 복구와 업데이트 캐시 초기화를 먼저 하는 것이 시간을 아낄 수 있습니다."}, {"q": "특정 업데이트 때문에 생기는 오류인가요?", "a": "특정 업데이트를 설치한 직후 처음 나타날 수 있지만, 원인은 업데이트 자체보다 구성 요소 저장소 손상인 경우가 많습니다. 공식 확인된 알려진 문제는 <a href=\"windows-update-tracker.html\">윈도우 업데이트 이슈 트래커</a>에서 확인하세요."}, {"q": "CBS.log는 어디서 확인하나요?", "a": "%windir%\\Logs\\CBS\\CBS.log 경로에서 텍스트 편집기로 열 수 있습니다. 오류가 발생한 시각 근처를 검색하면 어떤 구성 요소가 손상됐는지 구체적으로 확인할 수 있습니다."}], decisionSteps: [{"condition": "ScanHealth·RestoreHealth 복구로 해결될 때", "action": "DISM 복구 뒤 sfc /scannow로 시스템 파일을 한 번 더 검사하고, 실패했던 업데이트를 다시 설치해 같은 오류가 없는지 확인하세요."}, {"condition": "캐시 폴더 초기화로 해결될 때", "action": "업데이트를 다시 시도해 같은 오류가 나오지 않는지 확인하세요. 반복되면 CBS.log 확인 단계로 넘어가세요."}, {"condition": "수동 설치로도 해결되지 않을 때", "action": "설정 → Windows 업데이트 → 업데이트 기록에서 실패한 KB 번호를 확인하고, Microsoft 업데이트 카탈로그에서 해당 KB를 받아 설치하세요. 그래도 실패하면 C:\\Windows\\Logs\\CBS\\CBS.log에서 손상된 구성 요소 이름을 찾으세요."}],
+      detailPage: "error-code-0x800f0983.html", narrative: "이 코드는 공식 문서에 정의가 없어 원인을 단정할 수 없습니다. Microsoft Q&A에서는 구성 요소 저장소 불일치로 보고 DISM /RestoreHealth와 SFC로 복구한 뒤 재시도하라는 답변이 반복됩니다. Microsoft는 업데이트 손상 일반 복구 절차를 'Fix Windows Update corruptions and installation failures' 문서로 안내하므로, 그 순서를 기준으로 점검하세요.", faq: [{"q": "이 코드의 공식 의미가 있나요?", "a": "이번에 확인한 Microsoft 문서에는 정의가 없었습니다. 그래서 이 페이지는 일반 복구 순서만 안내합니다."}, {"q": "DISM을 먼저 해야 하나요?", "a": "Microsoft의 업데이트 손상 복구 문서가 DISM 복구와 SFC 순서를 안내합니다. 이 코드 전용 안내는 아니므로 일반 복구로 시도하는 것입니다."}, {"q": "CBS.log는 어디서 보나요?", "a": "%windir%\\Logs\\CBS\\CBS.log를 텍스트 편집기로 열어 실패 시각 근처를 검색하세요(문서 외 일반 점검)."}], decisionSteps: [{"condition": "DISM·SFC 복구 뒤 업데이트가 될 때", "action": "저장소 문제였습니다. 이후 업데이트 전에 디스크 상태도 점검하세요."}, {"condition": "문제 해결사나 캐시 초기화로 해결될 때", "action": "업데이트 캐시 문제였습니다."}, {"condition": "수동 설치도 실패할 때", "action": "KB 번호와 CBS.log의 실패 구간을 정리해 문의하거나 복구 설치를 검토하세요."}],
       relatedSymptom: "windows-update-fail-loop.html",
       aliases: ["800f0983", "0x800f0983"],
-      officialSource: {"title":"Microsoft Learn: Windows Update error code list","url":"https://learn.microsoft.com/en-us/windows/deployment/update/windows-update-error-reference"}
+      communityCases: [],
+      officialSource: {"title": "Microsoft Learn: Fix Windows Update corruptions and installation failures (일반 복구 절차, 이 코드의 정의는 없음)", "url": "https://learn.microsoft.com/en-us/troubleshoot/windows-server/installing-updates-features-roles/fix-windows-update-errors"}
     },
     {
       code: "0x8007000D",
@@ -899,18 +900,18 @@ window.SITE_DATA = {
       officialSource: {"title":"Microsoft Learn: Activation error 0x8007232B — DNS name does not exist","url":"https://learn.microsoft.com/en-us/troubleshoot/windows-server/licensing-and-activation/activation-error-0x8007232b-dns-name-does-not-exist"}
     },
     {
-      code: "0x800f0821",
-      title: "업데이트 패키지 설치 실패",
-      overview: "다운로드까지는 완료됐지만 실제 설치 단계에서 패키지 적용에 실패했을 때 나타나는 코드입니다. 시스템 파일 손상이나 다른 프로세스의 리소스 점유가 흔한 원인입니다.",
-      summary: "다운로드까지는 완료됐지만 실제 설치 단계에서 패키지 적용에 실패했을 때 나타나는 코드입니다.",
-      causes: ["설치 대상 시스템 파일이 다른 프로세스에 의해 사용 중인 경우", "구성 요소 저장소나 레지스트리 일부가 손상된 경우", "업데이트 패키지 자체가 다운로드 중 손상된 경우", "디스크 여유 공간 부족", "이전 실패한 설치의 잔여 상태가 남아있는 경우"],
-      checks: ["PC를 재부팅한 뒤 업데이트를 다시 시도해 리소스 점유 상태를 초기화하세요. 재부팅 후 업데이트가 되면 리소스 점유가 원인이었습니다.", "SoftwareDistribution 폴더를 초기화(이름 변경)한 뒤 재시도하세요. 폴더를 초기화한 뒤 성공하면 캐시 손상이 원인이었습니다.", "DISM /Online /Cleanup-Image /RestoreHealth로 구성 요소 저장소를 점검하세요. 저장소 복구 후 성공하면 구성 요소 손상이 원인이었습니다.", "디스크 여유 공간을 최소 10GB 이상 확보하세요. 여유 공간이 충분히 확보되어 성공하면 공간 부족이 원인이었습니다.", "반복 실패 시 업데이트 어시스턴트로 수동 설치를 시도해 보세요. 어시스턴트로 설치가 되면 업데이트 방식의 문제였고, 실패하면 설치 미디어 업그레이드를 검토합니다."],
+      code: "0x800F0821",
+      title: "업데이트 서비스 작업 시간 초과(CBS_E_ABORT)",
+      overview: "Microsoft의 'Common Windows Update errors' 문서에서 0x800F0821은 CBS_E_ABORT, 즉 'CBS 트랜잭션 시간 초과'입니다. 서비스 작업이 오래 걸려 서비스 스택의 감시 타이머가 만료되고 시스템이 응답을 멈춘 것으로 간주하는 상황이며, 이후 0x800F0825가 함께 기록될 수 있습니다. 문서는 제한 시간을 늘리는 것이 완화책이라고 안내합니다.",
+      summary: "Microsoft의 'Common Windows Update errors' 문서에서 0x800F0821은 CBS_E_ABORT, 즉 'CBS 트랜잭션 시간 초과'입니다. 서비스 작업이 오래 걸려 서비스 스택의 감시 타이머가 만료되고 시스템이 응답을 멈춘 것으로 간주하는 상황이며, 이후 0x800F0825가 함께 기록될 수 있습니다. 문서는 제한 시간을 늘리는 것이 완화책이라고 안내합니다.",
+      causes: ["CBS 트랜잭션 시간 초과 — 서비스 작업이 오래 걸려 감시 타이머가 만료됨 (Microsoft 문서)", "장치의 자원(CPU·메모리)이 부족해 작업이 느려진 경우, 특히 가상 머신 (문서의 완화책에서 유추되는 방향)", "KB4493473 이전의 서비스 스택이라 제한 시간이 짧은 경우 (문서의 완화책: KB4493473 이후 설치)"],
+      checks: ["공식 안내: 가상 머신이라면 가상 CPU와 메모리를 늘려 작업 속도를 높이세요.", "공식 안내: 장치에 KB4493473 이후의 업데이트가 설치되어 있는지 확인하세요(제한 시간을 늘려 주는 업데이트).", "문서 외 일반 점검: 업데이트 중 다른 프로그램을 닫고 PC를 재시작한 뒤 다시 시도하세요. 느린 디스크나 높은 사용률은 시간 초과를 부를 수 있습니다.", "문서 외 일반 점검: 디스크 여유 공간과 디스크 사용률을 확인하세요.", "문서 외 일반 점검: 반복되면 DISM /Online /Cleanup-Image /RestoreHealth와 sfc /scannow로 시스템 파일 손상 여부를 점검하세요."],
       link: "error-code-0x800f0821.html",
-      detailPage: "error-code-0x800f0821.html", narrative: "업데이트 파일은 내려받았지만 설치 단계에서 패키지 적용에 실패했을 때 나타납니다. 저장소 손상, 디스크 공간 부족, 충돌하는 드라이버나 보안 프로그램이 원인인 경우가 많습니다. DISM 복구 후 업데이트를 다시 설치하고, 실패가 반복되면 설치 미디어로 업그레이드를 검토하세요.", faq: [{"q": "업데이트를 계속 재시도해도 괜찮은가요?", "a": "이 문제(0x800f0821)로 반복 실패한다면 무한정 재시도하기보다 업데이트 구성 요소 정리와 디스크 공간 확인을 먼저 하는 것이 시간을 아낄 수 있습니다."}, {"q": "업데이트를 미루면 보안에 문제가 되나요?", "a": "보안 업데이트가 누락되면 취약점 노출 위험이 커지므로, 오류를 바로 해결하지 못했다면 최소한 원인 진단이라도 진행하는 것이 좋습니다."}], decisionSteps: [{"condition": "SoftwareDistribution 폴더 초기화로 해결될 때", "action": "설정 → 시스템 → 저장공간에서 임시 파일을 정기적으로 정리하세요."}, {"condition": "DISM 복구로 해결될 때", "action": "시스템 파일이 손상되었을 수 있으니 chkdsk C: /scan으로 디스크 상태도 확인하세요."}, {"condition": "업데이트 어시스턴트로도 실패할 때", "action": "미디어 생성 도구로 설치 USB를 만든 뒤 setup.exe에서 '개인 파일과 앱 유지'로 업그레이드하세요."}],
+      detailPage: "error-code-0x800f0821.html", narrative: "이 코드는 '패키지가 손상됐다'가 아니라 '설치 작업이 제한 시간 안에 끝나지 않았다'는 뜻입니다. 공식 완화책은 장치의 자원(가상 머신이면 가상 CPU·메모리)을 늘리고 KB4493473 이후 업데이트(제한 시간 연장)가 설치돼 있는지 확인하는 것입니다. 저장소 손상이나 캐시 초기화는 이 코드의 공식 해결책이 아니라 일반적인 업데이트 문제 점검입니다.", faq: [{"q": "패키지 손상 오류인가요?", "a": "Microsoft 문서의 정의는 CBS 트랜잭션 시간 초과입니다. 손상은 이 코드의 공식 원인이 아닙니다."}, {"q": "0x800F0825와 같이 보이는데요?", "a": "문서에 따르면 0x800F0821 이후에 0x800F0825 이벤트가 기록될 수 있습니다. 서비스 작업이 오래 걸려 시스템이 응답을 멈춘 것으로 간주된 경우입니다."}, {"q": "VM이 아니어도 해당되나요?", "a": "VM이 아니어도 같은 코드가 날 수 있지만, 문서의 구체적 완화책(가상 CPU·메모리 증설)은 가상 머신을 가정합니다. 물리 PC에서는 자원 부족과 느린 디스크를 먼저 확인하세요(문서 외 일반 점검)."}], decisionSteps: [{"condition": "자원을 늘리거나 다른 작업을 닫아 해결될 때", "action": "작업 시간 초과가 원인이었습니다. 큰 업데이트는 다른 작업 없이 진행하세요."}, {"condition": "KB4493473 이후 설치로 해결될 때", "action": "서비스 스택 제한 시간이 원인이었습니다. Windows Update를 최신으로 유지하세요."}, {"condition": "위 방법으로 해결되지 않을 때", "action": "업데이트 기록의 KB 번호와 CBS.log의 실패 시각을 정리해 문의하세요."}],
       relatedSymptom: "windows-update-fail-loop.html",
       aliases: ["800f0821", "0x800f0821"],
-      communityCases: [{"title":"업데이트 어시스턴트로 수동 설치 성공","summary":"특정 기능 업데이트가 이 오류로 계속 실패하던 사례가 있습니다. 윈도우 업데이트 페이지의 자동 설치로는 반복 실패했지만, 마이크로소프트 공식 업데이트 어시스턴트를 사용해 수동으로 설치하자 성공했습니다.","insight":"자동 업데이트로 실패가 반복되면 업데이트 어시스턴트나 미디어 생성 도구를 이용한 수동 설치를 시도해보세요."}],
-      officialSource: {"title":"Microsoft Learn: Fix Windows Update errors","url":"https://learn.microsoft.com/en-us/troubleshoot/windows-server/installing-updates-features-roles/fix-windows-update-errors"}
+      communityCases: [],
+      officialSource: {"title": "Microsoft Learn: Common Windows Update errors (0x800f0821 CBS_E_ABORT)", "url": "https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-features-roles/common-windows-update-errors"}
     },
     {
       code: "0x8024a105",

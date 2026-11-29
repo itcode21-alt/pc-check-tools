@@ -50,7 +50,7 @@
           <li><a href="#valorant-matchmaking-fail"><span class="jump-item-title">&quot;매치메이킹에 참가할 수 없습니다&quot; 오류로 게임을 시작할 수 없음 (매치메이킹 진입 불가)</span><span class="jump-tag">접속/네트워크</span></a></li>
         </ul></section>
         <section class="jump-group"><div class="jump-group-head"><span class="tile-icon"><img src="assets/icons/gamegroups/login.svg" alt="" width="44" height="44" loading="lazy"></span><span><b>로그인·계정·보안</b><small>18개 항목</small></span></div><ul class="jump-items">
-          <li><a href="#valorant-van-9003"><span class="jump-item-title">VAN 9003 오류로 Secure Boot·TPM 확인이 필요한 문제 (VAN 9003)</span><span class="jump-tag">보안/안티치트</span></a></li>
+          <li><a href="#valorant-van-9003"><span class="jump-item-title">VAN 9003 오류로 보안 부팅(Secure Boot)이 필요한 문제 (VAN 9003)</span><span class="jump-tag">보안/안티치트</span></a></li>
           <li><a href="#valorant-van-9002"><span class="jump-item-title">VAN 9002 오류 · Exploit Protection의 CFG 설정을 켜야 하는 문제 · VAN 9002</span><span class="jump-tag">보안/안티치트</span></a></li>
           <li><a href="#valorant-van-9006"><span class="jump-item-title">VAN 9006 오류 · 뱅가드가 Windows 10 20H1 이상을 요구하는 문제</span><span class="jump-tag">보안/안티치트</span></a></li>
           <li><a href="#valorant-van-9101"><span class="jump-item-title">VAN 9101 오류 · 뱅가드가 PC 시스템 상태를 확인하지 못하는 증명 오류</span><span class="jump-tag">보안/안티치트</span></a></li>
@@ -386,24 +386,24 @@
       <div class="link-list"><a href="https://support.riotgames.com/en-us/valorant/billing/how-to-request-a-refund-valorant-player-support" target="_blank" rel="noopener noreferrer">VALORANT Support: How to Request a Refund</a></div>
       </section>
       <section class="game-err-card" data-group="login">
-      <header class="game-err-head"><h3 id="valorant-van-9003">VAN 9003 오류로 Secure Boot·TPM 확인이 필요한 문제 · VAN 9003</h3><div class="game-err-badges"><span class="game-err-chip">보안/안티치트</span><span class="game-err-chip game-err-chip--ref">참고 자료 있음</span></div></header>
-      <p>Windows 11에서 발로란트가 Secure Boot 또는 TPM 2.0 조건을 충족하지 못했다고 판단할 때 표시되는 Vanguard 제한 오류입니다. BIOS 값을 바로 바꾸기보다 현재 부팅 모드와 시스템 디스크 형식을 먼저 확인해야 합니다.</p>
+      <header class="game-err-head"><h3 id="valorant-van-9003">VAN 9003 오류로 보안 부팅(Secure Boot)이 필요한 문제 · VAN 9003</h3><div class="game-err-badges"><span class="game-err-chip">보안/안티치트</span><span class="game-err-chip game-err-chip--ref">참고 자료 있음</span></div></header>
+      <p>Riot 고객지원의 VAN 9003 문서(2026-05-12)는 이 오류를 '뱅가드에서 시스템에 보안 부팅(Secure Boot)이 필요하다고 표시'하는 것이라고 설명합니다. 이 버전의 뱅가드는 보안 부팅이 활성화되어야 하며, 해결은 Riot의 보안 부팅 안내(2026-05-30)를 따릅니다. TPM 2.0 요구는 이 코드가 아니라 VAN 9001의 안내입니다.</p>
       <h4>가능한 원인</h4>
       <ul class="mini-list">
-          <li>BIOS 모드가 Legacy/CSM이고 UEFI로 부팅하지 않는 경우</li>
-          <li>Secure Boot가 꺼져 있거나 기본 키가 등록되지 않은 경우</li>
-          <li>TPM 2.0이 비활성화되었거나 Windows에서 준비 상태로 인식되지 않는 경우</li>
-          <li>메인보드 BIOS가 오래되어 Vanguard의 보안 요구사항을 충족하지 못하는 경우</li>
+          <li>보안 부팅이 사용자의 시스템에서 활성화되어 있지 않음 (Riot VAN 9003 문서)</li>
+          <li>BIOS 모드가 UEFI가 아닌 Legacy이거나 보안 부팅이 꺼져 있는 경우 (Riot 보안 부팅 안내의 확인 항목)</li>
+          <li>디스크가 GPT가 아닌 MBR이라 UEFI로 전환할 수 없는 경우 (Riot 보안 부팅 안내)</li>
       </ul>
       <h4>점검 순서</h4>
       <ol class="mini-list">
-          <li><strong>1단계 - 현재 상태 확인:</strong><br>① Win+R → msinfo32를 실행<br>② BIOS 모드가 UEFI인지, 보안 부팅 상태가 켜짐인지 기록<br>③ Win+R → tpm.msc를 실행해 TPM이 준비 상태인지 확인</li>
-          <li><strong>2단계 - 디스크 형식 확인:</strong><br>① 디스크 관리에서 Windows가 설치된 디스크의 속성 → 볼륨을 열어 파티션 형식을 확인<br>② Legacy/MBR 환경이라면 백업 후 UEFI/GPT 전환 가능 여부를 먼저 검토</li>
-          <li><strong>3단계 - BIOS 설정 변경:</strong><br>① 메인보드 제조사의 설명서에 따라 UEFI, Secure Boot, TPM(AMD fTPM 또는 Intel PTT)을 설정<br>② 설정 전 BitLocker 복구 키를 확보하고, 부팅 불가 위험이 있으면 제조사 지원을 이용</li>
-          <li><strong>4단계 - BIOS 업데이트 후 재확인:</strong><br>① 정확한 메인보드 모델의 공식 BIOS만 사용<br>② 업데이트가 끝나면 Windows에서 msinfo32와 tpm.msc 상태를 다시 확인</li>
+          <li><strong>1단계 - 보안 부팅 상태 확인 (Riot 공식 안내):</strong><br>① Win+R → msinfo32 → 시스템 정보에서 'BIOS 모드'가 UEFI, '보안 부팅 상태'가 켜짐인지 확인</li>
+          <li><strong>2단계 - Legacy 사용자는 디스크 먼저 전환 (Riot 공식 안내):</strong><br>① BIOS가 Legacy이고 디스크가 MBR이면 BIOS를 UEFI로 바꾸기 전에 MBR을 GPT로 전환해야 함. 순서를 바꾸면 Windows가 부팅되지 않을 수 있음<br>② 전환 조건: Windows 10 1703 이상, MBR 파티션 3개 이하, 64비트, BitLocker·암호화 꺼짐, 듀얼 부팅 아님, BIOS가 UEFI 지원, 보안 부팅 꺼짐 상태<br>③ 반드시 백업 후 진행. 관리자 명령 프롬프트에서 mbr2gpt /validate /allowFullOS 로 검사하고 통과하면 mbr2gpt /convert /allowFullOS 실행(문서는 재부팅 전에 BIOS를 UEFI로 전환하라고 안내)</li>
+          <li><strong>3단계 - BIOS에서 보안 부팅 켜기 (Riot 공식 안내):</strong><br>① 설정 → 시스템 → 복구 → 고급 시작 → 지금 다시 시작 → 문제 해결 → 고급 옵션 → UEFI 펌웨어 설정으로 BIOS 진입(또는 부팅 시 Del·F2·F10)<br>② 부팅 모드를 Legacy/CSM에서 UEFI로 바꾸고, 보안 부팅을 활성화한 뒤 저장하고 종료<br>③ 정확한 메뉴는 제조사마다 다르므로 PC·메인보드 제조사 설명서를 따를 것</li>
+          <li><strong>4단계 - 활성화 확인 (Riot 공식 안내):</strong><br>① Windows에서 msinfo32로 BIOS 모드 UEFI, 보안 부팅 상태 켜짐을 다시 확인</li>
+          <li><strong>5단계 - 보안 부팅이 회색이거나 켜져도 오류가 날 때 (Riot 공식 안내):</strong><br>① Riot의 보안 부팅 안내에 '회색으로 표시되거나 켜지지 않을 때', '켜져 있는데도 오류가 날 때', '보안 부팅 키 초기화' 문서가 따로 있으니 그 문서를 확인.</li>
       </ol>
       <h4>참고 자료</h4>
-      <div class="link-list"><a href="https://support-valorant.riotgames.com/hc/en-us/articles/22291331362067-Vanguard-Restrictions" target="_blank" rel="noopener noreferrer">Riot Support: Vanguard Restrictions</a></div>
+      <div class="link-list"><a href="https://support.riotgames.com/riot/client/error-van-9003" target="_blank" rel="noopener noreferrer">Riot Support: VAN 9003 오류</a></div>
       </section>
       <section class="game-err-card" data-group="login">
       <header class="game-err-head"><h3 id="valorant-van-9002">VAN 9002 오류 · Exploit Protection의 CFG 설정을 켜야 하는 문제 · VAN 9002</h3><div class="game-err-badges"><span class="game-err-chip">보안/안티치트</span><span class="game-err-chip game-err-chip--ref">참고 자료 있음</span></div></header>
@@ -700,7 +700,7 @@
     <p class="footer-links"><a href="about.html">소개</a> · <a href="editorial-policy.html">작성 기준</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="terms.html">이용약관</a> · <a href="games-diagnostic.html">게임</a> · <a href="nas-diagnostic.html">NAS</a> · <a href="community-cases.html">해결 사례</a> · <a href="remote-support.html">원격지원</a> · <a href="contact.html">문의</a> · <a href="https://blog.naver.com/itcode21" target="_blank" rel="noopener">블로그</a></p>
   </footer>
   <script defer src="site.js?v=nav-office-20261122bx"></script>
-  <script defer src="search-index.js?v=e6-idx-1129b"></script><script defer src="ui-init.js?v=init-cmd-20261120d"></script><script defer src="search-core.js"></script>
+  <script defer src="search-index.js?v=e6-idx-1129d"></script><script defer src="ui-init.js?v=init-cmd-20261120d"></script><script defer src="search-core.js"></script>
   <script defer src="search.js"></script>
   <script defer src="repair-cta.js?v=cta-rel-20261128a"></script>
   <script defer src="game-status.js?v=gstatus-20261117dx"></script>
