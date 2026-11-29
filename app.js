@@ -2319,7 +2319,7 @@
           result.hidden = false;
           result.innerHTML = solved
             ? `<picture><source srcset="assets/brand/panda-thumbs-up.webp" type="image/webp"><img src="assets/brand/panda-thumbs-up.png" width="96" height="96" alt="엄지를 올리는 아이티판다" loading="lazy"></picture><p>다행입니다! 다른 문제가 있으면 <a href="diagnostic.html">진단 도구</a>를 이용해 보세요.</p>`
-            : `<img src="assets/brand/logo-head.webp" width="80" height="80" alt="" loading="lazy"><div><strong>아직 해결되지 않았다면 원격 점검이 가능합니다</strong><p>원격 점검 2만원 · 카카오톡으로 증상과 오류 화면을 보내 주세요.</p><p class="code-feedback-links"><a href="remote-support.html">원격지원 안내</a><a href="https://pf.kakao.com/_xgExbWX" target="_blank" rel="noopener">카카오톡 문의</a></p></div>`;
+            : `<img src="assets/brand/logo-head.webp" width="80" height="80" alt="" loading="lazy"><div><strong>아직 해결되지 않았다면 원격 점검이 가능합니다</strong><p>원격 점검 30분 1만원 · 카카오톡으로 증상과 오류 화면을 보내 주세요.</p><p class="code-feedback-links"><a href="remote-support.html">원격지원 안내</a><a href="https://pf.kakao.com/_xgExbWX" target="_blank" rel="noopener">카카오톡 문의</a></p></div>`;
         });
       }
     }

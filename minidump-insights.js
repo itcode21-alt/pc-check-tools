@@ -329,7 +329,7 @@
   }
 
   // ── 결과 저장(PDF·텍스트)·카카오톡 상담용 요약 ───────────────────────────
-  const REMOTE_POLICY = '기본 원격 점검은 30분 2만원입니다. 30분 안에 원인을 찾지 못하면 비용을 받지 않으며, 추가 작업은 사전 동의 후 진행합니다.';
+  const REMOTE_POLICY = '기본 원격 점검은 30분 1만원입니다. 시간이 더 필요하면 30분당 1만원이 추가되며, 추가 시간과 작업은 사전 동의 후 진행합니다.';
   const KAKAO_URL = 'https://pf.kakao.com/_xgExbWX/chat';
   const REMOTE_CHOICES = { want: '희망', later: '상담 후 결정', unsure: '아직 모름' };
 

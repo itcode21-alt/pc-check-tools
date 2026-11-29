@@ -22,7 +22,7 @@
     remoteUrl: "remote-support.html",
     // 전화 문의 번호(예: "010-0000-0000"). 비워 두면 모바일 하단 고정 바에서 전화 버튼을 숨긴다. 번호가 바뀌면 여기만 고친다.
     phone: "0505-700-8253",
-    remotePrice: "2만원 · 원인을 못 찾으면 무료",
+    remotePrice: "30분 1만원",
     visitPrice: "3만원 (원거리 4만원)",
     areas: "인천 검단구·서해구 청라, 김포, 고양, 파주",
   };
@@ -202,9 +202,9 @@
     visit: { title: "하드웨어 점검이 필요하다면 방문 점검", desc: "전원·화면·부팅 문제는 부품 확인이 필요한 경우가 많습니다. 먼저 카카오톡으로 증상을 보내 주시면 원격으로 가능한지 방문이 필요한지 안내합니다.", tool: ["pc-boot-check.html", "컴퓨터 안 켜질 때 자가진단"], risk: "전문가 권장", remote: "제한적(방문 점검 권장)", wizard: ["pc-boot-check.html", "컴퓨터 안 켜질 때 자가진단"] },
     storage: { title: "자료가 걸려 있다면 백업 먼저, 점검은 전문가에게", desc: "저장장치 이상은 계속 쓸수록 자료가 상할 수 있습니다. 중요한 파일을 먼저 다른 곳에 복사한 뒤 상태를 확인하세요. 혼자 어렵다면 상담해 드립니다.", tool: ["ssd-health-check.html", "SSD 건강 판정"], risk: "전문가 권장", remote: "가능(자료 백업·상태 확인) · 불량이면 교체 방문", wizard: ["pc-storage-check.html", "저장장치·자료 자가진단"] },
     game: { title: "게임 오류는 드라이버·설정 원격 점검", desc: "게임별 오류 안내를 따라 해도 안 되면 그래픽 드라이버, 보안 프로그램, 런처 설정을 원격으로 함께 확인합니다.", tool: ["games-diagnostic.html", "게임 오류 진단 센터"], risk: "낮음", remote: "가능", wizard: ["pc-software-check.html", "Windows·프로그램 자가진단"] },
-    software: { title: "프로그램·설정 문제는 원격 점검으로 빠르게", desc: "프로그램 실행, 업데이트, 계정 문제는 화면을 함께 보며 원인을 찾는 것이 가장 빠릅니다. 원격 점검 30분 안에 원인을 확인합니다.", tool: ["pc-software-check.html", "Windows·프로그램 자가진단"], risk: "낮음", remote: "가능", wizard: ["diagnostic.html", "PC 진단 도구"] },
-    remote: { title: "설정·인터넷 문제는 원격 점검으로 빠르게", desc: "설정과 연결 문제는 화면을 함께 보며 원인을 찾는 것이 가장 빠릅니다. 원격 점검 30분 안에 원인을 확인합니다.", tool: ["pc-network-check.html", "인터넷·네트워크 자가진단"], risk: "낮음", remote: "가능", wizard: ["pc-software-check.html", "Windows·프로그램 자가진단"] },
-    general: { title: "직접 해결이 어렵다면 원격 점검 2만원", desc: "", tool: ["diagnostic.html", "PC 진단 도구"], risk: "낮음", remote: "가능", wizard: ["pc-software-check.html", "Windows·프로그램 자가진단"] },
+    software: { title: "프로그램·설정 문제는 원격 점검으로 빠르게", desc: "프로그램 실행, 업데이트, 계정 문제는 화면을 함께 보며 원인을 찾는 것이 가장 빠릅니다. 원격 점검은 30분 단위로 진행합니다.", tool: ["pc-software-check.html", "Windows·프로그램 자가진단"], risk: "낮음", remote: "가능", wizard: ["diagnostic.html", "PC 진단 도구"] },
+    remote: { title: "설정·인터넷 문제는 원격 점검으로 빠르게", desc: "설정과 연결 문제는 화면을 함께 보며 원인을 찾는 것이 가장 빠릅니다. 원격 점검은 30분 단위로 진행합니다.", tool: ["pc-network-check.html", "인터넷·네트워크 자가진단"], risk: "낮음", remote: "가능", wizard: ["pc-software-check.html", "Windows·프로그램 자가진단"] },
+    general: { title: "직접 해결이 어렵다면 원격 점검 30분 1만원", desc: "", tool: ["diagnostic.html", "PC 진단 도구"], risk: "낮음", remote: "가능", wizard: ["pc-software-check.html", "Windows·프로그램 자가진단"] },
   };
   const profile = () => PROFILES[classify()];
 
@@ -273,7 +273,7 @@
       <p class="repair-cta__title">${profile().title}</p>
       <p class="repair-cta__desc">${profile().desc ? escapeHtml(profile().desc) + "<br><br>" : ""}이 사이트는 PC 출장 수리 기사 <b>아이티에스</b>가 운영합니다. 먼저 원격으로 점검하고, 부품 교체가 필요하면 방문해서 수리합니다.</p>
       <ul class="repair-cta__plans">
-        <li><b>원격 점검 · 전국</b><span>30분 안에 원인 확인</span><span><em>${REPAIR.remotePrice}</em></span></li>
+        <li><b>원격 점검 · 전국</b><span>30분 단위 점검</span><span><em>${REPAIR.remotePrice}</em></span></li>
         <li><b>방문 수리</b><span>${REPAIR.areas}</span><span>출장비 <em>${REPAIR.visitPrice}</em></span></li>
       </ul>
       <div class="repair-cta__actions">
@@ -328,7 +328,7 @@
     bar.className = "cta-topbar";
     bar.setAttribute("role", "region");
     bar.setAttribute("aria-label", "원격 점검 안내");
-    bar.innerHTML = `<span>직접 해결이 어렵다면 <b>원격 점검 2만원</b> · 전국 어디서나 가능</span><a class="cta-topbar__link" href="${REPAIR.remoteUrl}">원격지원 안내 보기 →</a><button type="button" class="cta-topbar__close" aria-label="안내 닫기">×</button>`;
+    bar.innerHTML = `<span>직접 해결이 어렵다면 <b>원격 점검 30분 1만원</b> · 전국 어디서나 가능</span><a class="cta-topbar__link" href="${REPAIR.remoteUrl}">원격지원 안내 보기 →</a><button type="button" class="cta-topbar__close" aria-label="안내 닫기">×</button>`;
     bar.querySelector(".cta-topbar__link").addEventListener("click", () => track("banner"));
     bar.querySelector(".cta-topbar__close").addEventListener("click", () => {
       rememberBannerClosed();
