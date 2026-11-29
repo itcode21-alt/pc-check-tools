@@ -1,6 +1,6 @@
 # 구글 서치콘솔 색인 요청 목록
 
-마지막 갱신: 2026-11-26(다음 요청 순서 정리). 상태 기록은 `docs/WORKLOG.md`의 "색인 요청" 항목과 함께 본다.
+마지막 갱신: 2026-11-29(대기 목록 재정리). 상태 기록은 `docs/WORKLOG.md`의 "색인 요청" 항목과 함께 본다.
 
 ## 진행 방법
 1. 서치콘솔(sc-domain:itsvc.co.kr) 상단 검색창에 아래 URL을 넣어 URL 검사를 한다.
@@ -10,6 +10,30 @@
 5. 함정: 성공 팝업이 떠 있으면 검색창 입력이 먹지 않는다. 팝업을 닫고, 검사 결과의 URL이 바뀐 것을 확인한 뒤 요청한다.
 
 ## 다음에 할 것
+**▶▶▶ 대기 목록(11/29 정리, 어느 장치에서든 이 순서로 진행)** — 11/29 오전 11:40~11:56 커밋으로 본문이 바뀐 페이지다. 11/29는 이미 10건을 접수해 할당량이 찰 가능성이 커서 **다음 날 이후**에 한다. 각 URL은 URL 검사 후 "페이지 색인 생성" 행을 펼쳐 **마지막 크롤링이 11/29 11:56 이전이면 요청**, 그 뒤면 건너뛴다(마지막 크롤링은 날짜만 보이는 경우가 많다. 날짜가 11/29이면 시각을 알 수 없으니 11/30 이후 검사에서 날짜가 11/30 이후인지로 판단한다). 이 목록은 요청할 때마다 접수한 것을 지워 나간다.
+**목록 작성 규칙(고정, 사용자 지시 11/29)**: 대기 목록은 항상 전체 주소로, 한 줄에 하나씩 코드 블록에 적어 복사해 바로 붙여넣을 수 있게 한다. 순서는 오류 코드 4 → 게임 허브 8(`game-blackdesert`는 오늘 요청했으나 11:40 이후 수정본 반영 여부 불명) → `pc-storage-check`(11:56 커밋, 11/29 크롤링이 그 뒤였는지 불명) → 영문 `en/pc-storage-check` → 후순위 `error-codes-index`.
+```
+https://itsvc.co.kr/error-code-0x800f0821.html
+https://itsvc.co.kr/error-code-0x800f0983.html
+https://itsvc.co.kr/error-code-2502.html
+https://itsvc.co.kr/error-code-2503.html
+https://itsvc.co.kr/game-maplestory.html
+https://itsvc.co.kr/game-overwatch2.html
+https://itsvc.co.kr/game-valorant.html
+https://itsvc.co.kr/game-blackdesert.html
+https://itsvc.co.kr/game-battlegrounds.html
+https://itsvc.co.kr/game-starcraft2.html
+https://itsvc.co.kr/game-diablo4.html
+https://itsvc.co.kr/game-lostark.html
+https://itsvc.co.kr/pc-storage-check.html
+https://itsvc.co.kr/en/pc-storage-check.html
+https://itsvc.co.kr/error-codes-index.html
+```
+요청 후에는 아래 "접수 기록"에 날짜·URL을 한 줄로 남기고 `docs/WORKLOG.md`의 "색인 요청" 항목도 갱신한 뒤 푸시한다. 요청 불필요 판정은 마지막 **내용** 수정일 기준이며 `?v=` 토큰만 바뀐 커밋은 내용 수정이 아니다.
+
+## 접수 기록(최신 위)
+**▶▶ 11/29 진행 결과(가장 먼저 볼 것) — 10건 접수, 할당량 초과 없음, 목록 완료**: `game-lol`·`game-blackdesert`·`games-diagnostic`·`nas-quickconnect-slow`·`event-dhcp-client-1001`·`guides`, 한국어 `pc-network-check`(마지막 크롤링 11/21 < 수정 11/24), 영문 `en/event-display-4101`(크롤링 11/6)·`en/event-whea-logger-18`(미등록)·`en/`(영문 홈, 미등록 "발견됨 - 현재 색인이 생성되지 않음")까지 접수. 요청 불필요(크롤링이 수정보다 뒤): `community-cases`(11/25), `pc-slow-check`·`pc-boot-check`·`pc-display-check`(11/27), `pc-storage-check`(11/29), `pc-input-check`(11/26), `en/event-whea-logger-19`(11/25). 남은 대기 목록 없음. 주의: URL 검사 직후 DOM에 이전 검사 결과가 남아 있어 헤더 URL과 상태를 함께 확인할 것(`en/event-whea-logger-18` 첫 읽기에서 한국어 페이지 결과가 섞임).
+
 **▶▶ 11/28 진행 결과(가장 먼저 볼 것) — 11건 접수, `game-lol`에서 "할당량 초과"로 중단**: 접수된 것(순서): `windbg-dump-analysis-guide`·`windows-11-26h2-update-guide`(둘 다 미등록 신규), `game-minecraft`, `game-roblox`, `game-steam`, `remote-support`(**미등록**이었음), `game-common`, `minidump-analyzer`, `game-lineageclassic`, `game-battlenet`, `game-valorant`. 크롤링이 수정보다 뒤라 요청 불필요: `game-poe2`·`game-specialforce`(11/24 크롤링). **다음 시도의 순서(먼저 URL 검사로 마지막 크롤링 확인)**: `game-lol`(마지막 크롤링 11/18, 11/26 수정 — 요청 필요, 할당량 초과로 미접수) → `error-code-vanguard-error`(크롤링 11/16, 11/26 수정) → `game-blackdesert`(크롤링 11/24 20:20, 11/26 16:10 수정) → 아직 크롤링 날짜를 보지 않은 11/26~27 수정 페이지 `games-diagnostic`(11/26 16:21)·`nas-quickconnect-slow`(11/27)·`index`(11/26 08:19)·`event-dhcp-client-1001`(11/26 15:05) → `guides`·`community-cases`·한국어 `pc-*-check` 6개 → 3단계 영문 4개. 계정 함정: Chrome 확장이 두 브라우저로 연결되면 세션이 접근 권한 없는 쪽("Browser 2")을 쓸 수 있어 "이 속성에 액세스할 수 없습니다"가 뜬다 — `list_connected_browsers`로 확인해 권한 있는 쪽(Browser 1)을 `select_browser`로 고른다. `minidump-analyzer`는 11/27 수정 후 요청 완료.
 
 **▶ 다음 요청 순서(11/26 정리, 가장 먼저 볼 것)** — 아래 순서대로 URL 검사하고 "할당량 초과"가 뜨면 즉시 멈춘다.

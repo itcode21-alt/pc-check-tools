@@ -1,6 +1,6 @@
-# 네이버 서치어드바이저 수집 요청 — 제출 완료 이력 (1~13순위)
+# 네이버 서치어드바이저 수집 요청 — 제출 완료 이력 (1~15순위)
 
-아래 1~13순위는 사용자가 모두 제출을 마쳤다(2026-11-26 기준). 새로 요청할 목록은 `docs/naver-request-list.md`에 있다. 같은 페이지는 내용이 바뀌기 전에는 다시 요청하지 않는다.
+아래 1~15순위는 사용자가 모두 제출을 마쳤다(2026-11-29 기준). 새로 요청할 목록은 `docs/naver-request-list.md`에 있다. 같은 페이지는 내용이 바뀌기 전에는 다시 요청하지 않는다.
 
 ## 1순위: 게임·검색 키워드 직결 (27개)
 
@@ -256,7 +256,35 @@ Microsoft 문서에 메모리 언급이 없는 코드에서 "램이 원인입니
 - https://itsvc.co.kr/community-cases.html  (Worker 배포 뒤)
 - https://itsvc.co.kr/index.html  (홈 "어디가 문제인가요?" 메뉴)
 
+## 14순위: 11/27 신규 1·수정 3 (4개, 2026-11-29 제출 완료)
+```
+https://itsvc.co.kr/windbg-dump-analysis-guide.html
+https://itsvc.co.kr/minidump-analyzer.html
+https://itsvc.co.kr/bluescreen-find-stop-code-guide.html
+https://itsvc.co.kr/guides.html
+```
+
+## 15순위: 11/29 신규 2·본문 수정 13 (15개, 2026-11-29 제출 완료)
+```
+https://itsvc.co.kr/windows-11-26h2-update-guide.html
+https://itsvc.co.kr/display-resolution-check.html
+https://itsvc.co.kr/error-code-0x800f0821.html
+https://itsvc.co.kr/error-code-0x800f0983.html
+https://itsvc.co.kr/error-code-2502.html
+https://itsvc.co.kr/error-code-2503.html
+https://itsvc.co.kr/game-maplestory.html
+https://itsvc.co.kr/game-overwatch2.html
+https://itsvc.co.kr/game-valorant.html
+https://itsvc.co.kr/game-blackdesert.html
+https://itsvc.co.kr/game-battlegrounds.html
+https://itsvc.co.kr/game-starcraft2.html
+https://itsvc.co.kr/game-diablo4.html
+https://itsvc.co.kr/game-lostark.html
+https://itsvc.co.kr/pc-storage-check.html
+```
+
 ## 요청 기록
+- 2026-11-29: 14순위 4개·15순위 15개를 모두 제출 완료(총 219개). 후순위 `https://itsvc.co.kr/error-codes-index.html`도 같은 날 제출(총 220개).
 
 - 2026-11-17: 사용자가 1순위 앞쪽 8개(`error-code-vanguard-error`, `game-starcraft2`, `windows-bsod-critical-process`, `error-code-c0000142`, `error-code-maplestory-error`, `game-maplestory`, `error-code-fconline-error`, `game-fconline`)까지 제출. 9번째 `error-code-0x80070079`에서 한도에 걸려 중단. 다음 제출은 `error-code-0x80070079`부터 이어서(1순위 19개 남음 → 2~4순위). 한도 해제 시각은 확인 못 함.
 - 2026-11-19 목록 갱신: 11/18에 만든 계산기 3개와 11/19에 실수 항목을 추가한 `windows-cpu-usage-100`을 5순위로 추가(88→92개). 같은 기간 디자인·레이아웃만 바뀐 페이지(판다 이미지, 목록 UI 개편, 해결 사례 페이지 리디자인 등)는 본문 변경이 아니라 제외. 구글 쪽은 11/19에 보강 오류 코드 전부와 `windows-cpu-usage-100`까지 요청을 마쳤으니 네이버만 남음. 진행 순서는 그대로 `error-code-0x80070079`부터.
