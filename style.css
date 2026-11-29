@@ -5818,3 +5818,8 @@ body:has(.hero-home) .hero-home { padding-left: 48px; padding-right: 48px; }
    모든 광고(.ad-unit)의 위아래 여백을 48px로 통일한다(손가락 터치 목표 크기 약 44~48px 기준, 우리 기준이며 Google 규정 값이 아님).
    광고 칸의 인라인 margin:20px 0 보다 우선하도록 !important를 쓴다. 측정: docs-internal/ad-spacing-audit.py */
 .ad-unit { margin-top: 48px !important; margin-bottom: 48px !important; }
+
+/* 홈 히어로: 증상 칩(자가진단 바로가기) */
+.home-symptom-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; }
+.home-symptom-chips a { display: inline-block; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line, #e2e0ee); background: var(--panel, #fff); color: inherit; font-weight: 600; font-size: .92rem; text-decoration: none; }
+.home-symptom-chips a:hover, .home-symptom-chips a:focus-visible { border-color: var(--brand, #6d4aff); }
