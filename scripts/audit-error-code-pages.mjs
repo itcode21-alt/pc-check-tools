@@ -29,6 +29,7 @@ const flag = (file, category, message) => issues.push({ file, category, message 
 
 for (const file of files) {
   const html = fs.readFileSync(file, "utf8");
+  if (/http-equiv="refresh"/.test(html) && /noindex/.test(html)) continue; // 병합된 코드의 이동용 페이지는 점검 제외
   const entry = pageToEntry.get(file);
 
   // --- 기본 구조 ---

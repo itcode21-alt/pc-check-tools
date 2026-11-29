@@ -47,7 +47,7 @@ if (!stale.size) console.log("없음");
 
 // ② 목록 누락
 const indexHtml = read("error-codes-index.html");
-const codePages = pages.filter((f) => f.startsWith("error-code-"));
+const codePages = pages.filter((f) => f.startsWith("error-code-") && !(/http-equiv="refresh"/.test(read(f)) && /noindex/.test(read(f)))); // 이동용 페이지 제외
 const missingFromIndex = codePages.filter((f) => !indexHtml.includes(`href="${f}"`));
 console.log(`\n## 오류 코드 전체 목록(error-codes-index.html)에 없는 오류 코드 페이지: ${missingFromIndex.length}건 (전체 ${codePages.length}개)`);
 missingFromIndex.forEach((f) => console.log(`- ${f}`));
