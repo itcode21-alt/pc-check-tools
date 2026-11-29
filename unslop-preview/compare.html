@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Unslop 전후 비교</title>
+<style>
+:root{--bg:#fff;--text:#202124;--sub:#5f6368;--line:#dadce0;--soft:#f8f9fa;--accent:#1967d2}
+@media (prefers-color-scheme:dark){:root{--bg:#16181c;--text:#e8eaed;--sub:#9aa0a6;--line:#3c4043;--soft:#202124;--accent:#8ab4f8}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 16px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+h1{font-size:16px;margin:0;font-weight:600}
+label{display:flex;gap:6px;align-items:center;color:var(--sub)}
+select,button{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--text)}
+.seg button{border-radius:0}.seg button:first-child{border-radius:8px 0 0 8px}.seg button:last-child{border-radius:0 8px 8px 0}
+.seg button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 16px}
+.pane h2{font-size:13px;margin:0 0 6px;font-weight:600;color:var(--sub)}
+iframe{width:100%;height:calc(100vh - 130px);min-height:520px;border:1px solid var(--line);border-radius:8px;background:#fff;display:block;margin:0 auto}
+.note{padding:0 16px 16px;color:var(--sub);font-size:13px}
+@media(max-width:800px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Unslop 전후 비교</h1>
+  <label>페이지
+    <select id="page"></select>
+  </label>
+  <span class="seg" id="width">
+    <button data-w="100%" aria-pressed="true">데스크톱</button><button data-w="390px" aria-pressed="false">모바일</button>
+  </span>
+  <label><input type="checkbox" id="oStyle" checked> 배경·빛 번짐·라벨</label>
+  <label><input type="checkbox" id="oWeight" checked> 제목 굵기 700</label>
+  <label><input type="checkbox" id="oEmoji" checked> 제목 이모지 제거</label>
+  <label><input type="checkbox" id="oDark"> 다크</label>
+</header>
+<div class="grid">
+  <div class="pane"><h2>현재 (원본)</h2><iframe id="before" title="현재 화면"></iframe></div>
+  <div class="pane"><h2>Unslop 적용 후보</h2><iframe id="after" title="적용 후보"></iframe></div>
+</div>
+<p class="note">이 페이지는 사이트 파일을 바꾸지 않고, 오른쪽 화면에만 후보 스타일을 덮어 씁니다. 방식 출처: heydamir/unslop (CC BY 4.0).</p>
+<script>
+const PAGES=[["홈","../index.html"],["가이드 글(윈도우10 지원 종료)","../windows-10-support-ended-guide.html"],["오류코드 상세","../error-code-0x0000000a.html"],["게임 허브","../game-aion2.html"],["진단 도구","../diagnostic.html"],["계산기","../backup-storage-calculator.html"],["소개","../about.html"]];
+const $=id=>document.getElementById(id), sel=$("page");
+PAGES.forEach((p,i)=>sel.add(new Option(p[0],i)));
+const EMO=/[\u{1F300}-\u{1FAFF}☀-➿️]\s?/gu;
+function apply(doc){
+  const root=doc.documentElement, d=$("oDark").checked;
+  root.setAttribute("data-theme",d?"dark":"light");
+  root.classList.toggle("un-weight",$("oWeight").checked);
+  let s=doc.getElementById("un-css");
+  if(!s){s=doc.createElement("link");s.id="un-css";s.rel="stylesheet";s.href=new URL("unslop.css",location.href).href;doc.head.appendChild(s);}
+  s.disabled=!$("oStyle").checked;
+  if($("oEmoji").checked&&!doc.__stripped){doc.querySelectorAll("h1,h2,h3,h4,summary").forEach(e=>e.childNodes.forEach(n=>{if(n.nodeType===3)n.textContent=n.textContent.replace(EMO,"")}));doc.__stripped=true;}
+}
+function applyBefore(doc){doc.documentElement.setAttribute("data-theme",$("oDark").checked?"dark":"light")}
+function load(){
+  const u=PAGES[sel.value][1];
+  [["before",applyBefore],["after",apply]].forEach(([id,fn])=>{const f=$(id);f.onload=()=>{try{fn(f.contentDocument)}catch(e){console.warn(e)}};f.src=u;});
+}
+function rerender(){ // 이모지 복원은 새로고침이 필요하므로 설정 변경 시 다시 로드
+  load();
+}
+sel.onchange=load;
+["oStyle","oWeight","oEmoji","oDark"].forEach(i=>$(i).onchange=rerender);
+$("width").onclick=e=>{const b=e.target.closest("button");if(!b)return;[...$("width").children].forEach(x=>x.setAttribute("aria-pressed",x===b));document.querySelectorAll("iframe").forEach(f=>f.style.width=b.dataset.w)};
+load();
+</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+/* Unslop 후보 스타일 (미리보기 전용, 사이트에는 연결되지 않음)
+   방식: heydamir/unslop (CC BY 4.0) 징후 목록 기준 */
+/* 1. 연보라 그라데이션 배경 → 단색 면 + 헤어라인 */
+body:has(.hero-home) .hero-home,
+main.page:not(:has(.toc)):not(.svc-page) > .section:first-child,
+.game-hero,
+.card.calc-hero {
+  background: var(--panel, #fff) !important;
+  border-color: var(--line, #dadce0) !important;
+}
+/* 2. 빛 번짐 제거 */
+.board-glow { display: none !important; }
+/* 3. 대문자·자간 라벨 */
+.eyebrow { text-transform: none !important; letter-spacing: 0 !important; }
+/* 4. 제목 굵기: 900 → 700 (한글은 500까지 내리지 않음) */
+html.un-weight h1, html.un-weight h2, html.un-weight h3, html.un-weight h4 { font-weight: 700 !important; }
+/* 5. transition: all → 필요한 속성만 */
+a, button, .card, summary, input { transition-property: color, background-color, border-color, opacity, transform !important; }
