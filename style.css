@@ -5823,3 +5823,6 @@ body:has(.hero-home) .hero-home { padding-left: 48px; padding-right: 48px; }
 .home-symptom-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; }
 .home-symptom-chips a { display: inline-block; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line, #e2e0ee); background: var(--panel, #fff); color: inherit; font-weight: 600; font-size: .92rem; text-decoration: none; }
 .home-symptom-chips a:hover, .home-symptom-chips a:focus-visible { border-color: var(--brand, #6d4aff); }
+
+/* 원격 점검 보장 문구(히어로) */
+body .svc-page .svc-hero .svc-guarantee { color: #ffffff; font-weight: 800; font-size: 1.05rem; margin: 6px 0 10px; }
