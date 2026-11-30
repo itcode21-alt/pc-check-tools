@@ -132,7 +132,7 @@
         "호스트 PC에서 스풀러를 재시작하고, 호스트에서는 인쇄가 정상인지 먼저 확인합니다. 호스트에서도 안 되면 공유 문제가 아니라 프린터 자체 문제입니다.",
         "인터넷에 도는 '레지스트리 값을 바꿔 인쇄 보안을 낮추는' 우회 방법은 보안을 약하게 만들므로 먼저 시도하지 마세요. 위 단계로 해결되지 않으면 이 방법 대신 프린터를 네트워크 IP(TCP/IP 포트)로 직접 추가하는 방식을 먼저 고려하는 것이 안전합니다.",
       ],
-      links: [["error-code-0x00000709.html", "0x00000709 프린터 기본 설정 오류 해결"], ["error-code-print-spooler-not-responding.html", "인쇄 스풀러 서비스 응답 없음"]],
+      links: [["windows-shared-printer-not-working.html", "네트워크 공유 프린터가 안 될 때(호스트·클라이언트 Windows 버전별)"], ["error-code-0x00000709.html", "0x00000709 프린터 기본 설정 오류 해결"], ["error-code-print-spooler-not-responding.html", "인쇄 스풀러 서비스 응답 없음"]],
       ms: [],
       next: { label: "스풀러 오류가 떠요", to: "r-spooler" },
     },
