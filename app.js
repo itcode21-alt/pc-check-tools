@@ -2005,7 +2005,7 @@
         }
       ];
       const isUpdateCode = /^0x(?:800|C190)/i.test(code.code);
-      const officialLinks = isUpdateCode ? [
+      const officialLinks = code.extraOfficialSources ? [] : isUpdateCode ? [
         { label: "Microsoft: Windows 업데이트 문제 해결", href: "https://support.microsoft.com/en-US/Windows/Deployment/Updates-Lifecycle/troubleshoot-problems-updating-windows" },
         { label: "Microsoft: Windows 도움말", href: "https://support.microsoft.com/windows/" }
       ] : [
@@ -2112,7 +2112,7 @@
           // 난이도·성공 기준처럼 데이터에 없는 값은 만들지 않는다.
           const checkCount = code.checks.length + getSupplementalChecks(code).length;
           const stepCount = (code.decisionSteps || []).length;
-          const officialCount = (code.officialSource ? 1 : 0) + officialLinks.length;
+          const officialCount = (code.officialSource ? 1 : 0) + (code.extraOfficialSources || []).length + officialLinks.length;
           const third = stepCount
             ? `<div class="code-glance-item"><span class="code-glance-label">확인 결과별 다음 단계</span><b><em>${stepCount}</em>가지</b><a href="#error-first-checks">점검 후 판단 보기 →</a></div>`
             : `<div class="code-glance-item"><span class="code-glance-label">공식 자료</span><b><em>${officialCount}</em>건</b><a href="#error-official-sources">공식 자료 보기 →</a></div>`;
@@ -2205,6 +2205,7 @@
           <p>Windows 버전과 업데이트 상태에 따라 안내가 달라질 수 있으므로, 아래 공식 자료와 현재 PC 제조사의 지원 문서를 함께 확인하세요.</p>
           <div class="link-list">${[
             ...(code.officialSource ? [{ label: code.officialSource.title, href: code.officialSource.url }] : []),
+            ...(code.extraOfficialSources || []).map((s) => ({ label: s.title, href: s.url })),
             ...officialLinks
           ].map((item) => `<a href="${item.href}" target="_blank" rel="noopener">${item.label}</a>`).join("")}</div>
         </section>
