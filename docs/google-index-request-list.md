@@ -1,6 +1,6 @@
 # 구글 서치콘솔 색인 요청 목록
 
-마지막 갱신: 2026-11-29(대기 목록 재정리). 상태 기록은 `docs/WORKLOG.md`의 "색인 요청" 항목과 함께 본다.
+마지막 갱신: 2026-11-30(11건 접수, 할당량 초과로 중단). 상태 기록은 `docs/WORKLOG.md`의 "색인 요청" 항목과 함께 본다.
 
 ## 진행 방법
 1. 서치콘솔(sc-domain:itsvc.co.kr) 상단 검색창에 아래 URL을 넣어 URL 검사를 한다.
@@ -12,23 +12,17 @@
 ## 다음에 할 것
 **▶▶▶ 대기 목록(11/29 정리, 어느 장치에서든 이 순서로 진행)** — 11/29 오전 11:40~11:56 커밋으로 본문이 바뀐 페이지다. 11/29는 이미 10건을 접수해 할당량이 찰 가능성이 커서 **다음 날 이후**에 한다. 각 URL은 URL 검사 후 "페이지 색인 생성" 행을 펼쳐 **마지막 크롤링이 11/29 11:56 이전이면 요청**, 그 뒤면 건너뛴다(마지막 크롤링은 날짜만 보이는 경우가 많다. 날짜가 11/29이면 시각을 알 수 없으니 11/30 이후 검사에서 날짜가 11/30 이후인지로 판단한다). 이 목록은 요청할 때마다 접수한 것을 지워 나간다.
 **목록 작성 규칙(고정, 사용자 지시 11/29)**: 대기 목록은 항상 전체 주소로, 한 줄에 하나씩 코드 블록에 적어 복사해 바로 붙여넣을 수 있게 한다. 순서는 오류 코드 4 → 게임 허브 8(`game-blackdesert`는 오늘 요청했으나 11:40 이후 수정본 반영 여부 불명) → `pc-storage-check`(11:56 커밋, 11/29 크롤링이 그 뒤였는지 불명) → 영문 `en/pc-storage-check` → 후순위 `error-codes-index`.
+**11/30 진행(맥북, 앞 8건 + 이어서 3건 = 11건 접수, `game-diablo4`에서 "할당량 초과"로 중단)**: 앞 세션이 `error-code-0x800f0821`(크롤링 11/3)·`error-code-0x800f0983`(발견됨-미색인)·`error-code-2502`(10/27)·`error-code-2503`(발견됨-미색인)·`game-maplestory`(11/26)·`game-overwatch2`(11/23)·`game-valorant`(11/28)·`game-battlegrounds`(11/23)를 접수했다. 이어서 이 세션에서 `error-code-0x00000709`(URL 검사 결과 **Google에 등록되어 있지 않음** — 미등록 신규 취급으로 접수), `game-overwatch2`(앞 세션이 이미 접수한 것을 모르고 다시 접수 — 중복이라 할당량만 썼으니 다음엔 목록의 접수 기록을 먼저 읽을 것), `game-starcraft2`(마지막 크롤링 11/14)를 접수했고 `game-diablo4`(마지막 크롤링 11/23) 요청에서 **"할당량 초과"**가 떠 멈췄다. 이 세션 검사에서 이미 크롤링이 수정 뒤라 요청하지 않은 것: `error-code-0x800f0821`·`0x800f0983`·`2502`·`2503`(11/30 오후 1:16~1:20 크롤링), `game-maplestory`(11/30 1:20), `game-valorant`(11/30 1:24), `game-battlegrounds`(11/30 1:26 — 앞 세션 접수 뒤 크롤링됨), `game-blackdesert`(11/29 11:56). 마지막 크롤링은 `game-lostark` 11/24. **내일 첫 번째는 `game-diablo4`**(할당량에 걸린 URL) — 아래가 남은 목록(위에서부터).
 ```
-https://itsvc.co.kr/error-code-0x800f0821.html
-https://itsvc.co.kr/error-code-0x800f0983.html
-https://itsvc.co.kr/error-code-2502.html
-https://itsvc.co.kr/error-code-2503.html
-https://itsvc.co.kr/game-maplestory.html
-https://itsvc.co.kr/game-overwatch2.html
-https://itsvc.co.kr/game-valorant.html
-https://itsvc.co.kr/game-blackdesert.html
-https://itsvc.co.kr/game-battlegrounds.html
-https://itsvc.co.kr/game-starcraft2.html
 https://itsvc.co.kr/game-diablo4.html
 https://itsvc.co.kr/game-lostark.html
+https://itsvc.co.kr/game-battlenet.html
+https://itsvc.co.kr/game-aion2.html
 https://itsvc.co.kr/pc-storage-check.html
 https://itsvc.co.kr/en/pc-storage-check.html
 https://itsvc.co.kr/error-codes-index.html
 ```
+`game-battlenet`·`game-aion2`는 11/30 오후(카드 추가, 아이온2 카드 3개·배틀넷 1389)에 본문이 바뀌어 이번에 목록에 추가했다. 마지막 크롤링이 수정(11/30 13:11 이후)보다 앞설 때만 요청한다. 후순위(변경이 작음): 오류 코드 FAQ 스키마 27개·검토일 15개(11/29 정합성 수정)는 목록에 올리지 않았고 크롤링이 자연스럽게 따라오는지 보고 필요하면 따로 정리한다.
 요청 후에는 아래 "접수 기록"에 날짜·URL을 한 줄로 남기고 `docs/WORKLOG.md`의 "색인 요청" 항목도 갱신한 뒤 푸시한다. 요청 불필요 판정은 마지막 **내용** 수정일 기준이며 `?v=` 토큰만 바뀐 커밋은 내용 수정이 아니다.
 
 ## 접수 기록(최신 위)
