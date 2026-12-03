@@ -469,6 +469,7 @@ def _evidence_level(srcs: set) -> str:
 _CHECK_HUMAN = "직접 확인 필요"
 import analysis_stages
 from official_refs import official_refs_for
+from public_cases import public_cases_for
 from human_checks import human_item, findings_for, NOTE as HUMAN_NOTE
 _CHECK_NODATA = "자료 없음(미확인)"
 
@@ -574,7 +575,7 @@ def layered_view(dumps: list, scores, rel: dict, hypotheses: dict, confidence: O
     ids = {c["id"] for hh in hyps for c in hh.get("evidenceChecklist", []) if c.get("id")}
     return {
         "refineBase": base, "refineFindings": findings_for(ids), "refineNote": HUMAN_NOTE, "hypothesisTitles": dict(hypotheses),
-        "crashSite": site, "officialRefs": official_refs_for(site["stopCodes"]), "suspectedModules": modules, "hardwareHypotheses": hyps[:5],
+        "crashSite": site, "officialRefs": official_refs_for(site["stopCodes"]), "publicCases": public_cases_for(site["stopCodes"]), "suspectedModules": modules, "hardwareHypotheses": hyps[:5],
         "verdictOnHold": bool(hold),
         "holdReason": (("덤프·로그·하드웨어 근거 없이 증상 선택만으로 시작한 참고용 결과입니다. 부품을 지목하지 않습니다." if seeded else "근거가 적어 부품을 지목하지 않습니다. 같은 증상의 덤프·이벤트 로그를 더 올려 주세요.") if hold else None),
         "seeded": seeded,

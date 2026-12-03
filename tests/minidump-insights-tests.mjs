@@ -302,5 +302,12 @@ assert.ok(I.renderSlots(I.slotStates([{ kind: "dump", status: "ok", name: "<img 
   assert.ok(html.includes("<details") && html.includes("Microsoft Learn 원문 보기") && html.includes("0x124"));
 }
 
+// 공개 사례: 없으면 구역 없음, 있으면 출처 링크와 '참고용' 표시
+{
+  assert.equal(I.renderPublicCases({}), "");
+  const html = I.renderPublicCases({ publicCases: [{ code: "0x124", partLabel: "메모리", symptom: "증상", did: "한 일", isolation: "방법", site: "예시 포럼", url: "https://example.com/t", checkedOn: "2026-12-03" }] });
+  assert.ok(html.includes("원문 보기") && html.includes("참고용") && html.includes("메모리") && html.includes("nofollow"));
+}
+
 console.log("minidump-insights 검증 통과");
 

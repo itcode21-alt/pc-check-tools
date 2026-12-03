@@ -420,6 +420,23 @@ def test_official_refs_are_shown_for_known_stop_codes_and_not_scored():
     assert out["rankingCode"] == plain["rankingCode"]
 
 
+def test_public_cases_are_sourced_isolated_and_kept_out_of_scoring():
+    import public_cases as C
+    from repair_log_store import PARTS
+    assert C.PUBLIC_CASES
+    urls = [c["url"] for c in C.PUBLIC_CASES]
+    assert len(urls) == len(set(urls))
+    for c in C.PUBLIC_CASES:
+        assert c["url"].startswith("https://") and c["part"] in PARTS and c["part"] != "unknown"
+        assert all(c.get(k) for k in ("code", "symptom", "did", "isolation", "limit", "site"))
+        assert C._code_int(c["code"]) is not None
+    got = C.public_cases_for([{"code": "0x133"}, "0x116"])
+    assert 0 < len(got) <= C.MAX_SHOWN and all(g["partLabel"] and g["checkedOn"] for g in got)
+    assert C.public_cases_for(["0x9999"]) == []
+    base = V.build([dump(0x133, T0, "ntoskrnl.exe"), dump(0x133, T0 + timedelta(hours=1), "ntoskrnl.exe")], None)
+    assert base["publicCases"] and all(g["code"] == "0x133" for g in base["publicCases"])
+
+
 if __name__ == "__main__":
     import traceback
     fails = 0
