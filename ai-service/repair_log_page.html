@@ -96,6 +96,10 @@
     <form class="card" id="case-form">
       <div id="fields"></div>
       <fieldset>
+        <legend>겪은 증상 직접 입력 <span class="muted">(선택, 보기에 없는 증상·상황을 자유롭게. 연락처·이메일은 저장 전에 가려집니다)</span></legend>
+        <textarea id="symptom-text" maxlength="300" rows="3" placeholder="예: 게임 시작 후 20분쯤 화면이 초록색으로 변하고 소리만 계속 남" style="width:100%;padding:9px 12px;border:1px solid #b9cdd3;border-radius:10px;font:inherit"></textarea>
+      </fieldset>
+      <fieldset>
         <legend>메모 <span class="muted">(선택, 어떻게 확인했는지 한 줄)</span></legend>
         <input type="text" id="note" maxlength="200" placeholder="예: 메모리 검사 도중 멈춤, 메모리 교체 후 정상">
       </fieldset>
@@ -123,6 +127,11 @@
         <button type="button" class="link" id="logout">이 기기에서 비밀번호 지우기</button>
       </div>
       <div id="recent" style="margin-top:12px"></div>
+      <div class="row" style="margin-top:12px">
+        <button type="button" class="secondary" id="export-btn">기록 전체 내보내기 (클로드에게 전달용)</button>
+      </div>
+      <p class="muted">고객 정보 없이 저장된 기록(증상·원인·분석 특징·직접 입력한 증상)만 담깁니다. 아래 칸의 글을 복사해 클로드에게 붙여 넣으면 직접 입력한 증상을 읽고 분류·가중치를 조정합니다.</p>
+      <textarea id="export-box" readonly hidden rows="8" style="width:100%;font:12px/1.4 ui-monospace,monospace;border:1px solid #b9cdd3;border-radius:10px;padding:8px"></textarea>
     </section>
 
     <section class="card">
@@ -184,6 +193,7 @@
       return '<div class="case" data-id="' + esc(c.id) + '"><strong>' + esc(label('symptoms', c.symptom)) + ' → ' + esc(label('parts', c.cause)) + '</strong>'
         + '<span class="muted">' + esc(date) + ' · ' + esc(label('devices', c.device)) + ' · 처음 의심: ' + esc(label('parts', c.suspected))
         + ' · ' + esc(label('fixes', c.fix)) + ' · ' + esc(label('recurrence', c.recurrence)) + '</span>'
+        + (c.symptom_text ? '<p style="margin:4px 0 0">증상: ' + esc(c.symptom_text) + '</p>' : '')
         + (c.note ? '<p style="margin:4px 0 0">' + esc(c.note) + '</p>' : '')
         + '<div class="row">' + next + '<button type="button" class="link danger" data-act="delete">삭제</button></div></div>';
     }).join('') : '<p class="muted">아직 기록이 없습니다.</p>';
@@ -313,12 +323,21 @@
     }).catch(function (err) { st.className = 'status error'; st.textContent = err.message; });
   });
 
+  $('#export-btn').addEventListener('click', function () {
+    var box = $('#export-box');
+    api('/api/repair-log/recent?limit=200').then(function (r) {
+      box.value = JSON.stringify(r.cases);
+      box.hidden = false; box.focus(); box.select();
+      try { document.execCommand('copy'); } catch (e) {}
+    }).catch(function (err) { box.hidden = false; box.value = err.message; });
+  });
+
   $('#logout').addEventListener('click', function () { setToken(''); location.reload(); });
 
   $('#case-form').addEventListener('submit', function (e) {
     e.preventDefault();
     var status = $('#form-status');
-    var body = { note: $('#note').value, analysis_code: $('#analysis-code').value, analysis_features: $('#analysis-code').value.trim() ? features : null };
+    var body = { note: $('#note').value, symptom_text: $('#symptom-text').value, analysis_code: $('#analysis-code').value, analysis_features: $('#analysis-code').value.trim() ? features : null };
     for (var i = 0; i < FIELDS.length; i++) {
       var picked = document.querySelector('input[name="' + FIELDS[i][0] + '"]:checked');
       if (!picked) { status.className = 'status error'; status.textContent = FIELDS[i][2] + '을(를) 골라 주세요.'; return; }
@@ -327,7 +346,7 @@
     $('#save').disabled = true;
     api('/api/repair-log', 'POST', body).then(function () {
       status.className = 'status ok'; status.textContent = '저장했습니다.';
-      $('#note').value = ''; $('#analysis-code').value = ''; features = null; readCode(); renderFields();
+      $('#note').value = ''; $('#symptom-text').value = ''; $('#analysis-code').value = ''; features = null; readCode(); renderFields();
       return refresh();
     }).catch(function (err) {
       status.className = 'status error'; status.textContent = err.message;

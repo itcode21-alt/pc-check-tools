@@ -565,6 +565,7 @@ class RepairCase(BaseModel):
     note: Optional[str] = None
     analysis_code: Optional[str] = None
     analysis_features: Optional[dict] = None
+    symptom_text: Optional[str] = None
 
 
 class RepairRecurrence(BaseModel):

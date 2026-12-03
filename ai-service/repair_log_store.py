@@ -18,6 +18,7 @@ from inquiry_store import redact_inquiry
 SEOUL_TIMEZONE = timezone(timedelta(hours=9))
 DEFAULT_STORAGE_PATH = Path(__file__).resolve().parent / "data" / "repair-log.jsonl"
 NOTE_MAX_LENGTH = 200
+SYMPTOM_TEXT_MAX_LENGTH = 300
 
 DEVICES = {
     "desktop": "데스크톱",
@@ -160,6 +161,15 @@ def _note(value) -> str:
     return text[:NOTE_MAX_LENGTH]
 
 
+def _symptom_text(value) -> str:
+    """보기에 없는 증상을 직접 적은 글. 연락처·이메일 등은 가리고 길이를 자른다. 분석 규칙에 자동 반영되지 않고 나중에 사람이 읽고 보정한다."""
+    if value is None:
+        return ""
+    if not isinstance(value, str):
+        raise ValueError("증상 설명은 글자로 입력해 주세요.")
+    return redact_inquiry(re.sub(r"\s+", " ", value))[:SYMPTOM_TEXT_MAX_LENGTH]
+
+
 def _read_all() -> list[dict]:
     path = _storage_path()
     if not path.exists():
@@ -194,6 +204,7 @@ def options() -> dict:
         "fixes": FIXES,
         "recurrence": RECURRENCE,
         "note_max_length": NOTE_MAX_LENGTH,
+        "symptom_text_max_length": SYMPTOM_TEXT_MAX_LENGTH,
     }
 
 
@@ -212,6 +223,9 @@ def add_case(data: dict) -> dict:
         "recurrence": _choice(data.get("recurrence", "unchecked"), RECURRENCE, "재발 여부"),
         "note": _note(data.get("note")),
     }
+    symptom_text = _symptom_text(data.get("symptom_text"))
+    if symptom_text:
+        record["symptom_text"] = symptom_text
     code = _analysis_code(data.get("analysis_code"))
     if code:
         record["analysis_code"] = code

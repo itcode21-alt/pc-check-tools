@@ -126,6 +126,22 @@ def test_analysis_features_are_validated_and_stored():
         assert "analysis_features" not in S.add_case(base)
 
 
+def test_free_text_symptom_is_redacted_trimmed_and_optional():
+    with tempfile.TemporaryDirectory() as tmp:
+        os.environ["REPAIR_LOG_STORAGE_PATH"] = os.path.join(tmp, "r.jsonl")
+        base = {"device": "desktop", "symptom": "bsod", "suspected": "ram", "cause": "ram", "fix": "replace"}
+        rec = S.add_case(dict(base, symptom_text="게임 20분 뒤 화면이 초록색  으로 변함 연락처 010-1234-5678 a@b.com " + "가" * 400))
+        assert len(rec["symptom_text"]) <= S.SYMPTOM_TEXT_MAX_LENGTH
+        assert "010-1234-5678" not in rec["symptom_text"] and "a@b.com" not in rec["symptom_text"] and "  " not in rec["symptom_text"]
+        assert "symptom_text" not in S.add_case(base) and "symptom_text" not in S.add_case(dict(base, symptom_text="  "))
+        try:
+            S.add_case(dict(base, symptom_text=123))
+            raise AssertionError("거부되지 않음")
+        except ValueError:
+            pass
+        assert S.options()["symptom_text_max_length"] == S.SYMPTOM_TEXT_MAX_LENGTH
+
+
 if __name__ == "__main__":
     for name, fn in sorted(globals().items()):
         if name.startswith("test_") and callable(fn):
