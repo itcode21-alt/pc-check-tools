@@ -78,6 +78,33 @@ def test_update_recurrence_and_delete():
     assert len(remaining) == 1 and remaining[0]["recurrence"] == "none"
 
 
+def test_analysis_code_validation():
+    _use_tmp()
+    ok = S.add_case(_case(analysis_code="r1:memory>gpu_link:m"))
+    assert ok["analysis_code"] == "r1:memory>gpu_link:m"
+    assert "analysis_code" not in S.add_case(_case(analysis_code=""))
+    for bad in ("r1:nope:m", "r2:memory:m", "r1:memory:x", "<script>", "r1:memory>gpu_hw>storage>power:m"):
+        try:
+            S.add_case(_case(analysis_code=bad))
+        except ValueError:
+            continue
+        raise AssertionError(f"{bad} 검증이 빠졌습니다")
+
+
+def test_accuracy_top1_top3_and_confident_wrong():
+    _use_tmp()
+    S.add_case(_case(cause="ram", analysis_code="r1:memory>gpu_link:h"))        # 1순위 적중
+    S.add_case(_case(cause="ram", analysis_code="r1:gpu_link>memory:h"))        # 3위 안 적중, 확신 높음인데 1순위 오답
+    S.add_case(_case(cause="psu", analysis_code="r1:gpu_link>memory:m"))        # 둘 다 빗나감
+    S.add_case(_case(cause="unknown", analysis_code="r1:memory:h"))             # 정답 없음 → 제외
+    S.add_case(_case(cause="ram", fix="unresolved", analysis_code="r1:memory:h"))  # 해결 못 함 → 제외
+    S.add_case(_case(cause="ram"))                                              # 코드 없음 → 제외
+    a = S.stats()["accuracy"]
+    assert (a["judged"], a["top1"], a["top3"]) == (3, 1, 2)
+    assert (a["confident"], a["confident_wrong"]) == (2, 1)
+    assert a["enough"] is False
+
+
 if __name__ == "__main__":
     for name, fn in sorted(globals().items()):
         if name.startswith("test_") and callable(fn):

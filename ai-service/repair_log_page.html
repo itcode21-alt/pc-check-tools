@@ -65,6 +65,10 @@
         <legend>메모 <span class="muted">(선택, 어떻게 확인했는지 한 줄)</span></legend>
         <input type="text" id="note" maxlength="200" placeholder="예: 메모리 검사 도중 멈춤, 메모리 교체 후 정상">
       </fieldset>
+      <fieldset>
+        <legend>분석 코드 <span class="muted">(선택, 미니덤프 분석기 결과의 코드. 분석기 적중률 계산에 씁니다)</span></legend>
+        <input type="text" id="analysis-code" maxlength="80" placeholder="예: r1:gpu_link>gpu_driver>memory:m" autocomplete="off">
+      </fieldset>
       <button class="save" id="save">저장</button>
       <p class="status" id="form-status" aria-live="polite"></p>
     </form>
@@ -147,7 +151,16 @@
       + data.symptoms.map(function (s) {
         var causes = s.causes.map(function (c) { return esc(c.label) + ' ' + c.count; }).join(', ') || '-';
         return '<tr><td>' + esc(s.label) + '</td><td>' + s.total + '</td><td>' + causes + '</td><td>' + s.suspected_wrong + '</td></tr>';
-      }).join('') + '</tbody></table><p class="muted" style="margin-top:8px">전체 ' + data.total + '건</p>';
+      }).join('') + '</tbody></table><p class="muted" style="margin-top:8px">전체 ' + data.total + '건</p>' + accuracyHtml(data.accuracy);
+  }
+
+  function accuracyHtml(a) {
+    if (!a || !a.judged) return '<p class="muted">분석 코드가 붙은 사례가 아직 없습니다.</p>';
+    var head = '<h3 style="margin:16px 0 4px">분석기 적중률</h3>';
+    var line = '정답이 있는 ' + a.judged + '건 중 1순위 적중 ' + a.top1 + '건, 상위 3개 안 적중 ' + a.top3 + '건. '
+      + "확신도 '높음' " + a.confident + '건 중 1순위가 틀린 건 ' + a.confident_wrong + '건.';
+    var warn = a.enough ? '' : ' 표본이 ' + a.min_sample + '건 미만이라 비율로 판단하지 마세요.';
+    return head + '<p class="muted">' + line + warn + '</p>';
   }
 
   function refresh() {
@@ -178,7 +191,7 @@
   $('#case-form').addEventListener('submit', function (e) {
     e.preventDefault();
     var status = $('#form-status');
-    var body = { note: $('#note').value };
+    var body = { note: $('#note').value, analysis_code: $('#analysis-code').value };
     for (var i = 0; i < FIELDS.length; i++) {
       var picked = document.querySelector('input[name="' + FIELDS[i][0] + '"]:checked');
       if (!picked) { status.className = 'status error'; status.textContent = FIELDS[i][2] + '을(를) 골라 주세요.'; return; }
@@ -187,7 +200,7 @@
     $('#save').disabled = true;
     api('/api/repair-log', 'POST', body).then(function () {
       status.className = 'status ok'; status.textContent = '저장했습니다.';
-      $('#note').value = ''; renderFields();
+      $('#note').value = ''; $('#analysis-code').value = ''; renderFields();
       return refresh();
     }).catch(function (err) {
       status.className = 'status error'; status.textContent = err.message;

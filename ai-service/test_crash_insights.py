@@ -218,6 +218,30 @@ def test_verdict_endpoint_returns_analysis_id_from_signed_tokens():
     assert "analysisId" not in r2
 
 
+# ── 층 분리 출력(충돌 위치·후보 모듈·부품 가설)과 순위 코드 ──────────────────────
+def test_layered_output_separates_site_modules_and_hardware():
+    dumps = [dump(0x116, T0, "nvlddmkm.sys"), dump(0x116, T0 + timedelta(hours=2), "nvlddmkm.sys"),
+             dump(0x116, T0 + timedelta(hours=4), "nvlddmkm.sys")]
+    out = V.build(dumps, None)
+    assert out["crashSite"]["stopCodes"][0]["code"] == "0x116" and out["crashSite"]["stopCodes"][0]["count"] == 3
+    mods = out["suspectedModules"]
+    assert mods[0]["module"] == "nvlddmkm.sys" and mods[0]["kind"] == "그래픽 드라이버"
+    assert all(h["key"] not in ("gpu_driver", "driver_generic") for h in out["hardwareHypotheses"])
+    assert all(h["evidenceLevel"] in ("높음", "중간", "낮음") for h in out["hardwareHypotheses"])
+    code = out["rankingCode"]
+    assert code and code.startswith("r1:") and code.split(":")[2] in ("h", "m", "l")
+
+
+def test_single_dump_without_logs_is_not_full_evidence():
+    out = V.build([dump(0x124, T0, name="WHEA_UNCORRECTABLE_ERROR")], None)
+    assert all(h["evidenceLevel"] != "높음" for h in out["hardwareHypotheses"])
+
+
+def test_no_signal_holds_verdict_and_has_no_code():
+    out = V.build([], None)
+    assert out["verdictOnHold"] is True and out["rankingCode"] is None and out["holdReason"]
+
+
 if __name__ == "__main__":
     import traceback
     fails = 0

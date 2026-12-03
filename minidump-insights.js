@@ -480,7 +480,7 @@
     const v = ctx.verdict || {};
     const li = (arr) => arr.map((t) => `<li>${esc(t)}</li>`).join('');
     const files = (ctx.files || []).map((x) => `<li>${esc(x.name)} <span class="rp-meta">(${esc(x.sizeText || '')}${x.typeLabel ? ', ' + esc(x.typeLabel) : ''})</span></li>`).join('');
-    const head = `<p class="rp-meta">분석 ID: <strong>${esc(ctx.analysisId || '(발급 안 됨)')}</strong> · 생성 시각 ${esc(ctx.now ? ctx.now.toLocaleString('ko-KR') : '')}</p>`
+    const head = `<p class="rp-meta">분석 ID: <strong>${esc(ctx.analysisId || '(발급 안 됨)')}</strong>${v.rankingCode ? ` · 분석 코드 <code>${esc(v.rankingCode)}</code>` : ''} · 생성 시각 ${esc(ctx.now ? ctx.now.toLocaleString('ko-KR') : '')}</p>`
       + `<h2>업로드 파일</h2>${files ? `<ul>${files}</ul>` : '<p>(목록 없음)</p>'}`;
     let top = '';
     if (v.summaryCard) {

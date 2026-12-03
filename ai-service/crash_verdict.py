@@ -597,7 +597,7 @@ def build(dumps: list, evtx: Optional[dict], hardware: Optional[dict] = None, sy
             "timeline": _sorted_timeline(timeline), "scores": [], "timeLinked": time_linked,
             "hardwareSummary": (hardware or {}).get("summary"),
             "context": {"dumpCount": n, "cpuCount": cpu_count, "hasEvtx": bool(evtx), "hasHardware": bool(hardware), "hasSymptoms": bool(sym_types)},
-        }, all_dumps, evtx, hardware, symptoms, sc, STEPS)
+        }, all_dumps, evtx, hardware, symptoms, sc, STEPS, HYPOTHESES)
 
     top, top_score = ranked[0]
     share = top_score / total
@@ -670,7 +670,7 @@ def build(dumps: list, evtx: Optional[dict], hardware: Optional[dict] = None, sy
         "timeLinked": time_linked,
         "hardwareSummary": (hardware or {}).get("summary"),
             "context": {"dumpCount": n, "cpuCount": cpu_count, "hasEvtx": bool(evtx), "hasHardware": bool(hardware), "hasSymptoms": bool(sym_types)},
-    }, all_dumps, evtx, hardware, symptoms, sc, STEPS)
+    }, all_dumps, evtx, hardware, symptoms, sc, STEPS, HYPOTHESES)
 
 
 def _sorted_timeline(items):

@@ -13,6 +13,7 @@ from collections import Counter
 from datetime import datetime, timedelta, timezone
 from typing import Optional
 
+_GPU_MODULES = {"nvlddmkm.sys", "amdkmdag.sys", "amdkmdap.sys", "atikmdag.sys", "igdkmd64.sys", "igdkmd32.sys"}
 KERNEL_MODULES = {"ntoskrnl.exe", "ntkrnlmp.exe", "ntkrnlpa.exe", "ntkrpamp.exe"}
 
 LEAD = timedelta(minutes=30)   # 덤프 발생 전 이 시간 안의 기록을 "전조"로 본다
@@ -434,7 +435,83 @@ def summary_card(verdict: dict, cands: list, cta_info: dict, mismatches: list) -
     }
 
 
-def derive(verdict: dict, dumps: list, evtx: Optional[dict], hardware: Optional[dict], symptoms: Optional[dict], scores, steps: dict) -> dict:
+# ── 7. 층 분리 출력: 충돌 위치 · 원인 후보 모듈 · 부품 가설 ─────────────────────────
+# 같은 정보를 한 덩어리로 보여 주면 "커널이 보고한 위치"가 원인처럼 읽힌다. 세 층을 따로 돌려준다.
+HARDWARE_HYPS = ("gpu_link", "gpu_hw", "cpu_slot", "pcie_device", "storage", "memory", "power", "thermal", "cpu_hw")
+RANK_CODE_VERSION = "r1"
+_CONF_LETTER = {"높음": "h", "중간": "m", "낮음": "l"}
+
+
+def _ranked(scores) -> list:
+    """증상(사람의 말)만으로 점수를 받은 가설을 뺀 가설 순위. crash_verdict의 순위와 같은 기준이다."""
+    return sorted(((h, v) for h, v in scores.score.items() if v > 0 and scores.sources[h] - {"symptom"}), key=lambda kv: -kv[1])
+
+
+def ranking_code(scores, confidence: Optional[str]) -> Optional[str]:
+    """분석 결과의 상위 가설 3개와 확신도를 짧은 코드로 만든다(예: r1:gpu_link>gpu_driver>memory:m).
+
+    서버는 분석 결과를 저장하지 않는다. 작업자가 이 코드를 수리 기록에 붙여 넣으면, 수리 뒤 실제 원인과 비교해
+    상위 1개·3개 적중률을 셀 수 있다. 파일 이름·시각 등 식별 정보는 들어 있지 않다.
+    """
+    ranked = _ranked(scores)
+    if not ranked or ranked[0][1] < 1.0:
+        return None
+    return f"{RANK_CODE_VERSION}:{'>'.join(h for h, _ in ranked[:3])}:{_CONF_LETTER.get(confidence or '', 'l')}"
+
+
+def _evidence_level(srcs: set) -> str:
+    n = len(srcs - {"symptom"})
+    return "높음" if n >= 3 else ("중간" if n == 2 else "낮음")
+
+
+def layered_view(dumps: list, scores, rel: dict, hypotheses: dict, confidence: Optional[str]) -> dict:
+    bs = _bsod(dumps)
+    codes: dict = {}
+    kernel_only = 0
+    for d in bs:
+        c = _code_hex(d)
+        if c:
+            g = codes.setdefault(c, {"code": c, "name": d.get("stopCodeName"), "count": 0})
+            g["count"] += 1
+        if not d.get("faultingModule") and d.get("faultingModuleNote") and "ntoskrnl" in str(d.get("faultingModuleNote")):
+            kernel_only += 1
+    site = {
+        "stopCodes": sorted(codes.values(), key=lambda x: -x["count"]),
+        "dumpCount": len(bs),
+        "kernelReportedOnlyCount": kernel_only,
+        "note": "블루스크린을 감지·보고한 위치입니다. 윈도우 커널이 보고했다고 해서 커널이 원인이라는 뜻은 아닙니다.",
+    }
+    modules = [{
+        "module": i["module"], "count": i["count"], "confidence": i["confidence"],
+        "kind": "그래픽 드라이버" if i["module"].lower() in _GPU_MODULES else "기타 드라이버",
+        "status": "후보" if i["candidate"] or i["repeated"] else "참고",
+        "note": MODULE_CAUTION,
+    } for i in rel.get("items", [])]
+    ranked = _ranked(scores)
+    total = sum(v for _, v in ranked) or 1.0
+    hyps = []
+    for h, v in ranked:
+        if h not in HARDWARE_HYPS:
+            continue
+        share = v / total
+        hyps.append({
+            "key": h, "title": hypotheses.get(h, h), "sharePercent": round(share * 100),
+            "likelihood": "높음" if share >= 0.35 else ("중간" if share >= 0.15 else "낮음"),
+            "evidenceLevel": _evidence_level(scores.sources[h]),
+            "evidenceSources": sorted(scores.sources[h] - {"symptom"}),
+            "reasons": scores.reasons[h][:3],
+        })
+    hold = (not ranked) or ranked[0][1] < 1.0 or confidence == "낮음"
+    return {
+        "crashSite": site, "suspectedModules": modules, "hardwareHypotheses": hyps[:5],
+        "verdictOnHold": bool(hold),
+        "holdReason": ("근거가 적어 부품을 지목하지 않습니다. 같은 증상의 덤프·이벤트 로그를 더 올려 주세요." if hold else None),
+        "rankingCode": ranking_code(scores, confidence),
+    }
+
+
+
+def derive(verdict: dict, dumps: list, evtx: Optional[dict], hardware: Optional[dict], symptoms: Optional[dict], scores, steps: dict, hypotheses: Optional[dict] = None) -> dict:
     """crash_verdict.build()의 결과에 설명 계층을 덧붙여 돌려준다. 어떤 입력에도 예외를 내지 않는다."""
     try:
         rel = module_reliability(dumps)
@@ -451,6 +528,7 @@ def derive(verdict: dict, dumps: list, evtx: Optional[dict], hardware: Optional[
             "summaryCard": summary_card(verdict, cands, cta_info, mism),
             "crossTestWarning": CROSS_TEST_WARNING,
         })
+        verdict.update(layered_view(dumps, scores, rel, hypotheses or {}, verdict.get("confidence")))
     except Exception:  # 설명 계층 실패가 기존 종합 판단을 막지 않게 한다.
         import logging
         logging.getLogger(__name__).exception("crash insights failed")

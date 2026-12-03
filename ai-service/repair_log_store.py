@@ -53,6 +53,28 @@ PARTS = {
     "unknown": "모름",
 }
 
+# 분석기 가설 → 수리 기록의 부품. 분석 코드의 상위 가설이 실제 원인 부품에 해당하면 적중으로 센다.
+HYPOTHESIS_PARTS = {
+    "gpu_link": ("gpu", "cable", "board"), "gpu_hw": ("gpu",), "cpu_slot": ("board", "cpu"),
+    "gpu_driver": ("software",), "pcie_device": ("storage", "board"), "storage": ("storage", "cable"),
+    "memory": ("ram",), "power": ("psu",), "thermal": ("cpu",), "cpu_hw": ("cpu", "board"),
+    "driver_generic": ("software",),
+}
+_CODE_PATTERN = re.compile(r"^r1:([a-z_]+(?:>[a-z_]+){0,2}):([hml])$")
+MIN_ACCURACY_SAMPLE = 10   # 이 건수 미만이면 비율을 판단 근거로 삼지 않는다
+
+
+def _analysis_code(value):
+    """분석기가 만든 순위 코드만 받는다. 비어 있으면 None, 형식이 틀리면 거부한다."""
+    text = str(value or "").strip()
+    if not text:
+        return None
+    match = _CODE_PATTERN.match(text)
+    if not match or any(h not in HYPOTHESIS_PARTS for h in match.group(1).split(">")):
+        raise ValueError("분석 코드 형식이 올바르지 않습니다.")
+    return text
+
+
 FIXES = {
     "replace": "부품 교체",
     "reseat": "재장착·청소",
@@ -143,6 +165,9 @@ def add_case(data: dict) -> dict:
         "recurrence": _choice(data.get("recurrence", "unchecked"), RECURRENCE, "재발 여부"),
         "note": _note(data.get("note")),
     }
+    code = _analysis_code(data.get("analysis_code"))
+    if code:
+        record["analysis_code"] = code
     records = _read_all()
     records.append(record)
     _write_all(records)
@@ -209,4 +234,34 @@ def stats() -> dict:
                 for part, count in entry["causes"].most_common()
             ],
         })
-    return {"total": len(records), "symptoms": result}
+    return {"total": len(records), "symptoms": result, "accuracy": accuracy(records)}
+
+
+def accuracy(records: list[dict]) -> dict:
+    """분석 코드가 붙은 사례로 분석기의 상위 1개·3개 적중률과, 확신도 '높음'이 틀린 건수를 센다.
+
+    해결 못 함·실제 원인 '모름' 사례는 정답이 없어 뺀다. 틀린 확정 판정은 보수적 판정보다 해로워 따로 센다.
+    """
+    judged = top1 = top3 = confident = confident_wrong = 0
+    for record in records:
+        code = record.get("analysis_code")
+        cause = record.get("cause")
+        if not code or cause in (None, "unknown") or cause not in PARTS or record.get("fix") == "unresolved":
+            continue
+        match = _CODE_PATTERN.match(code)
+        if not match:
+            continue
+        keys = match.group(1).split(">")
+        hits = [cause in HYPOTHESIS_PARTS.get(k, ()) for k in keys]
+        judged += 1
+        top1 += hits[0]
+        top3 += any(hits)
+        if match.group(2) == "h":
+            confident += 1
+            confident_wrong += not hits[0]
+    return {
+        "judged": judged, "top1": top1, "top3": top3,
+        "confident": confident, "confident_wrong": confident_wrong,
+        "enough": judged >= MIN_ACCURACY_SAMPLE,
+        "min_sample": MIN_ACCURACY_SAMPLE,
+    }
