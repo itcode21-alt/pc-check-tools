@@ -6693,3 +6693,52 @@ if (boardRoot) {
     }
   }
 };
+
+// ── 진단 도구 이용 흐름 측정(GA4, 2026-12-03) ─────────────────────────────
+// 패널(증상·코드·부품·로그·이벤트·AI·덤프·종합) 별로 페이지당 한 번씩만 센다.
+//   diag_start  : 그 패널의 입력칸·버튼·파일 선택을 처음 조작했을 때
+//   diag_result : 그 패널의 결과 영역에 실제 결과가 처음 표시됐을 때(진행 중 문구·"AI 분석 누락" 안내는 제외)
+// 입력한 글자·붙여넣은 로그·파일 이름·결과 문장은 보내지 않고 패널 종류(mode)만 보낸다.
+(() => {
+  const root = document.querySelector("[data-diagnostic-root]");
+  if (!root) return;
+  const track = (name, params) => {
+    try {
+      if (typeof window.gtag === "function") window.gtag("event", name, Object.assign({ page_path: location.pathname, transport_type: "beacon" }, params));
+    } catch (error) { /* 측정 실패는 무시 */ }
+  };
+  const modeOf = (el) => {
+    const panel = el && el.closest ? el.closest(".diagnostic-mode-panel") : null;
+    return panel && panel.id ? panel.id.replace(/^diagnostic-/, "") : "";
+  };
+  const started = new Set();
+  const done = new Set();
+  const markStart = (event) => {
+    const target = event.target;
+    if (!target || !target.closest || !target.closest("input,textarea,select,button,label,[data-dmp-drop],[data-timeline-drop]")) return;
+    const mode = modeOf(target);
+    if (!mode || started.has(mode)) return;
+    started.add(mode);
+    track("diag_start", { mode });
+  };
+  ["input", "change", "drop", "click"].forEach((type) => root.addEventListener(type, markStart, true));
+
+  const RESULT = "[data-code-result],[data-event-result],[data-log-result],[data-ai-result],[data-ai-log-summary-result],[data-timeline-result],[data-basket-analysis-result],[data-dmp-result],[data-result-box]";
+  const REAL_MARKUP = "h2,h3,h4,article,ul,ol,table,[class*='card'],[class*='head']";
+  const LOOSE_MODES = new Set(["ai", "combined"]); // 답변이 문단뿐일 수 있는 패널
+  let timer = null;
+  const scan = () => {
+    timer = null;
+    root.querySelectorAll(RESULT).forEach((box) => {
+      const mode = modeOf(box);
+      if (!mode || !started.has(mode) || done.has(mode) || box.hidden || box.closest("[hidden]")) return; // 조작 전부터 떠 있는 기본 결과는 세지 않는다
+      if (box.querySelector(".ai-missing-notice")) return; // 실패해서 대체 안내를 보여 주는 경우
+      const text = (box.textContent || "").trim();
+      if (!text || /하는 중입니다/.test(text)) return;
+      if (!(box.querySelector(REAL_MARKUP) || (LOOSE_MODES.has(mode) && text.length >= 60))) return;
+      done.add(mode);
+      track("diag_result", { mode, ok: 1 });
+    });
+  };
+  new MutationObserver(() => { if (!timer) timer = setTimeout(scan, 500); }).observe(root, { childList: true, subtree: true });
+})();

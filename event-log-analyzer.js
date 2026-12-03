@@ -8,6 +8,10 @@
   // 화면에 나오는 문구는 T(한국어, 영어)로 짝을 지어 두고, 한국어 페이지의 출력은 그대로 유지한다.
   var LANG = typeof document !== "undefined" && document.documentElement && document.documentElement.lang === "en" ? "en" : "ko";
   var T = function (ko, en) { return LANG === "en" ? en : ko; };
+  // 이용 흐름 측정(GA4). 붙여넣은 내용·이벤트 ID·결과 문장은 보내지 않고 단계와 성공 여부만 보낸다.
+  var track = function (name, params) {
+    try { if (typeof window.gtag === "function") window.gtag("event", name, Object.assign({ page_path: location.pathname, transport_type: "beacon" }, params)); } catch (e) { /* 측정 실패는 무시 */ }
+  };
   // 영문 해설(영문 페이지에서만 사용): { "정규화한 원본|ID": { slug, t, s, c, w } }
   var EN_DATA = (typeof window !== "undefined" && window.EVENT_EN_DATA) || {};
   var enPage = function (e) { return "/en/event-" + e.slug + ".html"; };
@@ -1021,11 +1025,16 @@
     };
 
     document.getElementById("ela-run").addEventListener("click", function () {
+      var hasInput = !!input.value.trim();
+      if (hasInput) track("diag_start", { mode: "evtx", source: "paste" });
       lastOut = render(input.value, resultEl, statusEl, actionsEl, true);
+      if (hasInput) track("diag_result", { mode: "evtx", source: "paste", ok: lastOut ? 1 : 0 });
     });
     document.getElementById("ela-sample").addEventListener("click", function () {
       input.value = SAMPLE;
+      track("diag_start", { mode: "evtx", source: "sample" });
       lastOut = render(input.value, resultEl, statusEl, actionsEl, false);
+      track("diag_result", { mode: "evtx", source: "sample", ok: lastOut ? 1 : 0 });
     });
     document.getElementById("ela-clear").addEventListener("click", function () {
       input.value = "";
