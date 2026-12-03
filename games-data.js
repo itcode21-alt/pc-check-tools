@@ -4697,7 +4697,7 @@ const gameErrors = [
       "**5단계 - 그래도 안 되면 로그 파일과 함께 문의 (넥슨 공식 안내):**\n① 넥슨은 도움말로 해결되지 않으면 오류 화면 스크린샷과 PC 사양 정보('수집' 버튼)와 함께 로그 파일을 접수하라고 안내합니다.\n② 파일 탐색기에서 서든어택 설치 폴더로 이동합니다(대부분 C:\Nexon\SuddenAttack).\n③ 폴더 안에서 Ctrl + F를 눌러 SAClient.log, BlackCall.log, BlackCipher.log, BlackXchg.log, NGClient.log, launcher.log, *.dmp 를 하나씩 검색합니다. 오류에 따라 dmp 파일은 없을 수 있습니다.\n④ 찾은 파일을 바탕화면으로 복사해 ZIP 파일로 압축합니다.\n⑤ ZIP 파일을 '문의하기'에 첨부해 접수합니다."
     ],
 
-    officialSource: { title: "서든어택 고객센터", url: "https://cs.nexon.com/HelpBoard/Nexon?gamecode=15" },
+    officialSource: { title: "서든어택 고객센터", url: "https://cs.nexon.com/HelpBoard/Nexon?gamecode=156" },
     communityReports: [],
     keywords: ["서든어택", "넷프로텍트 오류"],
     lastUpdated: "2026-11-23"
@@ -4774,7 +4774,7 @@ const gameErrors = [
       "**2단계 - 네트워크 상태 확인 (문서 외 일반 점검):**\n① 유선 연결로 전환해 재시도\n② VPN을 사용 중이라면 끄고 재시도"
     ],
 
-    officialSource: { title: "서든어택 고객센터", url: "https://cs.nexon.com/HelpBoard/Nexon?gamecode=15" },
+    officialSource: { title: "서든어택 고객센터", url: "https://cs.nexon.com/HelpBoard/Nexon?gamecode=156" },
     communityReports: [],
     keywords: ["서든어택", "패치 파일 다운로드 실패"],
     lastUpdated: "2026-11-23"
@@ -4801,7 +4801,7 @@ const gameErrors = [
       "**3단계 - 유선 네트워크로 전환 (문서 외 일반 점검):**\n① Wi-Fi 대신 유선 연결로 핑 안정성 비교"
     ],
 
-    officialSource: { title: "서든어택 고객센터", url: "https://cs.nexon.com/HelpBoard/Nexon?gamecode=15" },
+    officialSource: { title: "서든어택 고객센터", url: "https://cs.nexon.com/HelpBoard/Nexon?gamecode=156" },
     communityReports: [],
     keywords: ["서든어택", "렉 · 프레임 드랍"],
     lastUpdated: "2026-11-23"
@@ -4817,7 +4817,7 @@ const gameErrors = [
     overview: "핵 사용 의심 등으로 계정이 이용 제한되었을 때 이의를 신청하는 절차입니다.",
 
     causes: [
-      "공식 출처 확인: 연결된 주소(cs.nexon.com gamecode=15)는 2026-12-03 확인 시 서든어택이 아니라 테일즈위버 고객센터 메인으로 열렸고, 이용 제한 이의신청 절차를 설명하는 서든어택 공식 문서는 읽지 못했습니다. 아래 단계는 공식 문서로 확인되지 않은 일반 안내이니 접수 방법은 서든어택 고객센터에서 직접 확인하세요",
+      "공식 출처 확인: 연결된 주소는 2026-12-03 확인 시 서든어택이 아니라 테일즈위버 고객센터(gamecode=15)로 열려 서든어택 고객센터(gamecode=156)로 바로잡았으나, 이용 제한 이의신청 절차를 설명하는 서든어택 공식 문서는 찾지 못했습니다. 아래 단계는 공식 문서로 확인되지 않은 일반 안내이니 접수 방법은 서든어택 고객센터에서 직접 확인하세요",
       "다른 프로그램을 부정행위 탐지 시스템이 오탐한 경우",
       "실제 규정 위반인 경우"
     ],
@@ -4827,7 +4827,7 @@ const gameErrors = [
       "**2단계 - 처리 결과 확인 (문서 외 일반 점검):**\n① 접수 후 안내되는 절차에 따라 결과 확인"
     ],
 
-    officialSource: { title: "서든어택 고객센터", url: "https://cs.nexon.com/HelpBoard/Nexon?gamecode=15" },
+    officialSource: { title: "서든어택 고객센터", url: "https://cs.nexon.com/HelpBoard/Nexon?gamecode=156" },
     communityReports: [],
     keywords: ["서든어택", "계정 이용 제한 이의신청"],
     lastUpdated: "2026-12-03"
