@@ -5,7 +5,7 @@
   <link>https://itsvc.co.kr/</link>
   <description>부팅·블루스크린·USB 미인식 등 PC 증상 자가진단 가이드. 오류 코드·이벤트 로그·게임 오류·Windows 업데이트 문제를 실제 사례와 공식 자료로 확인하세요.</description>
   <language>ko-KR</language>
-  <lastBuildDate>Thu, 03 Dec 2026 12:20:11 GMT</lastBuildDate>
+  <lastBuildDate>Thu, 03 Dec 2026 12:26:41 GMT</lastBuildDate>
   <item>
     <title>블루스크린(BSOD) 완벽 정리 · 스톱 코드 52개 총정리 | PC 윈도우 진단 센터</title>
     <link>https://itsvc.co.kr/common-error-codes.html</link>
@@ -301,6 +301,13 @@
     <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
   </item>
   <item>
+    <title>0x00000124 WHEA_UNCORRECTABLE_ERROR | PC 윈도우 진단 센터</title>
+    <link>https://itsvc.co.kr/error-code-0x00000124.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/error-code-0x00000124.html</guid>
+    <description>0x00000124 WHEA_UNCORRECTABLE_ERROR는 CPU, 메모리, 메인보드, 전원 공급 장치가 수정할 수 없는 하드웨어 오류를 보고할 때 나타날 수 있습니다. 원인과 점검 순서, 해결 사례 예시를 확인하세요.</description>
+    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
     <title>0x0000012B · FAULTY_HARDWARE_CORRUPTED_PAGE | PC 윈도우 진단 센터</title>
     <link>https://itsvc.co.kr/error-code-0x0000012b.html</link>
     <guid isPermaLink="true">https://itsvc.co.kr/error-code-0x0000012b.html</guid>
@@ -319,6 +326,13 @@
     <link>https://itsvc.co.kr/error-code-0x00000135.html</link>
     <guid isPermaLink="true">https://itsvc.co.kr/error-code-0x00000135.html</guid>
     <description>0x00000135 — 레지스트리 필터 드라이버가 예외를 일으킨 것으로, 최근 설치한 보안·최적화 프로그램과의 충돌을 먼저 확인해야 하는 코드입니다.</description>
+    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>0x00000139 KERNEL_SECURITY_CHECK_FAILURE | PC 윈도우 진단 센터</title>
+    <link>https://itsvc.co.kr/error-code-0x00000139.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/error-code-0x00000139.html</guid>
+    <description>0x00000139 KERNEL_SECURITY_CHECK_FAILURE는 윈도우 커널의 중요한 데이터 구조가 손상되었거나 예상과 다르게 바뀌었을 때 나타날 수 있습니다. 드라이버, 메모리 점검 순서와 해결 사례 예시를 확인하세요.</description>
     <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
   </item>
   <item>
@@ -420,6 +434,13 @@
     <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
   </item>
   <item>
+    <title>0x80070070 업데이트 공간 부족 오류 해결</title>
+    <link>https://itsvc.co.kr/error-code-0x80070070.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/error-code-0x80070070.html</guid>
+    <description>0x80070070은 디스크 공간이 부족하다는 시스템 오류입니다. Microsoft가 안내하는 업데이트 필요 공간(32비트 16GB, 64비트 20GB)과 점검 순서를 정리했습니다.</description>
+    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
     <title>0x80070079 · 세마포 제한 시간이 만료되었습니다 뜻과 해결 방법 | PC 윈도우 진단 센터</title>
     <link>https://itsvc.co.kr/error-code-0x80070079.html</link>
     <guid isPermaLink="true">https://itsvc.co.kr/error-code-0x80070079.html</guid>
@@ -431,6 +452,13 @@
     <link>https://itsvc.co.kr/error-code-0x80070102.html</link>
     <guid isPermaLink="true">https://itsvc.co.kr/error-code-0x80070102.html</guid>
     <description>0x80070102는 Win32 오류 258(WAIT_TIMEOUT)로, 기다리던 작업이 제한 시간 안에 끝나지 않았다는 뜻입니다. 코드만으로 원인 장치는 알 수 없어 확인 순서를 정리했습니다.</description>
+    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>0x80070422 필요한 서비스가 비활성화됨 | PC 윈도우 진단 센터</title>
+    <link>https://itsvc.co.kr/error-code-0x80070422.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/error-code-0x80070422.html</guid>
+    <description>0x80070422는 Windows Update 서비스가 멈췄거나 실행 중이 아닐 때 나오는 오류입니다. 서비스 상태와 시작 유형을 확인하는 순서를 Microsoft 문서 기준으로 정리했습니다.</description>
     <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
   </item>
   <item>
@@ -511,6 +539,13 @@
     <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
   </item>
   <item>
+    <title>0x800F081F · 원본 파일을 찾을 수 없습니다 (.NET·DISM) 해결 | PC 윈도우 진단 센터</title>
+    <link>https://itsvc.co.kr/error-code-0x800f081f.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/error-code-0x800f081f.html</guid>
+    <description>0x800F081F는 원본을 찾을 수 없다는 CBS_E_SOURCE_MISSING 코드입니다. Microsoft가 안내하는 DISM 복구, SFC, 복구 원본 지정 순서를 정리했습니다.</description>
+    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
     <title>0x80240034 · 윈도우 업데이트 다운로드 실패 해결 | PC 윈도우 진단 센터</title>
     <link>https://itsvc.co.kr/error-code-0x80240034.html</link>
     <guid isPermaLink="true">https://itsvc.co.kr/error-code-0x80240034.html</guid>
@@ -529,41 +564,6 @@
     <link>https://itsvc.co.kr/error-code-0x8024402c.html</link>
     <guid isPermaLink="true">https://itsvc.co.kr/error-code-0x8024402c.html</guid>
     <description>0x8024402C는 프록시나 업데이트 서버의 이름을 확인하지 못했다는 Windows Update 오류입니다. Microsoft 정의와 DNS·프록시·VPN 점검 순서를 정리했습니다.</description>
-    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>0xC000000F · 부팅 구성 데이터를 읽을 수 없습니다 해결 | PC 윈도우 진단 센터</title>
-    <link>https://itsvc.co.kr/error-code-0xc000000f.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/error-code-0xc000000f.html</guid>
-    <description>0xC000000F — 윈도우가 부팅에 필요한 BCD(Boot Configuration Data) 정보를 읽지 못했을 때 나타나는 오류로, 부팅 자체가 되지 않는 심각한 증상으로 이어집니다. 점검 순서와 실제 해결 사례를 함께 확인하세요.</description>
-    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>0xC0000225 · 부팅 장치를 찾을 수 없음 | PC 윈도우 진단 센터</title>
-    <link>https://itsvc.co.kr/error-code-0xc0000225.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/error-code-0xc0000225.html</guid>
-    <description>0xC0000225 — 윈도우가 부팅에 필요한 장치 자체를 찾지 못했을 때 나타나는 오류로, BCD 손상이나 디스크 연결 문제, 부팅 순서 변경이 주요 원인입니다. 점검 순서와 실제 해결 사례를 함께 확인하세요.</description>
-    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>오류 1603 · 0x80070643 설치 중 치명적 오류 | PC 윈도우 진단 센터</title>
-    <link>https://itsvc.co.kr/error-code-1603.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/error-code-1603.html</guid>
-    <description>오류 1603과 0x80070643은 같은 설치 오류입니다. Microsoft MSI 문서의 네 가지 원인과 Windows Update에서 나올 때의 복구 파티션 점검을 정리했습니다.</description>
-    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>오류 1618 · 다른 설치가 진행 중입니다 | PC 윈도우 진단 센터</title>
-    <link>https://itsvc.co.kr/error-code-1618.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/error-code-1618.html</guid>
-    <description>오류 1618 — 이미 다른 Windows Installer 작업이 진행 중이라 새 설치나 제거를 시작할 수 없을 때 나타나는 오류입니다. 점검 순서와 실제 해결 사례를 함께 확인하세요.</description>
-    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>오류 1719 · Windows Installer 서비스를 사용할 수 없습니다 | PC 윈도우 진단 센터</title>
-    <link>https://itsvc.co.kr/error-code-1719.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/error-code-1719.html</guid>
-    <description>오류 1719 — 프로그램 설치나 제거에 필요한 Windows Installer 서비스 자체에 접근할 수 없을 때 나타나는 오류로, Microsoft 문서는 서비스에 접근할 수 없다는 뜻으로 설명하고, 서비스가 올바르게 등록되고 사용 설정되어 있는지 확인하라고 안내합니다. 점검 순서와 실제 해결 사례를 함께 확인하세요.</description>
     <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
   </item>
 </channel>
