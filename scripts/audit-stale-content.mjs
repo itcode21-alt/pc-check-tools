@@ -6,6 +6,9 @@
 //
 //   node scripts/audit-stale-content.mjs            # ① 지난 날짜+미래형 표현 ② 목록 누락
 //   node scripts/audit-stale-content.mjs --links    # ③ 외부 링크 응답까지 확인(1~3분)
+//   node scripts/audit-stale-content.mjs --quality [--report=docs/파일.md]
+//                                                   # ④ 오류 코드 페이지 품질 규칙 7종(원인 단정·공통 문구·코드/제목·분류·위험 경고·반복·내부 링크).
+//                                                   #    파일을 고치지 않고 파일·문장·근거·심각도·수정 제안만 보고한다(scripts/lib/audit-quality-rules.mjs).
 //
 // ①은 후보를 넓게 잡는다. 과거 사실을 서술한 문장이 섞일 수 있으므로 사람이 읽고 판단한다.
 import { execFile } from "node:child_process";
@@ -15,6 +18,8 @@ import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const checkLinks = process.argv.includes("--links");
+const checkQuality = process.argv.includes("--quality");
+const reportArg = process.argv.find((a) => a.startsWith("--report="));
 const SKIP = new Set(["admin.html", "admin-local.html", "community-cases-admin.html", "404.html"]);
 const pages = readdirSync(root).filter((f) => f.endsWith(".html") && !SKIP.has(f)).sort();
 const read = (f) => readFileSync(join(root, f), "utf8");
@@ -95,4 +100,16 @@ if (!checkLinks) {
   console.log(`\n## 외부 링크 ${urls.length}개: 정상 ${ok}개, 없어짐(404·410·도메인 없음) ${gone.length}개, 판단 불가 ${urls.length - ok - gone.length}개`);
   gone.forEach((u) => console.log(`- [${results[urls.indexOf(u)]}] ${sources.get(u)} → ${u.slice(0, 140)}`));
   console.log("판단 불가는 로그인 필요·자동 접속 차단·실행 환경에서 막힌 도메인이라 죽었다는 뜻이 아니다. 없어짐만 보고 대상이다.");
+}
+
+// ④ 오류 코드 페이지 품질 규칙
+if (checkQuality) {
+  const { runQualityRules, renderMarkdown } = await import("./lib/audit-quality-rules.mjs");
+  const result = runQualityRules(root);
+  const md = renderMarkdown(result, new Date().toISOString().slice(0, 10));
+  if (reportArg) {
+    const { writeFileSync } = await import("node:fs");
+    writeFileSync(join(root, reportArg.slice(9)), md);
+    console.log(`\n## 품질 감사: ${result.findings.length}건 → ${reportArg.slice(9)}에 저장`);
+  } else console.log("\n" + md);
 }
