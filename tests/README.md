@@ -13,6 +13,12 @@ python -m http.server 8811      # 저장소 루트에서
 (`?run`을 붙이면 자동 실행, `?case=hwinfo`처럼 이름 일부로 좁힐 수 있음).
 결과는 `window.__ANALYZER_TEST_RESULT`(총 개수·실패 목록)에도 남으므로 자동화 도구로 읽을 수 있습니다.
 
+다중 이벤트 로그 병합 회귀 검사는 저장소 루트에서 다음 명령으로 실행합니다.
+
+```
+node tests/evtx-multi-file-tests.mjs
+```
+
 ## 어떻게 동작하나
 
 - `diagnostic.html`을 iframe에 불러와 실제 화면의 파일 선택칸에 `fixtures/`의 파일을 올립니다(사람이 올리는 것과 같은 경로).
