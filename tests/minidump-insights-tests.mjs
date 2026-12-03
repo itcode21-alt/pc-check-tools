@@ -272,4 +272,19 @@ const noDumpStage = I.renderStages({ ...rv, analysisStages: { ...rv.analysisStag
   next: [{ key: "dump", title: "덤프 (생기면 추가)", optional: true, why: "w", how: "h" }] } });
 assert.ok(noDumpStage.includes("없어도 진행 가능") && noDumpStage.includes("덤프가 생기면 올리기") && noDumpStage.includes("참고용"));
 
+// ── 가지고 있는 자료 고르기: 파일이 있으면 '있어요'가 우선, 없어요 선택·자료 없음 안내, escape ──
+let sl = I.slotStates([], {});
+assert.deepEqual(sl.map((x) => x.choice), [null, null, null]);
+sl = I.slotStates([{ kind: "dump", status: "ok", name: "a.dmp" }, { kind: "dump", status: "ok", name: "b.dmp" }, { kind: "evtx", status: "block", name: "System.evtx" }], { dump: "none", evtx: "none" });
+assert.equal(sl[0].choice, "have", "파일을 골랐으면 '없어요'를 눌러도 '있어요'");
+assert.equal(sl[0].count, 2); assert.ok(sl[0].text.includes("2개 선택됨"));
+assert.equal(sl[1].problems, 1); assert.ok(sl[1].text.includes("문제"));
+sl = I.slotStates([], { dump: "none", evtx: "have", hardware: "none" });
+assert.equal(sl[1].choice, "have"); assert.ok(sl[1].text.includes("파일을 선택"));
+const slHtml = I.renderSlots(sl);
+assert.ok(slHtml.includes('data-src-pick="evtx"') && !slHtml.includes('data-src-pick="dump"') && slHtml.includes("없어도 계속할 수 있습니다") && !slHtml.includes("data-src-symptoms"));
+const allNone = I.renderSlots(I.slotStates([], { dump: "none", evtx: "none", hardware: "none" }));
+assert.ok(allNone.includes('data-src-symptoms="1"') && allNone.includes("참고용"));
+assert.ok(I.renderSlots(I.slotStates([{ kind: "dump", status: "ok", name: "<img src=x>.dmp" }], {})).includes("&lt;img src=x&gt;.dmp"));
+
 console.log("minidump-insights 검증 통과");

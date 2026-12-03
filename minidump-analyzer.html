@@ -270,6 +270,21 @@
     .in-notice { border: 1px solid color-mix(in srgb, #f59e0b 55%, var(--line, #dadce0)); background: color-mix(in srgb, #f59e0b 9%, transparent); border-radius: 10px; padding: .7rem 1rem; margin: 0 0 1rem; font-size: .88rem; line-height: 1.6; }
     .in-notice ul { margin: .3rem 0 0; padding-left: 1.2rem; }
     .in-cross { font-size: .8rem; line-height: 1.6; margin: .6rem 0 0; padding: .5rem .7rem; border-left: 3px solid #f59e0b; background: color-mix(in srgb, #f59e0b 9%, transparent); border-radius: 4px; }
+    .src-panel { margin: 0 0 1rem; }
+    .src-panel h3 { margin: 0 0 .4rem; font-size: 1rem; }
+    .src-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; margin-top: .6rem; }
+    .src-slot { border: 1px solid var(--line, #dadce0); border-radius: 10px; padding: .7rem .8rem; display: grid; gap: .45rem; align-content: start; font-size: .86rem; }
+    .src-slot.src-filled { background: color-mix(in srgb, #10b981 8%, transparent); border-color: color-mix(in srgb, #10b981 35%, var(--line, #dadce0)); }
+    .src-choice { display: flex; gap: .4rem; }
+    .src-opt { cursor: pointer; font-size: .8rem; padding: .18rem .65rem; border-radius: 20px; border: 1px solid var(--line, #dadce0); }
+    .src-opt input { position: absolute; opacity: 0; pointer-events: none; }
+    .src-opt.on { background: color-mix(in srgb, #7c3aed 14%, transparent); border-color: color-mix(in srgb, #7c3aed 50%, var(--line, #dadce0)); font-weight: 700; }
+    .src-opt:focus-within { outline: 2px solid color-mix(in srgb, #7c3aed 60%, transparent); outline-offset: 1px; }
+    .src-hint { margin: 0; color: var(--text-secondary, #5f6368); line-height: 1.55; }
+    .src-status { margin: 0; font-size: .8rem; font-weight: 700; }
+    .src-help { font-size: .82rem; }
+    .src-none { margin-top: .6rem; border-left: 3px solid #7c3aed; background: color-mix(in srgb, #7c3aed 7%, transparent); border-radius: 4px; padding: .5rem .8rem; font-size: .86rem; }
+    .src-none p { margin: 0 0 .4rem; }
     .stg-card h3 small { font-weight: 500; font-size: .8rem; color: var(--text-secondary, #5f6368); }
     .stg-list { list-style: none; margin: .5rem 0 .8rem; padding: 0; display: grid; gap: .4rem; }
     .stg-step { display: flex; gap: .65rem; align-items: center; padding: .45rem .6rem; border: 1px solid var(--line, #dadce0); border-radius: 9px; }
@@ -360,6 +375,7 @@
     @media (max-width: 640px) {
       .cand-grid { grid-template-columns: 1fr; }
       .ck-opts, .ck-outcome { margin-left: 0; }
+      .src-grid { grid-template-columns: 1fr; }
       .tl-list li { grid-template-columns: 1fr; gap: .1rem; }
       .in-conclusion { font-size: 1.02rem; }
     }
@@ -474,6 +490,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\
 
       <!-- 업로드 카드 -->
       <div class="card" id="upload-card">
+        <div id="src-panel"></div>
+        <input type="file" id="src-slot-input" hidden>
         <div class="dmp-dropzone" id="dmp-dropzone" role="button" tabindex="0" aria-label="미니덤프 파일 업로드 영역">
           <div class="dmp-dropzone-icon">💾</div>
           <p class="dmp-dropzone-label">.dmp·.evtx·hardware.json 파일(또는 수집 결과 폴더)을 끌어다 놓거나 클릭해서 선택하세요</p>
@@ -770,7 +788,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\
   <p class="footer-links"><a href="editorial-policy.html">작성 기준</a> · <a href="terms.html">이용약관</a> · <a href="community-cases.html">해결 사례</a> · <a href="remote-support.html">원격지원</a> · <a href="contact.html">문의</a> · <a href="https://blog.naver.com/itcode21" target="_blank" rel="noopener">블로그</a></p></footer>
 
   <script src="site.js?v=nav-lang-20261129a"></script>
-  <script src="minidump-insights.js?v=ins-20261203e"></script>
+  <script src="minidump-insights.js?v=ins-20261203f"></script>
   <script>
   (() => {
     // 로컬 미리보기(localhost)에서는 같은 PC에서 띄운 분석 서버로 연결한다.
@@ -987,6 +1005,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\
       document.getElementById('res-repeat-card').classList.remove('visible');
       ['res-summary', 'res-coverage', 'res-rule', 'res-verdict', 'res-disk', 'res-hardware', 'res-evtx', 'res-dumps'].forEach((id) => { document.getElementById(id).innerHTML = ''; });
       staged = [];
+      srcChoices = {};
       stagedSummary = null;
       renderStaged();
       lastFiles = [];
@@ -1961,8 +1980,40 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\
     const startBtn = document.getElementById('dmp-start-btn');
     const stageKey = (f) => `${f.webkitRelativePath || f._path || f.name}|${f.size}|${f.lastModified}`;
 
+    const srcPanel = document.getElementById('src-panel');
+    const slotInput = document.getElementById('src-slot-input');
+    let srcChoices = {};
+    function renderSrcPanel() {
+      const I = window.ITSVC_Insights;
+      srcPanel.innerHTML = I && I.renderSlots ? I.renderSlots(I.slotStates(staged, srcChoices)) : '';
+    }
+    srcPanel.addEventListener('change', (e) => {
+      const el = e.target;
+      if (!el.matches || !el.matches('input[data-src-choice]')) return;
+      srcChoices[el.getAttribute('data-src-choice')] = el.value;
+      track('analyzer_source_choice', { kind: el.getAttribute('data-src-choice'), have: el.value === 'have' ? 1 : 0 });
+      renderSrcPanel();
+    });
+    srcPanel.addEventListener('click', (e) => {
+      const pick = e.target.closest('[data-src-pick]');
+      if (pick) {
+        const def = window.ITSVC_Insights.SLOT_DEFS.find((d) => d.key === pick.getAttribute('data-src-pick'));
+        if (!def) return;
+        slotInput.accept = def.accept; slotInput.multiple = !!def.multiple;
+        slotInput.click();
+        return;
+      }
+      if (e.target.closest('[data-src-symptoms]')) {
+        const box = document.querySelector('.symptom-box');
+        box.open = true; box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        const first = box.querySelector('input[name="sym"]'); if (first) first.focus();
+      }
+    });
+    slotInput.addEventListener('change', () => { if (slotInput.files.length) stageFiles(slotInput.files); slotInput.value = ''; });
+
     function renderStaged() {
       const I = window.ITSVC_Insights;
+      renderSrcPanel();
       if (!I || !staged.length) { precheckBox.innerHTML = ''; stageActions.hidden = true; stagedSummary = null; return; }
       stagedSummary = I.summarizeChecks(staged);
       precheckBox.innerHTML = I.renderPrecheck(staged, stagedSummary)
@@ -2066,6 +2117,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\
       const a = e.target.closest('.cta-item a');
       if (a) track('analyzer_cta_click', { cta_type: (a.closest('.cta-item') || {}).dataset ? a.closest('.cta-item').dataset.cta : '' });
     });
+    renderSrcPanel();
     document.getElementById('sym-only-btn').addEventListener('click', () => {
       const sy = getSymptoms();
       if (!sy || !sy.types.length) { setError('증상을 하나 이상 선택해 주세요.'); return; }

@@ -408,6 +408,54 @@
     });
   }
 
+  // ── 가지고 있는 자료 고르기(업로드 첫 단계) ─────────────────────────────────────────
+  const SLOT_DEFS = [
+    { key: 'dump', kind: 'dump', title: '블루스크린 덤프(.dmp)', accept: '.dmp', multiple: true,
+      have: 'C:\\Windows\\Minidump 폴더의 .dmp 파일(최대 8개)',
+      none: '블루스크린이 없었거나 덤프가 생성되지 않으면 없을 수 있습니다. 없어도 계속할 수 있습니다.', helpHref: '#md-setting', helpText: '덤프 생성 설정 확인' },
+    { key: 'evtx', kind: 'evtx', title: '이벤트 로그(.evtx)', accept: '.evtx', multiple: false,
+      have: '이벤트 뷰어에서 내보낸 System.evtx 또는 수집 스크립트 결과',
+      none: '수집 스크립트나 이벤트 뷰어로 내보낼 수 있습니다. 나중에 결과 화면에서 추가해도 됩니다.', helpHref: '#collector', helpText: '수집 스크립트 보기' },
+    { key: 'hardware', kind: 'json', title: '하드웨어 정보(hardware.json)', accept: '.json', multiple: false,
+      have: '수집 스크립트가 만든 hardware.json',
+      none: '수집 스크립트를 실행하면 만들어집니다. 나중에 결과 화면에서 추가해도 됩니다.', helpHref: '#collector', helpText: '수집 스크립트 보기' },
+  ];
+
+  /** 고른 파일(items)과 사용자의 '있어요/없어요' 선택으로 자료 칸 상태를 만든다. 파일이 있으면 '있어요'가 우선한다. */
+  function slotStates(items, choices) {
+    const list = Array.isArray(items) ? items : [];
+    const pick = choices || {};
+    return SLOT_DEFS.map((d) => {
+      const mine = list.filter((i) => i.kind === d.kind);
+      const ok = mine.filter((i) => i.status !== 'block');
+      const bad = mine.filter((i) => i.status === 'block');
+      const choice = mine.length ? 'have' : (pick[d.key] || null);
+      let text = '선택 안 함';
+      if (ok.length) text = `${ok.length}개 선택됨: ${ok.slice(0, 2).map((i) => i.name).join(', ')}${ok.length > 2 ? ' 외' : ''}`;
+      else if (bad.length) text = '고른 파일에 문제가 있어 분석에서 제외됩니다';
+      else if (choice === 'none') text = '없음 — 건너뜁니다';
+      else if (choice === 'have') text = '파일을 선택해 주세요';
+      return Object.assign({}, d, { choice, count: ok.length, problems: bad.length, text });
+    });
+  }
+
+  function renderSlots(states) {
+    const cards = states.map((st) => {
+      const radios = [['have', '있어요'], ['none', '없어요']].map(([v, l]) => `<label class="src-opt${st.choice === v ? ' on' : ''}"><input type="radio" name="src-${esc(st.key)}" data-src-choice="${esc(st.key)}" value="${v}"${st.choice === v ? ' checked' : ''}><span>${l}</span></label>`).join('');
+      const body = st.choice === 'have'
+        ? `<p class="src-hint">${esc(st.have)}</p><button type="button" class="btn secondary" data-src-pick="${esc(st.key)}">파일 선택</button>`
+        : st.choice === 'none'
+          ? `<p class="src-hint">${esc(st.none)}</p><a href="${esc(st.helpHref)}" class="src-help">${esc(st.helpText)}</a>`
+          : '<p class="src-hint">가지고 있는지 먼저 골라 주세요.</p>';
+      return `<div class="src-slot src-${esc(st.choice || 'unset')}${st.count ? ' src-filled' : ''}"><b>${esc(st.title)}</b><div class="src-choice" role="radiogroup" aria-label="${esc(st.title)} 보유 여부">${radios}</div>${body}<p class="src-status">${esc(st.text)}</p></div>`;
+    }).join('');
+    const none = states.every((st) => st.choice === 'none');
+    const cta = none ? '<div class="src-none"><p>자료가 하나도 없어도 증상을 골라 직접 확인할 항목을 안내받을 수 있습니다(참고용 결과).</p><button type="button" class="btn secondary" data-src-symptoms="1">증상 고르러 가기</button></div>' : '';
+    return `<section class="src-panel" aria-label="가지고 있는 자료 고르기"><h3>먼저 가지고 있는 자료를 골라 주세요</h3>
+      <p class="vd-note" style="margin-top:0">세 가지 중 가진 것만 올리면 되고, 없는 자료는 '없어요'를 고르면 건너뜁니다. 결과가 나온 뒤에 자료를 더해 다시 좁힐 수 있습니다.</p>
+      <div class="src-grid">${cards}</div>${cta}</section>`;
+  }
+
   // ── 분석 단계: 자료를 더 올려 다시 분석할 때 이전 단계와 비교한다 ─────────────────────
   let stageHistory = [];
   function setStageHistory(arr) { stageHistory = Array.isArray(arr) ? arr.slice(-6) : []; }
@@ -778,7 +826,7 @@
   const api = {
     LIMITS, esc, fmtSize, inspectFile, summarizeChecks, renderPrecheck, coverageCheck, renderCoverage,
     REMOTE_POLICY, KAKAO_URL, REMOTE_CHOICES, fmtKst, buildKakaoSummary, exportTextSections, exportHtmlSections,
-    renderSummaryCard, renderRuleAnalysis, renderCandidates, renderEvidenceChecklist, bindChecklist, refine, renderStages, snapshot, compareSnapshots, setStageHistory, getStageHistory, setCheckAnswer, getCheckAnswers, resetChecks, renderCta, renderMismatch, renderCorrelation, renderTimeline, renderModuleReliability,
+    renderSummaryCard, renderRuleAnalysis, renderCandidates, renderEvidenceChecklist, bindChecklist, refine, renderStages, slotStates, renderSlots, SLOT_DEFS, snapshot, compareSnapshots, setStageHistory, getStageHistory, setCheckAnswer, getCheckAnswers, resetChecks, renderCta, renderMismatch, renderCorrelation, renderTimeline, renderModuleReliability,
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.ITSVC_Insights = api;
