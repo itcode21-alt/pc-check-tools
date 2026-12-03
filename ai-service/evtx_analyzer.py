@@ -36,6 +36,25 @@ KNOWN_EVENTS = {
     ("application error", 1000): ("프로그램 비정상 종료(Application Error 1000)", "info", "event-application-error-1000.html"),
 }
 
+# 이벤트의 "역할". 같은 이벤트라도 원인 후보인지, 이미 벌어진 일의 결과인지를 구분해 보여 주기 위한 표시다.
+#   trigger = 원인 후보 / symptom = 증상 / outcome = 결과(원인이 아님) / noise = 참고(진단 가치 낮음)
+# 역할은 "원인이다/아니다"의 확정이 아니라 읽는 순서를 잡아 주는 표시이며 점수 계산에는 쓰지 않는다.
+EVENT_ROLE = {
+    ("microsoft-windows-kernel-power", 41): "outcome", ("eventlog", 6008): "outcome",
+    ("microsoft-windows-wer-systemerrorreporting", 1001): "outcome", ("volmgr", 162): "outcome",
+    ("microsoft-windows-whea-logger", 17): "trigger", ("microsoft-windows-whea-logger", 18): "trigger",
+    ("microsoft-windows-whea-logger", 19): "trigger", ("microsoft-windows-whea-logger", 20): "trigger",
+    ("microsoft-windows-whea-logger", 46): "trigger", ("microsoft-windows-whea-logger", 47): "trigger",
+    ("disk", 7): "trigger", ("disk", 11): "trigger", ("disk", 51): "trigger", ("disk", 153): "trigger",
+    ("ntfs", 55): "trigger", ("storahci", 129): "trigger",
+    ("ntfs", 140): "symptom",
+    ("display", 4101): "trigger", ("nvlddmkm", 153): "trigger",
+    ("application error", 1000): "symptom",
+    ("ntfs", 98): "noise",
+}
+ROLE_LABEL = {"trigger": "원인 후보", "symptom": "증상", "outcome": "결과(원인 아님)", "noise": "참고"}
+OUTCOME_NOTE = "이 기록은 종료·재부팅이 이미 일어난 뒤에 남는 '결과'입니다. 원인은 같은 시각 직전에 기록된 다른 이벤트에서 찾아야 합니다."
+
 # 판단 엔진이 쓰는 범주(제공자 소문자, ID) -> 범주. 제공자 전체를 범주로 묶는 규칙은 PROVIDER_CATEGORY.
 EVENT_CATEGORY = {
     ("disk", 7): "storage", ("disk", 11): "storage", ("disk", 51): "storage", ("disk", 153): "storage",
@@ -137,7 +156,8 @@ def _timeline_items(buckets: dict, names: dict):
         for g in groups:
             items.append({"group": group, "provider": names.get((prov, eid), prov), "id": eid,
                           "start": g[0].isoformat(), "end": (g[-1] + timedelta(minutes=1)).isoformat(),
-                          "count": sum(minutes[m] for m in g), "label": info[0] if info else None})
+                          "count": sum(minutes[m] for m in g), "label": info[0] if info else None,
+                          "role": EVENT_ROLE.get((prov, eid))})
     truncated = len(items) > TIMELINE_MAX_ITEMS
     if truncated:
         items = sorted(items, key=lambda x: -x["count"])[:TIMELINE_MAX_ITEMS]
@@ -203,6 +223,45 @@ def _want(provider: str, event_id: int) -> bool:
     return (p == WHEA
             or (p == "microsoft-windows-wer-systemerrorreporting" and event_id == 1001)
             or (p == "microsoft-windows-kernel-power" and event_id == 41))
+
+
+def _quality(total, first, last, skipped, truncated, distinct, levels, whea_total, whea_located) -> dict:
+    """분석 결과를 얼마나 믿을 수 있는지(로그 자체의 한계)를 따로 알려 준다. 점수 대신 이유 목록으로 설명한다.
+
+    major 경고가 없으면 high, major 1개 또는 minor만 있으면 medium, major 2개 이상이거나 치명적이면 low.
+    """
+    major, minor = [], []
+    fatal = False
+    if total == 0:
+        fatal = True
+        major.append("해석된 이벤트가 없습니다. 파일이 손상됐거나 비어 있을 수 있습니다.")
+    else:
+        if first is None or last is None:
+            fatal = True
+            major.append("이벤트 발생 시각을 읽지 못해 시간 순서 분석을 할 수 없습니다.")
+        else:
+            hours = (last - first).total_seconds() / 3600.0
+            if hours < 1:
+                major.append(f"기록 기간이 약 {max(1, round(hours * 60))}분으로 짧습니다. 문제가 생긴 시점이 포함되지 않았을 수 있습니다.")
+        if total < 50:
+            major.append(f"이벤트가 {total}건뿐이라 반복 여부나 전후 관계를 판단하기 어렵습니다.")
+        if skipped and skipped / float(total + skipped) > 0.05:
+            major.append(f"해석하지 못한 레코드가 {skipped:,}건(전체의 {round(skipped * 100.0 / (total + skipped))}%)이라 일부 기록이 빠졌을 수 있습니다.")
+        if truncated:
+            major.append("분석 시간 제한으로 파일의 일부만 읽었습니다. 기간을 줄여 다시 내보내면 더 정확합니다.")
+        if total >= 50 and distinct == 1:
+            minor.append("한 종류의 제공자 기록뿐입니다. 필터를 걸어 내보낸 로그일 수 있어 다른 기록과 비교하지 못합니다.")
+        if whea_total and whea_located < whea_total:
+            minor.append(f"WHEA 기록 {whea_total - whea_located:,}건에 장치 위치 정보가 없어 어느 부품의 오류인지 특정하지 못합니다.")
+        if total >= 50 and not any(levels.get(k) for k in (1, 2, 3)):
+            minor.append("오류·경고 수준의 기록이 없습니다. 정상이거나 정보 수준만 내보낸 로그일 수 있습니다.")
+    if fatal or len(major) >= 2:
+        level = "low"
+    elif major or minor:
+        level = "medium"
+    else:
+        level = "high"
+    return {"level": level, "warnings": major + minor, "majorCount": len(major)}
 
 
 def analyze(data: bytes) -> dict:
@@ -301,14 +360,14 @@ def analyze(data: bytes) -> dict:
         info = KNOWN_EVENTS.get((prov, eid))
         if info:
             notable.append({"provider": display, "id": eid, "count": n, "label": info[0],
-                            "severity": info[1], "detailPage": info[2]})
+                            "severity": info[1], "detailPage": info[2], "role": EVENT_ROLE.get((prov, eid))})
     order = {"critical": 0, "warning": 1, "info": 2}
     notable.sort(key=lambda e: (order[e["severity"]], -e["count"]))
     # nvlddmkm 같은 제공자는 ID와 무관하게 GPU 드라이버 오류로 따로 표시
     for (prov, eid, display), n in counts.items():
         if prov == "nvlddmkm" and (prov, eid) not in KNOWN_EVENTS:
             notable.append({"provider": display, "id": eid, "count": n, "label": "NVIDIA 그래픽 드라이버 이벤트(nvlddmkm)",
-                            "severity": "warning", "detailPage": "event-nvlddmkm-153.html"})
+                            "severity": "warning", "detailPage": "event-nvlddmkm-153.html", "role": "trigger"})
 
     # ── WHEA 장치별 요약 ──
     whea_devices = []
@@ -352,15 +411,23 @@ def analyze(data: bytes) -> dict:
                              "detail": f"WHEA-Logger {w['eventId']} 이벤트가 {w['count']}건 기록됐습니다. 하드웨어 자체 점검이 필요한 수준입니다."})
     for e in notable:
         if e["severity"] == "critical" and e["provider"].lower() != WHEA:
-            findings.append({"level": "critical", "title": f"{e['label']} {e['count']}건", "detail": "이벤트 뷰어에서 발생 시각을 확인하세요.",
-                             "detailPage": e["detailPage"]})
+            role = e.get("role")
+            findings.append({"level": "critical", "title": f"{e['label']} {e['count']}건",
+                             "detail": OUTCOME_NOTE if role == "outcome" else "이벤트 뷰어에서 발생 시각을 확인하세요.",
+                             "detailPage": e["detailPage"], "role": role})
 
     event_timeline, event_timeline_truncated = _timeline_items(tl_buckets, tl_names) if tl_buckets else ([], False)
 
     shutdowns = shutdown_tracker.derive(unexpected, boots, all_times, precursors) if unexpected else []
     span_days = ((last - first).total_seconds() / 86400.0) if first and last else 0.0
 
+    whea_total = sum(whea_by_id.values())
+    whea_located = sum(d["count"] for d in devices.values())
+    quality = _quality(total, first, last, stats.get("skipped", 0), bool(stats.get("truncated")),
+                       len({prov for (prov, _eid, _disp) in counts}), levels, whea_total, whea_located)
+
     return {
+        "analysisQuality": quality,
         "shutdowns": shutdown_tracker.to_json(shutdowns),
         "shutdownSummary": shutdown_tracker.summarize(shutdowns, span_days),
         "totalEvents": total,

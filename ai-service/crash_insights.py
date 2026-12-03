@@ -584,6 +584,12 @@ def derive(verdict: dict, dumps: list, evtx: Optional[dict], hardware: Optional[
             "crossTestWarning": CROSS_TEST_WARNING,
         })
         verdict.update(layered_view(dumps, scores, rel, hypotheses or {}, verdict.get("confidence"), evtx, hardware))
+        q = (evtx or {}).get("analysisQuality")
+        if isinstance(q, dict) and q.get("level") in ("medium", "low"):
+            verdict["analysisQuality"] = {"level": q["level"], "warnings": [str(w)[:200] for w in (q.get("warnings") or [])[:6]]}
+            lim = verdict.get("limitations")
+            if isinstance(lim, list):
+                lim.extend("이벤트 로그 한계: " + w for w in verdict["analysisQuality"]["warnings"] if ("이벤트 로그 한계: " + w) not in lim)
     except Exception:  # 설명 계층 실패가 기존 종합 판단을 막지 않게 한다.
         import logging
         logging.getLogger(__name__).exception("crash insights failed")

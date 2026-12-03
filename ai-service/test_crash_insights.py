@@ -274,6 +274,78 @@ def test_evidence_checklist_marks_missing_data_and_human_checks():
     assert st2["디스플레이 드라이버 오류 이벤트(Display)"] == "확인됨" and st2["PCIe 링크 오류(WHEA-Logger 17) 기록"] == "기록 없음"
 
 
+# ── 분석 품질·이벤트 역할 ───────────────────────────────────────────────
+def _q(total=500, first=T0 - timedelta(days=3), last=T0, skipped=0, truncated=False, distinct=12,
+       levels=None, whea_total=0, whea_located=0):
+    return EA._quality(total, first, last, skipped, truncated, distinct, levels if levels is not None else {2: 5, 3: 9}, whea_total, whea_located)
+
+
+def test_quality_high_when_nothing_is_missing():
+    q = _q()
+    assert q["level"] == "high" and q["warnings"] == []
+
+
+def test_quality_short_span_is_medium_with_reason():
+    q = _q(first=T0 - timedelta(minutes=20))
+    assert q["level"] == "medium" and any("짧" in w for w in q["warnings"])
+
+
+def test_quality_two_major_problems_is_low():
+    q = _q(first=T0 - timedelta(minutes=20), truncated=True)
+    assert q["level"] == "low" and q["majorCount"] == 2
+
+
+def test_quality_empty_or_timeless_is_low():
+    assert _q(total=0, first=None, last=None)["level"] == "low"
+    assert _q(first=None, last=None)["level"] == "low"
+
+
+def test_quality_minor_only_is_medium():
+    q = _q(distinct=1)
+    assert q["level"] == "medium" and q["majorCount"] == 0
+    q2 = _q(whea_total=10, whea_located=4)
+    assert q2["level"] == "medium" and any("6" in w for w in q2["warnings"])
+    q3 = _q(levels={4: 500})
+    assert q3["level"] == "medium" and any("오류·경고" in w for w in q3["warnings"])
+
+
+def test_quality_high_skip_ratio_flagged():
+    q = _q(total=900, skipped=200)
+    assert any("해석하지 못한" in w for w in q["warnings"])
+
+
+def test_outcome_events_are_not_labelled_as_trigger():
+    r = EA.EVENT_ROLE
+    for key in (("microsoft-windows-kernel-power", 41), ("eventlog", 6008),
+                ("microsoft-windows-wer-systemerrorreporting", 1001)):
+        assert r[key] == "outcome"
+    for key in (("microsoft-windows-whea-logger", 18), ("disk", 153), ("display", 4101)):
+        assert r[key] == "trigger"
+    # 알려진 이벤트 표의 모든 역할 값은 표시 이름이 정의돼 있어야 한다
+    assert set(r.values()) <= set(EA.ROLE_LABEL)
+
+
+def test_timeline_items_carry_role():
+    from collections import Counter
+    b = {("microsoft-windows-kernel-power", 41, "power"): Counter({T0: 1}),
+         ("display", 4101, "display"): Counter({T0 - timedelta(minutes=2): 3})}
+    items, _ = EA._timeline_items(b, {})
+    roles = {i["id"]: i["role"] for i in items}
+    assert roles == {41: "outcome", 4101: "trigger"}
+
+
+def test_derive_adds_quality_limit_only_when_not_high():
+    low = {"analysisQuality": {"level": "low", "warnings": ["기록 기간이 약 5분으로 짧습니다."]}}
+    ok = {"analysisQuality": {"level": "high", "warnings": []}}
+    v1 = {"limitations": []}
+    v2 = {"limitations": []}
+    CI.derive(v1, [], low, None, None, V._Scores() if hasattr(V, "_Scores") else None, {}, {})
+    CI.derive(v2, [], ok, None, None, V._Scores() if hasattr(V, "_Scores") else None, {}, {})
+    assert v1.get("analysisQuality", {}).get("level") == "low"
+    assert any("이벤트 로그 한계" in x for x in v1["limitations"])
+    assert "analysisQuality" not in v2 and v2["limitations"] == []
+
+
 if __name__ == "__main__":
     import traceback
     fails = 0

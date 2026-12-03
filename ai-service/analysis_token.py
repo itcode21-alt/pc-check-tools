@@ -108,4 +108,7 @@ def facts_from_evtx(result: dict) -> dict:
     facts["wheaById"] = {clean(k, 6): int(v) for k, v in list(whea.items())[:6] if isinstance(v, (int, float))}
     facts["bugchecks"] = [clean(b.get("code"), 12) for b in (result.get("bugchecks") or [])[:5] if isinstance(b, dict)]
     facts["findings"] = [clean(f.get("title"), 120) for f in (result.get("findings") or [])[:5] if isinstance(f, dict)]
+    q = result.get("analysisQuality")
+    if isinstance(q, dict) and q.get("level") in ("high", "medium", "low"):
+        facts["analysisQuality"] = {"level": q["level"], "warnings": [clean(w, 120) for w in (q.get("warnings") or [])[:4]]}
     return facts
