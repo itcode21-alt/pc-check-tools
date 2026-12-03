@@ -5049,6 +5049,137 @@ const gameErrors = [
     keywords: ["서든어택", "P2P 호스트", "버전이 맞지 않습니다"],
     lastUpdated: "2026-11-23"
   },
+  {
+    id: "sa-eac-launch-error-vulnerable-driver",
+    game: "서든어택",
+    category: "실행/보안",
+    errorCode: "EAC Launch Error",
+    title: "게임 실행 시 EAC에서 Launch Error가 발생하는 문제",
+
+    overview: "서든어택 고객센터는 Microsoft가 보안 취약점으로 지정한 드라이버 차단 목록을 기준으로 Easy Anti-Cheat(EAC) 보안 정책이 적용되어, 취약 드라이버가 설치돼 있으면 게임 실행이 제한된다고 안내합니다(2026-12-03 확인).",
+
+    causes: ["Microsoft 취약 드라이버 차단 목록에 해당하는 드라이버가 설치된 경우(서든어택 고객센터 안내)"],
+
+    solutions: [
+      "**1단계 - 드라이버 최신 버전으로 업데이트 (서든어택 공식 안내):**\n① Windows와 그래픽카드, 주변기기 등 각종 드라이버를 최신 버전으로 업데이트합니다.",
+      "**2단계 - 오래된 유틸리티·드라이버 삭제 (서든어택 공식 안내):**\n① 사용하지 않는 오래된 유틸리티와 드라이버를 삭제합니다."
+    ],
+
+    officialSource: {"title":"서든어택 고객센터: 설치/접속/실행 오류 도움말(Easy Anti-Cheat 항목)","url":"https://cs.nexon.com/HelpBoard/Nexon?gamecode=156"},
+    communityReports: [],
+    keywords: ["서든어택","EAC","Launch Error","취약 드라이버","Easy Anti-Cheat"],
+    lastUpdated: "2026-12-03"
+  },
+  {
+    id: "sa-eac-run-error-10011-30005",
+    game: "서든어택",
+    category: "실행/보안",
+    errorCode: "EAC 오류 코드 10011 · 30005",
+    title: "Easy Anti-Cheat 실행 오류(오류 코드 10011 또는 30005)가 발생하는 문제",
+
+    overview: "서든어택 고객센터는 EAC 실행 오류 코드 10011 또는 30005에 대해 그래픽 드라이버 업데이트, 안티 바이러스 허용 목록 추가, EAC 재설치, Windows 재시작을 안내합니다. 마지막 항목은 EAC 실행에 필요한 서비스가 정상 종료되지 못해 생길 수 있다는 설명입니다(2026-12-03 확인).",
+
+    causes: ["문서 외 추정 가능성: 그래픽 카드 드라이버가 오래된 경우(공식 안내는 이 항목을 조치 방법으로만 제시)","문서 외 추정 가능성: 안티 바이러스 프로그램이 EAC를 차단하는 경우(공식 안내는 이 항목을 조치 방법으로만 제시)","EAC 실행에 필요한 서비스가 정상 종료되지 못한 경우(서든어택 고객센터 안내)"],
+
+    solutions: [
+      "**1단계 - 그래픽 카드 드라이버 업데이트 (서든어택 공식 안내):**\n① 사용 중인 그래픽 카드 드라이버를 최신 버전으로 업데이트합니다.",
+      "**2단계 - 안티 바이러스 허용 목록에 EAC 추가 (서든어택 공식 안내):**\n① 사용 중인 안티 바이러스 프로그램의 허용 목록에 Easy Anti-Cheat을 추가합니다.",
+      "**3단계 - Easy Anti-Cheat 재설치 (서든어택 공식 안내):**\n① 관리자 권한으로 명령 프롬프트를 열고, 서든어택 설치 폴더(기본 C:\\Nexon\\SuddenAttack)의 easyanticheat 폴더에 있는 easyanticheat_eos_setup.exe에 uninstall과 공식 안내에 적힌 ID 값을 붙여 실행합니다. 이어서 같은 파일에 install과 같은 ID 값을 붙여 실행합니다. 설치 경로가 다르면 경로를 바꿔 입력하고, 정확한 명령어는 서든어택 고객센터의 해당 도움말을 보고 입력하세요.\n② 게임을 다시 실행합니다.",
+      "**4단계 - Windows 재시작 (서든어택 공식 안내):**\n① EAC 실행에 필요한 서비스가 정상 종료되지 못해 생길 수 있다고 안내합니다. Windows를 재시작한 뒤 게임을 실행합니다."
+    ],
+
+    officialSource: {"title":"서든어택 고객센터: 설치/접속/실행 오류 도움말(Easy Anti-Cheat 항목)","url":"https://cs.nexon.com/HelpBoard/Nexon?gamecode=156"},
+    communityReports: [],
+    keywords: ["서든어택","EAC","10011","30005","Easy Anti-Cheat 실행 오류"],
+    lastUpdated: "2026-12-03"
+  },
+  {
+    id: "sa-eac-integrity-check-fail",
+    game: "서든어택",
+    category: "실행/보안",
+    errorCode: "EAC 무결성 검사 실패",
+    title: "Easy Anti-Cheat 무결성 검사 실패 오류가 발생하는 문제",
+
+    overview: "서든어택 고객센터는 EAC 무결성 검사 실패에 대해 MSI Afterburner·Nvidia Panel 같은 서드 파티 프로그램 종료, 게임 재설치, Windows 업데이트, EAC 재설치를 안내합니다(2026-12-03 확인).",
+
+    causes: ["MSI Afterburner, Nvidia Panel 등 서드 파티 프로그램이 실행 중인 경우(서든어택 고객센터 안내)","게임 파일이 손상된 경우(서든어택 고객센터 안내)"],
+
+    solutions: [
+      "**1단계 - 충돌 가능 프로그램 종료 (서든어택 공식 안내):**\n① MSI Afterburner, Nvidia Panel 같은 서드 파티 프로그램을 종료한 뒤 서든어택을 다시 실행합니다.",
+      "**2단계 - 게임 클라이언트 재설치 (서든어택 공식 안내):**\n① 게임 파일이 손상되면 관련 오류가 생길 수 있다고 안내합니다. 서든어택을 재설치한 뒤 실행합니다.",
+      "**3단계 - Windows 업데이트 (서든어택 공식 안내):**\n① Windows 업데이트를 보류 중이라면 최신 업데이트를 적용합니다. 공식 안내는 최신 업데이트 상태에서 원활하게 작동할 수 있다고 설명합니다.",
+      "**4단계 - Easy Anti-Cheat 재설치 (서든어택 공식 안내):**\n① 관리자 권한으로 명령 프롬프트를 열고, 서든어택 설치 폴더(기본 C:\\Nexon\\SuddenAttack)의 easyanticheat 폴더에 있는 easyanticheat_eos_setup.exe에 uninstall과 공식 안내에 적힌 ID 값을 붙여 실행합니다. 이어서 같은 파일에 install과 같은 ID 값을 붙여 실행합니다. 설치 경로가 다르면 경로를 바꿔 입력하고, 정확한 명령어는 서든어택 고객센터의 해당 도움말을 보고 입력하세요.\n② 게임을 다시 실행합니다."
+    ],
+
+    officialSource: {"title":"서든어택 고객센터: 설치/접속/실행 오류 도움말(Easy Anti-Cheat 항목)","url":"https://cs.nexon.com/HelpBoard/Nexon?gamecode=156"},
+    communityReports: [],
+    keywords: ["서든어택","EAC","무결성 검사 실패","MSI Afterburner","Easy Anti-Cheat"],
+    lastUpdated: "2026-12-03"
+  },
+  {
+    id: "sa-eac-driver-load-untrusted-system-file",
+    game: "서든어택",
+    category: "실행/보안",
+    errorCode: "EAC 드라이버 로드 오류",
+    title: "Easy Anti-Cheat 드라이버 로드 오류(Untrusted system file)가 발생하는 문제",
+
+    overview: "서든어택 고객센터는 드라이버 로드 오류(예: Untrusted system file - logi_joy_bus_enum.sys)가 외부 요인으로 파일이 손상되거나 변경됐을 때 발생할 수 있다고 안내하며, SFC와 DISM으로 시스템 파일을 복구한 뒤에도 반복되면 서든어택 재설치를 안내합니다(2026-12-03 확인).",
+
+    causes: ["외부 요인으로 시스템 파일이 손상되거나 변경된 경우(서든어택 고객센터 안내)"],
+
+    solutions: [
+      "**1단계 - 시스템 파일 검사기(SFC)로 복구 (서든어택 공식 안내):**\n① 관리자 권한으로 명령 프롬프트를 엽니다.\n② `sfc /scannow`를 입력하고 완료되면 PC를 재부팅한 뒤 서든어택을 실행합니다.",
+      "**2단계 - DISM으로 Windows 이미지 복구 (서든어택 공식 안내):**\n① 관리자 권한으로 명령 프롬프트를 엽니다.\n② `DISM.exe /Online /Cleanup-image /Scanhealth`를 입력합니다.\n③ 완료되면 `DISM.exe /Online /Cleanup-image /Restorehealth`를 입력하고, 끝나면 PC를 재부팅한 뒤 서든어택을 실행합니다.",
+      "**3단계 - 반복되면 서든어택 재설치 (서든어택 공식 안내):**\n① 모든 단계 후에도 Untrusted system file 관련 오류가 반복되면 서든어택을 재설치한 뒤 실행합니다."
+    ],
+
+    officialSource: {"title":"서든어택 고객센터: 설치/접속/실행 오류 도움말(Easy Anti-Cheat 항목)","url":"https://cs.nexon.com/HelpBoard/Nexon?gamecode=156"},
+    communityReports: [],
+    keywords: ["서든어택","EAC","드라이버 로드 오류","Untrusted system file","sfc","DISM"],
+    lastUpdated: "2026-12-03"
+  },
+  {
+    id: "sa-eac-game-security-violation",
+    game: "서든어택",
+    category: "실행/보안",
+    errorCode: "Game Security Violation Detected",
+    title: "'Game Security Violation Detected' 오류가 발생하는 문제",
+
+    overview: "서든어택 고객센터는 게임 실행에 위협 요소가 발견되면 이 오류가 생길 수 있다며, 탐지된 프로그램을 종료한 상태에서 서든어택을 다시 실행하라고 안내합니다. 어떤 프로그램이 탐지되는지는 공식 안내에 나와 있지 않습니다(2026-12-03 확인).",
+
+    causes: ["게임 실행에 위협 요소로 탐지된 프로그램이 실행 중인 경우(서든어택 고객센터 안내)"],
+
+    solutions: [
+      "**1단계 - 탐지된 프로그램 종료 후 재실행 (서든어택 공식 안내):**\n① 탐지된 프로그램을 종료한 상태에서 서든어택을 다시 실행합니다.\n② 어떤 프로그램인지 모르겠다면 최근 설치했거나 게임과 함께 켜 둔 프로그램부터 하나씩 끄고 확인해 봅니다(문서 외 일반 점검)."
+    ],
+
+    officialSource: {"title":"서든어택 고객센터: 설치/접속/실행 오류 도움말(Easy Anti-Cheat 항목)","url":"https://cs.nexon.com/HelpBoard/Nexon?gamecode=156"},
+    communityReports: [],
+    keywords: ["서든어택","Game Security Violation Detected","EAC","보안 위협"],
+    lastUpdated: "2026-12-03"
+  },
+  {
+    id: "sa-windows-boot-loader-patch-0xc0010002",
+    game: "서든어택",
+    category: "실행/보안",
+    errorCode: "0xC0010002",
+    title: "'윈도우 부트 로더의 패치가 감지되었습니다. (0xC0010002)' 오류가 발생하는 문제",
+
+    overview: "서든어택 고객센터는 이용 중인 PC의 커널 영역이 조작되면 이 오류가 생길 수 있다며, 백신 검사와 정품 Windows 최신 업데이트를 안내하고 그래도 해결되지 않으면 Windows 재설치를 안내합니다(2026-12-03 확인).",
+
+    causes: ["PC의 커널 영역이 조작된 경우(서든어택 고객센터 안내)"],
+
+    solutions: [
+      "**1단계 - 백신으로 PC 검사 (서든어택 공식 안내):**\n① 백신 프로그램으로 PC를 검사합니다.",
+      "**2단계 - 정품 Windows 최신 업데이트 (서든어택 공식 안내):**\n① 정품 Windows 환경에서 최신 버전으로 업데이트한 뒤 게임을 실행합니다.",
+      "**3단계 - Windows 재설치 (서든어택 공식 안내):**\n① 위 방법으로도 해결되지 않으면 Windows를 재설치한 뒤 게임을 실행합니다. 데이터 백업을 먼저 하세요(문서 외 주의)."
+    ],
+
+    officialSource: {"title":"서든어택 고객센터: 설치/접속/실행 오류 도움말(Easy Anti-Cheat 항목)","url":"https://cs.nexon.com/HelpBoard/Nexon?gamecode=156"},
+    communityReports: [],
+    keywords: ["서든어택","0xC0010002","부트 로더","커널 영역","Windows 재설치"],
+    lastUpdated: "2026-12-03"
+  },
 
   {
     id: "fco-launch-auto-close",
