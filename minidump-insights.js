@@ -379,6 +379,9 @@
   function renderEvidenceChecklist(v) {
     ckVerdict = v;
     const list = mergedChecklists(v);
+    const risks = (v && v.componentRisk) || [];
+    const riskRows = risks.slice(0, 5).map((r) => `<tr><td><b>${esc(r.title)}</b></td><td>${esc(r.level)}</td><td>${esc(r.evidenceLevel)}</td><td>${esc(r.relativeScore)}%</td></tr>`).join('');
+    const riskSummary = riskRows ? `<div class="ev-table-wrap"><table class="ev-table"><thead><tr><th>부품·경로</th><th>상대 의심도</th><th>증거 수준</th><th>비중</th></tr></thead><tbody>${riskRows}</tbody></table></div><p class="vd-note">비중은 현재 입력된 증거 안에서의 상대 점수이며 실제 고장 확률이 아닙니다.</p>` : '';
     const hold = v && v.verdictOnHold && v.holdReason ? `<p class="ck-hold"><b>판정 보류</b> ${esc(v.holdReason)}</p>` : '';
     if (!list.length) return hold ? `<section class="in-card" data-ck-section><h3>부품별 확인 항목</h3>${hold}</section>` : '';
     const cards = list.map((h, idx) => {
@@ -394,6 +397,7 @@
     }).join('');
     return `<section class="in-card" data-ck-section><h3>부품별 확인 항목</h3>
       <p class="vd-note" style="margin-top:0">직접 확인해 본 항목은 해당하는 답을 고르세요. 답에 따라 이 결과가 무엇을 뜻하는지, 다음에 할 일, 좁혀진 후보 순위가 아래에 나옵니다.</p>${hold}${renderRefined(refine(v, ckAnswers))}${cards}
+      ${riskSummary}
       <p class="vd-note">${esc(v.refineNote || '')}</p>
       <p class="in-cross">${esc(v.crossTestWarning || '부품을 교체하기 전에 교차 테스트로 먼저 확인하세요.')}</p></section>`;
   }

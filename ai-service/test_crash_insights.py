@@ -230,6 +230,7 @@ def test_layered_output_separates_site_modules_and_hardware():
     assert all(h["evidenceLevel"] in ("높음", "중간", "낮음") for h in out["hardwareHypotheses"])
     code = out["rankingCode"]
     assert code and code.startswith("r1:") and code.split(":")[2] in ("h", "m", "l")
+    assert out["componentRisk"] and {"relativeScore", "level", "evidenceLevel", "nextChecks"} <= set(out["componentRisk"][0])
 
 
 def test_single_dump_without_logs_is_not_full_evidence():

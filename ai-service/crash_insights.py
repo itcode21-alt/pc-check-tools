@@ -569,13 +569,27 @@ def layered_view(dumps: list, scores, rel: dict, hypotheses: dict, confidence: O
             "reasons": scores.reasons[h][:3],
             "evidenceChecklist": evidence_checklist(h, dumps, evtx, hardware, rel),
         })
+    # 화면·API 소비자가 부품 의심도를 바로 사용할 수 있도록 별도 요약을 제공한다.
+    # sharePercent는 고장 확률이 아니며, 현재 입력 안에서 상대적으로 얼마나 두드러지는지에 대한 값이다.
+    component_risk = []
+    for item in hyps[:5]:
+        component_risk.append({
+            "key": item["key"],
+            "title": item["title"],
+            "relativeScore": item["sharePercent"],
+            "level": item["likelihood"],
+            "evidenceLevel": item["evidenceLevel"],
+            "sources": item["evidenceSources"],
+            "reasons": item["reasons"],
+            "nextChecks": [c["item"] for c in item["evidenceChecklist"] if c.get("status") in ("직접 확인 필요", _CHECK_NODATA)][:4],
+        })
     hold = seeded or (not ranked) or ranked[0][1] < 1.0 or confidence == "낮음"
     # 정밀 판단(화면이 사용자의 직접 확인 답변을 더해 순위를 다시 계산)에 쓸 기준 점수. 드라이버 가설도 포함한다.
     base = [{"key": h, "title": hypotheses.get(h, h), "score": round(v, 2)} for h, v in ranked[:8]]
     ids = {c["id"] for hh in hyps for c in hh.get("evidenceChecklist", []) if c.get("id")}
     return {
         "refineBase": base, "refineFindings": findings_for(ids), "refineNote": HUMAN_NOTE, "hypothesisTitles": dict(hypotheses),
-        "crashSite": site, "officialRefs": official_refs_for(site["stopCodes"]), "publicCases": public_cases_for(site["stopCodes"]), "suspectedModules": modules, "hardwareHypotheses": hyps[:5],
+        "crashSite": site, "officialRefs": official_refs_for(site["stopCodes"]), "publicCases": public_cases_for(site["stopCodes"]), "suspectedModules": modules, "hardwareHypotheses": hyps[:5], "componentRisk": component_risk,
         "verdictOnHold": bool(hold),
         "holdReason": (("덤프·로그·하드웨어 근거 없이 증상 선택만으로 시작한 참고용 결과입니다. 부품을 지목하지 않습니다." if seeded else "근거가 적어 부품을 지목하지 않습니다. 같은 증상의 덤프·이벤트 로그를 더 올려 주세요.") if hold else None),
         "seeded": seeded,
