@@ -150,7 +150,7 @@
     if (!evtx.length) add('evtx', '이벤트 로그(System.evtx)', 'warn', '없습니다. 덤프 전후에 어떤 기록이 있었는지 연결하려면 System.evtx를 함께 올려 주세요.');
     else if (!sys.length) add('evtx', '이벤트 로그(System.evtx)', 'warn', `이름이 System.evtx가 아닌 파일(${esc(evtx[0].name)})입니다. 시스템 로그가 맞는지 확인하세요.`);
     else add('evtx', '이벤트 로그(System.evtx)', 'ok', '있습니다.');
-    if (evtx.length > 1) notes.push('이벤트 로그는 첫 번째 파일만 분석합니다.');
+    if (evtx.length > 2) notes.push('이벤트 로그는 최대 2개(System/Application)만 분석합니다.');
 
     if (!dumps.length) add('dump', '덤프(.dmp)', 'warn', '없습니다. Minidump 폴더가 비어 있으면 이벤트 로그만으로도 분석할 수 있습니다.');
     else add('dump', '덤프(.dmp)', 'ok', `${dumps.length}개${dumps.length > MAX_DUMPS ? ` (최대 ${MAX_DUMPS}개만 분석)` : ''}`);
@@ -763,7 +763,7 @@
       `분석 ID: ${ctx.analysisId || '(발급 안 됨)'}`,
       ...(v.rankingCode ? [`분석 코드: ${v.rankingCode}`] : []),
       `생성 시각: ${ctx.now ? ctx.now.toLocaleString('ko-KR') : ''}`,
-      `분석한 덤프: ${(ctx.results || []).length}개${ctx.evtx ? ' · 이벤트 로그 1개' : ''}`,
+      `분석한 덤프: ${(ctx.results || []).length}개${ctx.evtx ? ` · 이벤트 로그 ${ctx.evtx.evtxCount || 1}개` : ''}`,
       `업로드 파일 (${(ctx.files || []).length}개):`, ...(fileListLines(ctx).length ? fileListLines(ctx) : ['  (목록 없음)']), '',
     ];
     const top = [];

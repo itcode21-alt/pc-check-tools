@@ -499,7 +499,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\
         <div class="dmp-dropzone" id="dmp-dropzone" role="button" tabindex="0" aria-label="미니덤프 파일 업로드 영역">
           <div class="dmp-dropzone-icon">💾</div>
           <p class="dmp-dropzone-label">.dmp·.evtx·hardware.json 파일(또는 수집 결과 폴더)을 끌어다 놓거나 클릭해서 선택하세요</p>
-          <p class="dmp-dropzone-hint">수집 스크립트 결과 폴더를 통째로 놓아도 됩니다 · 덤프 최대 8개, 이벤트 로그 1개, hardware.json 1개 · 올리기 전에 먼저 파일을 검사합니다</p>
+          <p class="dmp-dropzone-hint">수집 스크립트 결과 폴더를 통째로 놓아도 됩니다 · 덤프 최대 8개, 이벤트 로그 최대 2개(System/Application), hardware.json 1개 · 올리기 전에 먼저 파일을 검사합니다</p>
           <input type="file" id="dmp-file-input" accept=".dmp,.evtx,.json" multiple>
         </div>
         <div class="pc-actions">
@@ -1046,7 +1046,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\
     function formatMinidumpResultsAsText(results) {
       const X = window.ITSVC_Insights ? window.ITSVC_Insights.exportTextSections(exportCtx()) : null;
       const lines = X ? [...X.head, ...X.top]
-        : [`[덤프·이벤트 로그 분석] 진단 결과`, `생성 시각: ${new Date().toLocaleString('ko-KR')}`, `분석한 덤프: ${results.length}개${lastEvtx ? ' · 이벤트 로그 1개' : ''}`, ''];
+        : [`[덤프·이벤트 로그 분석] 진단 결과`, `생성 시각: ${new Date().toLocaleString('ko-KR')}`, `분석한 덤프: ${results.length}개${lastEvtx ? ` · 이벤트 로그 ${lastEvtx.evtxCount || 1}개` : ''}`, ''];
       if (lastVerdict && lastVerdict.headline) {
         lines.push('◆ 종합 판단', `- ${lastVerdict.headline} (근거 일치도: ${lastVerdict.confidence})`);
         (lastVerdict.causes || []).forEach((c) => lines.push(`  · [${c.likelihood}] ${c.title}`));
@@ -2169,10 +2169,12 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\
       if (!incoming.length) return;
       const hasEvtx = incoming.some((f) => /\.evtx$/i.test(f.name));
       const hasJson = incoming.some((f) => /\.json$/i.test(f.name));
-      // 이벤트 로그·하드웨어 정보는 1개만 쓰므로 새로 고른 것이 이전 것을 바꾼다. 덤프는 이전 것에 더한다(최대 8개).
-      const kept = lastSelected.filter((f) => !(hasEvtx && /\.evtx$/i.test(f.name)) && !(hasJson && /\.json$/i.test(f.name)));
+      // 이벤트 로그는 System·Application 최대 2개, 하드웨어 정보는 1개를 유지한다. 덤프는 이전 것에 더한다(최대 8개).
+      let kept = lastSelected.filter((f) => !(hasJson && /\.json$/i.test(f.name)));
       const seen = new Set(kept.map(fileKey));
       incoming.forEach((f) => { if (!seen.has(fileKey(f))) { seen.add(fileKey(f)); kept.push(f); } });
+      const evtxKept = kept.filter((f) => /\.evtx$/i.test(f.name)).slice(-2);
+      kept = kept.filter((f) => !/\.evtx$/i.test(f.name)).concat(evtxKept);
       analyze(kept, { refine: true });
     });
     document.getElementById('res-rule').addEventListener('click', (e) => {

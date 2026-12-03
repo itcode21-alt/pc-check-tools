@@ -19,6 +19,13 @@ python -m http.server 8811      # 저장소 루트에서
 node tests/evtx-multi-file-tests.mjs
 ```
 
+서버 분석기 회귀 테스트까지 실행하려면 다음처럼 개발 의존성을 먼저 설치합니다.
+
+```
+python3 -m pip install -r ai-service/requirements-dev.txt
+python3 -m pytest -q ai-service/test_crash_verdict.py ai-service/test_crash_insights.py ai-service/test_analysis_token.py
+```
+
 ## 어떻게 동작하나
 
 - `diagnostic.html`을 iframe에 불러와 실제 화면의 파일 선택칸에 `fixtures/`의 파일을 올립니다(사람이 올리는 것과 같은 경로).
