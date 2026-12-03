@@ -194,7 +194,7 @@
       <p>매치메이킹 진입 시 'VAC was unable to verify your game session' 메시지가 뜨며 게임에 들어가지 못하는 경우입니다. 이 메시지만으로 계정 정지로 단정할 수는 없으며(공식 본문 미확인), 게임 파일 손상, Steam 서비스, 백그라운드 프로그램 충돌이 원인일 수 있습니다.</p>
       <h4>가능한 원인</h4>
       <ul class="mini-list">
-          <li>공식 출처 확인: 연결된 Steam 고객지원 문서의 본문을 이번에 읽지 못해(본문이 비어 있는 페이지로만 열림) 아래 원인·단계가 공식 안내와 같은지 확인하지 못했습니다</li>
+          <li>공식 문서가 설명하는 범위: Steam 고객지원 &quot;게임 파일 무결성 검사&quot;는 컴퓨터 재시작 뒤 속성 → 설치된 파일 → 게임 파일 무결성 검사를 안내하고, 일부 파일이 검사에 실패하는 것은 정상일 수 있으며 다른 무거운 작업이나 여러 게임에 동시에 실행하지 말라고 합니다. VAC 검증 오류는 다루지 않으며, 1단계만 이 문서와 같은 방향이고 나머지 단계는 문서 외 일반 점검입니다(2026-12-03 브라우저로 확인)</li>
           <li>게임 파일 일부가 손상되어 VAC가 무결성을 확인하지 못하는 경우</li>
           <li>Steam 자체 서비스(SteamService)가 손상되었거나 오래된 경우</li>
           <li>인젝터·트레이너 등 프로세스에 개입하는 프로그램이 실행 중인 경우(비활성 상태라도 감지될 수 있음)</li>
@@ -202,10 +202,10 @@
       </ul>
       <h4>점검 순서</h4>
       <ol class="mini-list">
-          <li><strong>1단계 - 게임 파일 무결성 검사 (이용자 안내·출처 본문 미확인):</strong><br>① Steam 라이브러리에서 게임 우클릭 → 속성 → 설치된 파일<br>② '게임 파일 무결성 확인'을 실행하고 완료 후 재시작</li>
-          <li><strong>2단계 - Steam 재시작·관리자 권한 (이용자 안내·출처 본문 미확인):</strong><br>① Steam을 완전히 종료(작업 관리자에서 잔여 프로세스 확인)<br>② Steam을 관리자 권한으로 다시 실행</li>
-          <li><strong>3단계 - 개입 프로그램 종료 (이용자 안내·출처 본문 미확인):</strong><br>① 인젝터, 트레이너, 화면 매크로 등 프로세스에 개입할 수 있는 프로그램을 모두 종료<br>② 비활성 상태라도 설치돼 있다면 완전히 제거 후 재시도</li>
-          <li><strong>4단계 - Steam 서비스 복구 (이용자 안내·출처 본문 미확인):</strong><br>① Steam을 종료한 뒤 실행 창에서 <code>C:\Program Files (x86)\Steam\bin\SteamService.exe /repair</code> 실행<br>② 완료 후 Steam을 다시 시작하고 오프라인 봇전으로 짧게 재현 여부 확인</li>
+          <li><strong>1단계 - 게임 파일 무결성 검사 (Steam 공식 안내):</strong><br>① Steam 라이브러리에서 게임 우클릭 → 속성 → 설치된 파일<br>② '게임 파일 무결성 확인'을 실행하고 완료 후 재시작</li>
+          <li><strong>2단계 - Steam 재시작·관리자 권한 (문서 외 일반 점검):</strong><br>① Steam을 완전히 종료(작업 관리자에서 잔여 프로세스 확인)<br>② Steam을 관리자 권한으로 다시 실행</li>
+          <li><strong>3단계 - 개입 프로그램 종료 (문서 외 일반 점검):</strong><br>① 인젝터, 트레이너, 화면 매크로 등 프로세스에 개입할 수 있는 프로그램을 모두 종료<br>② 비활성 상태라도 설치돼 있다면 완전히 제거 후 재시도</li>
+          <li><strong>4단계 - Steam 서비스 복구 (문서 외 일반 점검):</strong><br>① Steam을 종료한 뒤 실행 창에서 <code>C:\Program Files (x86)\Steam\bin\SteamService.exe /repair</code> 실행<br>② 완료 후 Steam을 다시 시작하고 오프라인 봇전으로 짧게 재현 여부 확인</li>
       </ol>
       <h4>참고 자료</h4>
       <div class="link-list"><a href="https://help.steampowered.com/en/faqs/view/0C48-FCBD-DA71-93EB" target="_blank" rel="noopener noreferrer">Steam Support: Verify Integrity of Game Files</a></div>
