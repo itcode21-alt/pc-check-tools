@@ -5,12 +5,334 @@
   <link>https://itsvc.co.kr/</link>
   <description>부팅·블루스크린·USB 미인식 등 PC 증상 자가진단 가이드. 오류 코드·이벤트 로그·게임 오류·Windows 업데이트 문제를 실제 사례와 공식 자료로 확인하세요.</description>
   <language>ko-KR</language>
-  <lastBuildDate>Thu, 03 Dec 2026 11:03:57 GMT</lastBuildDate>
+  <lastBuildDate>Thu, 03 Dec 2026 11:08:11 GMT</lastBuildDate>
+  <item>
+    <title>0x00000019 · BAD_POOL_HEADER | PC 윈도우 진단 센터</title>
+    <link>https://itsvc.co.kr/error-code-0x00000019.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/error-code-0x00000019.html</guid>
+    <description>0x00000019 — 메모리 풀의 구조 정보가 손상되었을 때 나타나는 블루스크린 코드로, 드라이버 오류나 램 문제가 주요 원인입니다. 점검 순서와 실제 해결 사례를 함께 확인하세요.</description>
+    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>0x0000005C · HAL_INITIALIZATION_FAILED | PC 윈도우 진단 센터</title>
+    <link>https://itsvc.co.kr/error-code-0x0000005c.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/error-code-0x0000005c.html</guid>
+    <description>0x0000005C · HAL_INITIALIZATION_FAILED 블루스크린의 의미와 실제 점검 순서입니다. 하드웨어 추상화 계층(HAL) 초기화에 실패해 부팅 초기 단계에서 멈춘 상태입니다.</description>
+    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>0x00000079 · MISMATCHED_HAL | PC 윈도우 진단 센터</title>
+    <link>https://itsvc.co.kr/error-code-0x00000079.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/error-code-0x00000079.html</guid>
+    <description>0x00000079 · MISMATCHED_HAL 블루스크린의 의미와 실제 점검 순서입니다. HAL과 커널 파일의 종류가 서로 맞지 않을 때 나타나는 코드입니다.</description>
+    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>0x0000008E · KERNEL_MODE_EXCEPTION_NOT_HANDLED | PC 윈도우 진단 센터</title>
+    <link>https://itsvc.co.kr/error-code-0x0000008e.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/error-code-0x0000008e.html</guid>
+    <description>0x0000008E — 커널 모드 예외가 처리되지 않았다는 뜻으로, 원인 드라이버와 예외 코드를 함께 확인해야 하는 구형·호환 진단 항목입니다. 점검 순서와 실제 해결 사례를 함께 확인하세요.</description>
+    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>0x0000009E · USER_MODE_HEALTH_MONITOR | PC 윈도우 진단 센터</title>
+    <link>https://itsvc.co.kr/error-code-0x0000009e.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/error-code-0x0000009e.html</guid>
+    <description>0x0000009E · USER_MODE_HEALTH_MONITOR 블루스크린의 의미와 실제 점검 순서입니다. 중요 사용자 모드 프로세스가 정해진 시간 안에 응답하지 않아 시스템이 강제로 중단한 상태입니다.</description>
+    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>0x000000B4 · VIDEO_DRIVER_INIT_FAILURE | PC 윈도우 진단 센터</title>
+    <link>https://itsvc.co.kr/error-code-0x000000b4.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/error-code-0x000000b4.html</guid>
+    <description>0x000000B4 — 그래픽 드라이버(NVIDIA, AMD, Intel GPU 드라이버)가 초기화에 실패했을 때 발생하며, 주로 게임 실행 중에 나타납니다. 점검 순서와 실제 해결 사례를 함께 확인하세요.</description>
+    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>0x000000BE · ATTEMPTED_WRITE_TO_READONLY_MEMORY | PC 윈도우 진단 센터</title>
+    <link>https://itsvc.co.kr/error-code-0x000000be.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/error-code-0x000000be.html</guid>
+    <description>0x000000BE — 드라이버나 커널 모드 코드가 읽기 전용으로 보호된 메모리 영역에 쓰기를 시도했을 때 나타나는 코드로, 드라이버 결함이 주요 원인입니다. 점검 순서와 실제 해결 사례를 함께 확인하세요.</description>
+    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>0x000000C2 · BAD_POOL_CALLER | PC 윈도우 진단 센터</title>
+    <link>https://itsvc.co.kr/error-code-0x000000c2.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/error-code-0x000000c2.html</guid>
+    <description>0x000000C2 — 드라이버나 커널 모드 소프트웨어가 메모리 풀을 잘못된 방식으로 호출했을 때 나타나는 코드로, 특정 드라이버의 결함이 주요 원인입니다. 점검 순서와 실제 해결 사례를 함께 확인하세요.</description>
+    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>0x000000D8 · DRIVER_USED_EXCESSIVE_PTES | PC 윈도우 진단 센터</title>
+    <link>https://itsvc.co.kr/error-code-0x000000d8.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/error-code-0x000000d8.html</guid>
+    <description>0x000000D8 — 유효하지 않은 참조 포인터를 사용해 객체 참조 카운트가 잘못되었을 때 나타나는 코드로, 드라이버 결함이나 커널 모드 충돌이 주요 원인입니다. 점검 순서와 실제 해결 사례를 함께 확인하세요.</description>
+    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>0x000000F7 · DRIVER_OVERRAN_STACK_BUFFER | PC 윈도우 진단 센터</title>
+    <link>https://itsvc.co.kr/error-code-0x000000f7.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/error-code-0x000000f7.html</guid>
+    <description>0x000000F7 — 드라이버가 자신에게 할당된 스택 버퍼 크기를 초과해 데이터를 기록했을 때 나타나는 코드로, 드라이버 버그가 직접적인 원인입니다. 점검 순서와 실제 해결 사례를 함께 확인하세요.</description>
+    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>0x000000FE · BUGCODE_USB_DRIVER | PC 윈도우 진단 센터</title>
+    <link>https://itsvc.co.kr/error-code-0x000000fe.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/error-code-0x000000fe.html</guid>
+    <description>0x000000FE · BUGCODE_USB_DRIVER 블루스크린의 의미와 실제 점검 순서입니다. USB 드라이버나 USB 컨트롤러에서 오류가 발생했을 때 나타나는 코드입니다.</description>
+    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>0x0000010E · VIDEO_MEMORY_MANAGEMENT_INTERNAL | PC 윈도우 진단 센터</title>
+    <link>https://itsvc.co.kr/error-code-0x0000010e.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/error-code-0x0000010e.html</guid>
+    <description>0x0000010E는 그래픽 메모리 관리 중 내부 오류가 난 것으로, 그래픽 드라이버와 GPU 안정성을 먼저 확인해야 하는 코드입니다. 원인과 첫 점검 항목, 시스템을 보호하는 주의사항을 정리했습니다.</description>
+    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>0x00000119 · VIDEO_SCHEDULER_INTERNAL_ERROR | PC 윈도우 진단 센터</title>
+    <link>https://itsvc.co.kr/error-code-0x00000119.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/error-code-0x00000119.html</guid>
+    <description>0x00000119 · VIDEO_SCHEDULER_INTERNAL_ERROR 블루스크린의 의미와 실제 점검 순서입니다. 그래픽 스케줄러가 처리할 수 없는 상태를 만나 시스템이 중단된 경우입니다.</description>
+    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>0x00000122 · WHEA_INTERNAL_ERROR | PC 윈도우 진단 센터</title>
+    <link>https://itsvc.co.kr/error-code-0x00000122.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/error-code-0x00000122.html</guid>
+    <description>0x00000122 — 하드웨어 오류 보고를 처리하는 과정에서 내부 실패가 난 것으로, 이벤트 뷰어의 WHEA 기록으로 원인 장치를 좁혀야 하는 코드입니다.</description>
+    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>0x0000012B · FAULTY_HARDWARE_CORRUPTED_PAGE | PC 윈도우 진단 센터</title>
+    <link>https://itsvc.co.kr/error-code-0x0000012b.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/error-code-0x0000012b.html</guid>
+    <description>0x0000012B · FAULTY_HARDWARE_CORRUPTED_PAGE 블루스크린의 의미와 실제 점검 순서입니다. 메모리에서 단일 비트 오류가 확인되었을 때 나타나며, RAM 이상을 강하게 시사합니다.</description>
+    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>0x00000135 · REGISTRY_FILTER_DRIVER_EXCEPTION | PC 윈도우 진단 센터</title>
+    <link>https://itsvc.co.kr/error-code-0x00000135.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/error-code-0x00000135.html</guid>
+    <description>0x00000135 — 레지스트리 필터 드라이버가 예외를 일으킨 것으로, 최근 설치한 보안·최적화 프로그램과의 충돌을 먼저 확인해야 하는 코드입니다.</description>
+    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
   <item>
     <title>0x0000013A · KERNEL_MODE_HEAP_CORRUPTION | PC 윈도우 진단 센터</title>
     <link>https://itsvc.co.kr/error-code-0x0000013a.html</link>
     <guid isPermaLink="true">https://itsvc.co.kr/error-code-0x0000013a.html</guid>
     <description>0x0000013A · KERNEL_MODE_HEAP_CORRUPTION 블루스크린의 의미와 실제 점검 순서입니다. 커널이 사용하는 힙 메모리 구조가 손상되었을 때 나타나는 코드입니다.</description>
+    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>0x00000144 · BUGCODE_USB3_DRIVER | PC 윈도우 진단 센터</title>
+    <link>https://itsvc.co.kr/error-code-0x00000144.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/error-code-0x00000144.html</guid>
+    <description>0x00000144 · BUGCODE_USB3_DRIVER 블루스크린의 의미와 실제 점검 순서입니다. USB 3.0 컨트롤러 드라이버에서 오류가 발생했을 때 나타나는 코드입니다.</description>
+    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>0x00000164 · WIN32K_CRITICAL_FAILURE | PC 윈도우 진단 센터</title>
+    <link>https://itsvc.co.kr/error-code-0x00000164.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/error-code-0x00000164.html</guid>
+    <description>0x00000164 · WIN32K_CRITICAL_FAILURE 블루스크린의 의미와 실제 점검 순서입니다. Win32k 구성 요소에서 치명적 오류가 발생해 시스템이 중단된 상태입니다.</description>
+    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>0x00000709 네트워크 프린터 연결 안 됨 · OS 버전별 해결</title>
+    <link>https://itsvc.co.kr/error-code-0x00000709.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/error-code-0x00000709.html</guid>
+    <description>0x00000709는 공유(네트워크) 프린터에 연결하거나 기본 프린터로 지정할 때 나타납니다. 공유 PC와 연결 PC의 Windows 버전 조합별 해결 순서를 정리했습니다.</description>
+    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>0x80004005 · Unspecified error | PC 윈도우 진단 센터</title>
+    <link>https://itsvc.co.kr/error-code-0x80004005.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/error-code-0x80004005.html</guid>
+    <description>0x80004005 — 구글의 다른 코드처럼 특정 원인 하나로 좁혀지지 않는 포괄적인 오류 코드입니다. 점검 순서와 실제 해결 사례를 함께 확인하세요.</description>
+    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>0x80070002 · 파일을 찾을 수 없음 | PC 윈도우 진단 센터</title>
+    <link>https://itsvc.co.kr/error-code-0x80070002.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/error-code-0x80070002.html</guid>
+    <description>0x80070002는 지정한 파일을 찾을 수 없다는 시스템 오류입니다. Microsoft가 안내하는 재시작, 문제 해결사, 디스크 여유 공간(16·20GB) 점검 순서를 정리했습니다.</description>
+    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>0x80070005 · Access Denied | PC 윈도우 진단 센터</title>
+    <link>https://itsvc.co.kr/error-code-0x80070005.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/error-code-0x80070005.html</guid>
+    <description>0x80070005는 액세스가 거부되었다는 권한 오류입니다. Microsoft가 안내하는 관리자 권한 확인과 보안 프로그램 점검 순서를 문서 외 점검과 구분해 정리했습니다.</description>
+    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>0x8007000D 업데이트 파일 누락 또는 손상 | PC 윈도우 진단 센터</title>
+    <link>https://itsvc.co.kr/error-code-0x8007000d.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/error-code-0x8007000d.html</guid>
+    <description>0x8007000D는 데이터가 올바르지 않다는 시스템 오류입니다. Microsoft가 안내하는 업데이트 문제 해결사와 SoftwareDistribution 캐시 초기화 순서를 정리했습니다.</description>
+    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>0x8007000e · 저장 공간이 부족해 작업을 완료할 수 없음 | PC 윈도우 진단 센터</title>
+    <link>https://itsvc.co.kr/error-code-0x8007000e.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/error-code-0x8007000e.html</guid>
+    <description>0x8007000E는 작업을 완료할 저장 공간이 부족하다는 오류입니다. Microsoft가 안내하는 공간 확보와 VPN 해제 순서를 문서 외 점검과 구분해 정리했습니다.</description>
+    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>0x80070020 · 파일이 다른 프로세스에서 사용 중 | PC 윈도우 진단 센터</title>
+    <link>https://itsvc.co.kr/error-code-0x80070020.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/error-code-0x80070020.html</guid>
+    <description>0x80070020은 파일이 이미 사용 중이라 접근할 수 없다는 InstallFileLocked 오류입니다. 백신·백업 프로그램이 원인인 경우와 점검 순서를 정리했습니다.</description>
+    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>0x80070035 &quot;네트워크 경로를 찾을 수 없습니다&quot; 해결방법 | PC 윈도우 진단 센터</title>
+    <link>https://itsvc.co.kr/error-code-0x80070035.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/error-code-0x80070035.html</guid>
+    <description>0x80070035 — 공유 폴더나 네트워크 드라이브에 접근하려 할 때 지정한 경로 자체를 찾지 못해 나타나는 오류입니다. 점검 순서와 실제 해결 사례를 함께 확인하세요.</description>
+    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>0x80070057 &quot;매개 변수가 틀렸습니다&quot; 원인과 해결 | PC 윈도우 진단 센터</title>
+    <link>https://itsvc.co.kr/error-code-0x80070057.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/error-code-0x80070057.html</guid>
+    <description>0x80070057은 매개 변수가 올바르지 않다는 시스템 오류입니다. Microsoft가 안내하는 sfc /scannow, 문제 해결사, 디스크 여유 공간 점검 순서를 정리했습니다.</description>
+    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>0x80070079 · 세마포 제한 시간이 만료되었습니다 뜻과 해결 방법 | PC 윈도우 진단 센터</title>
+    <link>https://itsvc.co.kr/error-code-0x80070079.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/error-code-0x80070079.html</guid>
+    <description>0x80070079 — 대용량 파일을 외장 저장장치나 네트워크 드라이브로 복사할 때 연결이 제한 시간 안에 응답하지 않아 나타납니다. 점검 순서와 실제 해결 사례를 함께 확인하세요.</description>
+    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>0x80070490 · 요소를 찾을 수 없음(업데이트 검색 실패) | PC 윈도우 진단 센터</title>
+    <link>https://itsvc.co.kr/error-code-0x80070490.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/error-code-0x80070490.html</guid>
+    <description>0x80070490은 업데이트 검색 실패로 분류되는 ERROR_NOT_FOUND 코드입니다. Microsoft가 안내하는 DISM 복구와 SFC 순서, 네트워크 설정 점검을 구분해 정리했습니다.</description>
+    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>0x80070570 &quot;파일이 손상되어 읽을 수 없습니다&quot; 해결 | PC 윈도우 진단 센터</title>
+    <link>https://itsvc.co.kr/error-code-0x80070570.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/error-code-0x80070570.html</guid>
+    <description>0x80070570 — 설치나 복사 과정에서 파일이 손상되었거나 읽어올 수 없을 때 나타나는 오류로, 설치 미디어 문제나 디스크 불량이 흔한 원인입니다. 점검 순서와 실제 해결 사례를 함께 확인하세요.</description>
+    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>0x800705b4 · 작업 시간 초과 | PC 윈도우 진단 센터</title>
+    <link>https://itsvc.co.kr/error-code-0x800705b4.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/error-code-0x800705b4.html</guid>
+    <description>0x800705B4는 제한 시간이 지난 시간 초과 오류입니다. Microsoft가 안내하는 인터넷 연결·보안 프로그램 점검과 재시작, 업데이트 서비스 초기화 순서를 정리했습니다.</description>
+    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>0x8007232B · DNS 이름을 확인할 수 없음 | PC 윈도우 진단 센터</title>
+    <link>https://itsvc.co.kr/error-code-0x8007232b.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/error-code-0x8007232b.html</guid>
+    <description>0x8007232B — 업데이트 서버나 활성화 서버의 도메인 이름을 DNS가 확인하지 못했을 때 나타나는 오류입니다. 점검 순서와 실제 해결 사례를 함께 확인하세요.</description>
+    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>0x8007274C · 네트워크 요청 시간 초과 | PC 윈도우 진단 센터</title>
+    <link>https://itsvc.co.kr/error-code-0x8007274c.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/error-code-0x8007274c.html</guid>
+    <description>0x8007274C — 서버로 보낸 요청이 정해진 시간 안에 응답을 받지 못했을 때 나타나는 오류로, 네트워크 지연이나 서버 응답 지연이 주요 원인입니다. 점검 순서와 실제 해결 사례를 함께 확인하세요.</description>
+    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>0x80073712 · 구성 요소 저장소 손상 오류 | PC 윈도우 진단 센터</title>
+    <link>https://itsvc.co.kr/error-code-0x80073712.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/error-code-0x80073712.html</guid>
+    <description>0x80073712는 구성 요소 저장소가 일관되지 않은 상태라는 업데이트 오류입니다. Microsoft가 안내하는 DISM 복구와 SFC, 디스크 공간 확인 순서를 정리했습니다.</description>
+    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>0x800B0101 · 인증서 유효 기간 오류 | PC 윈도우 진단 센터</title>
+    <link>https://itsvc.co.kr/error-code-0x800b0101.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/error-code-0x800b0101.html</guid>
+    <description>0x800B0101은 필요한 인증서가 유효 기간을 벗어났다는 CERT_E_EXPIRED 오류입니다. 날짜·시간 설정을 먼저 확인하는 이유와 점검 순서를 Microsoft 문서 기준으로 정리했습니다.</description>
+    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>0x80240034 · 윈도우 업데이트 다운로드 실패 해결 | PC 윈도우 진단 센터</title>
+    <link>https://itsvc.co.kr/error-code-0x80240034.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/error-code-0x80240034.html</guid>
+    <description>0x80240034는 Microsoft 오류 목록에서 업데이트 다운로드 실패(WU_E_DOWNLOAD_FAILED)로 정의된 코드입니다. 공식 정의와 네트워크·캐시·공간 점검 순서를 정리했습니다.</description>
+    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>0x80240FFF · Windows Update 알 수 없는 오류 | PC 윈도우 진단 센터</title>
+    <link>https://itsvc.co.kr/error-code-0x80240fff.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/error-code-0x80240fff.html</guid>
+    <description>0x80240FFF는 다른 코드로 설명되지 않는 이유로 실패했다는 WU_E_UNEXPECTED 오류입니다. 공식 정의와 문제 해결사·캐시·공간 점검 순서를 정리했습니다.</description>
+    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>0x8024402C · WU_E_PT_WINHTTP_NAME_NOT_RESOLVED 서버 연결 실패 | PC 윈도우 진단 센터</title>
+    <link>https://itsvc.co.kr/error-code-0x8024402c.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/error-code-0x8024402c.html</guid>
+    <description>0x8024402C는 프록시나 업데이트 서버의 이름을 확인하지 못했다는 Windows Update 오류입니다. Microsoft 정의와 DNS·프록시·VPN 점검 순서를 정리했습니다.</description>
+    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>0xC000000F · 부팅 구성 데이터를 읽을 수 없습니다 해결 | PC 윈도우 진단 센터</title>
+    <link>https://itsvc.co.kr/error-code-0xc000000f.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/error-code-0xc000000f.html</guid>
+    <description>0xC000000F — 윈도우가 부팅에 필요한 BCD(Boot Configuration Data) 정보를 읽지 못했을 때 나타나는 오류로, 부팅 자체가 되지 않는 심각한 증상으로 이어집니다. 점검 순서와 실제 해결 사례를 함께 확인하세요.</description>
+    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>0xC0000225 · 부팅 장치를 찾을 수 없음 | PC 윈도우 진단 센터</title>
+    <link>https://itsvc.co.kr/error-code-0xc0000225.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/error-code-0xc0000225.html</guid>
+    <description>0xC0000225 — 윈도우가 부팅에 필요한 장치 자체를 찾지 못했을 때 나타나는 오류로, BCD 손상이나 디스크 연결 문제, 부팅 순서 변경이 주요 원인입니다. 점검 순서와 실제 해결 사례를 함께 확인하세요.</description>
+    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>오류 1603 · 0x80070643 설치 중 치명적 오류 | PC 윈도우 진단 센터</title>
+    <link>https://itsvc.co.kr/error-code-1603.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/error-code-1603.html</guid>
+    <description>오류 1603과 0x80070643은 같은 설치 오류입니다. Microsoft MSI 문서의 네 가지 원인과 Windows Update에서 나올 때의 복구 파티션 점검을 정리했습니다.</description>
+    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>오류 1618 · 다른 설치가 진행 중입니다 | PC 윈도우 진단 센터</title>
+    <link>https://itsvc.co.kr/error-code-1618.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/error-code-1618.html</guid>
+    <description>오류 1618 — 이미 다른 Windows Installer 작업이 진행 중이라 새 설치나 제거를 시작할 수 없을 때 나타나는 오류입니다. 점검 순서와 실제 해결 사례를 함께 확인하세요.</description>
+    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>오류 1719 · Windows Installer 서비스를 사용할 수 없습니다 | PC 윈도우 진단 센터</title>
+    <link>https://itsvc.co.kr/error-code-1719.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/error-code-1719.html</guid>
+    <description>오류 1719 — 프로그램 설치나 제거에 필요한 Windows Installer 서비스 자체에 접근할 수 없을 때 나타나는 오류로, 서비스가 중지됐거나 레지스트리 등록이 손상된 경우 발생합니다. 점검 순서와 실제 해결 사례를 함께 확인하세요.</description>
+    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>오류 1935 · 어셈블리 구성 요소 설치 중 오류 | PC 윈도우 진단 센터</title>
+    <link>https://itsvc.co.kr/error-code-1935.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/error-code-1935.html</guid>
+    <description>오류 1935 — 설치 프로그램이 .NET이나 Visual C++ 재배포 패키지 같은 어셈블리 구성 요소를 설치하는 과정에서 실패했을 때 나타나는 오류입니다. 점검 순서와 실제 해결 사례를 함께 확인하세요.</description>
+    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>오류 2502 · Windows Installer 내부 오류 2502 (설치 진행 중이 아닌데 InstallFinalize 호출) | PC 윈도우 진단 센터</title>
+    <link>https://itsvc.co.kr/error-code-2502.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/error-code-2502.html</guid>
+    <description>오류 2502는 Microsoft 문서에서 설치가 진행 중이 아닌데 InstallFinalize가 호출됐다는 개발자용 메시지입니다. 사용자가 해 볼 일반 점검을 문서 외 항목으로 구분했습니다.</description>
+    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>오류 2503 · Windows Installer 내부 오류 2503 (진행 중으로 표시되지 않은 상태에서 RunScript 호출) | PC 윈도우 진단 센터</title>
+    <link>https://itsvc.co.kr/error-code-2503.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/error-code-2503.html</guid>
+    <description>오류 2503은 Microsoft 문서에서 설치가 진행 중으로 표시되지 않았는데 RunScript가 호출됐다는 개발자용 메시지입니다. 사용자용 점검은 문서 외 항목으로 구분했습니다.</description>
     <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
   </item>
   <item>
@@ -28,6 +350,13 @@
     <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
   </item>
   <item>
+    <title>0xc0000022 · 응용 프로그램을 정상적으로 시작하지 못했습니다 | PC 윈도우 진단 센터</title>
+    <link>https://itsvc.co.kr/error-code-c0000022.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/error-code-c0000022.html</guid>
+    <description>0xc0000022 — 프로그램 실행에 필요한 권한이 거부되어 시작하지 못할 때 나타나는 오류입니다. 점검 순서와 실제 해결 사례를 함께 확인하세요.</description>
+    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
     <title>0xc000007b · 응용 프로그램을 정상적으로 시작하지 못했습니다 | PC 윈도우 진단 센터</title>
     <link>https://itsvc.co.kr/error-code-c000007b.html</link>
     <guid isPermaLink="true">https://itsvc.co.kr/error-code-c000007b.html</guid>
@@ -42,11 +371,144 @@
     <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
   </item>
   <item>
-    <title>0x00000709 네트워크 프린터 연결 안 됨 · OS 버전별 해결</title>
-    <link>https://itsvc.co.kr/error-code-0x00000709.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/error-code-0x00000709.html</guid>
-    <description>0x00000709는 공유(네트워크) 프린터에 연결하거나 기본 프린터로 지정할 때 나타납니다. 공유 PC와 연결 PC의 Windows 버전 조합별 해결 순서를 정리했습니다.</description>
-    <pubDate>Sun, 29 Nov 2026 15:00:00 GMT</pubDate>
+    <title>코드 19 · 레지스트리 정보가 손상되어 장치를 시작할 수 없습니다 | PC 윈도우 진단 센터</title>
+    <link>https://itsvc.co.kr/error-code-device-manager-code-19.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/error-code-device-manager-code-19.html</guid>
+    <description>코드 19 — 장치 시작에 필요한 구성 정보가 레지스트리에 불완전하거나 손상된 형태로 저장되어 있을 때 나타나는 코드입니다. 점검 순서와 실제 해결 사례를 함께 확인하세요.</description>
+    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>코드 24 · 이 장치가 존재하지 않거나 작동하지 않거나 모든 드라이버가 설치되어 있지 않습니다 | PC 윈도우 진단 센터</title>
+    <link>https://itsvc.co.kr/error-code-device-manager-code-24.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/error-code-device-manager-code-24.html</guid>
+    <description>코드 24는 장치가 없거나 드라이버가 모두 설치되지 않았다는 메시지로, 제거 준비 상태에서 남을 수 있습니다. Microsoft 안내와 점검 순서를 정리했습니다.</description>
+    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>코드 28 · 이 장치에 대한 드라이버가 설치되어 있지 않습니다 | PC 윈도우 진단 센터</title>
+    <link>https://itsvc.co.kr/error-code-device-manager-code-28.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/error-code-device-manager-code-28.html</guid>
+    <description>코드 28은 장치에 필요한 드라이버가 설치되어 있지 않다는 메시지입니다. Microsoft가 안내하는 제거 후 재설치 방법과 하드웨어 ID 확인법을 정리했습니다.</description>
+    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>코드 31 · 이 장치가 제대로 작동하고 있지 않습니다 | PC 윈도우 진단 센터</title>
+    <link>https://itsvc.co.kr/error-code-device-manager-code-31.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/error-code-device-manager-code-31.html</guid>
+    <description>코드 31은 Windows가 장치에 필요한 드라이버를 불러오지 못해 작동하지 않는다는 메시지입니다. Microsoft가 안내하는 드라이버 재설치와 추가 점검을 정리했습니다.</description>
+    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>코드 34 · 장치에 필요한 설정 정보를 확인할 수 없습니다 | PC 윈도우 진단 센터</title>
+    <link>https://itsvc.co.kr/error-code-device-manager-code-34.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/error-code-device-manager-code-34.html</guid>
+    <description>코드 34는 Windows가 장치 설정을 판단하지 못해 수동 구성이 필요하다는 메시지입니다. Microsoft가 안내하는 리소스 탭 설정 방법과 제조사 문의 기준을 정리했습니다.</description>
+    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>코드 37 · Windows가 장치 드라이버를 초기화하지 못했습니다 | PC 윈도우 진단 센터</title>
+    <link>https://itsvc.co.kr/error-code-device-manager-code-37.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/error-code-device-manager-code-37.html</guid>
+    <description>코드 37은 Windows가 장치 드라이버를 초기화하지 못했다는 메시지입니다. Microsoft가 안내하는 장치 제거 후 드라이버 수동 재설치 방법을 정리했습니다.</description>
+    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>코드 38 · 이전 장치 드라이버가 메모리에 남아 있습니다 | PC 윈도우 진단 센터</title>
+    <link>https://itsvc.co.kr/error-code-device-manager-code-38.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/error-code-device-manager-code-38.html</guid>
+    <description>코드 38은 이전 드라이버가 메모리에 남아 새 드라이버를 불러오지 못했다는 메시지입니다. Microsoft가 안내하는 재시작 방법과 반복될 때의 점검을 정리했습니다.</description>
+    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>코드 39 · 드라이버가 손상되었거나 누락되었습니다 | PC 윈도우 진단 센터</title>
+    <link>https://itsvc.co.kr/error-code-device-manager-code-39.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/error-code-device-manager-code-39.html</guid>
+    <description>코드 39는 드라이버가 손상되었거나 없어 불러오지 못했다는 메시지입니다. Microsoft가 안내하는 수동 재설치 방법과 재설치 뒤에도 반복될 때의 점검을 정리했습니다.</description>
+    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>코드 41 · 드라이버 로드는 됐지만 장치를 찾을 수 없습니다 | PC 윈도우 진단 센터</title>
+    <link>https://itsvc.co.kr/error-code-device-manager-code-41.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/error-code-device-manager-code-41.html</guid>
+    <description>코드 41은 드라이버는 불러왔지만 하드웨어 장치를 찾을 수 없다는 메시지입니다. Microsoft가 안내하는 수동 재설치 방법과 연결 점검 순서를 정리했습니다.</description>
+    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>코드 43 &quot;Windows에서 이 장치를 중지했습니다&quot; 해결</title>
+    <link>https://itsvc.co.kr/error-code-device-manager-code-43.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/error-code-device-manager-code-43.html</guid>
+    <description>코드 43은 장치가 문제를 보고해 Windows가 장치를 중지했다는 메시지입니다. Microsoft가 안내하는 드라이버 수동 재설치와 하드웨어 점검 순서를 정리했습니다.</description>
+    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>탐색기 시작 실패 (검은 화면) · 로그인 후 탐색기(Explorer.exe)가 시작되지 않아 검은 화면만 나옴 | PC 윈도우 진단 센터</title>
+    <link>https://itsvc.co.kr/error-code-explorer-black-screen.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/error-code-explorer-black-screen.html</guid>
+    <description>탐색기 시작 실패 (검은 화면) — 로그인은 정상적으로 되지만 바탕화면과 작업표시줄을 그리는 explorer.exe 프로세스가 시작되지 않아 검은 화면 상태로 멈추는 증상입니다. 그래픽 드라이버보다 셸 프로세스 자체의 문제인 경우가 많습니다. 점검 순서와 실제 해결 사례를 함께…</description>
+    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>네트워크 드라이브 탐색기 멈춤 · 네트워크 드라이브나 공유 폴더 탐색 시 탐색기가 멈춤 | PC 윈도우 진단 센터</title>
+    <link>https://itsvc.co.kr/error-code-explorer-network-drive-freeze.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/error-code-explorer-network-drive-freeze.html</guid>
+    <description>네트워크 드라이브 탐색기 멈춤 — 탐색기가 네트워크 드라이브나 공유 폴더의 파일 목록, 썸네일을 가져오려다 응답이 없는 서버나 끊긴 연결 때문에 전체 창이 멈추는 증상입니다. 로컬 폴더는 정상인지 먼저 구분하는 것이 중요합니다. 점검 순서와 실제 해결 사례를 함께 확인하세요.</description>
+    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>FC 온라인(피파) 실행 오류 해결 · 안 켜질 때 확인 순서 | PC 윈도우 진단 센터</title>
+    <link>https://itsvc.co.kr/error-code-fconline-error.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/error-code-fconline-error.html</guid>
+    <description>FC 온라인(피파)이 안 켜지거나 로딩 중 멈출 때 — 넥슨 런처 실행 오류의 점검 순서와 실제 해결 사례를 함께 확인하세요.</description>
+    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>오류 0x80070005 (설치) · 설치 관리자에게 액세스가 거부되었습니다 | PC 윈도우 진단 센터</title>
+    <link>https://itsvc.co.kr/error-code-install-access-denied.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/error-code-install-access-denied.html</guid>
+    <description>오류 0x80070005 (설치) — 프로그램 설치나 제거 시 관리자 권한 부족이나 보안 정책으로 접근이 거부될 때 나타나는 오류입니다. 점검 순서와 실제 해결 사례를 함께 확인하세요.</description>
+    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>최신 대기 모드 절전 복귀 실패 · 최신 대기 모드(Modern Standby/S0ix)에서 절전 복귀 실패 | PC 윈도우 진단 센터</title>
+    <link>https://itsvc.co.kr/error-code-modern-standby-resume-fail.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/error-code-modern-standby-resume-fail.html</guid>
+    <description>최신 대기 모드 절전 복귀 실패 — 전통적인 S3 절전 대신 최신 대기 모드(Modern Standby)를 쓰는 노트북에서, 화면을 닫았다 열어도 화면이 켜지지 않거나 배터리가 절전 중에도 빠르게 소모되는 증상입니다. 일반 절전 복귀 실패와 원인 계층이 다릅니다. 점검 순서와 실제…</description>
+    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>MSVCP140.dll 오류 · MSVCP140.dll이 없어서 프로그램을 시작할 수 없습니다 | PC 윈도우 진단 센터</title>
+    <link>https://itsvc.co.kr/error-code-msvcp140.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/error-code-msvcp140.html</guid>
+    <description>MSVCP140.dll 오류 — Visual C++ 재배포 패키지에 포함된 런타임 라이브러리 파일이 없거나 손상되었을 때 나타나는 오류로, 게임이나 여러 프로그램에서 공통으로 요구하는 파일이라 매우 자주 발생합니다. 점검 순서와 실제 해결 사례를 함께 확인하세요.</description>
+    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>인쇄 스풀러 서비스 응답 없음 · 인쇄 스풀러(Print Spooler) 서비스가 응답하지 않아 프린터 추가가 멈춤 | PC 윈도우 진단 센터</title>
+    <link>https://itsvc.co.kr/error-code-print-spooler-not-responding.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/error-code-print-spooler-not-responding.html</guid>
+    <description>인쇄 스풀러 서비스 응답 없음 — 프린터를 추가하거나 인쇄할 때 내부적으로 동작하는 인쇄 스풀러 서비스가 멈추거나 응답하지 않으면, 프린터 추가 화면이 검색 중 상태로 멈추거나 인쇄 대기열이 쌓이는 증상이 나타납니다. 점검 순서와 실제 해결 사례를 함께 확인하세요.</description>
+    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>셸 확장 충돌 (작업표시줄 멈춤) · 셸 확장 프로그램 충돌로 작업표시줄과 시작 메뉴가 멈춤 | PC 윈도우 진단 센터</title>
+    <link>https://itsvc.co.kr/error-code-shell-extension-conflict.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/error-code-shell-extension-conflict.html</guid>
+    <description>셸 확장 충돌 (작업표시줄 멈춤) — 우클릭 메뉴를 추가하는 압축 프로그램, 클라우드 동기화 도구, 시작 메뉴 커스터마이징 도구 등이 탐색기 셸과 충돌하면 작업표시줄이나 시작 메뉴만 멈추는 증상으로 나타납니다. 점검 순서와 실제 해결 사례를 함께 확인하세요.</description>
+    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>SysMain 때문에 디스크 100% 될 때 · 끄는 기준과 순서 | PC 윈도우 진단 센터</title>
+    <link>https://itsvc.co.kr/error-code-sysmain-disk-100.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/error-code-sysmain-disk-100.html</guid>
+    <description>SysMain 디스크 100% — 자주 쓰는 프로그램을 미리 메모리에 올려두는 SysMain(구 Superfetch) 서비스가 특히 HDD 환경에서 디스크를 과도하게 사용해 전체 시스템이 느려지는 증상으로 나타날 수 있습니다. 점검 순서와 실제 해결 사례를 함께 확인하세요.</description>
+    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>Windows Audio 서비스 응답 없음 · Windows Audio 서비스가 중지되거나 응답하지 않아 소리가 나오지 않음 | PC 윈도우 진단 센터</title>
+    <link>https://itsvc.co.kr/error-code-windows-audio-service-stopped.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/error-code-windows-audio-service-stopped.html</guid>
+    <description>Windows Audio 서비스 응답 없음 — 소리 아이콘에 X 표시가 뜨거나 오디오 장치 자체는 정상인데 Windows Audio 서비스가 멈춰 있거나 중지되어 있어 전체 사운드가 나오지 않는 증상입니다. 드라이버 문제와는 원인이 다릅니다. 점검 순서와 실제 해결 사례를 함께…</description>
+    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
   </item>
   <item>
     <title>네트워크 공유 프린터가 안 될 때 · 호스트·클라이언트 Windows 버전별 점검</title>
@@ -67,20 +529,6 @@
     <link>https://itsvc.co.kr/error-code-0x800f0983.html</link>
     <guid isPermaLink="true">https://itsvc.co.kr/error-code-0x800f0983.html</guid>
     <description>0x800F0983의 공식 정의는 이번에 Microsoft 문서에서 찾지 못했습니다. 커뮤니티에서 구성 요소 저장소 문제로 보고되는 오류라, 일반 복구 순서를 문서 외 점검으로 정리했습니다.</description>
-    <pubDate>Sat, 28 Nov 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>오류 2502 · Windows Installer 내부 오류 2502 (설치 진행 중이 아닌데 InstallFinalize 호출) | PC 윈도우 진단 센터</title>
-    <link>https://itsvc.co.kr/error-code-2502.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/error-code-2502.html</guid>
-    <description>오류 2502는 Microsoft 문서에서 설치가 진행 중이 아닌데 InstallFinalize가 호출됐다는 개발자용 메시지입니다. 사용자가 해 볼 일반 점검을 문서 외 항목으로 구분했습니다.</description>
-    <pubDate>Sat, 28 Nov 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>오류 2503 · Windows Installer 내부 오류 2503 (진행 중으로 표시되지 않은 상태에서 RunScript 호출) | PC 윈도우 진단 센터</title>
-    <link>https://itsvc.co.kr/error-code-2503.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/error-code-2503.html</guid>
-    <description>오류 2503은 Microsoft 문서에서 설치가 진행 중으로 표시되지 않았는데 RunScript가 호출됐다는 개발자용 메시지입니다. 사용자용 점검은 문서 외 항목으로 구분했습니다.</description>
     <pubDate>Sat, 28 Nov 2026 15:00:00 GMT</pubDate>
   </item>
   <item>
@@ -117,454 +565,6 @@
     <guid isPermaLink="true">https://itsvc.co.kr/error-code-0x80070718.html</guid>
     <description>0x80070718은 Win32 오류 1816으로, 이 명령을 처리할 할당량(quota)이 부족하다는 뜻입니다. DHCP 오류가 아니며, 코드로는 알 수 없는 원인을 좁히는 순서를 정리했습니다.</description>
     <pubDate>Fri, 27 Nov 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>공동인증서(구 공인인증서) 인식 안됨·오류 해결 가이드</title>
-    <link>https://itsvc.co.kr/windows-certificate-not-recognized.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/windows-certificate-not-recognized.html</guid>
-    <description>은행·정부24 등에서 공동인증서가 검색되지 않거나 등록·로그인 중 오류가 나는 원인과 해결 방법을 정리했습니다. NPKI 폴더 위치, 사이트별 보안 프로그램, 사전 등록 절차까지 다룹니다.</description>
-    <pubDate>Fri, 27 Nov 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>NAS 외부 접속이 느림(QuickConnect) 해결 가이드</title>
-    <link>https://itsvc.co.kr/nas-quickconnect-slow.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/nas-quickconnect-slow.html</guid>
-    <description>QuickConnect로 외부에서 NAS에 접속하면 속도가 느리거나 자주 끊기는 경우 실제 원인과 단계별 해결 방법을 정리했습니다.</description>
-    <pubDate>Thu, 26 Nov 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>WinDbg로 블루스크린 덤프 분석하는 방법 | PC 윈도우 진단 센터</title>
-    <link>https://itsvc.co.kr/windbg-dump-analysis-guide.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/windbg-dump-analysis-guide.html</guid>
-    <description>블루스크린 덤프(.dmp)를 WinDbg로 열어 심볼을 설정하고, !analyze -v 결과의 원인 모듈·실패 버킷과 호출 스택을 읽는 방법을 실제 화면으로 정리했습니다.</description>
-    <pubDate>Thu, 26 Nov 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>윈도우 11 26H2 업데이트 방법 · 안 뜰 때 확인할 것 | PC 윈도우 진단 센터</title>
-    <link>https://itsvc.co.kr/windows-11-26h2-update-guide.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/windows-11-26h2-update-guide.html</guid>
-    <description>Windows 11 26H2를 설정에서 직접 받는 방법, 11월 18일부터 넓어진 자동 배포, 안 뜰 때 확인할 것과 버전별 지원 종료일을 Microsoft 공식 문서 기준으로 정리했습니다.</description>
-    <pubDate>Thu, 26 Nov 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>라이엇 뱅가드 오류 해결방법 · 발로란트·롤이 실행되지 않을 때 | PC 윈도우 진단 센터</title>
-    <link>https://itsvc.co.kr/error-code-vanguard-error.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/error-code-vanguard-error.html</guid>
-    <description>라이엇 뱅가드 오류 해결방법 — 뱅가드가 시작되지 않아 발로란트·롤이 실행되지 않을 때 확인 순서와 Riot 공식 오류 번호(44·45·-81)를 정리했습니다.</description>
-    <pubDate>Wed, 25 Nov 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>DHCP 서버를 찾을 수 없을 때 · DHCP-Client 이벤트 1001 IP 주소 임대 실패 점검</title>
-    <link>https://itsvc.co.kr/event-dhcp-client-1001.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/event-dhcp-client-1001.html</guid>
-    <description>DHCP 서버를 찾을 수 없고 IP 주소를 받지 못할 때 남는 DHCP-Client 이벤트 1001입니다. ipconfig /all로 IPv4·게이트웨이를 확인하는 순서를 정리했습니다.</description>
-    <pubDate>Wed, 25 Nov 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>환율 계산기 · 달러·엔·유로 원화 환산, 환전 수수료 반영 | PC 윈도우 진단 센터</title>
-    <link>https://itsvc.co.kr/exchange-rate-calculator.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/exchange-rate-calculator.html</guid>
-    <description>달러·엔·유로·위안 등 30개 통화를 원화로 환산하고 환전 수수료율을 반영해 실제로 받는 금액과 필요한 금액을 계산합니다. 최신 기준환율을 자동 조회하고 직접 입력도 됩니다.</description>
-    <pubDate>Wed, 25 Nov 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>Battle.net 오류 모음 · BLZBNTAGT00000840 | PC 윈도우 진단 센터</title>
-    <link>https://itsvc.co.kr/game-battlenet.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/game-battlenet.html</guid>
-    <description>Battle.net에서 자주 보고되는 오류 11가지의 원인과 해결 순서를 정리했습니다. BLZBNTAGT00000840, BLZBNTTAS00000001, 오류 메시지 없이 Battle.net 앱 종료 등 실제 사례 기준입니다.</description>
-    <pubDate>Wed, 25 Nov 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>검은사막 오류 모음 · 로딩 화면 멈춤 · 프레임 드랍 | PC 윈도우 진단 센터</title>
-    <link>https://itsvc.co.kr/game-blackdesert.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/game-blackdesert.html</guid>
-    <description>검은사막에서 자주 보고되는 오류 15가지의 원인과 해결 순서를 정리했습니다. 로딩 화면 멈춤, 프레임 드랍, 패치 파일 적용 실패 등 실제 사례 기준입니다.</description>
-    <pubDate>Wed, 25 Nov 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>게임이 안 켜지거나 튕길 때 · 공통 오류 점검 순서</title>
-    <link>https://itsvc.co.kr/game-common.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/game-common.html</guid>
-    <description>특정 게임 하나가 아니라 여러 게임에서 공통으로 나타나는 화면 꺼짐·프레임 저하·오버레이 충돌·마우스 커서 이탈·셰이더 컴파일 버벅임·백신 오탐 차단·컨트롤러 인식 불가, 에픽게임즈 런처 AS 오류까지 9가지 증상을 다룹니다. 그래픽 드라이버 TDR, 전체 화면 최적화, Xbox Game Bar·디스코드·스팀 오버레이 충돌, 셰이더 캐시, 백신 오탐, 패드 연결 문제까지 원인별로 구분하는 점검 순서를 정리했습니다.</description>
-    <pubDate>Wed, 25 Nov 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>리그 오브 레전드 오류 모음 · 클라이언트 크래시 · 패치 진행 불가 | PC 윈도우 진단 센터</title>
-    <link>https://itsvc.co.kr/game-lol.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/game-lol.html</guid>
-    <description>리그 오브 레전드에서 자주 보고되는 오류 19가지의 원인과 해결 순서를 정리했습니다. 클라이언트 크래시, 패치 진행 불가, 서버에 연결할 수 없습니다 등 실제 사례 기준입니다.</description>
-    <pubDate>Wed, 25 Nov 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>마인크래프트 오류 모음 · 종료 코드 1 · 크래시 해결 | PC 윈도우 진단 센터</title>
-    <link>https://itsvc.co.kr/game-minecraft.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/game-minecraft.html</guid>
-    <description>마인크래프트에서 자주 보고되는 오류 8가지의 원인과 해결 순서를 정리했습니다. 종료 코드 1, 런처 업데이트 실패, 포지 모드 크래시 등 실제 사례 기준입니다.</description>
-    <pubDate>Wed, 25 Nov 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>로블록스 오류 모음 · 오류 코드 268·280·403·529·773 | PC 윈도우 진단 센터</title>
-    <link>https://itsvc.co.kr/game-roblox.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/game-roblox.html</guid>
-    <description>로블록스 PC에서 자주 보고되는 오류 코드 5가지(268·280·403·529·773)의 원인과 해결 순서를 정리했습니다. 268·280·403은 Roblox 공식 지원 문서 기준이고, 529·773은 공식 정의가 없어 제3자 보고 기준입니다.</description>
-    <pubDate>Wed, 25 Nov 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>Steam 오류 모음 · Disk Write Error · Content File Locked | PC 윈도우 진단 센터</title>
-    <link>https://itsvc.co.kr/game-steam.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/game-steam.html</guid>
-    <description>Steam에서 자주 보고되는 오류 9가지의 원인과 해결 순서를 정리했습니다. Disk Write Error · Content File Locked, Preparing to Launch 후 실행 안됨 등 실제 사례 기준입니다.</description>
-    <pubDate>Wed, 25 Nov 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>발로란트 오류 모음 · VAN 59·VAN 51 · 설치 파일 손상 | PC 윈도우 진단 센터</title>
-    <link>https://itsvc.co.kr/game-valorant.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/game-valorant.html</guid>
-    <description>발로란트에서 자주 보고되는 오류 34가지의 원인과 해결 순서를 정리했습니다. VAN 59·VAN 51, 설치 파일 손상, 그래픽 드라이버 충돌 등 실제 사례 기준입니다.</description>
-    <pubDate>Wed, 25 Nov 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>전원 반응 없음 해결 가이드</title>
-    <link>https://itsvc.co.kr/hardware-no-power.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/hardware-no-power.html</guid>
-    <description>전원 버튼을 눌러도 팬·LED가 거의 반응하지 않는 경우로, 24핀·8핀 전원 케이블이 살짝만 느슨해도 같은 증상이 나타나 부품 교체보다 연결 상태 재체결을 먼저 확인해야 합니다.</description>
-    <pubDate>Mon, 23 Nov 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>Windows·프로그램 문제 자가진단 · 실행 안 됨·설치 실패·업데이트 실패 단계별 확인</title>
-    <link>https://itsvc.co.kr/pc-software-check.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/pc-software-check.html</guid>
-    <description>프로그램이 안 열리거나 설치·윈도우 업데이트가 실패하고 정품 인증·계정 로그인·스토어가 안 될 때, 증상을 고르면 직접 해볼 순서와 준비물, 자세한 방법을 단계별로 안내합니다. 입력한 내용은 브라우저에서만 처리됩니다.</description>
-    <pubDate>Mon, 23 Nov 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>탐색기 멈춤 해결 가이드</title>
-    <link>https://itsvc.co.kr/windows-explorer-freeze.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/windows-explorer-freeze.html</guid>
-    <description>파일 탐색기가 멈추는 경우로, Shift+우클릭에서는 멈추지 않는다면 서드파티 셸 확장이 원인이고 그대로 멈춘다면 탐색기 자체나 시스템 리소스 문제로 봐야 하며, 네트워크 드라이브와 미리 보기도 함께 점검해야 합니다.</description>
-    <pubDate>Mon, 23 Nov 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>Windows 설치 화면에 SSD가 안 보일 때, SATA 모드를 AHCI로 바꿔 해결한 사례</title>
-    <link>https://itsvc.co.kr/case-windows-setup-drive-not-found-ahci.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/case-windows-setup-drive-not-found-ahci.html</guid>
-    <description>Windows 설치 화면에 SATA SSD가 안 보여 BIOS의 SATA 모드를 Intel RST에서 AHCI로 바꿔 해결한 사례입니다. 바꾸기 전 확인할 점과 드라이버 로드 방법도 정리했습니다.</description>
-    <pubDate>Sun, 22 Nov 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>메이플스토리 실행 오류 해결방법 · 실행 안 될 때와 로그인 후 튕김 | PC 윈도우 진단 센터</title>
-    <link>https://itsvc.co.kr/error-code-maplestory-error.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/error-code-maplestory-error.html</guid>
-    <description>메이플스토리 실행 안 될 때 — 넥슨 런처로 실행해도 게임이 켜지지 않거나 로그인 직후 튕기는 증상의 점검 순서와 실제 해결 사례를 정리했습니다.</description>
-    <pubDate>Sun, 22 Nov 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>아이온2 오류 모음 · 접속 오류·로그인 서버·크래시 fatal error | PC 윈도우 진단 센터</title>
-    <link>https://itsvc.co.kr/game-aion2.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/game-aion2.html</guid>
-    <description>아이온2에서 자주 보고되는 오류 10가지의 원인과 해결 순서를 정리했습니다. 로그인 서버 접속 오류, 접속 대기열, 크래시·fatal error 등 실제 사례 기준입니다.</description>
-    <pubDate>Sun, 22 Nov 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>에이펙스 레전드 오류 모음 · 오류 코드 110 · code:net | PC 윈도우 진단 센터</title>
-    <link>https://itsvc.co.kr/game-apex.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/game-apex.html</guid>
-    <description>에이펙스 레전드에서 자주 보고되는 오류 7가지의 원인과 해결 순서를 정리했습니다. 오류 코드 110, 102122, code:net 등 실제 사례 기준입니다.</description>
-    <pubDate>Sun, 22 Nov 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>배틀그라운드 오류 모음 · 실행 중 비정상 종료 · 렉 · 프레임 드랍 | PC 윈도우 진단 센터</title>
-    <link>https://itsvc.co.kr/game-battlegrounds.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/game-battlegrounds.html</guid>
-    <description>배틀그라운드에서 자주 보고되는 오류 15가지의 원인과 해결 순서를 정리했습니다. 실행 중 비정상 종료, 렉 · 프레임 드랍, EasyAntiCheat 오류 등 실제 사례 기준입니다.</description>
-    <pubDate>Sun, 22 Nov 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>던전앤파이터 오류 모음 · 런타임 오류 (Runtime Error) | PC 윈도우 진단 센터</title>
-    <link>https://itsvc.co.kr/game-dfo.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/game-dfo.html</guid>
-    <description>던전앤파이터에서 자주 보고되는 오류 18가지의 원인과 해결 순서를 정리했습니다. 런타임 오류 (Runtime Error), 실행 후 검은 화면 고착, 파일 다운로드에 실패하였습니다 -3 등 실제 사례 기준입니다.</description>
-    <pubDate>Sun, 22 Nov 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>디아블로 4 오류 모음 · Fenris 오류 · 응용 프로그램 오류 | PC 윈도우 진단 센터</title>
-    <link>https://itsvc.co.kr/game-diablo4.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/game-diablo4.html</guid>
-    <description>디아블로 4에서 자주 보고되는 오류 12가지의 원인과 해결 순서를 정리했습니다. Fenris 오류 · 응용 프로그램 오류, 코드 395002, 코드 315306 등 실제 사례 기준입니다.</description>
-    <pubDate>Sun, 22 Nov 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>안드로이드 에뮬레이터 오류 모음 · 녹스·블루스택·LDPlayer | PC 윈도우 진단 센터</title>
-    <link>https://itsvc.co.kr/game-emulator.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/game-emulator.html</guid>
-    <description>PC에서 모바일 게임을 돌리는 안드로이드 에뮬레이터(녹스·블루스택·LDPlayer·PC용 Google Play 게임즈)의 가상화 설정, 실행 멈춤, 렉 문제를 제조사 공식 문서 기준으로 정리했습니다.</description>
-    <pubDate>Sun, 22 Nov 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>FC 온라인(구 피파온라인4) 오류 · 실행·네트워크 에러</title>
-    <link>https://itsvc.co.kr/game-fconline.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/game-fconline.html</guid>
-    <description>FC 온라인(구 피파 온라인 4)에서 자주 보고되는 오류 8가지의 원인과 해결 순서를 정리했습니다. 실행 오류·자동 종료, 업데이트 후 네트워크 에러, 결제 오류 등 실제 사례 기준입니다.</description>
-    <pubDate>Sun, 22 Nov 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>리니지 클래식 오류 모음 · 업데이트·실행 오류 | PC 윈도우 진단 센터</title>
-    <link>https://itsvc.co.kr/game-lineageclassic.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/game-lineageclassic.html</guid>
-    <description>리니지 클래식에서 자주 보고되는 오류 2가지의 원인과 해결 순서를 정리했습니다. npkcmsvc.exe.gz 압축 해제 실패로 업데이트가 안 되는 문제, xml 파일을 읽어들일 수 없다는 실행 오류를 NCSOFT 공식 안내 기준으로 다룹니다.</description>
-    <pubDate>Sun, 22 Nov 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>로스트아크 오류 모음 · Connection Timeout | PC 윈도우 진단 센터</title>
-    <link>https://itsvc.co.kr/game-lostark.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/game-lostark.html</guid>
-    <description>로스트아크에서 자주 보고되는 오류 14가지의 원인과 해결 순서를 정리했습니다. Connection Timeout, 그래픽 드라이버 충돌 강제 종료, 보안 프로그램 충돌 강제 종료 등 실제 사례 기준입니다.</description>
-    <pubDate>Sun, 22 Nov 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>메이플스토리 오류 모음 · 실행 안 됨·로그인·패치 실패 · 무선랜 튕김 | PC 윈도우 진단 센터</title>
-    <link>https://itsvc.co.kr/game-maplestory.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/game-maplestory.html</guid>
-    <description>메이플스토리에서 자주 보고되는 오류 15가지의 원인과 해결 순서를 정리했습니다. 로그인·패치·실행 실패, 무선랜 연결 시 튕김, 게임 설치 중 문제 발생 (NGM 오류) 등 실제 사례 기준입니다.</description>
-    <pubDate>Sun, 22 Nov 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>오버워치(오버워치 2) 오류 모음 · 게임 서버 연결 실패 · 로딩 화면 고착 | PC 윈도우 진단 센터</title>
-    <link>https://itsvc.co.kr/game-overwatch2.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/game-overwatch2.html</guid>
-    <description>오버워치(구 오버워치 2)에서 자주 보고되는 오류 15가지의 원인과 해결 순서를 정리했습니다. 게임 서버 연결 실패, 로딩 화면 고착, 업데이트 무한 반복 등 실제 사례 기준입니다.</description>
-    <pubDate>Sun, 22 Nov 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>패스 오브 엑자일 2 오류 모음 · 메모리 누수 프레임 저하 · 패치 실패 | PC 윈도우 진단 센터</title>
-    <link>https://itsvc.co.kr/game-poe2.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/game-poe2.html</guid>
-    <description>패스 오브 엑자일 2에서 자주 보고되는 오류 8가지의 원인과 해결 순서를 정리했습니다. 장시간 플레이 시 프레임 저하(메모리 누수), 패치 설치 실패, 서버 연결 끊김 등 실제 사례 기준입니다.</description>
-    <pubDate>Sun, 22 Nov 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>스페셜포스 오류 모음 · Steam·Epic 실행 불가 | PC 윈도우 진단 센터</title>
-    <link>https://itsvc.co.kr/game-specialforce.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/game-specialforce.html</guid>
-    <description>스페셜포스에서 자주 보고되는 오류 7가지의 원인과 해결 순서를 정리했습니다. nProtect 게임가드 오류, 넷마블 런처 설치·실행 오류, Steam·Epic Games 버전 실행 불가, 게임 튕김, 렉(끊김) 현상 등 실제 사례 기준입니다.</description>
-    <pubDate>Sun, 22 Nov 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>스타크래프트 오류 해결방법 · 배틀넷 접속·로그인·점검·4:2 확인</title>
-    <link>https://itsvc.co.kr/game-starcraft2.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/game-starcraft2.html</guid>
-    <description>스타크래프트 오류 해결방법 — 배틀넷 접속 불가·로그인 실패·점검 확인, &apos;Error 4:2&apos; 보고 내용과 점검 순서를 공식 포럼·지원 문서 기준으로 정리했습니다.</description>
-    <pubDate>Sun, 22 Nov 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>서든어택 오류 모음 · 넷프로텍트 오류 · msvcp140.dll 오류 | PC 윈도우 진단 센터</title>
-    <link>https://itsvc.co.kr/game-suddenattack.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/game-suddenattack.html</guid>
-    <description>서든어택에서 자주 보고되는 오류 15가지의 원인과 해결 순서를 정리했습니다. 넷프로텍트 오류, msvcp140.dll 오류, 0xc000007b 오류 등 실제 사례 기준입니다.</description>
-    <pubDate>Sun, 22 Nov 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>로컬 AI(LLM) 돌리는 PC 사양, GPU 메모리·RAM은 얼마나 필요할까 | PC 윈도우 진단 센터</title>
-    <link>https://itsvc.co.kr/local-ai-pc-spec-guide.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/local-ai-pc-spec-guide.html</guid>
-    <description>내 PC에서 Ollama·LM Studio 같은 로컬 AI를 돌릴 때 GPU 메모리(VRAM)와 RAM이 얼마나 필요한지, 모델 크기 어림 계산법과 컨텍스트 길이, GPU 지원 조건을 공식 문서 기준으로 정리했습니다.</description>
-    <pubDate>Sun, 22 Nov 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>내 PC에 맞는 Ollama 모델 추천 · VRAM·RAM으로 고르기 | PC 윈도우 진단 센터</title>
-    <link>https://itsvc.co.kr/ollama-model-picker.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/ollama-model-picker.html</guid>
-    <description>그래픽카드 VRAM과 RAM을 고르면 Ollama에서 들어가는 모델과 모델별로 할 수 있는 작업(대화·추론·이미지·코드·검색)을 보여 줍니다. 모델 크기는 Ollama 라이브러리 기준입니다.</description>
-    <pubDate>Sun, 22 Nov 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>노트북 배터리 빨리 닳음 해결 가이드</title>
-    <link>https://itsvc.co.kr/hardware-laptop-battery-drains-fast.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/hardware-laptop-battery-drains-fast.html</guid>
-    <description>충전은 정상인데 완충 후 사용 시간이 눈에 띄게 짧아졌을 때 배터리 최대 용량 확인부터 백그라운드 앱·전원 설정까지 확인할 항목을 정리했습니다.</description>
-    <pubDate>Sat, 21 Nov 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>쓰다가 갑자기 꺼질 때 · 발열인지 전원인지 가르기</title>
-    <link>https://itsvc.co.kr/hardware-overheat-shutdown.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/hardware-overheat-shutdown.html</guid>
-    <description>부하가 걸릴 때 갑자기 꺼지거나 재부팅되는 경우로, 온도 기록이 정상인데도 꺼진다면 발열보다 파워 용량이나 메인보드 전원부, 보조전원 연결 상태의 접촉 불량을 먼저 의심해야 합니다.</description>
-    <pubDate>Sat, 21 Nov 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>소규모 사무실 NAS 구축 비용, 스냅샷 지원과 하드디스크 용량부터 정하세요 | PC 윈도우 진단 센터</title>
-    <link>https://itsvc.co.kr/nas-setup-cost-guide.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/nas-setup-cost-guide.html</guid>
-    <description>사무실 NAS를 구축할 때 비용이 어디에 드는지와, 가장 먼저 정할 두 가지(스냅샷 지원 여부, 데이터량에 맞는 하드디스크 용량)를 정리했습니다. 시놀로지 DS725+ 구성을 예로 필요 용량 계산법과 견적 때 확인할 항목을 설명합니다.</description>
-    <pubDate>Sat, 21 Nov 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>사무실 PC 랜섬웨어 감염, 첫 1시간에 할 일 | PC 윈도우 진단 센터</title>
-    <link>https://itsvc.co.kr/ransomware-first-hour-guide.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/ransomware-first-hour-guide.html</guid>
-    <description>사무실 PC가 랜섬웨어에 걸렸을 때 첫 1시간 동안의 우선순위를 정리했습니다. 네트워크 분리, 전원 유지 여부, 화면 증거 보존, 백업 보호, 신고(118)와 하지 말아야 할 일까지 KISA·CISA 안내를 근거로 설명합니다.</description>
-    <pubDate>Sat, 21 Nov 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>Display 이벤트 4101 그래픽 드라이버 복구</title>
-    <link>https://itsvc.co.kr/event-display-4101.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/event-display-4101.html</guid>
-    <description>Display 이벤트 4101은 GPU가 제때 응답하지 못해 Windows가 그래픽 드라이버를 다시 시작했을 때 기록됩니다. 화면 깜빡임이 반복될 때 드라이버, GPU 발열, 전원을 구분하는 방법입니다.</description>
-    <pubDate>Fri, 20 Nov 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>WHEA-Logger 18 하드웨어 오류 점검</title>
-    <link>https://itsvc.co.kr/event-whea-logger-18.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/event-whea-logger-18.html</guid>
-    <description>WHEA-Logger 이벤트 18은 Windows가 수정할 수 없는 하드웨어 오류를 보고한 기록입니다. 반복되면 백업과 기본 설정 확인이 우선이며 CPU·메모리·전원·BIOS 원인을 구분하는 점검 순서를 정리했습니다.</description>
-    <pubDate>Fri, 20 Nov 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>WHEA-Logger 19 수정된 하드웨어 오류 점검</title>
-    <link>https://itsvc.co.kr/event-whea-logger-19.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/event-whea-logger-19.html</guid>
-    <description>CPU·메모리·PCIe에서 정정된 하드웨어 오류가 보고된 기록으로, 한두 번은 큰 의미가 없지만 짧은 기간에 반복되면 WHEA-Logger 18(치명적 오류)로 악화되기 전 신호일 수 있습니다.</description>
-    <pubDate>Fri, 20 Nov 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>노트북 충전 불빛은 들어오는데 안 켜질 때 점검 순서 | PC 윈도우 진단 센터</title>
-    <link>https://itsvc.co.kr/hardware-laptop-charge-led-no-boot.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/hardware-laptop-charge-led-no-boot.html</guid>
-    <description>어댑터를 꽂으면 충전 불빛은 들어오는데 노트북이 켜지지 않을 때, 먼저 켜진 징후를 가르고 전원 리셋·외부 모니터·메모리 재장착까지 확인하는 순서를 정리했습니다.</description>
-    <pubDate>Fri, 20 Nov 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>컴퓨터가 안 켜질 때 자가진단 · 데스크탑·노트북 전원·화면·부팅 확인</title>
-    <link>https://itsvc.co.kr/pc-boot-check.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/pc-boot-check.html</guid>
-    <description>데스크탑·노트북이 안 켜지거나 화면이 안 나올 때, 상태를 고르면 의심할 순서와 직접 확인할 방법, 연결된 가이드를 알려 줍니다. 입력은 브라우저에서만 처리됩니다.</description>
-    <pubDate>Fri, 20 Nov 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>모니터 화면 문제 자가진단 · 깜빡임·깨짐·외부 모니터 안 나옴 단계별 확인</title>
-    <link>https://itsvc.co.kr/pc-display-check.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/pc-display-check.html</guid>
-    <description>화면이 깜빡이거나 줄무늬가 생기거나 외부 모니터가 안 나올 때, 증상을 고르면 직접 해볼 순서와 준비물, 자세한 방법을 단계별로 안내합니다. 입력은 브라우저에서만 처리됩니다.</description>
-    <pubDate>Fri, 20 Nov 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>키보드·마우스·소리·마이크·블루투스 인식 안 됨 자가진단 · 단계별 확인</title>
-    <link>https://itsvc.co.kr/pc-input-check.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/pc-input-check.html</guid>
-    <description>키보드·마우스·터치패드가 안 되거나 소리·마이크·웹캠·블루투스·USB 장치가 안 잡힐 때, 증상을 고르면 직접 해볼 순서와 준비물, 자세한 방법을 단계별로 안내합니다.</description>
-    <pubDate>Fri, 20 Nov 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>인터넷이 안 될 때 자가진단 · 와이파이 끊김·특정 사이트·게임 접속 단계별 확인</title>
-    <link>https://itsvc.co.kr/pc-network-check.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/pc-network-check.html</guid>
-    <description>인터넷이 안 되거나 와이파이가 끊길 때, 증상을 고르면 직접 해볼 순서와 준비물, 자세한 방법을 단계별로 안내합니다. 입력은 브라우저에서만 처리됩니다.</description>
-    <pubDate>Fri, 20 Nov 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>컴퓨터 느려짐·팬 소음·과열 자가진단 · 원인별 단계 확인</title>
-    <link>https://itsvc.co.kr/pc-slow-check.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/pc-slow-check.html</guid>
-    <description>컴퓨터가 느려지거나 팬 소리가 커지고 뜨거워질 때, 증상을 고르면 직접 해볼 순서와 준비물, 자세한 방법을 단계별로 안내합니다. 입력은 브라우저에서만 처리됩니다.</description>
-    <pubDate>Fri, 20 Nov 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>외장하드 인식 안 됨·C드라이브 용량 부족·자료 보호 자가진단 · 단계별 확인</title>
-    <link>https://itsvc.co.kr/pc-storage-check.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/pc-storage-check.html</guid>
-    <description>외장하드가 인식되지 않거나 용량이 부족하거나 자료가 걱정될 때, 증상을 고르면 직접 해볼 순서와 준비물, 자세한 방법을 단계별로 안내합니다. 자료가 걸린 증상은 포맷하지 않도록 먼저 안내합니다.</description>
-    <pubDate>Fri, 20 Nov 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>윈도우 업데이트 이슈 트래커: 최신 KB 문제와 해결 상태 | PC 윈도우 진단 센터</title>
-    <link>https://itsvc.co.kr/windows-update-tracker.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/windows-update-tracker.html</guid>
-    <description>매달 패치 데이 이후 Microsoft 공식 릴리스 상태에 등재된 Windows 업데이트 문제를 KB 번호별로 정리합니다. 조사 중·워크어라운드·해결 상태와 출처를 함께 표시합니다.</description>
-    <pubDate>Fri, 20 Nov 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>0x0000000A · IRQL_NOT_LESS_OR_EQUAL | PC 윈도우 진단 센터</title>
-    <link>https://itsvc.co.kr/error-code-0x0000000a.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/error-code-0x0000000a.html</guid>
-    <description>0x0000000A — 드라이버나 커널 모드 코드가 자신에게 허용되지 않은 메모리 주소에 접근했을 때 나타나는 대표적인 블루스크린 코드입니다. 점검 순서와 실제 해결 사례를 함께 확인하세요.</description>
-    <pubDate>Thu, 19 Nov 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>0x0000001A · MEMORY_MANAGEMENT 블루스크린 해결 방법 | PC 윈도우 진단 센터</title>
-    <link>https://itsvc.co.kr/error-code-0x0000001a.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/error-code-0x0000001a.html</guid>
-    <description>0x0000001A — 메모리 관리자가 페이지 테이블이나 메모리 할당 과정에서 예상치 못한 상태를 발견했을 때 나타나는 코드입니다. 점검 순서와 실제 해결 사례를 함께 확인하세요.</description>
-    <pubDate>Thu, 19 Nov 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>0x00000024 · NTFS_FILE_SYSTEM | PC 윈도우 진단 센터</title>
-    <link>https://itsvc.co.kr/error-code-0x00000024.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/error-code-0x00000024.html</guid>
-    <description>0x00000024 — NTFS 파일 시스템 드라이버가 디스크에서 오류를 발견했을 때 나타나는 코드로, 갑작스러운 전원 종료 후 자주 발생합니다. 점검 순서와 실제 해결 사례를 함께 확인하세요.</description>
-    <pubDate>Thu, 19 Nov 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>0x0000002E · DATA_BUS_ERROR | PC 윈도우 진단 센터</title>
-    <link>https://itsvc.co.kr/error-code-0x0000002e.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/error-code-0x0000002e.html</guid>
-    <description>0x0000002E · DATA_BUS_ERROR 블루스크린의 의미와 실제 점검 순서입니다. 메모리 패리티 오류로, 하드웨어 이상을 비교적 직접적으로 가리키는 코드입니다.</description>
-    <pubDate>Thu, 19 Nov 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>0x0000003B · SYSTEM_SERVICE_EXCEPTION | PC 윈도우 진단 센터</title>
-    <link>https://itsvc.co.kr/error-code-0x0000003b.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/error-code-0x0000003b.html</guid>
-    <description>0x0000003B — 시스템 서비스를 처리하는 도중 예상치 못한 예외가 발생했을 때 나타나는 코드로, 드라이버 결함이나 시스템 파일 손상이 흔한 원인입니다. 점검 순서와 실제 해결 사례를 함께 확인하세요.</description>
-    <pubDate>Thu, 19 Nov 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>0x00000050 · PAGE_FAULT_IN_NONPAGED_AREA | PC 윈도우 진단 센터</title>
-    <link>https://itsvc.co.kr/error-code-0x00000050.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/error-code-0x00000050.html</guid>
-    <description>0x00000050 — 시스템이 메모리에 상주해야 할 데이터를 찾지 못하고 디스크에서 읽으려다 실패했을 때 나타납니다. 점검 순서와 실제 해결 사례를 함께 확인하세요.</description>
-    <pubDate>Thu, 19 Nov 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>0x00000074 · BAD_SYSTEM_CONFIG_INFO | PC 윈도우 진단 센터</title>
-    <link>https://itsvc.co.kr/error-code-0x00000074.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/error-code-0x00000074.html</guid>
-    <description>0x00000074 — 부팅 구성 정보나 레지스트리 정보가 손상되었을 때 나타나는 코드로, 업데이트 실패 후 자주 나타납니다. 점검 순서와 실제 해결 사례를 함께 확인하세요.</description>
-    <pubDate>Thu, 19 Nov 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>0x00000077 · KERNEL_STACK_INPAGE_ERROR | PC 윈도우 진단 센터</title>
-    <link>https://itsvc.co.kr/error-code-0x00000077.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/error-code-0x00000077.html</guid>
-    <description>0x00000077 — 커널 스택 데이터를 디스크에서 읽어오는 과정에서 실패했을 때 나타나는 코드로, 디스크 오류나 케이블 문제가 흔한 원인입니다. 점검 순서와 실제 해결 사례를 함께 확인하세요.</description>
-    <pubDate>Thu, 19 Nov 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>0x0000007A 블루스크린 · KERNEL_DATA_INPAGE_ERROR 해결 | PC 윈도우 진단 센터</title>
-    <link>https://itsvc.co.kr/error-code-0x0000007a.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/error-code-0x0000007a.html</guid>
-    <description>0x0000007A KERNEL_DATA_INPAGE_ERROR는 커널 데이터를 디스크에서 읽어오다 실패할 때 나타나는 코드입니다. 저장장치, 메모리, 전원 문제가 얽힐 수 있어 원인과 점검 순서를 정리했습니다.</description>
-    <pubDate>Thu, 19 Nov 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>0x0000007B · INACCESSIBLE_BOOT_DEVICE | PC 윈도우 진단 센터</title>
-    <link>https://itsvc.co.kr/error-code-0x0000007b.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/error-code-0x0000007b.html</guid>
-    <description>0x0000007B — 윈도우가 부팅 파티션이 있는 저장장치를 인식하지 못하거나 접근에 실패했을 때 나타나는 대표적인 부팅 오류입니다. 점검 순서와 실제 해결 사례를 함께 확인하세요.</description>
-    <pubDate>Thu, 19 Nov 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>0x0000007E · SYSTEM_THREAD_EXCEPTION_NOT_HANDLED | PC 윈도우 진단 센터</title>
-    <link>https://itsvc.co.kr/error-code-0x0000007e.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/error-code-0x0000007e.html</guid>
-    <description>0x0000007E — 시스템 스레드에서 처리되지 않은 예외가 발생했을 때 나타나며, 주로 그래픽이나 칩셋 드라이버의 결함, 혹은 업데이트 직후 호환성 문제로 발생합니다. 점검 순서와 실제 해결 사례를 함께 확인하세요.</description>
-    <pubDate>Thu, 19 Nov 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>0x0000007F 블루스크린 원인과 해결 순서</title>
-    <link>https://itsvc.co.kr/error-code-0x0000007f.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/error-code-0x0000007f.html</guid>
-    <description>0x0000007F(UNEXPECTED_KERNEL_MODE_TRAP) 블루스크린의 의미와 점검 순서입니다. CPU가 처리할 수 없는 트랩에서 나오며 메모리·오버클럭과 연관이 깊습니다.</description>
-    <pubDate>Thu, 19 Nov 2026 15:00:00 GMT</pubDate>
   </item>
 </channel>
 </rss>
