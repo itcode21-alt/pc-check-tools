@@ -1,0 +1,11 @@
+{
+  "id": "sanitized-storage-timeout-001",
+  "dumps": [],
+  "evtx": {
+    "categoryCounts": {"storage": 6},
+    "eventTimeline": [], "wheaDevices": [], "bugchecks": [], "kernelPower41": [],
+    "analysisQuality": {"level": "high", "warnings": []}
+  },
+  "expected": ["storage"],
+  "expectedHold": true
+}
