@@ -8,7 +8,7 @@
   <meta name="description" content="패스 오브 엑자일 2에서 자주 보고되는 오류 8가지의 원인과 해결 순서를 정리했습니다. 장시간 플레이 시 프레임 저하(메모리 누수), 패치 설치 실패, 서버 연결 끊김 등 실제 사례 기준입니다.">
   <meta name="author" content="아이티에스">
   <link rel="canonical" href="https://itsvc.co.kr/game-poe2.html">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"패스 오브 엑자일 2 오류 모음과 점검 순서","description":"패스 오브 엑자일 2에서 자주 보고되는 오류 8가지의 원인과 해결 순서를 정리했습니다. 장시간 플레이 시 프레임 저하(메모리 누수), 패치 설치 실패, 서버 연결 끊김 등 실제 사례 기준입니다.","url":"https://itsvc.co.kr/game-poe2.html","mainEntityOfPage":"https://itsvc.co.kr/game-poe2.html","inLanguage":"ko-KR","dateModified":"2026-11-23","author":{"@type":"Organization","name":"PC 윈도우 진단 센터","url":"https://itsvc.co.kr/about.html"},"publisher":{"@type":"Organization","name":"PC 윈도우 진단 센터","url":"https://itsvc.co.kr/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"패스 오브 엑자일 2 오류 모음과 점검 순서","description":"패스 오브 엑자일 2에서 자주 보고되는 오류 8가지의 원인과 해결 순서를 정리했습니다. 장시간 플레이 시 프레임 저하(메모리 누수), 패치 설치 실패, 서버 연결 끊김 등 실제 사례 기준입니다.","url":"https://itsvc.co.kr/game-poe2.html","mainEntityOfPage":"https://itsvc.co.kr/game-poe2.html","inLanguage":"ko-KR","dateModified":"2026-12-03","author":{"@type":"Organization","name":"PC 윈도우 진단 센터","url":"https://itsvc.co.kr/about.html"},"publisher":{"@type":"Organization","name":"PC 윈도우 진단 센터","url":"https://itsvc.co.kr/"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://itsvc.co.kr/"},{"@type":"ListItem","position":2,"name":"게임 오류 진단 센터","item":"https://itsvc.co.kr/games-diagnostic.html"},{"@type":"ListItem","position":3,"name":"패스 오브 엑자일 2","item":"https://itsvc.co.kr/game-poe2.html"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"패치 보조 파일을 삭제해도 게임 데이터가 사라지지 않나요?","acceptedAnswer":{"@type":"Answer","text":"PathOfExile_KG 관련 파일은 실행에 필요한 보조 실행 파일로, 삭제해도 캐릭터나 아이템 같은 계정 데이터에는 영향이 없습니다. 삭제 후 게임을 실행하면 자동으로 다시 받아집니다."}},{"@type":"Question","name":"얼리 액세스라서 이런 오류가 유독 잦은가요?","acceptedAnswer":{"@type":"Answer","text":"네, 패치가 자주 배포되는 시기라 클라이언트와 서버 버전이 살짝 어긋나 발생하는 문제가 늘어날 수 있습니다. 패치 노트의 알려진 이슈를 먼저 확인하는 것이 좋습니다."}},{"@type":"Question","name":"프레임이 떨어지는 게 제 컴퓨터 사양 문제 아닌가요?","acceptedAnswer":{"@type":"Answer","text":"사양과 무관하게 발생한다는 보고가 많아 순수한 사양 문제로 보기 어렵습니다. 접속 직후에는 정상이다가 플레이 시간이 길어질수록 점점 떨어지고 재접속하면 회복된다면 메모리 누수 쪽 가능성이 더 큽니다."}}]}</script>
   <meta property="og:title" content="패스 오브 엑자일 2 오류 모음 · 메모리 누수 프레임 저하 · 패치 실패 | PC 윈도우 진단 센터"><meta property="og:description" content="패스 오브 엑자일 2에서 자주 보고되는 오류 8가지의 원인과 해결 순서를 정리했습니다. 장시간 플레이 시 프레임 저하(메모리 누수), 패치 설치 실패, 서버 연결 끊김 등 실제 사례 기준입니다."><meta property="og:type" content="article"><meta property="og:url" content="https://itsvc.co.kr/game-poe2.html"><meta property="og:image" content="https://itsvc.co.kr/assets/og-share.jpg">
@@ -189,16 +189,17 @@
       <p>게임 실행 시 패치 서버 점검이나 업데이트 배포 중 'Disconnected From Patching Server' 오류가 표시되며 실행이 막히는 경우입니다. 대부분 서버 측 점검·업데이트 배포 시점과 겹쳐 발생합니다.</p>
       <h4>가능한 원인</h4>
       <ul class="mini-list">
+          <li>공식 출처 확인: 연결된 출처는 공식 문서가 아닌 제3자 가이드(game8)이며 접근이 차단되어(403) 본문을 읽지 못해, 아래 원인·단계가 공식 안내와 같은지 확인하지 못했습니다</li>
           <li>서버 점검이나 대규모 패치 배포 시점과 겹쳐 패칭 서버가 일시적으로 응답하지 않는 경우</li>
           <li>게임 클라이언트가 관리자 권한 없이 실행되어 패치 파일 쓰기 권한이 부족한 경우</li>
           <li>로컬 네트워크·방화벽이 패치 서버 접속을 차단하는 경우</li>
       </ul>
       <h4>점검 순서</h4>
       <ol class="mini-list">
-          <li><strong>1단계 - 점검 여부 확인 (이용자 안내):</strong><br>① 공식 공지나 커뮤니티에서 서버 점검·패치 배포 일정 확인<br>② 점검 중이라면 종료까지 대기 후 재시도</li>
-          <li><strong>2단계 - 관리자 권한으로 재시도 (이용자 안내):</strong><br>① 게임 클라이언트를 관리자 권한으로 실행<br>② Steam 버전은 Steam도 함께 관리자 권한으로 실행</li>
-          <li><strong>3단계 - 재부팅 후 완전 재설치 패치 (이용자 안내):</strong><br>① 점검이 끝난 뒤에도 실패하면 클라이언트를 재시작해 새 핫픽스를 완전히 설치<br>② 필요하면 PC 재부팅 후 재시도</li>
-          <li><strong>4단계 - 네트워크 확인 (이용자 안내):</strong><br>① 방화벽·백신이 패치 서버 통신을 막는지 확인<br>② 다른 네트워크에서도 재현되는지 비교해 원인 범위를 좁히기</li>
+          <li><strong>1단계 - 점검 여부 확인 (이용자 안내·출처 본문 미확인):</strong><br>① 공식 공지나 커뮤니티에서 서버 점검·패치 배포 일정 확인<br>② 점검 중이라면 종료까지 대기 후 재시도</li>
+          <li><strong>2단계 - 관리자 권한으로 재시도 (이용자 안내·출처 본문 미확인):</strong><br>① 게임 클라이언트를 관리자 권한으로 실행<br>② Steam 버전은 Steam도 함께 관리자 권한으로 실행</li>
+          <li><strong>3단계 - 재부팅 후 완전 재설치 패치 (이용자 안내·출처 본문 미확인):</strong><br>① 점검이 끝난 뒤에도 실패하면 클라이언트를 재시작해 새 핫픽스를 완전히 설치<br>② 필요하면 PC 재부팅 후 재시도</li>
+          <li><strong>4단계 - 네트워크 확인 (이용자 안내·출처 본문 미확인):</strong><br>① 방화벽·백신이 패치 서버 통신을 막는지 확인<br>② 다른 네트워크에서도 재현되는지 비교해 원인 범위를 좁히기</li>
       </ol>
       <h4>참고 자료</h4>
       <div class="link-list"><a href="https://game8.co/games/Path-of-Exile-2/archives/570989" target="_blank" rel="noopener noreferrer">Game8: How to Fix Disconnected From Patching Server Error</a></div>

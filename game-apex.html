@@ -8,7 +8,7 @@
   <meta name="description" content="에이펙스 레전드에서 자주 보고되는 오류 7가지의 원인과 해결 순서를 정리했습니다. 오류 코드 110, 102122, code:net 등 실제 사례 기준입니다.">
   <meta name="author" content="아이티에스">
   <link rel="canonical" href="https://itsvc.co.kr/game-apex.html">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"에이펙스 레전드 오류 모음과 점검 순서","description":"에이펙스 레전드에서 자주 보고되는 오류 7가지의 원인과 해결 순서를 정리했습니다. 오류 코드 110, 102122, code:net 등 실제 사례 기준입니다.","url":"https://itsvc.co.kr/game-apex.html","mainEntityOfPage":"https://itsvc.co.kr/game-apex.html","inLanguage":"ko-KR","dateModified":"2026-11-23","author":{"@type":"Organization","name":"PC 윈도우 진단 센터","url":"https://itsvc.co.kr/about.html"},"publisher":{"@type":"Organization","name":"PC 윈도우 진단 센터","url":"https://itsvc.co.kr/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"에이펙스 레전드 오류 모음과 점검 순서","description":"에이펙스 레전드에서 자주 보고되는 오류 7가지의 원인과 해결 순서를 정리했습니다. 오류 코드 110, 102122, code:net 등 실제 사례 기준입니다.","url":"https://itsvc.co.kr/game-apex.html","mainEntityOfPage":"https://itsvc.co.kr/game-apex.html","inLanguage":"ko-KR","dateModified":"2026-12-03","author":{"@type":"Organization","name":"PC 윈도우 진단 센터","url":"https://itsvc.co.kr/about.html"},"publisher":{"@type":"Organization","name":"PC 윈도우 진단 센터","url":"https://itsvc.co.kr/"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://itsvc.co.kr/"},{"@type":"ListItem","position":2,"name":"게임 오류 진단 센터","item":"https://itsvc.co.kr/games-diagnostic.html"},{"@type":"ListItem","position":3,"name":"에이펙스 레전드","item":"https://itsvc.co.kr/game-apex.html"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"오류 코드가 뜨면 항상 재시작하면 되나요?","acceptedAnswer":{"@type":"Answer","text":"110, 102122처럼 일시적 계정 문제로 안내되는 코드는 재시작으로 해결되는 경우가 많지만, code:net처럼 서버 자체 문제인 경우는 재시작해도 복구를 기다려야 합니다."}},{"@type":"Question","name":"EA 서버 상태는 어디서 확인하나요?","acceptedAnswer":{"@type":"Answer","text":"EA 공식 도움말 페이지에서 실시간 장애 여부와 각 오류 코드별 안내를 확인할 수 있습니다."}}]}</script>
   <meta property="og:title" content="에이펙스 레전드 오류 모음 · 오류 코드 110 · code:net | PC 윈도우 진단 센터"><meta property="og:description" content="에이펙스 레전드에서 자주 보고되는 오류 7가지의 원인과 해결 순서를 정리했습니다. 오류 코드 110, 102122, code:net 등 실제 사례 기준입니다."><meta property="og:type" content="article"><meta property="og:url" content="https://itsvc.co.kr/game-apex.html"><meta property="og:image" content="https://itsvc.co.kr/assets/og-share.jpg">
@@ -161,16 +161,17 @@
       <p>기존에 사용하던 콘솔·Steam 계정으로 EA 로그인을 시도할 때 인증 코드가 오지 않거나 크게 지연되는 경우입니다. EA 서버 측 발송 지연이 흔한 원인이므로, 단시간에 반복 요청하기보다 시간을 두고 기다리는 것이 효과적입니다.</p>
       <h4>가능한 원인</h4>
       <ul class="mini-list">
+          <li>공식 출처 확인: 연결된 EA 도움말의 본문을 이번에 읽지 못해(응답 시간 초과) 아래 원인·단계가 공식 안내와 같은지 확인하지 못했습니다</li>
           <li>EA 서버의 인증 코드 발송이 일시적으로 지연되는 경우</li>
           <li>스팸 메일함으로 인증 코드 메일이 분류된 경우</li>
           <li>짧은 시간에 반복 요청해 발송이 더 지연되거나 계정이 일시 제한되는 경우</li>
       </ul>
       <h4>점검 순서</h4>
       <ol class="mini-list">
-          <li><strong>1단계 - 스팸함 확인 (이용자 안내):</strong><br>① 인증 코드 메일이 스팸·프로모션함으로 분류되지 않았는지 확인<br>② 메일 수신까지 수 분~수십 분 걸릴 수 있음을 감안</li>
-          <li><strong>2단계 - 반복 요청 자제 (이용자 안내):</strong><br>① 코드가 안 온다고 재발송을 짧은 간격으로 반복하면 발송이 더 지연될 수 있음<br>② 최소 10~15분 간격을 두고 재요청</li>
-          <li><strong>3단계 - 장시간 지연 시 대기 (이용자 안내):</strong><br>① 서버 오류로 수 시간 이상 지연되는 사례도 보고됨<br>② 급하지 않다면 반나절 정도 기다렸다가 재시도</li>
-          <li><strong>4단계 - 계정 정보 재확인 (이용자 안내):</strong><br>① 가입 당시 등록한 이메일 주소가 맞는지 EA 계정 설정에서 확인<br>② 이메일 자체가 잘못됐다면 EA 고객지원을 통해 계정 복구 절차 진행</li>
+          <li><strong>1단계 - 스팸함 확인 (이용자 안내·출처 본문 미확인):</strong><br>① 인증 코드 메일이 스팸·프로모션함으로 분류되지 않았는지 확인<br>② 메일 수신까지 수 분~수십 분 걸릴 수 있음을 감안</li>
+          <li><strong>2단계 - 반복 요청 자제 (이용자 안내·출처 본문 미확인):</strong><br>① 코드가 안 온다고 재발송을 짧은 간격으로 반복하면 발송이 더 지연될 수 있음<br>② 최소 10~15분 간격을 두고 재요청</li>
+          <li><strong>3단계 - 장시간 지연 시 대기 (이용자 안내·출처 본문 미확인):</strong><br>① 서버 오류로 수 시간 이상 지연되는 사례도 보고됨<br>② 급하지 않다면 반나절 정도 기다렸다가 재시도</li>
+          <li><strong>4단계 - 계정 정보 재확인 (이용자 안내·출처 본문 미확인):</strong><br>① 가입 당시 등록한 이메일 주소가 맞는지 EA 계정 설정에서 확인<br>② 이메일 자체가 잘못됐다면 EA 고객지원을 통해 계정 복구 절차 진행</li>
       </ol>
       <h4>참고 자료</h4>
       <div class="link-list"><a href="https://help.ea.com/kr/help/apex-legends/" target="_blank" rel="noopener noreferrer">EA Help: Apex Legends 지원</a></div>

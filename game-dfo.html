@@ -8,7 +8,7 @@
   <meta name="description" content="던전앤파이터에서 자주 보고되는 오류 18가지의 원인과 해결 순서를 정리했습니다. 런타임 오류 (Runtime Error), 실행 후 검은 화면 고착, 파일 다운로드에 실패하였습니다 -3 등 실제 사례 기준입니다.">
   <meta name="author" content="아이티에스">
   <link rel="canonical" href="https://itsvc.co.kr/game-dfo.html">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"던전앤파이터 오류 모음과 점검 순서","description":"던전앤파이터에서 자주 보고되는 오류 18가지의 원인과 해결 순서를 정리했습니다. 런타임 오류 (Runtime Error), 실행 후 검은 화면 고착, 파일 다운로드에 실패하였습니다 -3 등 실제 사례 기준입니다.","url":"https://itsvc.co.kr/game-dfo.html","mainEntityOfPage":"https://itsvc.co.kr/game-dfo.html","inLanguage":"ko-KR","dateModified":"2026-11-23","author":{"@type":"Organization","name":"PC 윈도우 진단 센터","url":"https://itsvc.co.kr/about.html"},"publisher":{"@type":"Organization","name":"PC 윈도우 진단 센터","url":"https://itsvc.co.kr/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"던전앤파이터 오류 모음과 점검 순서","description":"던전앤파이터에서 자주 보고되는 오류 18가지의 원인과 해결 순서를 정리했습니다. 런타임 오류 (Runtime Error), 실행 후 검은 화면 고착, 파일 다운로드에 실패하였습니다 -3 등 실제 사례 기준입니다.","url":"https://itsvc.co.kr/game-dfo.html","mainEntityOfPage":"https://itsvc.co.kr/game-dfo.html","inLanguage":"ko-KR","dateModified":"2026-12-03","author":{"@type":"Organization","name":"PC 윈도우 진단 센터","url":"https://itsvc.co.kr/about.html"},"publisher":{"@type":"Organization","name":"PC 윈도우 진단 센터","url":"https://itsvc.co.kr/"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://itsvc.co.kr/"},{"@type":"ListItem","position":2,"name":"게임 오류 진단 센터","item":"https://itsvc.co.kr/games-diagnostic.html"},{"@type":"ListItem","position":3,"name":"던전앤파이터","item":"https://itsvc.co.kr/game-dfo.html"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"실행 후 검은 화면에서 멈추면 그래픽카드 문제인가요?","acceptedAnswer":{"@type":"Answer","text":"그래픽카드 자체보다 호환 모드 설정이나 오래된 런타임 라이브러리 문제가 더 흔합니다. 게임 실행 파일의 호환성 설정과 런타임 재설치를 먼저 확인하세요."}},{"@type":"Question","name":"런타임 오류는 게임을 재설치하면 해결되나요?","acceptedAnswer":{"@type":"Answer","text":"게임 재설치보다 해당 런타임 라이브러리(Visual C++ 재배포 패키지 등)를 최신 버전으로 재설치하는 것이 더 직접적인 해결책인 경우가 많습니다."}}]}</script>
   <meta property="og:title" content="던전앤파이터 오류 모음 · 런타임 오류 (Runtime Error) | PC 윈도우 진단 센터">
@@ -301,18 +301,20 @@
       </section>
       <section class="game-err-card" data-group="screen">
       <header class="game-err-head"><h3 id="dnf-lag-graphics-optimization">오래 켜둘수록 렉이 심해지는 문제와 최적화 방법 · 렉 · 그래픽 최적화 설정</h3><div class="game-err-badges"><span class="game-err-chip">그래픽/성능</span><span class="game-err-chip game-err-chip--community">커뮤니티 사례 포함</span></div></header>
-      <p>던전앤파이터는 오래된 엔진 특성상 장시간 실행 시 메모리 누수로 인한 렉이 심해지는 경향이 있어, 그래픽 옵션과 메모리 관리 도구로 완화할 수 있습니다.</p>
+      <p>던전앤파이터는 오래된 엔진 특성상 장시간 실행 시 메모리 누수로 인한 렉이 심해지는 경향이 있어, 그래픽 옵션과 메모리 관리 도구로 완화할 수 있습니다. 이 설명은 넥슨 FAQ에서 확인되지 않은 일반 해석입니다.</p>
       <h4>가능한 원인</h4>
       <ul class="mini-list">
-          <li>장시간 실행에 따른 메모리 누수</li>
-          <li>파티원 이펙트·오라 등 그래픽 옵션 과다 설정</li>
+          <li>공식 문서가 설명하는 것: 넥슨 FAQ &quot;튕김 및 끊김 현상이 지속적으로 발생합니다&quot;는 원인으로 PC·그래픽 메모리 부족, 프로그램 충돌, 네트워크 불안정을 듭니다. 이 카드의 &quot;장시간 실행에 따른 메모리 누수&quot;는 FAQ에서 확인되지 않은 서술입니다</li>
+          <li>문서 외 일반 가능성: 장시간 실행에 따른 메모리 누수</li>
+          <li>문서 외 일반 가능성: 파티원 이펙트·오라 등 그래픽 옵션 과다 설정</li>
       </ul>
       <h4>점검 순서</h4>
       <ol class="mini-list">
-          <li><strong>1단계 - 이펙트 옵션 낮추기 (이용자 안내):</strong><br>① 설정에서 파티원 이펙트·데미지 표시를 0%로, 오라·휘장오라 이펙트를 끄기</li>
-          <li><strong>2단계 - 엔비디아 제어판 개별 설정 (이용자 안내):</strong><br>① 제어판 → 프로그램 설정에서 DNF.exe를 추가해 그래픽 옵션 최적화</li>
-          <li><strong>3단계 - 메모리 정리 도구 활용 (이용자 안내):</strong><br>① Mem Reduct 등 메모리 정리 프로그램으로 장시간 실행 시 램 정리</li>
-          <li><strong>4단계 - SSD 설치 (이용자 안내):</strong><br>① 가능하다면 게임을 SSD에 설치해 로딩·구동 속도 개선</li>
+          <li><strong>1단계 - 불필요한 프로그램 정리와 그래픽 설정 (넥슨 공식 FAQ, 튕김·끊김):</strong><br>① 불필요한 프로그램을 정리하고, 금융 보안 프로그램과 사용하지 않는 백신을 제거<br>② 게임 옵션에서 수직 동기화를 끄고 초당 프레임 제한을 모니터 주사율에 맞춤</li>
+          <li><strong>2단계 - 이펙트 옵션 낮추기 (문서 외 일반 점검):</strong><br>① 설정에서 파티원 이펙트·데미지 표시를 0%로, 오라·휘장오라 이펙트를 끄기</li>
+          <li><strong>3단계 - 엔비디아 제어판 개별 설정 (문서 외 일반 점검):</strong><br>① 제어판 → 프로그램 설정에서 DNF.exe를 추가해 그래픽 옵션 최적화</li>
+          <li><strong>4단계 - 메모리 정리 도구 활용 (문서 외 일반 점검):</strong><br>① Mem Reduct 등 메모리 정리 프로그램으로 장시간 실행 시 램 정리</li>
+          <li><strong>5단계 - SSD 설치 (문서 외 일반 점검):</strong><br>① 가능하다면 게임을 SSD에 설치해 로딩·구동 속도 개선</li>
       </ol>
 
       <h4>커뮤니티에서 확인된 사례</h4>

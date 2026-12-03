@@ -8,7 +8,7 @@
   <meta name="description" content="리그 오브 레전드에서 자주 보고되는 오류 19가지의 원인과 해결 순서를 정리했습니다. 클라이언트 크래시, 패치 진행 불가, 서버에 연결할 수 없습니다 등 실제 사례 기준입니다.">
   <meta name="author" content="아이티에스">
   <link rel="canonical" href="https://itsvc.co.kr/game-lol.html">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"리그 오브 레전드 오류 모음과 점검 순서","description":"리그 오브 레전드에서 자주 보고되는 오류 19가지의 원인과 해결 순서를 정리했습니다. 클라이언트 크래시, 패치 진행 불가, 서버에 연결할 수 없습니다 등 실제 사례 기준입니다.","url":"https://itsvc.co.kr/game-lol.html","mainEntityOfPage":"https://itsvc.co.kr/game-lol.html","inLanguage":"ko-KR","dateModified":"2026-11-26","author":{"@type":"Organization","name":"PC 윈도우 진단 센터","url":"https://itsvc.co.kr/about.html"},"publisher":{"@type":"Organization","name":"PC 윈도우 진단 센터","url":"https://itsvc.co.kr/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"리그 오브 레전드 오류 모음과 점검 순서","description":"리그 오브 레전드에서 자주 보고되는 오류 19가지의 원인과 해결 순서를 정리했습니다. 클라이언트 크래시, 패치 진행 불가, 서버에 연결할 수 없습니다 등 실제 사례 기준입니다.","url":"https://itsvc.co.kr/game-lol.html","mainEntityOfPage":"https://itsvc.co.kr/game-lol.html","inLanguage":"ko-KR","dateModified":"2026-12-03","author":{"@type":"Organization","name":"PC 윈도우 진단 센터","url":"https://itsvc.co.kr/about.html"},"publisher":{"@type":"Organization","name":"PC 윈도우 진단 센터","url":"https://itsvc.co.kr/"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://itsvc.co.kr/"},{"@type":"ListItem","position":2,"name":"게임 오류 진단 센터","item":"https://itsvc.co.kr/games-diagnostic.html"},{"@type":"ListItem","position":3,"name":"리그 오브 레전드","item":"https://itsvc.co.kr/game-lol.html"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"클라이언트만 재설치하면 되나요, 전체 재설치가 필요한가요?","acceptedAnswer":{"@type":"Answer","text":"클라이언트 로그인·업데이트 단계에서만 문제가 있다면 클라이언트 재설치로 충분한 경우가 많습니다. 인게임 크래시까지 함께 발생한다면 게임 파일 전체 재설치나 복구를 함께 진행하세요."}},{"@type":"Question","name":"그래픽 드라이버가 최신인데도 크래시가 나는 이유는 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"최신 드라이버가 특정 게임 버전과 호환성 문제를 일으키는 경우가 있습니다. 최신 버전과 제조사가 안정 버전으로 안내하는 버전을 함께 비교해보는 것이 안전합니다."}},{"@type":"Question","name":"핫픽스 직후에만 발생하는 오류는 어떻게 확인하나요?","acceptedAnswer":{"@type":"Answer","text":"패치 노트에서 알려진 이슈(Known Issues)를 먼저 확인하고, 같은 증상을 보고하는 다른 이용자가 있는지 공식 커뮤니티에서 검색해보는 것이 빠릅니다."}}]}</script>
   <meta property="og:title" content="리그 오브 레전드 오류 모음 · 클라이언트 크래시 · 패치 진행 불가 | PC 윈도우 진단 센터">
@@ -190,15 +190,17 @@
       <p>다른 프로그램은 소리가 정상인데 롤 클라이언트나 인게임에서만 소리가 안 나오는 경우로, 볼륨 설정이나 오디오 장치 설정이 원인일 수 있습니다.</p>
       <h4>가능한 원인</h4>
       <ul class="mini-list">
+          <li>공식 문서가 설명하는 범위: 연결된 Riot 문서는 음성 채팅 문제 해결 문서로, 게임 사운드 출력이나 마스터 볼륨은 다루지 않습니다. 이 문서는 사용할 스피커·헤드셋을 기본 장치로 설정하고 &quot;응용 프로그램이 이 장치를 독점하도록 허용&quot;을 해제하라고 안내합니다</li>
           <li>인게임 마스터 볼륨이 100일 때 오디오 장치와 충돌하는 경우</li>
           <li>설정에서 소리 옵션이 꺼져 있는 경우</li>
           <li>전면 패널 오디오 단자 설정이 원인인 경우</li>
       </ul>
       <h4>점검 순서</h4>
       <ol class="mini-list">
-          <li><strong>1단계 - 마스터 볼륨 조정 (이용자 안내):</strong><br>① 인게임 설정에서 마스터 볼륨을 100에서 99로 낮춰보기</li>
-          <li><strong>2단계 - 소리 설정 확인 (이용자 안내):</strong><br>① 클라이언트 우측 상단 설정에서 소리 옵션이 켜져 있는지 확인</li>
-          <li><strong>3단계 - 전면 패널 오디오 설정 변경 (이용자 안내):</strong><br>① 사운드 설정에서 전면 패널 오디오 감지를 '사용 안 함'으로 변경 후 재확인</li>
+          <li><strong>1단계 - 마스터 볼륨 조정 (문서 외 일반 점검):</strong><br>① 인게임 설정에서 마스터 볼륨을 100에서 99로 낮춰보기</li>
+          <li><strong>2단계 - 소리 설정 확인 (문서 외 일반 점검):</strong><br>① 클라이언트 우측 상단 설정에서 소리 옵션이 켜져 있는지 확인</li>
+          <li><strong>3단계 - 전면 패널 오디오 설정 변경 (문서 외 일반 점검):</strong><br>① 사운드 설정에서 전면 패널 오디오 감지를 '사용 안 함'으로 변경 후 재확인</li>
+          <li><strong>4단계 - 기본 재생 장치·독점 모드 확인 (Riot 공식 안내, 음성 채팅 문서 기준):</strong><br>① 소리 설정에서 사용하려는 스피커·헤드셋이 기본 장치인지 확인<br>② 장치 속성의 &quot;응용 프로그램이 이 장치를 독점하도록 허용&quot;을 해제<br>③ 각 단계 뒤 게임을 다시 실행해 확인</li>
       </ol>
       <h4>참고 자료</h4>
       <div class="link-list"><a href="https://support.riotgames.com/en-us/league-of-legends/performance/league-voice-chat-troubleshooting" target="_blank" rel="noopener noreferrer">League of Legends Support: Voice Chat Troubleshooting</a></div>
@@ -209,17 +211,18 @@
       </section>
       <section class="game-err-card" data-group="screen">
       <header class="game-err-head"><h3 id="lol-graphics-texture-glitch">게임 중 화면이 순간적으로 깨졌다가 돌아오는 문제 · 그래픽 텍스처 깨짐</h3><div class="game-err-badges"><span class="game-err-chip">그래픽/성능</span><span class="game-err-chip game-err-chip--community">커뮤니티 사례 포함</span></div></header>
-      <p>플레이 중 화면 일부가 갑자기 깨지거나 노이즈가 생겼다가 곧바로 정상으로 돌아오는 증상으로, 그래픽 드라이버 문제가 주요 원인으로 지목됩니다.</p>
+      <p>플레이 중 화면 일부가 갑자기 깨지거나 노이즈가 생겼다가 곧바로 정상으로 돌아오는 증상으로, 그래픽 드라이버 문제가 원인일 수 있습니다(문서 외 일반 추정).</p>
       <h4>가능한 원인</h4>
       <ul class="mini-list">
+          <li>공식 문서가 설명하는 범위: 연결된 Riot 오류 코드 문서에는 화면 깨짐·노이즈 항목이 없고, 그래픽과 관련된 행은 &quot;알 수 없는 DirectX 오류&quot;(드라이버 업데이트 안내, game.cfg 파일 삭제로 해결될 수 있음)뿐입니다</li>
           <li>그래픽 드라이버가 손상되었거나 최신 게임 버전과 맞지 않는 경우</li>
           <li>이전 드라이버 잔여 파일이 새 드라이버와 충돌하는 경우</li>
       </ul>
       <h4>점검 순서</h4>
       <ol class="mini-list">
-          <li><strong>1단계 - 드라이버 클린 재설치 (이용자 안내):</strong><br>① 드라이버 제거 도구로 기존 그래픽 드라이버를 완전히 삭제<br>② 재부팅 후 최신 드라이버 재설치</li>
-          <li><strong>2단계 - 재현 여부 확인 (이용자 안내):</strong><br>① 재설치 후 같은 상황에서 재현되는지 확인</li>
-          <li><strong>3단계 - 고객센터 문의 (이용자 안내):</strong><br>① 반복되면 라이엇 고객지원에 상황을 기록해 문의</li>
+          <li><strong>1단계 - 드라이버 클린 재설치 (문서 외 일반 점검):</strong><br>① 드라이버 제거 도구로 기존 그래픽 드라이버를 완전히 삭제<br>② 재부팅 후 최신 드라이버 재설치</li>
+          <li><strong>2단계 - 재현 여부 확인 (문서 외 일반 점검):</strong><br>① 재설치 후 같은 상황에서 재현되는지 확인</li>
+          <li><strong>3단계 - 고객센터 문의 (문서 외 일반 점검):</strong><br>① 반복되면 라이엇 고객지원에 상황을 기록해 문의</li>
       </ol>
 
       <h4>커뮤니티에서 확인된 사례</h4>
@@ -232,15 +235,17 @@
       <p>인터넷 속도는 정상인데 롤 패치나 재설치 다운로드만 유독 느린 경우로, 클라이언트의 트래픽 분산 전송 설정이 원인일 수 있습니다.</p>
       <h4>가능한 원인</h4>
       <ul class="mini-list">
+          <li>공식 문서가 설명하는 범위: Riot 패치 문제 문서(2026-03-27 갱신)는 느린 패치에 무선 대신 유선 연결과 공용 DNS 전환을 안내하고 패처에 관리자 권한이 필요하다고 설명하며, 이 카드의 &quot;트래픽 분산 전송&quot; 설정과 자동 오류 보고는 언급하지 않습니다</li>
           <li>트래픽 분산 전송 기술 설정이 오히려 속도를 저하시키는 경우</li>
           <li>자동 오류 보고 기능이 백그라운드에서 자원을 사용하는 경우</li>
           <li>비관리자 권한으로 실행되어 일부 파일 접근이 느려지는 경우</li>
       </ul>
       <h4>점검 순서</h4>
       <ol class="mini-list">
-          <li><strong>1단계 - 트래픽 분산 전송 기술 끄기 (이용자 안내):</strong><br>① 클라이언트 우측 상단 톱니바퀴 → 트래픽 분산 전송 기술 허용 체크 해제 후 재시작</li>
-          <li><strong>2단계 - 자동 오류 보고 끄기 (이용자 안내):</strong><br>① 설정 → 일반에서 자동 오류 보고를 끄고 재실행</li>
-          <li><strong>3단계 - 관리자 권한으로 실행 (이용자 안내):</strong><br>① 클라이언트를 관리자 권한으로 실행</li>
+          <li><strong>1단계 - 트래픽 분산 전송 기술 끄기 (문서 외 일반 점검):</strong><br>① 클라이언트 우측 상단 톱니바퀴 → 트래픽 분산 전송 기술 허용 체크 해제 후 재시작</li>
+          <li><strong>2단계 - 자동 오류 보고 끄기 (문서 외 일반 점검):</strong><br>① 설정 → 일반에서 자동 오류 보고를 끄고 재실행</li>
+          <li><strong>3단계 - 관리자 권한으로 실행 (Riot 공식 안내):</strong><br>① 클라이언트를 관리자 권한으로 실행</li>
+          <li><strong>4단계 - 유선 연결·공용 DNS (Riot 공식 안내):</strong><br>① 무선 연결이면 유선 연결로 바꿈<br>② 공용 DNS로 전환(예: 8.8.8.8 / 8.8.4.4)</li>
       </ol>
 
       <h4>커뮤니티에서 확인된 사례</h4>
@@ -329,17 +334,18 @@
       </section>
       <section class="game-err-card" data-group="screen">
       <header class="game-err-head"><h3 id="lol-replay-playback-fail">리플레이 파일이 손상되었다는 메시지와 함께 재생이 안 되는 문제 · 리플레이 파일 손상 · 재생 안됨</h3><div class="game-err-badges"><span class="game-err-chip">그래픽/성능</span><span class="game-err-chip game-err-chip--community">커뮤니티 사례 포함</span></div></header>
-      <p>저장된 리플레이를 재생하려 할 때 파일 손상 메시지가 뜨거나 재생 자체가 실패하는 경우로, 뱅가드가 적용된 패치 이후 보고 빈도가 늘었습니다.</p>
+      <p>저장된 리플레이를 재생하려 할 때 파일 손상 메시지가 뜨거나 재생 자체가 실패하는 경우입니다. 보고 빈도가 늘었다는 시점이나 원인에 대한 공식 설명은 확인하지 못했습니다.</p>
       <h4>가능한 원인</h4>
       <ul class="mini-list">
+          <li>공식 출처 확인: 연결된 Riot 고객지원 메인 페이지에는 리플레이 손상 관련 문서가 없어, 이 증상을 직접 다루는 공식 문서는 확인하지 못했습니다</li>
           <li>리플레이 파일 다운로드가 중간에 손상된 경우</li>
           <li>리플레이 저장 경로에 한글 등이 포함되어 있는 경우</li>
       </ul>
       <h4>점검 순서</h4>
       <ol class="mini-list">
-          <li><strong>1단계 - 리플레이 파일 재다운로드 (이용자 안내):</strong><br>① 내 문서 → League of Legends → Replays 폴더에서 해당 리플레이 파일을 삭제 후 다시 다운로드</li>
-          <li><strong>2단계 - 클라이언트 재시작 후 재시도 (이용자 안내):</strong><br>① 삭제 후에도 재생이 안 되면 클라이언트를 껐다 켠 뒤 다시 다운로드</li>
-          <li><strong>3단계 - 저장 경로 확인 (이용자 안내):</strong><br>① 리플레이 저장 경로가 영어로만 구성되어 있는지 확인하고 필요시 경로 재설정</li>
+          <li><strong>1단계 - 리플레이 파일 재다운로드 (문서 외 일반 점검):</strong><br>① 내 문서 → League of Legends → Replays 폴더에서 해당 리플레이 파일을 삭제 후 다시 다운로드</li>
+          <li><strong>2단계 - 클라이언트 재시작 후 재시도 (문서 외 일반 점검):</strong><br>① 삭제 후에도 재생이 안 되면 클라이언트를 껐다 켠 뒤 다시 다운로드</li>
+          <li><strong>3단계 - 저장 경로 확인 (문서 외 일반 점검):</strong><br>① 리플레이 저장 경로가 영어로만 구성되어 있는지 확인하고 필요시 경로 재설정</li>
       </ol>
 
       <h4>커뮤니티에서 확인된 사례</h4>
@@ -352,14 +358,16 @@
       <p>모니터의 DP·HDMI 포트와 그래픽카드 오디오 출력 등 여러 사운드 장치가 동시에 활성화되어 있을 때 소리 충돌이 발생하는 경우입니다.</p>
       <h4>가능한 원인</h4>
       <ul class="mini-list">
+          <li>공식 문서가 설명하는 범위: 연결된 Riot 문서에는 여러 오디오 출력 장치의 충돌을 다루는 항목이 없고, 기본 장치 설정과 &quot;응용 프로그램이 이 장치를 독점하도록 허용&quot; 해제만 안내합니다</li>
           <li>여러 오디오 출력 장치가 동시에 활성화되어 충돌하는 경우</li>
           <li>사운드 카드 드라이버가 오래된 경우</li>
       </ul>
       <h4>점검 순서</h4>
       <ol class="mini-list">
-          <li><strong>1단계 - 불필요한 오디오 장치 비활성화 (이용자 안내):</strong><br>① 사운드 설정에서 실제 사용하는 스피커·헤드셋 외 나머지 재생 장치를 모두 '사용 안 함'으로 설정</li>
-          <li><strong>2단계 - 게임 내 마스터 볼륨 조정 (이용자 안내):</strong><br>① 게임 내 마스터 볼륨이 100일 때 소리가 안 나면 99로 낮춰서 재시도</li>
-          <li><strong>3단계 - 사운드 드라이버 재설치 (이용자 안내):</strong><br>① 사운드 카드 드라이버를 최신 버전으로 재설치</li>
+          <li><strong>1단계 - 불필요한 오디오 장치 비활성화 (문서 외 일반 점검):</strong><br>① 사운드 설정에서 실제 사용하는 스피커·헤드셋 외 나머지 재생 장치를 모두 '사용 안 함'으로 설정</li>
+          <li><strong>2단계 - 게임 내 마스터 볼륨 조정 (문서 외 일반 점검):</strong><br>① 게임 내 마스터 볼륨이 100일 때 소리가 안 나면 99로 낮춰서 재시도</li>
+          <li><strong>3단계 - 사운드 드라이버 재설치 (문서 외 일반 점검):</strong><br>① 사운드 카드 드라이버를 최신 버전으로 재설치</li>
+          <li><strong>4단계 - 기본 재생 장치·독점 모드 확인 (Riot 공식 안내, 음성 채팅 문서 기준):</strong><br>① 소리 설정에서 사용하려는 스피커·헤드셋이 기본 장치인지 확인<br>② 장치 속성의 &quot;응용 프로그램이 이 장치를 독점하도록 허용&quot;을 해제<br>③ 각 단계 뒤 게임을 다시 실행해 확인</li>
       </ol>
 
       <h4>커뮤니티에서 확인된 사례</h4>

@@ -8,7 +8,7 @@
   <meta name="description" content="Steam에서 자주 보고되는 오류 9가지의 원인과 해결 순서를 정리했습니다. Disk Write Error · Content File Locked, Preparing to Launch 후 실행 안됨 등 실제 사례 기준입니다.">
   <meta name="author" content="아이티에스">
   <link rel="canonical" href="https://itsvc.co.kr/game-steam.html">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Steam 오류 모음과 점검 순서","description":"Steam에서 자주 보고되는 오류 9가지의 원인과 해결 순서를 정리했습니다. Disk Write Error · Content File Locked, Preparing to Launch 후 실행 안됨 등 실제 사례 기준입니다.","url":"https://itsvc.co.kr/game-steam.html","mainEntityOfPage":"https://itsvc.co.kr/game-steam.html","inLanguage":"ko-KR","dateModified":"2026-11-26","author":{"@type":"Organization","name":"PC 윈도우 진단 센터","url":"https://itsvc.co.kr/about.html"},"publisher":{"@type":"Organization","name":"PC 윈도우 진단 센터","url":"https://itsvc.co.kr/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Steam 오류 모음과 점검 순서","description":"Steam에서 자주 보고되는 오류 9가지의 원인과 해결 순서를 정리했습니다. Disk Write Error · Content File Locked, Preparing to Launch 후 실행 안됨 등 실제 사례 기준입니다.","url":"https://itsvc.co.kr/game-steam.html","mainEntityOfPage":"https://itsvc.co.kr/game-steam.html","inLanguage":"ko-KR","dateModified":"2026-12-03","author":{"@type":"Organization","name":"PC 윈도우 진단 센터","url":"https://itsvc.co.kr/about.html"},"publisher":{"@type":"Organization","name":"PC 윈도우 진단 센터","url":"https://itsvc.co.kr/"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://itsvc.co.kr/"},{"@type":"ListItem","position":2,"name":"게임 오류 진단 센터","item":"https://itsvc.co.kr/games-diagnostic.html"},{"@type":"ListItem","position":3,"name":"Steam","item":"https://itsvc.co.kr/game-steam.html"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"무결성 검사에서 일부 파일이 실패하면 게임이 고장 난 건가요?","acceptedAnswer":{"@type":"Answer","text":"Steam 공식 안내처럼 로컬 설정 파일이 교체 대상이 아니어서 일부 파일이 실패로 표시되는 경우가 있습니다. 검사가 끝난 뒤 실제 게임 실행과 업데이트가 되는지 함께 확인하세요."}},{"@type":"Question","name":"디스크 쓰기 오류가 나오면 바로 SSD를 교체해야 하나요?","acceptedAnswer":{"@type":"Answer","text":"아닙니다. 파일 잠금이나 백신 격리도 흔한 원인일 수 있습니다. 여러 게임에서 반복되거나 SMART 경고·파일 복사 오류가 동반될 때 백업과 저장장치 점검을 우선하세요."}},{"@type":"Question","name":"Steam 폴더를 통째로 삭제해도 되나요?","acceptedAnswer":{"@type":"Answer","text":"게임 파일과 세이브가 영향을 받을 수 있으므로 먼저 steamapps와 필요한 설정을 백업하세요. 공식 안내에서 제시한 범위와 순서를 확인한 뒤 런처 파일만 복구하는 방식이 안전합니다."}}]}</script>
   <meta property="og:title" content="Steam 오류 모음 · Disk Write Error · Content File Locked | PC 윈도우 진단 센터">
@@ -191,9 +191,10 @@
       </section>
       <section class="game-err-card" data-group="net">
       <header class="game-err-head"><h3 id="steam-vac-unable-verify">VAC가 게임 세션을 확인할 수 없다는 메시지로 입장이 막히는 문제 · VAC was unable to verify your game session</h3><div class="game-err-badges"><span class="game-err-chip">접속/보안</span><span class="game-err-chip game-err-chip--ref">참고 자료 있음</span><span class="game-err-chip game-err-chip--community">커뮤니티 사례 포함</span></div></header>
-      <p>매치메이킹 진입 시 'VAC was unable to verify your game session' 메시지가 뜨며 게임에 들어가지 못하는 경우입니다. 대부분 계정 정지와는 무관하며, 게임 파일 손상이나 Steam 서비스, 백그라운드 프로그램 충돌이 원인입니다.</p>
+      <p>매치메이킹 진입 시 'VAC was unable to verify your game session' 메시지가 뜨며 게임에 들어가지 못하는 경우입니다. 이 메시지만으로 계정 정지로 단정할 수는 없으며(공식 본문 미확인), 게임 파일 손상, Steam 서비스, 백그라운드 프로그램 충돌이 원인일 수 있습니다.</p>
       <h4>가능한 원인</h4>
       <ul class="mini-list">
+          <li>공식 출처 확인: 연결된 Steam 고객지원 문서의 본문을 이번에 읽지 못해(본문이 비어 있는 페이지로만 열림) 아래 원인·단계가 공식 안내와 같은지 확인하지 못했습니다</li>
           <li>게임 파일 일부가 손상되어 VAC가 무결성을 확인하지 못하는 경우</li>
           <li>Steam 자체 서비스(SteamService)가 손상되었거나 오래된 경우</li>
           <li>인젝터·트레이너 등 프로세스에 개입하는 프로그램이 실행 중인 경우(비활성 상태라도 감지될 수 있음)</li>
@@ -201,10 +202,10 @@
       </ul>
       <h4>점검 순서</h4>
       <ol class="mini-list">
-          <li><strong>1단계 - 게임 파일 무결성 검사 (이용자 안내):</strong><br>① Steam 라이브러리에서 게임 우클릭 → 속성 → 설치된 파일<br>② '게임 파일 무결성 확인'을 실행하고 완료 후 재시작</li>
-          <li><strong>2단계 - Steam 재시작·관리자 권한 (이용자 안내):</strong><br>① Steam을 완전히 종료(작업 관리자에서 잔여 프로세스 확인)<br>② Steam을 관리자 권한으로 다시 실행</li>
-          <li><strong>3단계 - 개입 프로그램 종료 (이용자 안내):</strong><br>① 인젝터, 트레이너, 화면 매크로 등 프로세스에 개입할 수 있는 프로그램을 모두 종료<br>② 비활성 상태라도 설치돼 있다면 완전히 제거 후 재시도</li>
-          <li><strong>4단계 - Steam 서비스 복구 (이용자 안내):</strong><br>① Steam을 종료한 뒤 실행 창에서 `C:\Program Files (x86)\Steam\bin\SteamService.exe /repair` 실행<br>② 완료 후 Steam을 다시 시작하고 오프라인 봇전으로 짧게 재현 여부 확인</li>
+          <li><strong>1단계 - 게임 파일 무결성 검사 (이용자 안내·출처 본문 미확인):</strong><br>① Steam 라이브러리에서 게임 우클릭 → 속성 → 설치된 파일<br>② '게임 파일 무결성 확인'을 실행하고 완료 후 재시작</li>
+          <li><strong>2단계 - Steam 재시작·관리자 권한 (이용자 안내·출처 본문 미확인):</strong><br>① Steam을 완전히 종료(작업 관리자에서 잔여 프로세스 확인)<br>② Steam을 관리자 권한으로 다시 실행</li>
+          <li><strong>3단계 - 개입 프로그램 종료 (이용자 안내·출처 본문 미확인):</strong><br>① 인젝터, 트레이너, 화면 매크로 등 프로세스에 개입할 수 있는 프로그램을 모두 종료<br>② 비활성 상태라도 설치돼 있다면 완전히 제거 후 재시도</li>
+          <li><strong>4단계 - Steam 서비스 복구 (이용자 안내·출처 본문 미확인):</strong><br>① Steam을 종료한 뒤 실행 창에서 <code>C:\Program Files (x86)\Steam\bin\SteamService.exe /repair</code> 실행<br>② 완료 후 Steam을 다시 시작하고 오프라인 봇전으로 짧게 재현 여부 확인</li>
       </ol>
       <h4>참고 자료</h4>
       <div class="link-list"><a href="https://help.steampowered.com/en/faqs/view/0C48-FCBD-DA71-93EB" target="_blank" rel="noopener noreferrer">Steam Support: Verify Integrity of Game Files</a></div>
