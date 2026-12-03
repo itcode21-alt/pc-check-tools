@@ -25,6 +25,8 @@ const isHexCode = (code) => /^0x[0-9a-f]+$/i.test(code);
 const files = fs.readdirSync(root).filter((f) => /^error-code-.*\.html$/.test(f));
 
 const issues = [];
+const claimIssues = []; // 단정형 원인 서술 후보(별도 요약)
+const showClaims = process.argv.includes("--claims");
 const flag = (file, category, message) => issues.push({ file, category, message });
 
 for (const file of files) {
@@ -125,6 +127,20 @@ for (const file of files) {
     if (!/\balt="[^"]*"/.test(tag)) flag(file, "접근성", `alt 속성 없는 img 태그: ${tag.slice(0, 80)}`);
   }
 
+  // 10) 근거 없는 원인 단정 · 주제와 무관한 공통 문구 (2026-12-03 외부 분석 지적 반영)
+  //  - "…하면 ~가 원인입니다/이었습니다"는 한 가지 조치로 호전된 것만으로 원인을 확정하는 문장이다. 가능성 표현으로 바꿔야 한다.
+  //  - 업데이트 오류가 아닌데 "Windows를 최신으로 업데이트" 점검이 들어간 항목은 공통 문구가 잘못 붙은 후보다.
+  if (entry) {
+    const claims = (entry.checks || []).filter((c) => /원인(입니다|이었습니다)/.test(c));
+    if (claims.length) claimIssues.push({ file, count: claims.length, sample: claims[0].match(/[^.]*원인(입니다|이었습니다)\.?/)[0].trim() });
+    const isUpdateTopic = /업데이트|update|0x8024|0x8007|0x800F|0xC1900/i.test(String(entry.code) + String(entry.title));
+    for (const c of entry.checks || []) {
+      if (!isUpdateTopic && /(윈도우|Windows)[^.]{0,12}(최신|업데이트)[^.]{0,20}(업데이트|시도)/.test(c)) {
+        flag(file, "공통 문구 의심", `업데이트 오류가 아닌데 Windows 업데이트 점검이 들어 있음: "${c.slice(0, 60)}…"`);
+      }
+    }
+  }
+
   // 9) 빈 링크 텍스트
   const emptyLinks = [...html.matchAll(/<a\b[^>]*>(\s*)<\/a>/g)];
   if (emptyLinks.length) flag(file, "접근성", `텍스트가 비어 있는 <a> 태그 ${emptyLinks.length}개`);
@@ -145,6 +161,10 @@ for (const [category, list] of Object.entries(byCategory)) {
   }
   console.log("");
 }
+
+console.log(`## 원인 단정 표현 후보: ${claimIssues.length}개 페이지, 문장 ${claimIssues.reduce((n, c) => n + c.count, 0)}개 (전부 목록은 --claims)`);
+if (showClaims) for (const c of claimIssues) console.log(`  - ${c.file} (${c.count}): ${c.sample.slice(0, 90)}`);
+console.log("");
 
 if (issues.length === 0) {
   console.log("문제 없음.");

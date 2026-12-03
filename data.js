@@ -1567,7 +1567,7 @@ window.SITE_DATA = {
       overview: "프로그램의 아키텍처(32비트/64비트)가 현재 시스템과 맞지 않거나, 윈도우 버전 호환성 문제로 실행이 차단될 때 나타나는 메시지입니다.",
       summary: "프로그램의 아키텍처(32비트/64비트)가 현재 시스템과 맞지 않거나, 윈도우 버전 호환성 문제로 실행이 차단될 때 나타나는 메시지입니다.",
       causes: ["32비트 전용 프로그램을 지원하지 않는 환경에서 실행하려는 경우 (드물게)", "프로그램이 요구하는 윈도우 버전보다 낮거나 호환되지 않는 버전을 사용 중인 경우", "다운로드한 설치 파일이 손상되었거나 위조된 경우", "스마트스크린이나 보안 정책이 실행을 차단한 경우", "그룹 정책으로 특정 프로그램 실행이 제한된 경우"],
-      checks: ["프로그램 공식 홈페이지에서 시스템 요구 사항(윈도우 버전, 32/64비트)을 확인하세요. 요구 사양과 맞지 않으면 그 버전이 원인이므로 맞는 버전을 받아야 합니다.", "설치 파일을 다시 받아 무결성을 확인한 뒤 재설치하세요. 무결성을 확인한 뒤 실행되면 설치 파일 손상이 원인이었습니다.", "메시지가 뜬 파일을 우클릭 > 속성에서 '차단 해제' 옵션이 있다면 체크하세요.", "윈도우를 최신 버전으로 업데이트한 뒤 다시 시도하세요. 윈도우를 업데이트한 뒤 실행되면 구버전 윈도우가 원인이었습니다.", "회사/학교 PC라면 그룹 정책으로 제한된 프로그램인지 확인하세요."],
+      checks: ["프로그램 공식 홈페이지에서 시스템 요구 사항(윈도우 버전, 32/64비트)을 확인하세요. 요구 사양과 맞지 않으면 PC에 맞는 버전을 받아야 합니다.", "설치 파일을 다시 받아 재설치하세요. 다시 받은 파일로 실행된다면 이전 설치 파일이 손상되었을 가능성이 있습니다.", "메시지가 뜬 파일을 우클릭 > 속성에서 '차단 해제' 옵션이 있다면 체크하세요.", "문서 외 일반 점검: 설정 → 시스템 → 정보의 '시스템 종류'(32비트·64비트, ARM 기반 여부)를 확인하고, 받은 설치 파일의 버전(x86·x64·ARM64)이 내 PC와 맞는지 비교하세요.", "회사/학교 PC라면 그룹 정책으로 제한된 프로그램인지 확인하세요."],
       link: "error-code-app-cant-run-on-pc.html",
       detailPage: "error-code-app-cant-run-on-pc.html", narrative: "앱의 아키텍처(32비트·64비트)나 윈도우 버전이 현재 PC와 맞지 않을 때 나타납니다. ARM용 앱을 x64 PC에서 실행하거나, 오래된 앱이 최신 윈도우와 호환되지 않는 경우가 많습니다. 앱의 공식 시스템 요구사항과 설치 파일 버전을 확인하세요.", faq: [{"q": "앱이 실행되지 않으면 무조건 재설치해야 하나요?", "a": "이 문제(이 앱이 PC에서 실행되지 않습니다)는 재설치보다 런타임 구성 요소(비주얼 C++ 등) 문제인 경우가 많아, 재설치 전에 필수 구성 요소부터 점검하는 것이 좋습니다."}, {"q": "호환성 모드로 실행하면 도움이 되나요?", "a": "오래된 프로그램이라면 호환성 모드가 도움이 될 수 있지만, 최신 프로그램의 오류라면 다른 원인을 먼저 점검해야 합니다."}], decisionSteps: [{"condition": "시스템 요구사항 불일치가 확인될 때", "action": "앱의 공식 시스템 요구사항과 내 PC 사양(설정 → 시스템 → 정보)을 비교해 맞는 버전을 받으세요."}, {"condition": "차단 해제로 해결될 때", "action": "설치 파일의 속성 → 일반 탭 하단에 '차단 해제' 표시가 있으면 체크하고 확인을 누르세요."}, {"condition": "그룹 정책 제한이 확인될 때", "action": "회사나 학교 관리자에게 앱 실행 허용 설정을 요청하세요."}],
       relatedSymptom: "windows-app-not-launching.html",
@@ -1581,9 +1581,9 @@ window.SITE_DATA = {
       overview: "크롬, 엣지 등 브라우저가 멈추거나 '응답 없음' 상태가 되는 증상으로, 확장 프로그램 충돌이나 과도한 탭, 캐시 문제가 흔한 원인입니다.",
       summary: "크롬, 엣지 등 브라우저가 멈추거나 '응답 없음' 상태가 되는 증상으로, 확장 프로그램 충돌이나 과도한 탭, 캐시 문제가 흔한 원인입니다.",
       causes: ["너무 많은 탭이나 확장 프로그램이 동시에 실행되어 메모리를 과도하게 사용하는 경우", "특정 확장 프로그램이 브라우저와 충돌하는 경우", "브라우저 캐시나 프로필 데이터가 손상된 경우", "그래픽 하드웨어 가속 기능이 시스템과 맞지 않는 경우", "특정 웹페이지의 스크립트가 무한 반복되며 리소스를 소모하는 경우"],
-      checks: ["작업 관리자에서 브라우저 프로세스를 종료한 뒤 다시 실행해 보세요. 종료 후 정상 실행되면 일시적 프로세스 멈춤이 원인이었습니다.", "불필요한 탭과 확장 프로그램을 정리하세요. 탭을 줄인 뒤 멈춤이 사라지면 메모리 부족이 원인이었습니다.", "확장 프로그램을 모두 비활성화한 뒤 하나씩 다시 켜서 원인을 찾아보세요. 확장을 하나씩 켰을 때 멈추는 것이 확인되면 그 확장이 원인입니다.", "브라우저 설정에서 캐시와 방문 기록을 정리해 보세요. 캐시를 정리한 뒤 멈춤이 사라지면 손상된 캐시가 원인이었습니다.", "브라우저 설정에서 하드웨어 가속 기능을 꺼 보고 재현 여부를 확인하세요. 가속을 끈 뒤 멈춤이 없으면 그래픽 가속 문제가 원인입니다."],
+      checks: ["작업 관리자에서 브라우저 프로세스를 종료한 뒤 다시 실행해 보세요. 종료 후 정상 실행된다면 일시적으로 프로세스가 멈췄던 것일 수 있습니다.", "불필요한 탭과 확장 프로그램을 정리하세요. 탭을 줄인 뒤 멈춤이 사라진다면 메모리 부담이 컸을 수 있습니다.", "확장 프로그램을 모두 비활성화한 뒤 하나씩 다시 켜서 원인을 찾아보세요. 확장을 하나씩 켰을 때 멈추는 것이 확인되면 그 확장이 원인일 가능성이 높습니다.", "브라우저 설정에서 캐시와 방문 기록을 정리해 보세요. 캐시를 정리한 뒤 멈춤이 사라진다면 캐시나 프로필 데이터 문제였을 수 있습니다.", "브라우저 설정에서 하드웨어 가속 기능을 꺼 보고 재현 여부를 확인하세요. 끈 뒤 멈춤이 없다면 그래픽 가속과의 충돌일 수 있습니다. 확인이 끝나면 그래픽 드라이버를 업데이트한 뒤 가속을 다시 켜 보고, 다시 멈추면 끈 상태로 사용하세요."],
       link: "error-code-browser-not-responding.html",
-      detailPage: "error-code-browser-not-responding.html", narrative: "브라우저의 탭이나 확장 프로그램이 멈추거나, 그래픽 가속 문제로 화면이 응답하지 않을 때 나타납니다. 무거운 확장 프로그램, 오래된 그래픽 드라이버, 또는 너무 많은 탭이 원인인 경우가 많습니다. 확장 프로그램을 하나씩 끄고, 그래픽 드라이버를 최신으로 맞추세요.", faq: [{"q": "브라우저가 자주 멈추면 다른 브라우저로 바꿔야 하나요?", "a": "이 문제(브라우저 응답 없음)는 브라우저 자체보다 확장 프로그램이나 캐시 문제인 경우가 많아, 브라우저를 바꾸기 전에 확장 프로그램 정리부터 시도해보세요."}], decisionSteps: [{"condition": "확장 프로그램 하나를 켰을 때 다시 멈출 때", "action": "브라우저 설정 → 확장 프로그램에서 해당 확장을 제거하거나 최신 버전으로 업데이트하세요."}, {"condition": "하드웨어 가속을 껐을 때 안정될 때", "action": "브라우저 설정 → 시스템에서 '사용 가능한 경우 하드웨어 가속 사용'을 켜 둔 상태로 그래픽 드라이버를 최신 버전으로 업데이트하세요."}, {"condition": "위 항목이 모두 정상인데 특정 사이트에서만 멈출 때", "action": "그 사이트 자체의 리소스 사용량 문제일 수 있으니 다른 사이트와 비교해 확인하세요."}],
+      detailPage: "error-code-browser-not-responding.html", narrative: "브라우저의 탭이나 확장 프로그램이 멈추거나, 그래픽 가속 문제로 화면이 응답하지 않을 때 나타납니다. 무거운 확장 프로그램, 오래된 그래픽 드라이버, 또는 너무 많은 탭이 원인인 경우가 많습니다. 확장 프로그램을 하나씩 끄고, 그래픽 드라이버를 최신으로 맞추세요.", faq: [{"q": "브라우저가 자주 멈추면 다른 브라우저로 바꿔야 하나요?", "a": "이 문제(브라우저 응답 없음)는 브라우저 자체보다 확장 프로그램이나 캐시 문제인 경우가 많아, 브라우저를 바꾸기 전에 확장 프로그램 정리부터 시도해보세요."}], decisionSteps: [{"condition": "확장 프로그램 하나를 켰을 때 다시 멈출 때", "action": "브라우저 설정 → 확장 프로그램에서 해당 확장을 제거하거나 최신 버전으로 업데이트하세요."}, {"condition": "하드웨어 가속을 껐을 때 안정될 때", "action": "그래픽 드라이버를 최신 공식 버전으로 업데이트한 뒤, 브라우저 설정 → 시스템에서 '사용 가능한 경우 하드웨어 가속 사용'을 다시 켜 보세요. 다시 켜면 멈추는 경우에는 끈 상태로 쓰는 편이 안정적일 수 있습니다."}, {"condition": "위 항목이 모두 정상인데 특정 사이트에서만 멈출 때", "action": "그 사이트 자체의 리소스 사용량 문제일 수 있으니 다른 사이트와 비교해 확인하세요."}],
       relatedSymptom: "windows-browser-not-responding.html",
       aliases: ["browser-not-responding", "브라우저응답없음"],
       communityCases: [{"title":"확장 프로그램 비활성화로 브라우저 멈춤 해결","summary":"크롬 브라우저가 특정 사이트에서만 응답 없음 상태가 됐던 사례가 있습니다. 확장 프로그램을 모두 비활성화하자 정상 작동했고, 하나씩 다시 활성화해보니 특정 광고 차단 확장이 원인이었습니다. 해당 확장을 업데이트하자 문제가 해결됐습니다.","insight":"브라우저 멈춤의 원인 중 확장 프로그램 충돌이 의외로 많습니다. 시크릿 모드(확장 비활성화)에서 재현되지 않는다면 확장 프로그램부터 점검하세요."}],
@@ -13719,6 +13719,169 @@ window.SITE_DATA = {
   ],
   "motherboards": [
     {
+      "id": "asus-rog-strix-b850-f-gaming-wifi",
+      "manufacturer": "ASUS",
+      "series": "ROG STRIX B850-F GAMING WIFI",
+      "socket": "AM5",
+      "chipset": "B850",
+      "ramSlots": 4,
+      "maxRam": 256,
+      "nvmeSlots": 4,
+      "sataSlots": 2,
+      "pcie": {
+        "5.0": 1,
+        "4.0": 1
+      },
+      "powerConnectors": {
+        "cpu24pin": true,
+        "cpu8pin": true
+      },
+      "supportedRamTypes": [
+        "DDR5"
+      ],
+      "tier": "high-end"
+    },
+    {
+      "id": "msi-mag-b850-tomahawk-max-wifi",
+      "manufacturer": "MSI",
+      "series": "MAG B850 TOMAHAWK MAX WIFI",
+      "socket": "AM5",
+      "chipset": "B850",
+      "ramSlots": 4,
+      "maxRam": 256,
+      "nvmeSlots": 4,
+      "sataSlots": 4,
+      "pcie": {
+        "5.0": 1,
+        "4.0": 1,
+        "3.0": 1
+      },
+      "powerConnectors": {
+        "cpu24pin": true,
+        "cpu8pin": true,
+        "pcie8pin": 1
+      },
+      "supportedRamTypes": [
+        "DDR5"
+      ],
+      "tier": "mid-high"
+    },
+    {
+      "id": "gigabyte-b850-aorus-elite-wifi7",
+      "manufacturer": "Gigabyte",
+      "series": "B850 AORUS ELITE WIFI7",
+      "socket": "AM5",
+      "chipset": "B850",
+      "ramSlots": 4,
+      "maxRam": 256,
+      "nvmeSlots": 3,
+      "sataSlots": 4,
+      "pcie": {
+        "5.0": 1,
+        "3.0": 2
+      },
+      "powerConnectors": {
+        "cpu24pin": true,
+        "cpu8pin": true
+      },
+      "supportedRamTypes": [
+        "DDR5"
+      ],
+      "tier": "mid-range"
+    },
+    {
+      "id": "msi-pro-b840-p-wifi",
+      "manufacturer": "MSI",
+      "series": "PRO B840-P WIFI",
+      "socket": "AM5",
+      "chipset": "B840",
+      "ramSlots": 4,
+      "maxRam": 256,
+      "nvmeSlots": 2,
+      "sataSlots": 4,
+      "pcie": {
+        "4.0": 1,
+        "3.0": 4
+      },
+      "powerConnectors": {
+        "cpu24pin": true,
+        "cpu8pin": true
+      },
+      "supportedRamTypes": [
+        "DDR5"
+      ],
+      "tier": "budget"
+    },
+    {
+      "id": "gigabyte-b860-aorus-elite-wifi7-ice",
+      "manufacturer": "Gigabyte",
+      "series": "B860 AORUS ELITE WIFI7 ICE",
+      "socket": "LGA1851",
+      "chipset": "B860",
+      "ramSlots": 4,
+      "maxRam": 256,
+      "nvmeSlots": 3,
+      "sataSlots": 4,
+      "pcie": {
+        "5.0": 1,
+        "4.0": 2
+      },
+      "powerConnectors": {
+        "cpu24pin": true,
+        "cpu8pin": true
+      },
+      "supportedRamTypes": [
+        "DDR5"
+      ],
+      "tier": "mid-range"
+    },
+    {
+      "id": "asrock-b860m-pro-rs-wifi",
+      "manufacturer": "ASRock",
+      "series": "B860M Pro RS WiFi",
+      "socket": "LGA1851",
+      "chipset": "B860",
+      "ramSlots": 4,
+      "maxRam": 256,
+      "nvmeSlots": 3,
+      "sataSlots": 4,
+      "pcie": {
+        "5.0": 1,
+        "4.0": 1
+      },
+      "powerConnectors": {
+        "cpu24pin": true,
+        "cpu8pin": true
+      },
+      "supportedRamTypes": [
+        "DDR5"
+      ],
+      "tier": "mid-range"
+    },
+    {
+      "id": "msi-pro-h810m-e",
+      "manufacturer": "MSI",
+      "series": "PRO H810M-E",
+      "socket": "LGA1851",
+      "chipset": "H810",
+      "ramSlots": 2,
+      "maxRam": 128,
+      "nvmeSlots": 1,
+      "sataSlots": 4,
+      "pcie": {
+        "5.0": 1,
+        "4.0": 1
+      },
+      "powerConnectors": {
+        "cpu24pin": true,
+        "cpu8pin": true
+      },
+      "supportedRamTypes": [
+        "DDR5"
+      ],
+      "tier": "budget"
+    },
+    {
       "id": "gigabyte-a620m-ds3h",
       "manufacturer": "Gigabyte",
       "series": "A620M DS3H",
@@ -14438,6 +14601,52 @@ window.SITE_DATA = {
     }
   ],
   "ssds": [
+    {
+      "id": "kioxia-exceria-g3",
+      "manufacturer": "KIOXIA",
+      "series": "Exceria G3",
+      "model": "Exceria G3 NVMe SSD",
+      "type": "NVMe",
+      "interface": "PCIe 5.0",
+      "formFactor": "M.2 2280",
+      "capacity": [
+        1,
+        2,
+        4
+      ],
+      "nand": "QLC",
+      "totalBytesWritten": {
+        "1TB": 600,
+        "2TB": 1200,
+        "4TB": 2400
+      },
+      "speed": {
+        "read": 10000,
+        "write": 9600
+      },
+      "tier": "high-end",
+      "releaseDate": "2025-12"
+    },
+    {
+      "id": "corsair-mp700-pro-xt",
+      "manufacturer": "Corsair",
+      "series": "MP700 PRO XT",
+      "model": "MP700 PRO XT NVMe SSD",
+      "type": "NVMe",
+      "interface": "PCIe 5.0",
+      "formFactor": "M.2 2280",
+      "capacity": [
+        1,
+        2,
+        4
+      ],
+      "nand": "TLC",
+      "speed": {
+        "read": 14900,
+        "write": 14500
+      },
+      "tier": "flagship"
+    },
     {
         "id": "samsung-990-pro",
         "manufacturer": "Samsung",
@@ -15194,9 +15403,47 @@ window.SITE_DATA = {
     { "id": "msi-rtx-5060-ventus-2x",        "manufacturer": "MSI",      "series": "Ventus 2X",   "model": "RTX 5060",          "memory": 8,  "interface": "PCIe 5.0", "tdp": 145, "powerConnectors": { "8pin": 1 },       "minPsu": 550,  "slotWidth": 2,   "length": 220, "tier": "mid-range", "releaseDate": "2025-05" },
     { "id": "sapphire-rx-9070xt-pulse",      "manufacturer": "Sapphire", "series": "PULSE",       "model": "RX 9070 XT",        "memory": 16, "interface": "PCIe 5.0", "tdp": 304, "powerConnectors": { "8pin": 2 },       "minPsu": 750,  "slotWidth": 2.5, "length": 308, "tier": "high-end",  "releaseDate": "2025-03" },
     { "id": "asus-rx-9070-dual-oc",          "manufacturer": "ASUS",     "series": "Dual OC",     "model": "RX 9070",           "memory": 16, "interface": "PCIe 5.0", "tdp": 220, "powerConnectors": { "8pin": 2 },       "minPsu": 700,  "slotWidth": 2.5, "length": 280, "tier": "mid-high",  "releaseDate": "2025-03" },
-    { "id": "msi-rx-9060xt-mech-2x-oc",      "manufacturer": "MSI",      "series": "MECH 2X OC",  "model": "RX 9060 XT",        "memory": 16, "interface": "PCIe 5.0", "tdp": 182, "powerConnectors": { "8pin": 1 },       "minPsu": 550,  "slotWidth": 2,   "length": 250, "tier": "mid-range", "releaseDate": "2025-06" }
+    { "id": "msi-rx-9060xt-mech-2x-oc",      "manufacturer": "MSI",      "series": "MECH 2X OC",  "model": "RX 9060 XT",        "memory": 16, "interface": "PCIe 5.0", "tdp": 182, "powerConnectors": { "8pin": 1 },       "minPsu": 550,  "slotWidth": 2,   "length": 250, "tier": "mid-range", "releaseDate": "2025-06" },
+    { "id": "msi-rtx-5050-ventus-2x-oc", "manufacturer": "MSI", "series": "Ventus 2X OC", "model": "RTX 5050", "memory": 8, "interface": "PCIe 5.0", "tdp": 130, "powerConnectors": { "8pin": 1 }, "minPsu": 550, "length": 197, "tier": "mid-range", "releaseDate": "2025-07" },
+    { "id": "gigabyte-rtx-5050-windforce-oc", "manufacturer": "Gigabyte", "series": "WINDFORCE OC", "model": "RTX 5050", "memory": 8, "interface": "PCIe 5.0", "tdp": 130, "powerConnectors": { "8pin": 1 }, "minPsu": 550, "length": 199, "tier": "mid-range", "releaseDate": "2025-07" },
+    { "id": "sapphire-rx-9070-gre-pulse", "manufacturer": "Sapphire", "series": "PULSE", "model": "RX 9070 GRE", "memory": 12, "interface": "PCIe 5.0", "tdp": 240, "powerConnectors": { "8pin": 2 }, "minPsu": 650, "slotWidth": 2.5, "length": 280, "tier": "mid-high", "releaseDate": "2026-06" },
+    { "id": "gigabyte-rx-9070-gre-gaming-oc", "manufacturer": "Gigabyte", "series": "GAMING OC", "model": "RX 9070 GRE", "memory": 12, "interface": "PCIe 5.0", "tdp": 220, "powerConnectors": { "8pin": 2 }, "minPsu": 750, "length": 288, "tier": "mid-high", "releaseDate": "2026-06" },
+    { "id": "sapphire-rx-9060xt-8g-pulse", "manufacturer": "Sapphire", "series": "PULSE", "model": "RX 9060 XT", "memory": 8, "interface": "PCIe 5.0", "tdp": 170, "powerConnectors": { "8pin": 1 }, "minPsu": 450, "slotWidth": 2.3, "length": 244, "tier": "mid-range", "releaseDate": "2025-06" },
+    { "id": "gigabyte-rx-9060xt-8g-gaming-oc", "manufacturer": "Gigabyte", "series": "GAMING OC", "model": "RX 9060 XT", "memory": 8, "interface": "PCIe 5.0", "tdp": 150, "powerConnectors": { "8pin": 1 }, "minPsu": 450, "length": 281, "tier": "mid-range", "releaseDate": "2025-06" }
   ],
   "psus": [
+    {
+      "id": "be-quiet-pure-power-13-m-750",
+      "manufacturer": "be quiet!",
+      "series": "Pure Power 13 M",
+      "model": "Pure Power 13 M 750W",
+      "wattage": 750,
+      "certification": "80+ Gold",
+      "modular": "full",
+      "form": "ATX",
+      "connections": {
+        "12vhpwr": 1,
+        "pcie8pin": 4
+      },
+      "tier": "mid-high",
+      "releaseDate": "2025-06"
+    },
+    {
+      "id": "be-quiet-pure-power-13-m-850",
+      "manufacturer": "be quiet!",
+      "series": "Pure Power 13 M",
+      "model": "Pure Power 13 M 850W",
+      "wattage": 850,
+      "certification": "80+ Gold",
+      "modular": "full",
+      "form": "ATX",
+      "connections": {
+        "12vhpwr": 1,
+        "pcie8pin": 4
+      },
+      "tier": "mid-high",
+      "releaseDate": "2025-06"
+    },
     {
       "id": "corsair-rm-850x",
       "manufacturer": "Corsair",
