@@ -687,6 +687,36 @@
         "Each bar is " + (hourly ? "one hour" : "one day") + ". An orange bar is a period that includes restart or abnormal-shutdown records.") + "</p></section>";
   }
 
+  // 기존 시간대별 분포와 겹치지 않도록, 실제 로그에서 읽은 건수와 반복 이벤트만 요약한다.
+  function summaryHtml(groups, records) {
+    var counts = { critical: 0, error: 0, warning: 0, information: 0, unknown: 0 };
+    groups.forEach(function (g) {
+      var level = g.entry && LEVEL_RANK[g.entry.level] !== undefined ? g.entry.level : "unknown";
+      counts[level] += g.count;
+    });
+    var total = records.length;
+    var known = total - counts.unknown;
+    var stat = function (label, value, tone) {
+      return '<div class="ela-stat ela-stat--' + tone + '"><span>' + esc(label) + '</span><strong>' + value + '</strong></div>';
+    };
+    var top = groups.slice().sort(function (a, b) { return b.count - a.count; }).slice(0, 5);
+    var max = top.length ? top[0].count : 1;
+    var frequency = top.length ? '<div class="ela-frequency" aria-label="' + esc(T("반복 횟수가 많은 이벤트", "Most frequent events")) + '">' + top.map(function (g) {
+      var label = (g.source || T("원본 미확인", "Source unknown")) + " · " + g.id;
+      var width = Math.max(6, Math.round(g.count / max * 100));
+      return '<div class="ela-frequency-row"><div class="ela-frequency-label"><span>' + esc(label) + '</span><strong>' + esc(T(g.count + "건", g.count + (g.count === 1 ? " record" : " records"))) + '</strong></div><div class="ela-frequency-track"><span style="width:' + width + '%"></span></div></div>';
+    }).join("") + '</div>' : "";
+    return '<section class="card ela-summary"><h3>' + T("로그 요약", "Log summary") + '</h3>' +
+      '<div class="ela-stats" aria-label="' + esc(T("실제 로그 집계", "Counts from the supplied log")) + '">' +
+      stat(T("전체 이벤트", "All events"), total, "total") +
+      stat(T("중대·오류", "Critical·error"), counts.critical + counts.error, "danger") +
+      stat(T("경고", "Warnings"), counts.warning, "warning") +
+      stat(T("정보", "Information"), counts.information, "info") +
+      '</div><p class="muted ela-summary-note">' + esc(T("수준을 읽은 이벤트 " + known + "건 · 수준 미상 " + counts.unknown + "건", known + " events with a level · " + counts.unknown + " with an unknown level")) + '</p>' +
+      (frequency ? '<h4>' + T("반복 횟수가 많은 이벤트", "Most frequent events") + '</h4>' + frequency : "") +
+      '</section>';
+  }
+
   // ---- 더 모으면 좋은 로그 ----------------------------------------------------------
   function gapNotices(groups, records, shared) {
     var has = {};
@@ -851,6 +881,7 @@
     }
     if (opts.prev) html += compareHtml(opts.prev, groups);
     html += gapHtml(gapNotices(groups, records, opts.shared));
+    html += summaryHtml(groups, records);
     html += histogramHtml(records);
     html += timelineHtml(records);
     html += filterHtml(groups);
@@ -862,12 +893,13 @@
   function filterHtml(groups) {
     if (groups.length < FILTER_MIN_GROUPS) return "";
     return '<section class="card ela-filter" aria-label="' + T("결과 필터", "Result filters") + '"><h3>' + T("결과 좁혀 보기", "Narrow the results") + '</h3>' +
-      '<div class="button-row ela-filter-row">' +
-      '<label>' + T("수준", "Level") + ' <select id="ela-f-level"><option value="all">' + T("전체", "All") + '</option><option value="1">' + T("중대·오류만", "Critical and error only") + '</option><option value="2">' + T("경고 이상", "Warning and above") + '</option></select></label>' +
-      '<label><input type="checkbox" id="ela-f-known"> ' + T("해설 있는 것만", "Only events with an explanation") + '</label>' +
-      '<label><input type="checkbox" id="ela-f-repeat"> ' + T("3건 이상 반복만", "Only events repeated 3+ times") + '</label>' +
-      '<label>' + T("정렬", "Sort") + ' <select id="ela-f-sort"><option value="default">' + T("중요도순", "By importance") + '</option><option value="count">' + T("많이 반복된 순", "Most repeated") + '</option><option value="recent">' + T("최근 순", "Most recent") + '</option></select></label>' +
-      '</div><p class="muted" id="ela-f-count" aria-live="polite"></p>' +
+      '<div class="ela-filter-main"><label>' + T("먼저 볼 이벤트", "Events to review first") + ' <select id="ela-f-level"><option value="all">' + T("전체 이벤트", "All events") + '</option><option value="1">' + T("중대·오류", "Critical and error") + '</option><option value="2">' + T("경고 이상", "Warning and above") + '</option></select></label>' +
+      '<label class="ela-filter-check"><input type="checkbox" id="ela-f-repeat"> ' + T("반복 이벤트만 보기", "Show repeated events only") + '</label>' +
+      '<button type="button" class="button button-secondary" id="ela-f-reset">' + T("필터 초기화", "Clear filters") + '</button></div>' +
+      '<details class="ela-filter-more"><summary>' + T("추가 필터와 정렬", "More filters and sorting") + '</summary><div class="ela-filter-more-body">' +
+      '<label><input type="checkbox" id="ela-f-known"> ' + T("해설 있는 이벤트만", "Only events with an explanation") + '</label>' +
+      '<label>' + T("정렬", "Sort") + ' <select id="ela-f-sort"><option value="default">' + T("중요도순", "By importance") + '</option><option value="count">' + T("많이 반복된 순", "Most repeated") + '</option><option value="recent">' + T("최근 순", "Most recent") + '</option></select></label></div></details>' +
+      '<p class="muted" id="ela-f-count" aria-live="polite"></p>' +
       '<p class="muted">' + T("해설이 없는 이벤트는 수준을 알 수 없어 \"수준\" 필터를 켜면 숨겨집니다. 아래 이벤트 카드에만 적용되며 위의 종합 의견·분포·전후 기록은 그대로입니다.",
         "Events without an explanation have an unknown level, so they are hidden when the Level filter is on. The filters apply only to the event cards below; the overall assessment, distribution and before/after records above stay as they are.") + '</p></section>';
   }
@@ -906,6 +938,14 @@
     ids.forEach(function (id) {
       var el = resultEl.querySelector("#" + id);
       if (el) el.addEventListener("change", function () { applyFilters(resultEl); });
+    });
+    var reset = resultEl.querySelector("#ela-f-reset");
+    if (reset) reset.addEventListener("click", function () {
+      resultEl.querySelector("#ela-f-level").value = "all";
+      resultEl.querySelector("#ela-f-known").checked = false;
+      resultEl.querySelector("#ela-f-repeat").checked = false;
+      resultEl.querySelector("#ela-f-sort").value = "default";
+      applyFilters(resultEl);
     });
     applyFilters(resultEl);
   }
@@ -1010,6 +1050,7 @@
     var actionsEl = document.getElementById("ela-actions");
     var copyBtn = document.getElementById("ela-copy");
     var fileEl = document.getElementById("ela-file");
+    var dropzone = document.getElementById("ela-dropzone");
     initCommandBuilder();
     if (!input || !resultEl) return;
     var lastOut = null;
@@ -1047,17 +1088,22 @@
       if (location.hash.indexOf("#s=") === 0 && history.replaceState) history.replaceState(null, "", location.pathname + location.search);
     });
     if (fileEl) {
-      fileEl.addEventListener("change", function () {
-        var f = fileEl.files && fileEl.files[0];
-        if (!f) return;
-        if (f.size > MAX_CHARS) { statusEl.textContent = T("파일이 2MB를 넘습니다. 기간이나 개수를 줄여 다시 저장해 주세요.", "The file is over 2 MB. Reduce the period or the count and save it again."); return; }
-        var reader = new FileReader();
-        reader.onload = function () {
-          input.value = String(reader.result || "");
+      var readFiles = function (files) {
+        var list = Array.prototype.slice.call(files || []);
+        if (!list.length) return;
+        var totalSize = list.reduce(function (sum, f) { return sum + f.size; }, 0);
+        if (totalSize > MAX_CHARS) { statusEl.textContent = T("파일 전체 용량이 2MB를 넘습니다. 기간이나 개수를 줄여 다시 저장해 주세요.", "The selected files exceed 2 MB in total. Reduce the period or count and save again."); return; }
+        Promise.all(list.map(function (f) { return new Promise(function (resolve, reject) { var reader = new FileReader(); reader.onload = function () { resolve(String(reader.result || "")); }; reader.onerror = reject; reader.readAsText(f); }); })).then(function (parts) {
+          input.value = parts.join("\n\n");
           lastOut = render(input.value, resultEl, statusEl, actionsEl, true);
-        };
-        reader.readAsText(f);
-      });
+        });
+      };
+      fileEl.addEventListener("change", function () { readFiles(fileEl.files); });
+      if (dropzone) {
+        ["dragenter", "dragover"].forEach(function (name) { dropzone.addEventListener(name, function (ev) { ev.preventDefault(); dropzone.classList.add("is-dragover"); }); });
+        ["dragleave", "drop"].forEach(function (name) { dropzone.addEventListener(name, function (ev) { ev.preventDefault(); dropzone.classList.remove("is-dragover"); }); });
+        dropzone.addEventListener("drop", function (ev) { readFiles(ev.dataTransfer && ev.dataTransfer.files); });
+      }
     }
     copyOf(copyBtn, "summary", T("요약 복사", "Copy summary"));
     copyOf(document.getElementById("ela-copy-md"), "markdown", T("마크다운 복사", "Copy as Markdown"));
@@ -1074,7 +1120,7 @@
   if (typeof module !== "undefined" && module.exports) {
     module.exports = {
       extract: extract, group: group, matchPatterns: matchPatterns, timelineHtml: timelineHtml, buildCommand: buildCommand,
-      PS_PRESETS: PS_PRESETS, PATTERNS: PATTERNS, histogramHtml: histogramHtml, gapNotices: gapNotices, compareHtml: compareHtml,
+      PS_PRESETS: PS_PRESETS, PATTERNS: PATTERNS, histogramHtml: histogramHtml, summaryHtml: summaryHtml, gapNotices: gapNotices, compareHtml: compareHtml,
       snapshot: snapshot, markdownSummary: markdownSummary, shareLink: shareLink, groupsFromShare: groupsFromShare, requestUrl: requestUrl, cardHtml: cardHtml, csvSummary: csvSummary, csvCell: csvCell, validRange: validRange, FORMAT_LABEL: FORMAT_LABEL
     };
   }

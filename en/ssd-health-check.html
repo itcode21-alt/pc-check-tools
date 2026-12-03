@@ -21,6 +21,9 @@
     .shc-verdict{border-left:6px solid #6b7280}.shc-verdict.shc-danger{border-left-color:#b91c1c;background:#fef2f2}
     .shc-verdict.shc-caution{border-left-color:#b45309;background:#fffbeb}.shc-verdict.shc-good{border-left-color:#15803d;background:#f0fdf4}
     .shc-verdict h3{margin:6px 0 0}
+    .shc-verdict{border-radius:14px;padding:18px 20px;box-shadow:0 8px 22px rgba(29,53,87,.06)}
+    .shc-verdict .shc-pill{font-size:.78rem;letter-spacing:.02em}
+    .shc-verdict p{margin-bottom:6px}
     .shc-item{padding:10px 0;border-top:1px solid rgba(128,128,128,.25)}.shc-item:first-of-type{border-top:0}
     .shc-item-head{margin:0 0 6px}
     .shc-which{margin:10px 0 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -40,6 +43,10 @@
     #shc-input{width:100%;min-height:150px;font-family:ui-monospace,Consolas,monospace;font-size:.85rem;box-sizing:border-box}
     #shc-command{display:block;white-space:pre-wrap;word-break:break-all;font-size:.8rem;padding:10px;border-radius:8px;background:rgba(128,128,128,.12)}
     #shc-error{color:#b91c1c;margin:10px 0}
+    .shc-dropzone{display:flex;align-items:center;justify-content:center;gap:10px;min-height:92px;margin-top:12px;padding:18px;border:3px dashed #d8dbe3;border-radius:16px;background:#fafaff;color:var(--text-secondary);text-align:center;cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
+    .shc-dropzone:hover,.shc-dropzone:focus-within{border-color:var(--accent-link);background:color-mix(in srgb,var(--accent-link) 6%,var(--panel))}
+    .shc-dropzone-icon{font-size:28px;line-height:1}.shc-dropzone strong{color:var(--text);font-size:16px}.shc-dropzone small{font-size:12px}
+    .shc-dropzone input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
     @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .shc-verdict.shc-danger{background:#3b1414}:root:not([data-theme="light"]) .shc-verdict.shc-caution{background:#3a3216}:root:not([data-theme="light"]) .shc-verdict.shc-good{background:#123420}:root:not([data-theme="light"]) #shc-error{color:#fca5a5}}
     :root[data-theme="dark"] .shc-verdict.shc-danger{background:#3b1414}:root[data-theme="dark"] .shc-verdict.shc-caution{background:#3a3216}:root[data-theme="dark"] .shc-verdict.shc-good{background:#123420}:root[data-theme="dark"] #shc-error{color:#fca5a5}
   </style>
@@ -109,7 +116,7 @@
         <div class="button-row" style="margin-top:12px">
           <button class="btn primary" type="button" id="shc-analyze">Check health</button>
           <button class="btn secondary" type="button" id="shc-clear">Clear</button>
-          <label class="btn secondary" style="cursor:pointer">Choose hardware.json<input type="file" id="shc-file" accept=".json,application/json" hidden></label>
+          <label class="shc-dropzone" tabindex="0"><span class="shc-dropzone-icon" aria-hidden="true">💾</span><span><strong>Drop or choose hardware.json</strong><br><small>One check result file · processed in this browser</small></span><input type="file" id="shc-file" accept=".json,application/json"></label>
         </div>
         <p id="shc-error" role="alert" hidden></p>
       </div>
@@ -194,7 +201,7 @@
     <p class="footer-links"><a href="/en/">Event ID guide</a> · <a href="/en/event-log-analyzer.html">Event log analyzer</a> · <a href="/en/ssd-health-check.html">SSD health check</a> · <a href="/about.html" lang="ko">About (Korean)</a> · <a href="/privacy.html" lang="ko">Privacy policy (Korean)</a> · <a href="/terms.html" lang="ko">Terms (Korean)</a> · <a href="/contact.html" lang="ko">Contact (Korean)</a></p>
   </footer>
   <script defer src="/ssd-health-engine.js?v=ssdengine-i18n-20261104"></script>
-  <script defer src="/ssd-health-check.js?v=ssdhealth-i18n-20261121a"></script>
+  <script defer src="/ssd-health-check.js?v=ssdhealth-presentation-20261203a"></script>
   <script defer src="/ui-init.js?v=init-cmd-20261120d"></script>
   <script defer src="/en-chrome.js?v=en-chrome-20261124a"></script>
 </body>

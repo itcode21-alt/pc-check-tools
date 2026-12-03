@@ -18,16 +18,16 @@
   <style>
     /* ── 드롭존 ── */
     .dmp-dropzone {
-      border: 2px dashed var(--border);
-      border-radius: 12px;
+      border: 3px dashed #d8dbe3;
+      border-radius: 16px;
       padding: 2.8rem 1.5rem;
       text-align: center;
       cursor: pointer;
-      transition: border-color .18s, background .18s;
-      background: var(--bg-subtle, transparent);
+      transition: border-color .18s, background .18s, transform .18s;
+      background: #fafaff;
     }
     .dmp-dropzone:hover,
-    .dmp-dropzone.drag-over { border-color: var(--accent, #2563eb); background: color-mix(in srgb, var(--accent, #2563eb) 6%, transparent); }
+    .dmp-dropzone.drag-over { border-color: var(--accent, #2563eb); background: color-mix(in srgb, var(--accent, #2563eb) 10%, #fafaff); transform: scale(1.005); }
     .dmp-dropzone-icon { font-size: 2.8rem; line-height: 1; margin-bottom: .6rem; }
     .dmp-dropzone-label { font-size: 1rem; font-weight: 600; margin: 0 0 .3rem; }
     .dmp-dropzone-hint { font-size: .82rem; color: var(--text-muted); margin: 0; }
@@ -258,6 +258,10 @@
     .in-summary.risk-low { border-color: color-mix(in srgb, #22c55e 55%, var(--line, #dadce0)); background: color-mix(in srgb, #22c55e 7%, transparent); }
     .in-summary.risk-warn { border-color: color-mix(in srgb, #f59e0b 60%, var(--line, #dadce0)); background: color-mix(in srgb, #f59e0b 8%, transparent); }
     .in-summary.risk-high { border-color: color-mix(in srgb, #ef4444 55%, var(--line, #dadce0)); background: color-mix(in srgb, #ef4444 8%, transparent); }
+    #dmp-result > .card{border-radius:14px;box-shadow:0 8px 22px rgba(29,53,87,.06)}
+    #res-summary{font-size:1.05rem;line-height:1.65}
+    #res-verdict{margin-top:.8rem}
+    #res-verdict h3{font-size:1.2rem;margin-top:.25rem}
     .in-conclusion { font-size: 1.12rem; font-weight: 800; line-height: 1.5; margin: .1rem 0 .6rem; }
     .in-chips { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .7rem; }
     .in-chip { font-size: .76rem; font-weight: 700; padding: .18rem .65rem; border-radius: 20px; border: 1px solid var(--line, #dadce0); }

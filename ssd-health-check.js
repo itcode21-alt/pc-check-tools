@@ -316,13 +316,24 @@
       btn.blur();
     });
 
-    $("shc-file").addEventListener("change", async (ev) => {
-      const file = ev.target.files && ev.target.files[0];
+    const shcDropzone = document.querySelector(".shc-dropzone");
+    const readHardwareFile = async (file) => {
       if (!file) return;
       if (file.size > 5 * 1024 * 1024) { showError(T("파일이 너무 큽니다. 수집 스크립트가 만든 hardware.json을 선택해 주세요.", "The file is too large. Select the hardware.json made by the collection script.")); return; }
       run(await file.text());
+    };
+    $("shc-file").addEventListener("change", async (ev) => {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      await readHardwareFile(file);
       ev.target.value = "";
     });
+    if (shcDropzone) {
+      ["dragenter", "dragover"].forEach((name) => shcDropzone.addEventListener(name, (ev) => { ev.preventDefault(); shcDropzone.classList.add("is-dragover"); }));
+      ["dragleave", "drop"].forEach((name) => shcDropzone.addEventListener(name, (ev) => { ev.preventDefault(); shcDropzone.classList.remove("is-dragover"); }));
+      shcDropzone.addEventListener("drop", async (ev) => { await readHardwareFile(ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files[0]); });
+      shcDropzone.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); $("shc-file").click(); } });
+    }
 
     // 점검 파일(.bat) 내용을 펼쳐서 직접 확인할 수 있게 한다.
     const batBox = $("shc-bat-source");
