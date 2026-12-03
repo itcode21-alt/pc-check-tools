@@ -4,7 +4,7 @@
 """
 import re
 from collections import Counter
-from datetime import timedelta
+from datetime import datetime, timedelta
 
 import evtx_reader
 import shutdown_tracker
@@ -163,6 +163,51 @@ def _timeline_items(buckets: dict, names: dict):
         items = sorted(items, key=lambda x: -x["count"])[:TIMELINE_MAX_ITEMS]
     items.sort(key=lambda x: x["start"])
     return items, truncated
+
+
+def _incident_groups(items: list, gap_minutes: int = 5, max_groups: int = 20):
+    """시간상 가까운 타임라인 항목을 장애 사건 단위로 묶는다.
+
+    Kernel-Power 41·BugCheck 1001은 대개 원인이 아니라 결과이므로,
+    사건의 대표 이벤트는 trigger/symptom을 우선하고 outcome은 별도로 보존한다.
+    파싱 가능한 시각이 없는 항목은 입력에서 제외한다.
+    """
+    parsed = []
+    for item in items or []:
+        try:
+            start = datetime.fromisoformat(item["start"])
+            end = datetime.fromisoformat(item.get("end") or item["start"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        parsed.append((start, end, item))
+    parsed.sort(key=lambda value: value[0])
+    groups = []
+    for start, end, item in parsed:
+        if not groups or start - groups[-1]["end"] > timedelta(minutes=gap_minutes):
+            groups.append({"start": start, "end": end, "items": [item]})
+        else:
+            groups[-1]["end"] = max(groups[-1]["end"], end)
+            groups[-1]["items"].append(item)
+
+    result = []
+    for index, group in enumerate(groups[-max_groups:], 1):
+        entries = group["items"]
+        triggers = [x for x in entries if x.get("role") == "trigger"]
+        symptoms = [x for x in entries if x.get("role") == "symptom"]
+        outcomes = [x for x in entries if x.get("role") == "outcome"]
+        primary = triggers or symptoms or entries
+        result.append({
+            "id": f"incident-{index}",
+            "start": group["start"].isoformat(),
+            "end": group["end"].isoformat(),
+            "eventCount": sum(int(x.get("count") or 0) for x in entries),
+            "items": entries[:30],
+            "primary": primary[:8],
+            "outcomes": outcomes[:8],
+            "hasOutcome": bool(outcomes),
+            "roles": sorted({x.get("role") for x in entries if x.get("role")}),
+        })
+    return result
 
 
 _BUGCHECK_RE = re.compile(r"0x([0-9a-fA-F]{8})\s*\(")
@@ -417,6 +462,7 @@ def analyze(data: bytes) -> dict:
                              "detailPage": e["detailPage"], "role": role})
 
     event_timeline, event_timeline_truncated = _timeline_items(tl_buckets, tl_names) if tl_buckets else ([], False)
+    incidents = _incident_groups(event_timeline)
 
     shutdowns = shutdown_tracker.derive(unexpected, boots, all_times, precursors) if unexpected else []
     span_days = ((last - first).total_seconds() / 86400.0) if first and last else 0.0
@@ -446,5 +492,6 @@ def analyze(data: bytes) -> dict:
         "kernelPower41": kp41[:20],
         "eventTimeline": event_timeline,
         "eventTimelineTruncated": event_timeline_truncated,
+        "incidents": incidents,
         "findings": findings,
     }

@@ -334,6 +334,23 @@ def test_timeline_items_carry_role():
     assert roles == {41: "outcome", 4101: "trigger"}
 
 
+def test_incident_groups_prioritize_triggers_over_outcomes():
+    items = [
+        {"provider": "Display", "id": 4101, "count": 3, "start": T0.isoformat(), "end": (T0 + timedelta(minutes=1)).isoformat(), "role": "trigger"},
+        {"provider": "Kernel-Power", "id": 41, "count": 1, "start": (T0 + timedelta(minutes=2)).isoformat(), "end": (T0 + timedelta(minutes=3)).isoformat(), "role": "outcome"},
+        {"provider": "Disk", "id": 7, "count": 2, "start": (T0 + timedelta(minutes=20)).isoformat(), "end": (T0 + timedelta(minutes=21)).isoformat(), "role": "trigger"},
+    ]
+    groups = EA._incident_groups(items)
+    assert len(groups) == 2
+    assert groups[0]["primary"][0]["id"] == 4101
+    assert groups[0]["outcomes"][0]["id"] == 41
+    assert groups[0]["hasOutcome"] is True
+
+
+def test_incident_groups_ignore_invalid_times():
+    assert EA._incident_groups([{"id": 41, "start": "not-a-date", "end": "not-a-date"}]) == []
+
+
 def test_derive_adds_quality_limit_only_when_not_high():
     low = {"analysisQuality": {"level": "low", "warnings": ["기록 기간이 약 5분으로 짧습니다."]}}
     ok = {"analysisQuality": {"level": "high", "warnings": []}}
