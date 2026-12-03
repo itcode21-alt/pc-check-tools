@@ -8,7 +8,7 @@
 #   powershell -NoProfile -ExecutionPolicy Bypass -File .\collect-pc-logs.ps1
 # 옵션: -Days 14 (로그 기간, 기본 14일)  -OutDir "D:\수집" (저장 위치)  -NoZip (압축 안 함)  -NoOpen (폴더를 열지 않음)
 #
-# 수집하지 않는 정보: 컴퓨터 이름, 사용자 이름, 시리얼 번호, MAC 주소, 파일 내용, 브라우저 기록.
+# 수집하지 않는 정보: 컴퓨터 이름, 사용자 이름, 시리얼 번호, MAC 주소, 개인 파일 내용, 브라우저 기록.
 param(
     [int]$Days = 14,
     [string]$OutDir = "",
@@ -37,6 +37,15 @@ try {
     & wevtutil.exe epl System "$evtxPath" "/q:*[System[TimeCreated[timediff(@SystemTime) <= $ms]]]" /ow:true 2>&1 | Out-Null
     if (-not (Test-Path $evtxPath)) { Note "System.evtx 를 만들지 못했습니다." }
 } catch { Note "이벤트 로그 내보내기 실패: $($_.Exception.Message)" }
+
+# Application Error 1000·Hang 1002·.NET 1026처럼 프로그램 충돌은 System 로그만으로
+# 원인을 놓칠 수 있으므로 Application 로그도 같은 기간에 함께 내보낸다.
+Step "응용 프로그램 이벤트 로그 내보내기 (최근 $Days 일)"
+$appEvtxPath = Join-Path $OutDir 'Application.evtx'
+try {
+    & wevtutil.exe epl Application "$appEvtxPath" "/q:*[System[TimeCreated[timediff(@SystemTime) <= $ms]]]" /ow:true 2>&1 | Out-Null
+    if (-not (Test-Path $appEvtxPath)) { Note "Application.evtx 를 만들지 못했습니다." }
+} catch { Note "Application.evtx 내보내기 실패: $($_.Exception.Message)" }
 
 # ── 2) 미니덤프 복사(최근 10개) ──────────────────────────────────────────────
 Step "미니덤프 복사"
@@ -148,6 +157,7 @@ $json = $hw | ConvertTo-Json -Depth 6
 @"
 itsvc.co.kr 수집 결과 ($stamp)
 - System.evtx    : 시스템 이벤트 로그(최근 $Days 일, 필터 없음)
+- Application.evtx: 응용 프로그램 이벤트 로그(최근 $Days 일, 필터 없음)
 - Minidump\      : 블루스크린 덤프 $dumpCount 개
 - hardware.json  : 하드웨어 요약(컴퓨터 이름·사용자 이름·시리얼·MAC 미포함)
 이 폴더의 파일을 https://itsvc.co.kr/minidump-analyzer.html 에 올려 분석하세요.
