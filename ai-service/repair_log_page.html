@@ -71,8 +71,8 @@
         <input type="file" id="an-dmp" accept=".dmp" multiple>
       </fieldset>
       <fieldset>
-        <legend>이벤트 로그(.evtx) <span class="muted">System.evtx 1개</span></legend>
-        <input type="file" id="an-evtx" accept=".evtx">
+        <legend>이벤트 로그(.evtx) <span class="muted">System·Application 최대 2개</span></legend>
+        <input type="file" id="an-evtx" accept=".evtx" multiple>
       </fieldset>
       <fieldset>
         <legend>하드웨어 정보(hardware.json)</legend>
@@ -250,16 +250,31 @@
       try { return JSON.parse(t.replace(/^\uFEFF/, '')); } catch (e) { throw new Error('hardware.json이 JSON 형식이 아닙니다.'); }
     });
   }
+  function mergeEvtx(items) {
+    if (items.length < 2) return items[0] || null;
+    var out = Object.assign({}, items[0]);
+    ['levelCounts', 'categoryCounts', 'wheaById'].forEach(function (key) {
+      out[key] = {};
+      items.forEach(function (item) { Object.keys(item[key] || {}).forEach(function (k) { out[key][k] = (out[key][k] || 0) + (Number(item[key][k]) || 0); }); });
+    });
+    ['totalEvents', 'skippedRecords'].forEach(function (key) { out[key] = items.reduce(function (n, item) { return n + (Number(item[key]) || 0); }, 0); });
+    out.truncated = items.some(function (item) { return item.truncated; });
+    ['topEvents', 'notable', 'eventTimeline', 'incidents', 'findings', 'bugchecks', 'kernelPower41', 'shutdowns'].forEach(function (key) {
+      out[key] = items.reduce(function (all, item) { return all.concat(item[key] || []); }, []);
+    });
+    out.evtxCount = items.length;
+    return out;
+  }
   function runAnalysis() {
     var dmps = Array.prototype.slice.call($('#an-dmp').files).slice(0, 8);
-    var evtxFile = $('#an-evtx').files[0], hwFile = $('#an-hw').files[0];
+    var evtxFiles = Array.prototype.slice.call($('#an-evtx').files).slice(0, 2), hwFile = $('#an-hw').files[0];
     var symptoms = Array.prototype.map.call(document.querySelectorAll('#an-sym input:checked'), function (i) { return i.value; });
     var st = $('#an-status'), btn = $('#an-run');
-    if (!dmps.length && !evtxFile && !hwFile && !symptoms.length) { st.className = 'status error'; st.textContent = '자료를 하나 이상 올리거나 증상을 골라 주세요.'; return; }
+    if (!dmps.length && !evtxFiles.length && !hwFile && !symptoms.length) { st.className = 'status error'; st.textContent = '자료를 하나 이상 올리거나 증상을 골라 주세요.'; return; }
     btn.disabled = true; st.className = 'status'; st.textContent = '분석 중입니다. 덤프가 있으면 1~2분 걸릴 수 있습니다.';
     var tasks = {
       dumps: Promise.all(dmps.map(function (f) { return postFile('/api/minidump/analyze', f).then(function (d) { d.fileName = f.name; delete d.modules; delete d.analysisToken; return d; }); })),
-      evtx: evtxFile ? postFile('/api/evtx/analyze', evtxFile) : Promise.resolve(null),
+      evtx: Promise.all(evtxFiles.map(function (f) { return postFile('/api/evtx/analyze', f); })).then(mergeEvtx),
       hardware: hwFile ? readJsonFile(hwFile).then(function (j) { return postJson('/api/hardware/analyze', { hw: j }); }) : Promise.resolve(null)
     };
     Promise.all([tasks.dumps, tasks.evtx, tasks.hardware]).then(function (r) {
