@@ -68,6 +68,7 @@
       <fieldset>
         <legend>분석 코드 <span class="muted">(선택, 미니덤프 분석기 결과의 코드. 분석기 적중률 계산에 씁니다)</span></legend>
         <input type="text" id="analysis-code" maxlength="80" placeholder="예: r1:gpu_link>gpu_driver>memory:m" autocomplete="off">
+        <p class="muted" id="code-hint" aria-live="polite" style="margin:4px 0 0"></p>
       </fieldset>
       <button class="save" id="save">저장</button>
       <p class="status" id="form-status" aria-live="polite"></p>
@@ -154,6 +155,20 @@
       }).join('') + '</tbody></table><p class="muted" style="margin-top:8px">전체 ' + data.total + '건</p>' + accuracyHtml(data.accuracy);
   }
 
+  var HYP = { gpu_link: '그래픽 슬롯·케이블·링크', gpu_hw: '그래픽카드 자체', cpu_slot: 'CPU 슬롯·보드', gpu_driver: '그래픽 드라이버', pcie_device: 'PCIe 장치', storage: '저장장치', memory: '메모리', power: '전원', thermal: '발열', cpu_hw: 'CPU', driver_generic: '일반 드라이버' };
+  var CONF = { h: '높음', m: '중간', l: '낮음' };
+  // 분석기 화면의 "분석 코드: r1:…" 줄을 통째로 붙여 넣어도 코드만 뽑아 넣고, 무슨 뜻인지 풀어서 보여 준다.
+  function readCode() {
+    var el = $('#analysis-code'), hint = $('#code-hint');
+    var m = String(el.value).match(/r1:[a-z_]+(?:>[a-z_]+){0,2}:[hml]/);
+    if (m && m[0] !== el.value) el.value = m[0];
+    if (!el.value.trim()) { hint.textContent = ''; return; }
+    var t = /^r1:([a-z_]+(?:>[a-z_]+){0,2}):([hml])$/.exec(el.value.trim());
+    if (!t || t[1].split('>').some(function (k) { return !HYP[k]; })) { hint.textContent = '분석기가 만든 코드 형식이 아닙니다. 분석 결과의 "분석 코드"를 그대로 붙여 넣어 주세요.'; return; }
+    hint.textContent = '1순위부터: ' + t[1].split('>').map(function (k) { return HYP[k]; }).join(' → ') + ' · 확신도 ' + CONF[t[2]];
+  }
+  document.addEventListener('DOMContentLoaded', function () { $('#analysis-code').addEventListener('input', readCode); });
+
   function accuracyHtml(a) {
     if (!a || !a.judged) return '<p class="muted">분석 코드가 붙은 사례가 아직 없습니다.</p>';
     var head = '<h3 style="margin:16px 0 4px">분석기 적중률</h3>';
@@ -200,7 +215,7 @@
     $('#save').disabled = true;
     api('/api/repair-log', 'POST', body).then(function () {
       status.className = 'status ok'; status.textContent = '저장했습니다.';
-      $('#note').value = ''; $('#analysis-code').value = ''; renderFields();
+      $('#note').value = ''; $('#analysis-code').value = ''; readCode(); renderFields();
       return refresh();
     }).catch(function (err) {
       status.className = 'status error'; status.textContent = err.message;

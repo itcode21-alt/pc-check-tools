@@ -399,6 +399,13 @@ def test_one_bit_memory_corruption_raises_memory_with_evidence():
     assert any("한 비트" in e for e in v["evidence"])
 
 
+def test_volmgr_161_is_not_storage_evidence():
+    # 덤프 저장 실패 기록일 뿐 저장장치 이상의 근거가 아니다(공식 문서 없음, 사이트 가이드도 결과로 설명).
+    import evtx_analyzer as E
+    assert E.EVENT_CATEGORY.get(("volmgr", 161)) is None
+    assert E.EVENT_ROLE[("volmgr", 161)] == "outcome"
+
+
 if __name__ == "__main__":
     tests = [(n, f) for n, f in sorted(globals().items()) if n.startswith("test_") and callable(f)]
     failed = 0

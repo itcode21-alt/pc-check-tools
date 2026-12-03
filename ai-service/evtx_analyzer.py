@@ -41,7 +41,7 @@ KNOWN_EVENTS = {
 # 역할은 "원인이다/아니다"의 확정이 아니라 읽는 순서를 잡아 주는 표시이며 점수 계산에는 쓰지 않는다.
 EVENT_ROLE = {
     ("microsoft-windows-kernel-power", 41): "outcome", ("eventlog", 6008): "outcome",
-    ("microsoft-windows-wer-systemerrorreporting", 1001): "outcome", ("volmgr", 162): "outcome",
+    ("microsoft-windows-wer-systemerrorreporting", 1001): "outcome", ("volmgr", 161): "outcome", ("volmgr", 162): "outcome",
     ("microsoft-windows-whea-logger", 17): "trigger", ("microsoft-windows-whea-logger", 18): "trigger",
     ("microsoft-windows-whea-logger", 19): "trigger", ("microsoft-windows-whea-logger", 20): "trigger",
     ("microsoft-windows-whea-logger", 46): "trigger", ("microsoft-windows-whea-logger", 47): "trigger",
@@ -59,7 +59,7 @@ OUTCOME_NOTE = "이 기록은 종료·재부팅이 이미 일어난 뒤에 남�
 EVENT_CATEGORY = {
     ("disk", 7): "storage", ("disk", 11): "storage", ("disk", 51): "storage", ("disk", 153): "storage",
     ("disk", 154): "storage", ("ntfs", 55): "storage", ("ntfs", 98): "storage", ("ntfs", 140): "storage",
-    ("storahci", 129): "storage", ("stornvme", 129): "storage", ("volmgr", 161): "storage",
+    ("storahci", 129): "storage", ("stornvme", 129): "storage",
     ("display", 4101): "display",
     ("microsoft-windows-whea-logger", 46): "memory", ("microsoft-windows-whea-logger", 47): "memory",
     ("microsoft-windows-whea-logger", 18): "cpu_hw", ("microsoft-windows-whea-logger", 19): "cpu_hw",
