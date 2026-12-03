@@ -1,0 +1,18 @@
+{
+  "id": "sanitized-gpu-tdr-001",
+  "dumps": [{
+    "stopCode": "0x116",
+    "stopCodeName": "VIDEO_TDR_FAILURE",
+    "faultingModule": "nvlddmkm.sys",
+    "faultingModuleBasis": "stack",
+    "crashTime": "2026-01-01T00:00:00+00:00",
+    "cpuCount": 16
+  }],
+  "evtx": {
+    "categoryCounts": {"display": 4, "gpu_link": 2},
+    "eventTimeline": [], "wheaDevices": [], "bugchecks": [], "kernelPower41": [],
+    "analysisQuality": {"level": "high", "warnings": []}
+  },
+  "expected": ["gpu_hw", "gpu_link"],
+  "expectedHold": false
+}

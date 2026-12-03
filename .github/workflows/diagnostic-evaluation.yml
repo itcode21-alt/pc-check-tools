@@ -25,5 +25,7 @@ jobs:
           python-version: "3.11"
       - name: Run diagnostic evaluation
         run: PYTHONPATH=ai-service python -m diagnostic_evaluation
+      - name: Run sanitized fixture evaluation
+        run: PYTHONPATH=ai-service python -m diagnostic_fixture_evaluation
       - name: Compile evaluation modules
-        run: python -m py_compile ai-service/diagnostic_evaluation.py ai-service/crash_insights.py ai-service/crash_verdict.py
+        run: python -m py_compile ai-service/diagnostic_evaluation.py ai-service/diagnostic_fixture_evaluation.py ai-service/crash_insights.py ai-service/crash_verdict.py
