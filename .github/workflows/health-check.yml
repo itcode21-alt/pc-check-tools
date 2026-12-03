@@ -12,6 +12,17 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+    - name: Checkout smoke test
+      uses: actions/checkout@v7
+
+    - name: Setup Node.js for smoke test
+      uses: actions/setup-node@v7
+      with:
+        node-version: '24'
+
+    - name: Run production analyzer smoke test
+      run: node tests/production-smoke.mjs
+
     - name: Check main site
       id: main_site
       continue-on-error: true
