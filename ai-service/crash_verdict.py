@@ -51,6 +51,37 @@ CODE_WEIGHTS = {
     0x9F: {"power": 0.8, "driver_generic": 0.6},
     0xA5: {"cpu_hw": 0.6, "driver_generic": 0.6},
 }
+# 0x124(WHEA_UNCORRECTABLE_ERROR)는 매개변수 1이 오류 원천 종류다(Microsoft 문서: 0=머신 체크, 1=CMC, 2=CPE, 3=NMI,
+# 4=PCI Express, 5=일반 하드웨어 오류, 6=INIT, 7=부트). 원천에 따라 의심 부품이 다르므로 코드 하나로 CPU를 몰지 않는다.
+# 가중치 크기는 규칙 기반 추정이며 실제 사례로 보정되지 않았다(수리 기록의 적중률로 점검할 것).
+WHEA_SOURCE_LABELS = {0: "머신 체크(MCE)", 1: "수정된 머신 체크(CMC)", 2: "수정된 플랫폼 오류(CPE)", 3: "NMI",
+                      4: "PCI Express 오류", 5: "일반 하드웨어 오류", 6: "INIT", 7: "부트 오류"}
+WHEA_SOURCE_WEIGHTS = {
+    0: {"cpu_hw": 1.2, "memory": 0.5},                                      # 머신 체크: CPU·메모리·보드를 덤프만으로 가르기 어렵다
+    4: {"gpu_link": 0.7, "pcie_device": 0.7, "cpu_slot": 0.4, "cpu_hw": 0.2},  # PCIe 오류: 장치(그래픽·SSD)·슬롯·링크 쪽
+}
+WHEA_OTHER_WEIGHTS = {"cpu_hw": 0.6, "memory": 0.4, "power": 0.3, "cpu_slot": 0.3}   # 그 밖의 원천: 한 부품으로 몰지 않는다
+WHEA_CACHE_WEIGHTS = {"cpu_hw": 1.4, "memory": 0.2}                         # MCA가 CPU 캐시 오류(WinDbg 대조 3건)면 CPU 쪽을 더 본다
+
+
+def _whea_source(d: dict):
+    try:
+        return int(str((d.get("stopParams") or [None])[0]), 16)
+    except (TypeError, ValueError):
+        return None
+
+
+def whea_weights(d: dict) -> dict:
+    """0x124 덤프 하나의 가설 가중치. 원천을 읽지 못하면 기존 고정 가중치를 그대로 쓴다."""
+    src = _whea_source(d)
+    if src is None:
+        return CODE_WEIGHTS[0x124]
+    mca = d.get("mca") or {}
+    if src == 0 and mca.get("errorType") == "Cache":
+        return WHEA_CACHE_WEIGHTS
+    return WHEA_SOURCE_WEIGHTS.get(src, WHEA_OTHER_WEIGHTS)
+
+
 for _c in (0x19, 0x1E, 0x3B, 0x7E, 0x8E, 0xF7, 0xBE, 0xC2, 0xC4, 0xC5, 0xCE, 0xD5, 0xD8, 0xDE, 0xFC, 0xC000021A):
     CODE_WEIGHTS.setdefault(_c, _DRV)
 
@@ -256,7 +287,16 @@ def build(dumps: list, evtx: Optional[dict], hardware: Optional[dict] = None, sy
 
     for c, cnt in codes.items():
         factor = min(2.5, 1.0 + 0.5 * (cnt - 1))
-        for hyp, w in CODE_WEIGHTS.get(c, {"driver_generic": 0.3}).items():
+        weights = CODE_WEIGHTS.get(c, {"driver_generic": 0.3})
+        if c == 0x124:
+            # 덤프마다 오류 원천이 다를 수 있어 덤프별 가중치의 평균을 쓴다(원천이 모두 같으면 단일 가중치와 같다).
+            per = [whea_weights(d) for d in dumps if _code(d) == 0x124]
+            keys = {h for w in per for h in w}
+            weights = {h: sum(w.get(h, 0.0) for w in per) / max(len(per), 1) for h in keys}
+            labels = Counter(WHEA_SOURCE_LABELS.get(_whea_source(d)) for d in dumps if _code(d) == 0x124 and _whea_source(d) is not None)
+            if labels:
+                evidence.append("0x124 오류 원천: " + ", ".join(f"{k} {v}건" for k, v in labels.most_common() if k))
+        for hyp, w in weights.items():
             reason = f"버그체크 0x{c:X}가 덤프 {cnt}개에서 확인됨" if w >= 0.6 else None
             sc.add(hyp, w * factor, "dump", reason)
 

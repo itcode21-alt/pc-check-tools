@@ -242,6 +242,38 @@ def test_no_signal_holds_verdict_and_has_no_code():
     assert out["verdictOnHold"] is True and out["rankingCode"] is None and out["holdReason"]
 
 
+def _whea(p1, when, **extra):
+    return dump(0x124, when, name="WHEA_UNCORRECTABLE_ERROR", stopParams=[hex(p1), "0x0", "0x0", "0x0"], **extra)
+
+
+def test_0x124_source_decides_suspect_instead_of_always_cpu():
+    pcie = V.build([_whea(4, T0), _whea(4, T0 + timedelta(hours=1))], None)
+    top = [h["key"] for h in pcie["hardwareHypotheses"]][:2]
+    assert "cpu_hw" not in top and set(top) <= {"gpu_link", "pcie_device", "cpu_slot"}
+    mce = V.build([_whea(0, T0)], None)
+    assert mce["hardwareHypotheses"][0]["key"] == "cpu_hw"
+    cache = V.build([_whea(0, T0, mca={"errorType": "Cache", "bank": 0, "pcc": True, "uc": True})], None)
+    assert cache["hardwareHypotheses"][0]["key"] == "cpu_hw"
+    assert any("PCI Express" in e for e in pcie["evidence"])
+
+
+def test_0x124_without_params_keeps_previous_weights():
+    out = V.build([dump(0x124, T0, name="WHEA_UNCORRECTABLE_ERROR")], None)
+    assert out["hardwareHypotheses"][0]["key"] == "cpu_hw"
+
+
+def test_evidence_checklist_marks_missing_data_and_human_checks():
+    out = V.build([dump(0x116, T0, "nvlddmkm.sys"), dump(0x116, T0 + timedelta(hours=1), "nvlddmkm.sys")], None)
+    gpu = next(h for h in out["hardwareHypotheses"] if h["key"] in ("gpu_link", "gpu_hw"))
+    status = {c["item"]: c["status"] for c in gpu["evidenceChecklist"]}
+    assert status["PCIe 링크 오류(WHEA-Logger 17) 기록"] == "자료 없음(미확인)"
+    assert status["게임·3D 부하 중에만 발생하는지"] == "직접 확인 필요"
+    withlog = V.build([dump(0x116, T0, "nvlddmkm.sys")], evtx(cats={"display": 3}))
+    gpu2 = next(h for h in withlog["hardwareHypotheses"] if h["key"] in ("gpu_link", "gpu_hw"))
+    st2 = {c["item"]: c["status"] for c in gpu2["evidenceChecklist"]}
+    assert st2["디스플레이 드라이버 오류 이벤트(Display)"] == "확인됨" and st2["PCIe 링크 오류(WHEA-Logger 17) 기록"] == "기록 없음"
+
+
 if __name__ == "__main__":
     import traceback
     fails = 0

@@ -464,7 +464,61 @@ def _evidence_level(srcs: set) -> str:
     return "높음" if n >= 3 else ("중간" if n == 2 else "낮음")
 
 
-def layered_view(dumps: list, scores, rel: dict, hypotheses: dict, confidence: Optional[str]) -> dict:
+# 부품 가설별 "등급을 올리려면 확인해야 할 증거". 자료에서 읽을 수 있는 것은 상태를 채우고, 읽을 수 없는 것은 사람이 확인하도록 남긴다.
+# 이벤트 범주(category)는 evtx_analyzer가 센 값이며, 여기서 새로운 이벤트 ID를 단정하지 않는다.
+_CHECK_HUMAN = "직접 확인 필요"
+_CHECK_NODATA = "자료 없음(미확인)"
+
+
+def _cat_status(evtx, cat: str) -> str:
+    if not evtx:
+        return _CHECK_NODATA
+    return "확인됨" if (evtx.get("categoryCounts") or {}).get(cat) else "기록 없음"
+
+
+def evidence_checklist(h: str, dumps: list, evtx: Optional[dict], hardware: Optional[dict], rel: dict) -> list:
+    hsig = (hardware or {}).get("signals") or {}
+    whea = (evtx or {}).get("wheaDevices") or []
+    pcie = (_CHECK_NODATA if not evtx else ("확인됨" if any(w.get("eventId") == 17 for w in whea) else "기록 없음"))
+    repeated = any(i["repeated"] for i in rel.get("items", []))
+    if h in ("gpu_link", "gpu_hw", "cpu_slot", "pcie_device"):
+        return [
+            {"item": "PCIe 링크 오류(WHEA-Logger 17) 기록", "status": pcie},
+            {"item": "디스플레이 드라이버 오류 이벤트(Display)", "status": _cat_status(evtx, "display")},
+            {"item": "하드웨어 수집에서 그래픽카드 링크 저하", "status": ("확인됨" if hsig.get("gpuLinkDegraded") else "기록 없음") if hardware else _CHECK_NODATA},
+            {"item": "게임·3D 부하 중에만 발생하는지", "status": _CHECK_HUMAN},
+            {"item": "드라이버 클린 설치 후에도 재현되는지", "status": _CHECK_HUMAN},
+        ]
+    if h == "memory":
+        return [
+            {"item": "메모리 관련 WHEA 오류 이벤트", "status": _cat_status(evtx, "memory")},
+            {"item": "덤프마다 지목 모듈이 다른지(드라이버 한 개로 모이지 않음)", "status": "확인됨" if len(_bsod(dumps)) >= 2 and not repeated else (_CHECK_NODATA if len(_bsod(dumps)) < 2 else "기록 없음")},
+            {"item": "XMP/EXPO·오버클럭을 끄면 사라지는지", "status": _CHECK_HUMAN},
+            {"item": "메모리 검사(MemTest86 등) 결과", "status": _CHECK_HUMAN},
+        ]
+    if h == "storage":
+        return [
+            {"item": "디스크·NTFS 오류 이벤트", "status": _cat_status(evtx, "storage")},
+            {"item": "하드웨어 수집의 저장장치 건강 경고(SMART)", "status": ("확인됨" if hsig.get("diskFailing") else "기록 없음") if hardware else _CHECK_NODATA},
+            {"item": "케이블·슬롯 재장착 후 재현되는지", "status": _CHECK_HUMAN},
+        ]
+    if h in ("power", "thermal"):
+        ss = (evtx or {}).get("shutdownSummary") or {}
+        return [
+            {"item": "예기치 않은 종료(Kernel-Power 41) 기록", "status": (("확인됨" if ss.get("count") else "기록 없음") if evtx else _CHECK_NODATA)},
+            {"item": "CPU 열·전력 제한 이벤트", "status": _cat_status(evtx, "thermal")},
+            {"item": "다른 파워로 교차 테스트", "status": _CHECK_HUMAN},
+        ]
+    if h == "cpu_hw":
+        return [
+            {"item": "치명적 WHEA 오류 기록(WHEA-Logger 18 등)", "status": (_CHECK_NODATA if not evtx else ("확인됨" if any(w.get("eventId") == 18 or w.get("uncorrectable") for w in whea) else "기록 없음"))},
+            {"item": "BIOS 기본값·전력 제한 해제 후 재현되는지", "status": _CHECK_HUMAN},
+            {"item": "다른 CPU·메인보드로 교차 테스트", "status": _CHECK_HUMAN},
+        ]
+    return []
+
+
+def layered_view(dumps: list, scores, rel: dict, hypotheses: dict, confidence: Optional[str], evtx: Optional[dict] = None, hardware: Optional[dict] = None) -> dict:
     bs = _bsod(dumps)
     codes: dict = {}
     kernel_only = 0
@@ -500,6 +554,7 @@ def layered_view(dumps: list, scores, rel: dict, hypotheses: dict, confidence: O
             "evidenceLevel": _evidence_level(scores.sources[h]),
             "evidenceSources": sorted(scores.sources[h] - {"symptom"}),
             "reasons": scores.reasons[h][:3],
+            "evidenceChecklist": evidence_checklist(h, dumps, evtx, hardware, rel),
         })
     hold = (not ranked) or ranked[0][1] < 1.0 or confidence == "낮음"
     return {
@@ -528,7 +583,7 @@ def derive(verdict: dict, dumps: list, evtx: Optional[dict], hardware: Optional[
             "summaryCard": summary_card(verdict, cands, cta_info, mism),
             "crossTestWarning": CROSS_TEST_WARNING,
         })
-        verdict.update(layered_view(dumps, scores, rel, hypotheses or {}, verdict.get("confidence")))
+        verdict.update(layered_view(dumps, scores, rel, hypotheses or {}, verdict.get("confidence"), evtx, hardware))
     except Exception:  # 설명 계층 실패가 기존 종합 판단을 막지 않게 한다.
         import logging
         logging.getLogger(__name__).exception("crash insights failed")
