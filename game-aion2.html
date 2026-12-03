@@ -61,10 +61,10 @@
       <header class="game-err-head"><h3 id="aion2-login-server-error">로그인 시도 시 [S:8970] 등 오류로 서버에 접속하지 못하는 문제 · 로그인 서버 접속 오류</h3><div class="game-err-badges"><span class="game-err-chip">접속/로그인</span><span class="game-err-chip game-err-chip--ref">참고 자료 있음</span></div></header>
       <div class="ad-unit" style="margin:20px 0"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9907102461716567" data-ad-slot="5782540132" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
 
-      <p>로그인을 시도하면 [S:8970]과 같은 코드와 함께 서버 접속에 실패하는 문제로, 서버 혼잡이나 네트워크 경로 문제에서 자주 발생합니다.</p>
+      <p>로그인을 시도하면 [S:8970]과 같은 코드와 함께 서버 접속에 실패하는 문제로, 서버 혼잡이나 네트워크 경로 문제를 의심해 볼 수 있습니다.</p>
       <h4>가능한 원인</h4>
       <ul class="mini-list">
-          <li>동시 접속자가 몰려 서버가 혼잡한 경우</li><li>네트워크 경로(라우팅) 문제로 서버 응답이 지연되는 경우</li>
+          <li>문서 외 가능성: 동시 접속자가 몰려 서버가 혼잡한 경우</li><li>문서 외 가능성: 네트워크 경로(라우팅) 문제로 서버 응답이 지연되는 경우</li>
       </ul>
       <h4>점검 순서</h4>
       <ol class="mini-list">
@@ -75,10 +75,10 @@
       </section>
       <section class="game-err-card" data-group="net">
       <header class="game-err-head"><h3 id="aion2-queue-wait">서버 접속 대기열에서 오래 기다려야 하는 문제 · 접속 대기열</h3><div class="game-err-badges"><span class="game-err-chip">접속/서버</span><span class="game-err-chip game-err-chip--ref">참고 자료 있음</span></div></header>
-      <p>대기열 진입 후 순번이 줄지 않거나 오래 걸리는 문제로, 출시 초기나 인기 서버에서 동시 접속자가 몰릴 때 흔히 발생합니다.</p>
+      <p>대기열 진입 후 순번이 줄지 않거나 오래 걸리는 문제로, 출시 초기나 인기 서버에서 동시 접속자가 몰릴 때 길어질 수 있습니다.</p>
       <h4>가능한 원인</h4>
       <ul class="mini-list">
-          <li>해당 서버의 동시 접속자가 정원에 근접한 경우</li>
+          <li>문서 외 가능성: 해당 서버의 동시 접속자가 정원에 근접한 경우</li>
       </ul>
       <h4>점검 순서</h4>
       <ol class="mini-list">
@@ -120,7 +120,7 @@
       <p>다른 캐릭터는 정상 접속되는데 특정 캐릭터로만 로딩이 멈추거나 접속에 실패하는 문제입니다.</p>
       <h4>가능한 원인</h4>
       <ul class="mini-list">
-          <li>해당 캐릭터의 데이터 동기화 오류</li><li>최근 캐릭터가 위치한 구역(맵)의 서버 문제</li>
+          <li>문서 외 가능성: 해당 캐릭터의 데이터 동기화 오류</li><li>문서 외 가능성: 최근 캐릭터가 위치한 구역(맵)의 서버 문제</li>
       </ul>
       <h4>점검 순서</h4>
       <ol class="mini-list">
@@ -131,12 +131,12 @@
       </section>
       <section class="game-err-card" data-group="info">
       <header class="game-err-head"><h3 id="aion2-directx12-not-supported">구형 그래픽카드·내장그래픽에서 DirectX 12 미지원 오류로 실행이 안 되는 문제 · DirectX 12 is not supported on your system</h3><div class="game-err-badges"><span class="game-err-chip">실행/그래픽</span><span class="game-err-chip game-err-chip--ref">참고 자료 있음</span><span class="game-err-chip game-err-chip--community">커뮤니티 사례 포함</span></div></header>
-      <p>게임 실행 시 'DirectX 12 is not supported on your system' 오류가 뜨며 실행이 막히는 경우입니다. 대부분 컴퓨터 고장이 아니라 그래픽카드나 노트북 내장그래픽이 DirectX 12를 완전히 지원하지 않는 것이 원인으로, DX11 모드로 전환하면 실행되는 경우가 많습니다.</p>
+      <p>게임 실행 시 'DirectX 12 is not supported on your system' 오류가 뜨며 실행이 막히는 경우입니다. 컴퓨터 고장이 아니라 그래픽카드나 노트북 내장그래픽이 DirectX 12를 완전히 지원하지 않는 것이 원인일 수 있고, DX11 모드로 전환해 볼 수 있습니다.</p>
       <h4>가능한 원인</h4>
       <ul class="mini-list">
-          <li>GTX 750, GTX 9 시리즈 이하 등 DirectX 12(Feature Level 12) 를 완전히 지원하지 않는 구형 그래픽카드를 사용하는 경우</li>
-          <li>노트북 기본 내장그래픽이 DirectX 12 지원이 제한적인 경우</li>
-          <li>그래픽 드라이버가 오래되어 DirectX 12 기능 일부가 비활성화된 경우</li>
+          <li>문서 외 가능성: GTX 750, GTX 9 시리즈 이하 등 DirectX 12(Feature Level 12) 를 완전히 지원하지 않는 구형 그래픽카드를 사용하는 경우</li>
+          <li>문서 외 가능성: 노트북 기본 내장그래픽이 DirectX 12 지원이 제한적인 경우</li>
+          <li>문서 외 가능성: 그래픽 드라이버가 오래되어 DirectX 12 기능 일부가 비활성화된 경우</li>
       </ul>
       <h4>점검 순서</h4>
       <ol class="mini-list">
@@ -154,13 +154,13 @@
       </section>
       <section class="game-err-card" data-group="screen">
       <header class="game-err-head"><h3 id="aion2-lag-frame-drop">다른 게임은 정상인데 아이온2에서만 렉·버벅임이 심한 문제 · 렉·버벅임(프레임 저하)</h3><div class="game-err-badges"><span class="game-err-chip">성능/최적화</span><span class="game-err-chip game-err-chip--ref">참고 자료 있음</span><span class="game-err-chip game-err-chip--community">커뮤니티 사례 포함</span></div></header>
-      <p>다른 게임은 원활하게 돌아가는데 아이온2에서만 유독 렉이나 프레임 저하가 발생하는 경우입니다. 신작 MMORPG 특성상 아직 최적화가 완전하지 않은 구간이 있어, 백그라운드 프로그램 정리와 캐시 관리로 개선되는 사례가 많습니다.</p>
+      <p>다른 게임은 원활하게 돌아가는데 아이온2에서만 유독 렉이나 프레임 저하가 발생하는 경우입니다. 백그라운드 프로그램 정리와 캐시 관리를 먼저 시도해 볼 수 있으며, 공식 문서로 확인된 원인은 아닙니다.</p>
       <h4>가능한 원인</h4>
       <ul class="mini-list">
-          <li>백그라운드에서 실행 중인 다른 프로그램이 CPU·메모리 자원을 함께 점유하는 경우</li>
-          <li>그래픽 옵션이 PC 사양 대비 과도하게 높게 설정된 경우</li>
-          <li>게임 캐시나 임시 파일이 누적되어 로딩·렌더링이 느려진 경우</li>
-          <li>특정 혼잡 지역·구간에서 다수의 캐릭터·이펙트가 몰려 부하가 급증하는 경우</li>
+          <li>문서 외 가능성: 백그라운드에서 실행 중인 다른 프로그램이 CPU·메모리 자원을 함께 점유하는 경우</li>
+          <li>문서 외 가능성: 그래픽 옵션이 PC 사양 대비 과도하게 높게 설정된 경우</li>
+          <li>문서 외 가능성: 게임 캐시나 임시 파일이 누적되어 로딩·렌더링이 느려진 경우</li>
+          <li>문서 외 가능성: 특정 혼잡 지역·구간에서 다수의 캐릭터·이펙트가 몰려 부하가 급증하는 경우</li>
       </ul>
       <h4>점검 순서</h4>
       <ol class="mini-list">

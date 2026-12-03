@@ -276,20 +276,20 @@
       </section>
       <section class="game-err-card" data-group="install">
       <header class="game-err-head"><h3 id="battlenet-app-update-stuck">Battle.net 런처 자체가 업데이트 중에서 더 진행되지 않는 문제 · Battle.net 데스크톱 앱 자체 업데이트 멈춤</h3><div class="game-err-badges"><span class="game-err-chip">런처/설치</span><span class="game-err-chip game-err-chip--ref">참고 자료 있음</span></div></header>
-      <p>개별 게임이 아니라 Battle.net 런처 프로그램 자체의 업데이트가 진행률 표시줄에서 멈추는 경우입니다. 게임 에이전트 오류(BLZBNTAGT 계열)와는 별개로 런처 실행 파일·캐시 문제인 경우가 많습니다.</p>
+      <p>개별 게임이 아니라 Battle.net 런처 프로그램 자체의 업데이트가 진행률 표시줄에서 멈추는 경우입니다. 게임 에이전트 오류(BLZBNTAGT 계열)와는 별개로 런처 실행 파일·캐시 문제를 의심해 볼 수 있습니다.</p>
       <h4>가능한 원인</h4>
       <ul class="mini-list">
           <li>Battle.net 캐시 폴더가 손상되어 업데이트 파일을 정상적으로 받지 못하는 경우</li>
-          <li>백신·방화벽이 Battle.net 업데이트 프로세스의 파일 접근을 차단하는 경우</li>
-          <li>이전에 비정상 종료된 업데이트 잔여 파일이 새 업데이트와 충돌하는 경우</li>
-          <li>관리자 권한 없이 실행되어 프로그램 폴더에 쓰기 권한이 없는 경우</li>
+          <li>문서 외 가능성: 백신·방화벽이 Battle.net 업데이트 프로세스의 파일 접근을 차단하는 경우</li>
+          <li>문서 외 가능성: 이전에 비정상 종료된 업데이트 잔여 파일이 새 업데이트와 충돌하는 경우</li>
+          <li>문서 외 가능성: 관리자 권한 없이 실행되어 프로그램 폴더에 쓰기 권한이 없는 경우</li>
       </ul>
       <h4>점검 순서</h4>
       <ol class="mini-list">
-          <li><strong>1단계 - 강제 종료 후 재시작:</strong><br>① 작업 관리자에서 Battle.net·Agent 관련 프로세스를 모두 종료<br>② Battle.net을 관리자 권한으로 다시 실행</li>
+          <li><strong>1단계 - 강제 종료 후 재시작 (문서 외 일반 점검):</strong><br>① 작업 관리자에서 Battle.net·Agent 관련 프로세스를 모두 종료<br>② Battle.net을 관리자 권한으로 다시 실행</li>
           <li><strong>2단계 - 캐시 폴더 삭제 (Blizzard 공식 안내):</strong><br>① 키보드에서 Ctrl + Shift + Esc를 눌러 작업 관리자를 엽니다.<br>② 프로세스 목록에서 Agent, Battle.net(블리자드 배틀넷 앱), 실행 중인 게임 항목을 하나씩 선택하고 '작업 끝내기'를 누릅니다.<br>③ 키보드에서 윈도우 키 + R을 눌러 '실행' 창을 열고, 입력칸에 C:\ProgramData\ 를 입력한 뒤 Enter를 누릅니다. 이 폴더는 숨김 폴더라 탐색기에서 안 보일 수 있으니 꼭 직접 입력하세요.<br>④ 열린 폴더 목록에서 Battle.net 폴더를 마우스 오른쪽 버튼으로 눌러 '삭제'를 선택합니다.<br>⑤ Battle.net을 다시 실행하고 게임 업데이트를 진행해 문제가 사라졌는지 확인합니다.<br>⑥ 같은 문제가 계속되면 컴퓨터를 재시작한 뒤 ③~④를 한 번 더 합니다.<br>⑦ 이 작업 뒤 게임 버튼이 '플레이' 대신 '설치'로 보여도 게임이 지워진 것이 아닙니다. Battle.net이 설치 위치를 잊었을 뿐이니, 그 게임 화면에서 이미 설치된 폴더를 직접 지정해 주세요(Blizzard 안내).</li>
-          <li><strong>3단계 - 보안 프로그램 확인:</strong><br>① 백신의 최근 차단·격리 기록에서 Battle.net 관련 항목 확인<br>② 오탐으로 확인되면 Battle.net 설치 폴더를 예외로 등록</li>
-          <li><strong>4단계 - 재설치:</strong><br>① 위 방법으로도 멈춤이 반복되면 Battle.net 앱을 완전히 제거 후 공식 홈페이지에서 재설치<br>② 게임 자체 파일은 삭제하지 않고 런처만 재설치해 재다운로드를 피함</li>
+          <li><strong>3단계 - 보안 프로그램 확인 (문서 외 일반 점검):</strong><br>① 백신의 최근 차단·격리 기록에서 Battle.net 관련 항목 확인<br>② 오탐으로 확인되면 Battle.net 설치 폴더를 예외로 등록</li>
+          <li><strong>4단계 - 재설치 (문서 외 일반 점검):</strong><br>① 위 방법으로도 멈춤이 반복되면 Battle.net 앱을 완전히 제거 후 공식 홈페이지에서 재설치<br>② 게임 자체 파일은 삭제하지 않고 런처만 재설치해 재다운로드를 피함</li>
       </ol>
       <h4>참고 자료</h4>
       <div class="link-list"><a href="https://us.support.blizzard.com/en/help/article/6504" target="_blank" rel="noopener noreferrer">Blizzard Support: Deleting Battle.net Files</a></div>
