@@ -1,6 +1,6 @@
 # 구글 서치콘솔 색인 요청 목록
 
-마지막 갱신: 2026-11-30(11건 접수, 할당량 초과로 중단). 상태 기록은 `docs/WORKLOG.md`의 "색인 요청" 항목과 함께 본다.
+마지막 갱신: 2026-12-04(4건 접수, 할당량 초과로 중단). 상태 기록은 `docs/WORKLOG.md`의 "색인 요청" 항목과 함께 본다.
 
 ## 진행 방법
 1. 서치콘솔(sc-domain:itsvc.co.kr) 상단 검색창에 아래 URL을 넣어 URL 검사를 한다.
@@ -16,6 +16,18 @@
 **12/3 진행(맥북, 7건 접수, 할당량 초과 없음) — 대기 목록 완료**: `windows-shared-printer-not-working`(미등록 신규)·`game-diablo4`(크롤링 11/23)·`game-battlenet`(11/28, 11/29 12:27 카드 추가 이후 아님)·`game-aion2`(11/28)·`pc-storage-check`(11/29 01:59, 랜섬웨어 증상 추가 11:56 이전)·`en/pc-storage-check`(11/26)·`error-codes-index`(11/27) 접수. `game-lostark`는 크롤링 11/30 11:17이 본문 수정(11/29) 이후라 요청 불필요(11/30 13:11·19:18 커밋은 공통 파일 변경). **현재 대기 없음.** 새 페이지·본문 수정이 생기면 여기에 전체 URL 코드 블록으로 새로 적는다.
 `game-battlenet`·`game-aion2`는 11/30 오후(카드 추가, 아이온2 카드 3개·배틀넷 1389)에 본문이 바뀌어 이번에 목록에 추가했다. 마지막 크롤링이 수정(11/30 13:11 이후)보다 앞설 때만 요청한다. 후순위(변경이 작음): 오류 코드 FAQ 스키마 27개·검토일 15개(11/29 정합성 수정)는 목록에 올리지 않았고 크롤링이 자연스럽게 따라오는지 보고 필요하면 따로 정리한다.
 요청 후에는 아래 "접수 기록"에 날짜·URL을 한 줄로 남기고 `docs/WORKLOG.md`의 "색인 요청" 항목도 갱신한 뒤 푸시한다. 요청 불필요 판정은 마지막 **내용** 수정일 기준이며 `?v=` 토큰만 바뀐 커밋은 내용 수정이 아니다.
+
+**12/4 진행(맥북, 4건 접수, `game-common`에서 "할당량 초과"로 중단)**: 접수된 것(순서): `game-steam`(마지막 크롤링 11/28)·`game-battlenet`(12/3)·`game-apex`(11/24)·`game-minecraft`(11/28). 12/3~12/4에 공식 문서 대조로 본문이 바뀐 게임 허브다. **다음에 할 것(이 순서, 전체 주소)** — 먼저 URL 검사로 마지막 크롤링이 12/4 수정 뒤인지 보고, 앞설 때만 요청한다:
+```
+https://itsvc.co.kr/game-common.html
+https://itsvc.co.kr/game-fconline.html
+https://itsvc.co.kr/game-poe2.html
+https://itsvc.co.kr/game-aion2.html
+https://itsvc.co.kr/game-specialforce.html
+https://itsvc.co.kr/game-dfo.html
+https://itsvc.co.kr/game-diablo4.html
+```
+함정: 요청 직후 결과 창을 닫고 3초 기다린 뒤 검색창에 다음 URL을 넣어야 검사 대상이 바뀐다(바로 넣으면 이전 URL이 그대로 남음). 신규 미등록 페이지는 없었다.
 
 ## 접수 기록(최신 위)
 **▶▶ 11/29 진행 결과(가장 먼저 볼 것) — 10건 접수, 할당량 초과 없음, 목록 완료**: `game-lol`·`game-blackdesert`·`games-diagnostic`·`nas-quickconnect-slow`·`event-dhcp-client-1001`·`guides`, 한국어 `pc-network-check`(마지막 크롤링 11/21 < 수정 11/24), 영문 `en/event-display-4101`(크롤링 11/6)·`en/event-whea-logger-18`(미등록)·`en/`(영문 홈, 미등록 "발견됨 - 현재 색인이 생성되지 않음")까지 접수. 요청 불필요(크롤링이 수정보다 뒤): `community-cases`(11/25), `pc-slow-check`·`pc-boot-check`·`pc-display-check`(11/27), `pc-storage-check`(11/29), `pc-input-check`(11/26), `en/event-whea-logger-19`(11/25). 남은 대기 목록 없음. 주의: URL 검사 직후 DOM에 이전 검사 결과가 남아 있어 헤더 URL과 상태를 함께 확인할 것(`en/event-whea-logger-18` 첫 읽기에서 한국어 페이지 결과가 섞임).
