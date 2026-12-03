@@ -15,6 +15,7 @@ import os
 import re
 import time
 import logging
+from contextlib import asynccontextmanager
 from typing import List, Optional
 
 import requests
@@ -77,7 +78,15 @@ OLLAMA_TIMEOUT_SECONDS = float(os.environ.get("OLLAMA_TIMEOUT_SECONDS", "110"))
 OLLAMA_NUM_PREDICT = int(os.environ.get("OLLAMA_NUM_PREDICT", "2000"))
 logger = logging.getLogger("itsvc.ai")
 
-app = FastAPI(title="ITSVC AI 진단 API")
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    # Telegram 전송에 실패한 접수(pending)를 1분마다 다시 보낸다.
+    # 설정이 없으면 retry loop도 시작하지 않는다.
+    telegram_notifier.start_retry_loop()
+    yield
+
+
+app = FastAPI(title="ITSVC AI 진단 API", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["https://itsvc.co.kr", "http://localhost:8811"],
@@ -890,12 +899,6 @@ def remote_inspection_recent(request: Request, limit: int = 50):
     """운영자 전용: 최근 접수 목록. 알림 채널(Telegram)을 쓰지 않는 동안 접수를 확인하는 방법이다(x-repair-token 필요)."""
     _require_repair_token(request)
     return {"ok": True, "items": remote_request_store.recent(limit), "telegramEnabled": telegram_notifier.configured()}
-
-
-@app.on_event("startup")
-def _start_background_workers() -> None:
-    # Telegram 전송에 실패한 접수(pending)를 1분마다 다시 보낸다. 설정이 없으면 아무 일도 하지 않는다.
-    telegram_notifier.start_retry_loop()
 
 
 @app.post("/api/ask", response_model=AskResponse)
