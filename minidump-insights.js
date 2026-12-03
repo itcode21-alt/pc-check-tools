@@ -567,9 +567,22 @@
   }
 
   /** 규칙 기반 분석 영역(요약 카드 아래) 전체. 서버가 새 필드를 주지 않으면 빈 문자열이다. */
+  /** 정지 코드별 Microsoft Learn 공식 문서 요약. 순위·점수와 무관한 참고 정보라 접어 둔다. */
+  function renderOfficialRefs(v) {
+    const refs = (v && v.officialRefs) || [];
+    if (!refs.length) return '';
+    const li = (a) => (a || []).map((x) => `<li>${esc(x)}</li>`).join('');
+    const body = refs.map((r) => `<div class="ck-finding"><b>${esc(r.code)} ${esc(r.name)}</b><p>${esc(r.summary)}</p>`
+      + `<p class="ck-sub">공식 문서가 말하는 원인</p><ul>${li(r.causes)}</ul>`
+      + `<p class="ck-sub">공식 문서가 권하는 점검</p><ul>${li(r.steps)}</ul>`
+      + `<p class="vd-note"><a href="${esc(r.url)}" target="_blank" rel="noopener">Microsoft Learn 원문 보기</a></p></div>`).join('');
+    return `<details class="dmp-details"><summary>공식 문서 요약 (정지 코드 ${esc(refs.map((r) => r.code).join(', '))})</summary>${body}`
+      + '<p class="vd-note">Microsoft Learn 문서를 한국어로 줄여 옮긴 참고 정보입니다. 후보 순위·점수에는 쓰이지 않습니다.</p></details>';
+  }
+
   function renderRuleAnalysis(v) {
     if (!v) return '';
-    return [renderMismatch(v), renderStages(v), renderCandidates(v), renderEvidenceChecklist(v), renderCta(v), renderCorrelation(v), renderTimeline(v), renderModuleReliability(v)].join('');
+    return [renderMismatch(v), renderStages(v), renderCandidates(v), renderEvidenceChecklist(v), renderOfficialRefs(v), renderCta(v), renderCorrelation(v), renderTimeline(v), renderModuleReliability(v)].join('');
   }
 
   // ── 결과 저장(PDF·텍스트)·카카오톡 상담용 요약 ───────────────────────────
@@ -834,7 +847,7 @@
   const api = {
     LIMITS, esc, fmtSize, inspectFile, summarizeChecks, renderPrecheck, coverageCheck, renderCoverage,
     REMOTE_POLICY, KAKAO_URL, REMOTE_CHOICES, fmtKst, buildKakaoSummary, exportTextSections, exportHtmlSections,
-    renderSummaryCard, renderRuleAnalysis, renderCandidates, renderEvidenceChecklist, bindChecklist, refine, renderStages, slotStates, renderSlots, SLOT_DEFS, snapshot, compareSnapshots, setStageHistory, getStageHistory, setCheckAnswer, getCheckAnswers, resetChecks, setCheckHints, hintsFromSymptoms, renderCta, renderMismatch, renderCorrelation, renderTimeline, renderModuleReliability,
+    renderSummaryCard, renderRuleAnalysis, renderCandidates, renderEvidenceChecklist, renderOfficialRefs, bindChecklist, refine, renderStages, slotStates, renderSlots, SLOT_DEFS, snapshot, compareSnapshots, setStageHistory, getStageHistory, setCheckAnswer, getCheckAnswers, resetChecks, setCheckHints, hintsFromSymptoms, renderCta, renderMismatch, renderCorrelation, renderTimeline, renderModuleReliability,
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.ITSVC_Insights = api;

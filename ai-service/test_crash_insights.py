@@ -408,6 +408,18 @@ def test_memory_and_cpu_followup_checks_are_offered():
     assert any(f["when"] == {"mem_single": "one_module"} for f in H.FINDINGS)
 
 
+def test_official_refs_are_shown_for_known_stop_codes_and_not_scored():
+    import official_refs as R
+    assert R.official_ref("0x00000124")["name"] == "WHEA_UNCORRECTABLE_ERROR"
+    assert R.official_ref("0x9999") is None
+    for ref in R.OFFICIAL_REFS.values():
+        assert ref["url"].startswith("https://learn.microsoft.com/") and ref["causes"] and ref["steps"] and ref["summary"]
+    out = V.build([dump(0x116, T0, "nvlddmkm.sys"), dump(0x116, T0 + timedelta(hours=1), "nvlddmkm.sys")], None)
+    assert [r["code"] for r in out["officialRefs"]] == ["0x116"]
+    plain = V.build([dump(0x116, T0, "nvlddmkm.sys"), dump(0x116, T0 + timedelta(hours=1), "nvlddmkm.sys")], None)
+    assert out["rankingCode"] == plain["rankingCode"]
+
+
 if __name__ == "__main__":
     import traceback
     fails = 0

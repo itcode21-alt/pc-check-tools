@@ -295,5 +295,12 @@ assert.ok(I.renderSlots(I.slotStates([{ kind: "dump", status: "ok", name: "<img 
   assert.equal(I.getCheckAnswers().gpu_load, undefined, "답이 미리 채워짐");
 }
 
+// 공식 문서 요약: 정지 코드가 있을 때만 접힘 구역으로 나온다
+{
+  assert.equal(I.renderOfficialRefs({}), "");
+  const html = I.renderOfficialRefs({ officialRefs: [{ code: "0x124", name: "WHEA_UNCORRECTABLE_ERROR", summary: "요약", causes: ["원인"], steps: ["점검"], url: "https://learn.microsoft.com/x" }] });
+  assert.ok(html.includes("<details") && html.includes("Microsoft Learn 원문 보기") && html.includes("0x124"));
+}
+
 console.log("minidump-insights 검증 통과");
 
