@@ -13173,6 +13173,69 @@ window.SITE_DATA = {
       ]
     },
     {
+      "id": "intel-core-ultra-7-270k-plus",
+      "manufacturer": "Intel",
+      "series": "Core Ultra 7",
+      "model": "270K Plus",
+      "socket": "LGA1851",
+      "cores": 24,
+      "tdp": 125,
+      "releaseDate": "2026-03",
+      "tier": "high-end",
+      "aliases": [
+        "270k-plus",
+        "270k plus",
+        "ultra-7-270k-plus"
+      ]
+    },
+    {
+      "id": "intel-core-ultra-5-250k-plus",
+      "manufacturer": "Intel",
+      "series": "Core Ultra 5",
+      "model": "250K Plus",
+      "socket": "LGA1851",
+      "cores": 18,
+      "tdp": 125,
+      "releaseDate": "2026-03",
+      "tier": "mid-range",
+      "aliases": [
+        "250k-plus",
+        "250k plus",
+        "ultra-5-250k-plus"
+      ]
+    },
+    {
+      "id": "intel-core-ultra-5-250kf-plus",
+      "manufacturer": "Intel",
+      "series": "Core Ultra 5",
+      "model": "250KF Plus",
+      "socket": "LGA1851",
+      "cores": 18,
+      "tdp": 125,
+      "releaseDate": "2026-03",
+      "tier": "mid-range",
+      "aliases": [
+        "250kf-plus",
+        "250kf plus",
+        "ultra-5-250kf-plus"
+      ]
+    },
+    {
+      "id": "amd-ryzen-7-7700x3d",
+      "manufacturer": "AMD",
+      "series": "Ryzen 7 7 Series X3D",
+      "model": "7700X3D",
+      "socket": "AM5",
+      "cores": 8,
+      "tdp": 120,
+      "releaseDate": "2026-07",
+      "tier": "high-end",
+      "aliases": [
+        "7700x3d",
+        "ryzen-7-7700x3d"
+      ]
+    },
+    {
       "id": "intel-core-ultra-9-285k",
       "manufacturer": "Intel",
       "series": "Core Ultra 9",
