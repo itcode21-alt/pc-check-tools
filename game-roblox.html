@@ -57,25 +57,31 @@
       <p>클라이언트와 서버 간 네트워크 연결 문제, 또는 백신 프로그램 등 다른 앱이 Roblox 권한을 가로채는 충돌이 있을 때 발생하는 오류입니다.</p>
       <h4>가능한 원인</h4>
       <ul class="mini-list">
-          <li>PC와 서버 사이의 네트워크 연결이 불안정한 경우</li><li>백신·보안 프로그램이 Roblox 관련 권한과 충돌하는 경우</li><li>클라이언트 파일 일부가 손상된 경우</li>
+          <li>PC와 서버 사이의 네트워크 연결이 불안정한 경우</li>
+          <li>백신·보안 프로그램이 Roblox 관련 권한과 충돌하는 경우</li>
+          <li>클라이언트 파일 일부가 손상된 경우</li>
       </ul>
       <h4>점검 순서</h4>
       <ol class="mini-list">
-          <li><strong>1단계 - 재설치(권장):</strong><br>① 설정 → 앱 → 설치된 앱에서 Roblox 제거<br>② Win+R → cmd 실행(관리자 권한이 아닌 일반 창) → <code>cd /d %LOCALAPPDATA%</code> → <code>rmdir /s Roblox</code>로 남은 데이터까지 삭제<br>③ 재부팅 후 재설치</li><li><strong>2단계 - 네트워크 확인 (Roblox 공식 안내):</strong><br>① 다른 인터넷 연결(예: 모바일 핫스팟)로 바꿔도 같은 증상이 나오는지 확인<br>② 계속되면 가입한 인터넷 회선 쪽 문제일 수 있음</li><li><strong>3단계 - 백신 예외 추가 (Roblox 공식 안내):</strong><br>① 사용 중인 백신 프로그램에서 Roblox 실행 파일을 실시간 검사 예외로 등록</li>
+          <li><strong>1단계 - 재설치와 앱 데이터 삭제 (Roblox 공식 안내):</strong><br>설정 → 앱 → 설치된 앱에서 Roblox를 제거한 뒤, Win+R → cmd 실행(관리자 권한이 아닌 일반 창) → <code>cd /d %LOCALAPPDATA%</code> → <code>rmdir /s Roblox</code>로 남은 데이터까지 삭제하고 재부팅 후 재설치하세요.</li>
+          <li><strong>2단계 - 네트워크 확인 (Roblox 공식 안내):</strong><br>다른 인터넷 연결(예: 모바일 핫스팟)로 바꿔도 같은 증상이 나오는지 확인하세요. 계속되면 가입한 인터넷 회선 쪽 문제일 수 있습니다.</li>
+          <li><strong>3단계 - 백신 예외 추가 (문서 외 일반 점검, 공식 문서는 백신 등 다른 앱과의 충돌 가능성만 설명):</strong><br>사용 중인 백신 프로그램에서 Roblox 실행 파일을 실시간 검사 예외로 등록해보세요.</li>
       </ol>
       <h4>참고 자료</h4>
       <div class="link-list"><a href="https://en.help.roblox.com/hc/en-us/articles/36793498799380-Error-Code-268-You-have-been-kicked-due-to-unexpected-client-behavior" target="_blank" rel="noopener noreferrer">Roblox 공식 지원: Error Code 268</a></div>
       </section>
       <section class="game-err-card" data-group="install">
       <header class="game-err-head"><h3 id="roblox-error-280">오류 코드 280 - 버전이 최신이 아니라는 메시지와 함께 실행이 안 되는 문제</h3><div class="game-err-badges"><span class="game-err-chip">업데이트</span><span class="game-err-chip game-err-chip--ref">참고 자료 있음</span></div></header>
-      <p>PC에 설치된 Roblox 버전에 문제가 있을 때 발생하는 오류로, 업데이트를 진행해도 같은 메시지가 반복되면 클라이언트 파일 자체가 손상됐을 가능성이 큽니다.</p>
+      <p>PC에 설치된 Roblox 버전에 문제가 있을 때 발생하는 오류로, 업데이트를 진행해도 같은 메시지가 반복되면 클라이언트 파일이 손상됐을 수 있으며, 공식 문서는 재설치와 앱 데이터 삭제로 손상된 파일과 데이터를 지우라고 안내합니다.</p>
       <h4>가능한 원인</h4>
       <ul class="mini-list">
-          <li>Roblox 클라이언트가 최신 버전으로 정상 업데이트되지 않은 경우</li><li>업데이트 도중 파일 일부가 손상된 경우</li>
+          <li>Roblox 클라이언트가 최신 버전으로 정상 업데이트되지 않은 경우</li>
+          <li>문서 외 가능성: 업데이트 도중 파일 일부가 손상된 경우</li>
       </ul>
       <h4>점검 순서</h4>
       <ol class="mini-list">
-          <li><strong>1단계 - 재설치 (Roblox 공식 안내):</strong><br>① 설정 → 앱에서 Roblox 제거<br>② Win+R → cmd 실행(관리자 권한이 아닌 일반 창) → <code>cd /d %LOCALAPPDATA%</code> → <code>rmdir /s Roblox</code>로 캐시까지 삭제<br>③ 재부팅 후 새로 설치</li><li><strong>2단계 - 네트워크 확인 (문서 외 일반 점검):</strong><br>① 재설치 후에도 반복되면 다른 네트워크 환경에서 실행해 연결 문제인지 구분</li>
+          <li><strong>1단계 - 재설치 (Roblox 공식 안내):</strong><br>설정 → 앱에서 Roblox를 제거한 뒤, Win+R → cmd 실행(관리자 권한이 아닌 일반 창) → <code>cd /d %LOCALAPPDATA%</code> → <code>rmdir /s Roblox</code>로 캐시까지 삭제하고 재부팅 후 새로 설치하세요.</li>
+          <li><strong>2단계 - 네트워크 확인 (Roblox 공식 안내):</strong><br>재설치 후에도 반복되면 다른 네트워크 환경에서 실행해 연결 문제인지 구분하세요.</li>
       </ol>
       <h4>참고 자료</h4>
       <div class="link-list"><a href="https://en.help.roblox.com/hc/en-us/articles/36792120219284-Error-Code-280-Your-version-of-Roblox-may-be-out-of-date-Please-update-Roblox-and-try-again" target="_blank" rel="noopener noreferrer">Roblox 공식 지원: Error Code 280</a></div>
@@ -85,11 +91,13 @@
       <p>웹 브라우저에서 Roblox를 실행할 때 PC 클라이언트 애플리케이션이 제대로 초기화되지 않아 나타나는 오류입니다.</p>
       <h4>가능한 원인</h4>
       <ul class="mini-list">
-          <li>클라이언트 설치 파일이 손상됐거나 오래된 버전인 경우</li><li>이전 설치의 캐시·설정 데이터가 충돌하는 경우</li>
+          <li>클라이언트 설치 파일이 손상됐거나 오래된 버전인 경우</li>
+          <li>이전 설치의 캐시·설정 데이터가 충돌하는 경우</li>
       </ul>
       <h4>점검 순서</h4>
       <ol class="mini-list">
-          <li><strong>1단계 - 재설치 (Roblox 공식 안내):</strong><br>① 설정 → 앱에서 Roblox 제거<br>② Win+R → cmd 실행(관리자 권한이 아닌 일반 창) → <code>cd /d %LOCALAPPDATA%</code> → <code>rmdir /s Roblox</code>로 데이터를 완전히 삭제<br>③ 재부팅 후 재설치</li><li><strong>2단계 - 브라우저에서 재실행 (문서 외 일반 점검):</strong><br>① 재설치 후 브라우저 캐시를 지우고 공식 사이트에서 다시 게임 실행</li>
+          <li><strong>1단계 - 재설치 (Roblox 공식 안내):</strong><br>설정 → 앱에서 Roblox를 제거한 뒤, Win+R → cmd 실행(관리자 권한이 아닌 일반 창) → <code>cd /d %LOCALAPPDATA%</code> → <code>rmdir /s Roblox</code>로 데이터를 완전히 삭제하고 재부팅 후 재설치하세요.</li>
+          <li><strong>2단계 - 브라우저에서 재실행 (문서 외 일반 점검):</strong><br>재설치 후 브라우저 캐시를 지우고 공식 사이트에서 다시 게임을 실행해보세요.</li>
       </ol>
       <h4>참고 자료</h4>
       <div class="link-list"><a href="https://en.help.roblox.com/hc/en-us/articles/36798133077524-Error-Code-403-Access-to-www-roblox-com-has-been-denied-You-are-not-authorized-to-view-this-page" target="_blank" rel="noopener noreferrer">Roblox 공식 지원: Error Code 403</a></div>
