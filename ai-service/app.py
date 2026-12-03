@@ -566,6 +566,7 @@ class RepairCase(BaseModel):
     recurrence: str = "unchecked"
     note: Optional[str] = None
     analysis_code: Optional[str] = None
+    analysis_features: Optional[dict] = None
 
 
 class RepairRecurrence(BaseModel):

@@ -64,6 +64,53 @@ _CODE_PATTERN = re.compile(r"^r1:([a-z_]+(?:>[a-z_]+){0,2}):([hml])$")
 MIN_ACCURACY_SAMPLE = 10   # 이 건수 미만이면 비율을 판단 근거로 삼지 않는다
 
 
+FEATURES_VERSION = 1
+_STOP_CODE = re.compile(r"^0x[0-9A-F]{1,8}$")
+_SYMPTOM_KEYS = ("screen-off", "power-off", "bsod", "reboot", "load", "early", "freeze")
+
+
+def _number(value, low, high, digits=2):
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or value != value or not (low <= value <= high):
+        raise ValueError("분석 특징 값이 범위를 벗어났습니다.")
+    return round(float(value), digits)
+
+
+def _analysis_features(value):
+    """분석 결과에서 뽑은 '특징'만 받는다. 파일 내용·이름·고객 정보는 담지 않는 고정 형식이며 모르는 키는 버린다.
+
+    나중에 가중치를 보정할 때 '어떤 신호에서 어떤 후보가 얼마나 올랐는지'를 알려면 순위 코드만으로는 모자라 점수를 함께 남긴다.
+    """
+    if value in (None, {}, ""):
+        return None
+    if not isinstance(value, dict):
+        raise ValueError("분석 특징 형식이 올바르지 않습니다.")
+    src = value.get("sources") if isinstance(value.get("sources"), dict) else {}
+    out = {"v": FEATURES_VERSION, "sources": {
+        "dumps": int(_number(src.get("dumps", 0), 0, 20, 0)),
+        "evtx": bool(src.get("evtx")), "hardware": bool(src.get("hardware")),
+    }}
+    codes = []
+    for item in (value.get("stopCodes") or [])[:12]:
+        code = str(item.get("code", "") if isinstance(item, dict) else item).upper().replace("0X", "0x")
+        if not _STOP_CODE.match(code):
+            raise ValueError("분석 특징의 정지 코드 형식이 올바르지 않습니다.")
+        count = int(_number(item.get("count", 1), 1, 50, 0)) if isinstance(item, dict) else 1
+        codes.append({"code": code, "count": count})
+    out["stopCodes"] = codes
+    scores = {}
+    for item in (value.get("scores") or [])[:20]:
+        key = item.get("key") if isinstance(item, dict) else None
+        if key not in HYPOTHESIS_PARTS:
+            raise ValueError("분석 특징의 후보 이름이 올바르지 않습니다.")
+        scores[key] = _number(item.get("score"), -20, 50)
+    out["scores"] = scores
+    out["symptoms"] = [t for t in (value.get("symptoms") or []) if t in _SYMPTOM_KEYS][:7]
+    whea = value.get("wheaSources")
+    if isinstance(whea, dict):
+        out["wheaSources"] = {str(k)[:24]: int(_number(v, 0, 999, 0)) for k, v in list(whea.items())[:8] if re.match(r"^[a-z_]+$", str(k))}
+    return out
+
+
 def _analysis_code(value):
     """분석기가 만든 순위 코드만 받는다. 비어 있으면 None, 형식이 틀리면 거부한다."""
     text = str(value or "").strip()
@@ -168,6 +215,9 @@ def add_case(data: dict) -> dict:
     code = _analysis_code(data.get("analysis_code"))
     if code:
         record["analysis_code"] = code
+    features = _analysis_features(data.get("analysis_features"))
+    if features:
+        record["analysis_features"] = features
     records = _read_all()
     records.append(record)
     _write_all(records)
@@ -234,7 +284,8 @@ def stats() -> dict:
                 for part, count in entry["causes"].most_common()
             ],
         })
-    return {"total": len(records), "symptoms": result, "accuracy": accuracy(records)}
+    return {"total": len(records), "symptoms": result, "accuracy": accuracy(records),
+            "featureCases": sum(1 for r in records if r.get("analysis_features"))}
 
 
 def accuracy(records: list[dict]) -> dict:

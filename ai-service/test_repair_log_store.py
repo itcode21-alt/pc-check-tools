@@ -105,6 +105,27 @@ def test_accuracy_top1_top3_and_confident_wrong():
     assert a["enough"] is False
 
 
+def test_analysis_features_are_validated_and_stored():
+    with tempfile.TemporaryDirectory() as tmp:
+        os.environ["REPAIR_LOG_STORAGE_PATH"] = os.path.join(tmp, "r.jsonl")
+        base = {"device": "desktop", "symptom": "bsod", "suspected": "ram", "cause": "ram", "fix": "replace"}
+        feats = {"sources": {"dumps": 2, "evtx": True, "hardware": False}, "stopCodes": [{"code": "0x124", "count": 2}],
+                 "scores": [{"key": "memory", "score": 3.2}, {"key": "cpu_hw", "score": 1.0}], "symptoms": ["load", "bogus"],
+                 "fileName": "secret.dmp", "customer": "홍길동"}
+        rec = S.add_case(dict(base, analysis_code="r1:memory>cpu_hw:m", analysis_features=feats))
+        f = rec["analysis_features"]
+        assert f["scores"] == {"memory": 3.2, "cpu_hw": 1.0} and f["symptoms"] == ["load"] and f["stopCodes"][0]["code"] == "0x124"
+        assert "fileName" not in f and "customer" not in f          # 모르는 키(파일 이름·고객 정보)는 버린다
+        assert S.stats()["featureCases"] == 1
+        for bad in ({"stopCodes": ["zz"]}, {"scores": [{"key": "nope", "score": 1}]}, {"scores": [{"key": "memory", "score": 999}]}, "text"):
+            try:
+                S.add_case(dict(base, analysis_features=bad))
+                raise AssertionError("거부되지 않음")
+            except ValueError:
+                pass
+        assert "analysis_features" not in S.add_case(base)
+
+
 if __name__ == "__main__":
     for name, fn in sorted(globals().items()):
         if name.startswith("test_") and callable(fn):
