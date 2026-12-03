@@ -14,3 +14,9 @@ def test_fixture_evaluation_has_expected_metrics():
     assert report["metrics"]["top1"] == 1.0
     assert report["metrics"]["top3"] == 1.0
     assert report["metrics"]["holdAccuracy"] == 1.0
+    assert report["metrics"]["averageMs"] >= 0
+    assert report["metrics"]["privacyFindingCount"] == 0
+
+
+def test_privacy_scanner_detects_identity_fields():
+    assert "$.hardware.serial" in E.privacy_findings({"hardware": {"serial": "redacted"}})

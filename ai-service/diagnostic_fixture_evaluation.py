@@ -4,6 +4,8 @@
 정규화한 JSON만 저장소에 추가할 수 있게 한다.
 """
 import json
+import re
+import time
 from pathlib import Path
 from typing import Any
 
@@ -28,11 +30,34 @@ def load_fixtures(root: Path = ROOT) -> list:
     return cases
 
 
+_PRIVATE_KEYS = re.compile(r"computer(name)?|user(name)?|serial|mac(address)?|ip(address)?|machine(name)?|device(instance)?path", re.I)
+
+
+def privacy_findings(value: Any, path: str = "$") -> list:
+    """픽스처에 저장하면 안 되는 식별 필드의 경로를 찾는다."""
+    findings = []
+    if isinstance(value, dict):
+        for key, child in value.items():
+            current = f"{path}.{key}"
+            if _PRIVATE_KEYS.search(str(key)):
+                findings.append(current)
+            findings.extend(privacy_findings(child, current))
+    elif isinstance(value, list):
+        for index, child in enumerate(value):
+            findings.extend(privacy_findings(child, f"{path}[{index}]") )
+    return findings
+
+
 def evaluate_fixtures(cases=None) -> dict:
     cases = load_fixtures() if cases is None else cases
     results = []
+    privacy = []
+    durations = []
     for case in cases:
+        privacy.extend(f"{case.get('id', '?')}{path[1:]}" for path in privacy_findings(case))
+        started = time.perf_counter()
         verdict = crash_verdict.build(case["dumps"], case.get("evtx"), case.get("hardware"), case.get("symptoms"))
+        durations.append(round((time.perf_counter() - started) * 1000, 3))
         top = [item["key"] for item in verdict.get("componentRisk", [])]
         expected = set(case.get("expected") or [])
         results.append({
@@ -50,9 +75,17 @@ def evaluate_fixtures(cases=None) -> dict:
             "top1": round(sum(r["top1"] for r in scored) / (len(scored) or 1), 3),
             "top3": round(sum(r["top3"] for r in scored) / (len(scored) or 1), 3),
             "holdAccuracy": round(sum(r["hold"] == r["expectedHold"] for r in results) / (len(results) or 1), 3),
+            "averageMs": round(sum(durations) / (len(durations) or 1), 3),
+            "maxMs": max(durations or [0]),
+            "privacyFindingCount": len(privacy),
         },
+        "privacyFindings": privacy,
+        "durationsMs": durations,
     }
 
 
 if __name__ == "__main__":
-    print(json.dumps(evaluate_fixtures(), ensure_ascii=False, indent=2))
+    report = evaluate_fixtures()
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+    if report["metrics"]["privacyFindingCount"]:
+        raise SystemExit("개인정보 필드가 포함된 픽스처가 있습니다: " + ", ".join(report["privacyFindings"]))
