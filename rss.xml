@@ -5,7 +5,7 @@
   <link>https://itsvc.co.kr/</link>
   <description>부팅·블루스크린·USB 미인식 등 PC 증상 자가진단 가이드. 오류 코드·이벤트 로그·게임 오류·Windows 업데이트 문제를 실제 사례와 공식 자료로 확인하세요.</description>
   <language>ko-KR</language>
-  <lastBuildDate>Thu, 03 Dec 2026 11:10:07 GMT</lastBuildDate>
+  <lastBuildDate>Thu, 03 Dec 2026 11:34:43 GMT</lastBuildDate>
   <item>
     <title>0x00000019 · BAD_POOL_HEADER | PC 윈도우 진단 센터</title>
     <link>https://itsvc.co.kr/error-code-0x00000019.html</link>
@@ -371,6 +371,20 @@
     <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
   </item>
   <item>
+    <title>코드 1 · 이 장치는 올바르게 작동하지 않습니다 | PC 윈도우 진단 센터</title>
+    <link>https://itsvc.co.kr/error-code-device-manager-code-1.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/error-code-device-manager-code-1.html</guid>
+    <description>코드 1은 장치가 올바르게 구성되지 않았다는 메시지입니다. Microsoft가 안내하는 드라이버 탭의 드라이버 업데이트 방법과 이어서 확인할 점검 순서를 정리했습니다.</description>
+    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>코드 10 · 이 장치를 시작할 수 없습니다 | PC 윈도우 진단 센터</title>
+    <link>https://itsvc.co.kr/error-code-device-manager-code-10.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/error-code-device-manager-code-10.html</guid>
+    <description>코드 10은 장치를 시작할 수 없다는 메시지입니다. Microsoft가 안내하는 드라이버 업데이트 방법과 반복될 때 비교할 포트·PC 점검 순서를 정리했습니다.</description>
+    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
     <title>코드 19 · 레지스트리 정보가 손상되어 장치를 시작할 수 없습니다 | PC 윈도우 진단 센터</title>
     <link>https://itsvc.co.kr/error-code-device-manager-code-19.html</link>
     <guid isPermaLink="true">https://itsvc.co.kr/error-code-device-manager-code-19.html</guid>
@@ -438,6 +452,13 @@
     <link>https://itsvc.co.kr/error-code-device-manager-code-43.html</link>
     <guid isPermaLink="true">https://itsvc.co.kr/error-code-device-manager-code-43.html</guid>
     <description>코드 43은 장치가 문제를 보고해 Windows가 장치를 중지했다는 메시지입니다. Microsoft가 안내하는 드라이버 수동 재설치와 하드웨어 점검 순서를 정리했습니다.</description>
+    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>장치 관리자 코드 45 해결: 이 하드웨어 장치가 현재 컴퓨터에 연결되어 있지 않습니다 | PC 윈도우 진단 센터</title>
+    <link>https://itsvc.co.kr/error-code-device-manager-code-45.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/error-code-device-manager-code-45.html</guid>
+    <description>코드 45는 장치가 지금 연결되어 있지 않다는 상태 표시이며 Microsoft는 별도 해결이 필요 없다고 안내합니다. 연결 후에도 남을 때의 점검 순서를 정리했습니다.</description>
     <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
   </item>
   <item>
@@ -543,27 +564,6 @@
     <link>https://itsvc.co.kr/error-code-0x80070102.html</link>
     <guid isPermaLink="true">https://itsvc.co.kr/error-code-0x80070102.html</guid>
     <description>0x80070102는 Win32 오류 258(WAIT_TIMEOUT)로, 기다리던 작업이 제한 시간 안에 끝나지 않았다는 뜻입니다. 코드만으로 원인 장치는 알 수 없어 확인 순서를 정리했습니다.</description>
-    <pubDate>Fri, 27 Nov 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>0x800704B3 · 네트워크 경로를 찾을 수 없음(ERROR_NO_NET_OR_BAD_PATH) | PC 윈도우 진단 센터</title>
-    <link>https://itsvc.co.kr/error-code-0x800704b3.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/error-code-0x800704b3.html</guid>
-    <description>0x800704B3은 Win32 오류 1203으로, 네트워크 경로가 틀렸거나 없거나 네트워크 공급자를 쓸 수 없다는 뜻입니다. 경로 확인부터 이름·연결 점검까지 순서대로 정리했습니다.</description>
-    <pubDate>Fri, 27 Nov 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>0x800704CF · 네트워크 위치에 접근할 수 없음(ERROR_NETWORK_UNREACHABLE) | PC 윈도우 진단 센터</title>
-    <link>https://itsvc.co.kr/error-code-0x800704cf.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/error-code-0x800704cf.html</guid>
-    <description>0x800704CF는 Win32 오류 1231로, 네트워크 위치에 닿을 수 없다는 뜻입니다. 공식 정의와 문서 외 일반 점검(어댑터·연결·VPN)을 구분해 확인 순서를 정리했습니다.</description>
-    <pubDate>Fri, 27 Nov 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>0x80070718 · 처리에 필요한 할당량 부족(ERROR_NOT_ENOUGH_QUOTA) | PC 윈도우 진단 센터</title>
-    <link>https://itsvc.co.kr/error-code-0x80070718.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/error-code-0x80070718.html</guid>
-    <description>0x80070718은 Win32 오류 1816으로, 이 명령을 처리할 할당량(quota)이 부족하다는 뜻입니다. DHCP 오류가 아니며, 코드로는 알 수 없는 원인을 좁히는 순서를 정리했습니다.</description>
     <pubDate>Fri, 27 Nov 2026 15:00:00 GMT</pubDate>
   </item>
 </channel>
