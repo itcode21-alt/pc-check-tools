@@ -9,6 +9,8 @@ assert.match(html, /function mergeEvtxResults\(items\)/);
 assert.match(html, /mergeEvtxResults\(evtxAnalyses\)/);
 assert.match(html, /evtxFiles\.slice\(0, 2\)/);
 assert.match(html, /이벤트 로그는 최대 2개\(System\/Application\)만 분석했습니다/);
+assert.doesNotMatch(html, /이벤트 로그는 첫 번째 파일만 분석합니다/);
+assert.doesNotMatch(html, /이벤트 로그 1개/);
 
 // 두 파일의 결과가 모두 종합 판단 토큰에 전달되는지 확인한다.
 assert.match(html, /\.\.\.evtxAnalyses\.map\(\(x\) => x\.analysisToken\)/);
