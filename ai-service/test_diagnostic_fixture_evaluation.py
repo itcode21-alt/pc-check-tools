@@ -20,3 +20,10 @@ def test_fixture_evaluation_has_expected_metrics():
 
 def test_privacy_scanner_detects_identity_fields():
     assert "$.hardware.serial" in E.privacy_findings({"hardware": {"serial": "redacted"}})
+
+
+def test_fixture_metrics_meet_ci_baseline():
+    metrics = E.evaluate_fixtures()["metrics"]
+    assert metrics["top1"] >= 0.80
+    assert metrics["top3"] >= 0.95
+    assert metrics["holdAccuracy"] == 1.0
