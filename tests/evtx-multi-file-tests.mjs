@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 
 const html = fs.readFileSync(new URL("../minidump-analyzer.html", import.meta.url), "utf8");
+const repairHtml = fs.readFileSync(new URL("../ai-service/repair_log_page.html", import.meta.url), "utf8");
 
 // 브라우저 전용 병합 함수가 다시 첫 번째 EVTX만 사용하도록 되돌아가지 않았는지 확인한다.
 assert.match(html, /function mergeEvtxResults\(items\)/);
@@ -20,5 +21,9 @@ assert.match(html, /analysisTokens, dumps, evtx/);
 for (const field of ["totalEvents", "levelCounts", "categoryCounts", "wheaById", "topEvents", "notable", "eventTimeline", "incidents", "findings"]) {
   assert.match(html, new RegExp(`${field}`), `${field} 병합 필드가 없습니다.`);
 }
+
+assert.match(repairHtml, /id="an-evtx"[^>]*multiple/);
+assert.match(repairHtml, /slice\(0, 2\)/);
+assert.match(repairHtml, /function mergeEvtx\(items\)/);
 
 console.log("evtx-multi-file-tests: ok");
