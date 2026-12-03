@@ -89,3 +89,7 @@ if __name__ == "__main__":
     print(json.dumps(report, ensure_ascii=False, indent=2))
     if report["metrics"]["privacyFindingCount"]:
         raise SystemExit("개인정보 필드가 포함된 픽스처가 있습니다: " + ", ".join(report["privacyFindings"]))
+    minimums = {"top1": 0.80, "top3": 0.95, "holdAccuracy": 1.0}
+    failed = [f"{key}={report['metrics'][key]} < {minimum}" for key, minimum in minimums.items() if report["metrics"][key] < minimum]
+    if failed:
+        raise SystemExit("익명화 픽스처 정확도 기준 미달: " + ", ".join(failed))
