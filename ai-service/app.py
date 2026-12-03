@@ -46,6 +46,7 @@ from coupang import CoupangPartnersClient
 from inquiry_store import store_inquiry
 import game_status_store
 import improvement_store
+import repair_auth
 import repair_log_store
 from retrieval import KnowledgeBase, format_context
 import analysis_token
@@ -532,23 +533,20 @@ def game_status_report(req: GameStatusReport, request: Request):
 
 # ── 수리 사례 기록(작업자 전용) ──────────────────────────────────────────
 # 작업자가 수리한 PC의 증상·실제 원인·해결 방법을 보기에서 골라 남긴다. 고객 정보는 받지 않는다.
-# REPAIR_LOG_TOKEN이 .env에 없으면 기능 전체가 꺼진 상태(503)로 남는다.
+# 비밀번호는 repair_auth.py가 맡는다(처음엔 기본값, 화면에서 변경). REPAIR_LOG_TOKEN(16자 이상)이 있으면 그 값도 통과한다.
 _REPAIR_PAGE_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "repair_log_page.html")
 _REPAIR_FAIL_LIMIT = 10
 _repair_fail_hits: dict = {}
 
 
 def _require_repair_token(request: Request) -> None:
-    expected = os.environ.get("REPAIR_LOG_TOKEN", "")
-    if len(expected) < 16:
-        raise HTTPException(status_code=503, detail="서버에 REPAIR_LOG_TOKEN(16자 이상)이 설정되지 않았습니다.")
     now = time.monotonic()
     client = request.headers.get("cf-connecting-ip") or (request.client.host if request.client else "unknown")
     fails = [t for t in _repair_fail_hits.get(client, []) if now - t < 3600]
     if len(fails) >= _REPAIR_FAIL_LIMIT:
         raise HTTPException(status_code=429, detail="비밀번호를 여러 번 틀렸습니다. 1시간 뒤 다시 시도해 주세요.")
     given = request.headers.get("x-repair-token", "")
-    if not hmac.compare_digest(given.encode("utf-8"), expected.encode("utf-8")):
+    if not repair_auth.verify(given):
         fails.append(now)
         _repair_fail_hits[client] = fails
         if len(_repair_fail_hits) > 2000:
@@ -573,6 +571,10 @@ class RepairRecurrence(BaseModel):
     recurrence: str
 
 
+class RepairPassword(BaseModel):
+    new_password: str
+
+
 @app.get("/repair-log", include_in_schema=False)
 def repair_log_page():
     with open(_REPAIR_PAGE_PATH, encoding="utf-8") as handle:
@@ -582,7 +584,20 @@ def repair_log_page():
 @app.get("/api/repair-log/options")
 def repair_log_options(request: Request):
     _require_repair_token(request)
-    return repair_log_store.options()
+    return dict(repair_log_store.options(), password_is_default=repair_auth.is_default())
+
+
+@app.post("/api/repair-log/password")
+def repair_log_password(req: RepairPassword, request: Request):
+    """현재 비밀번호(x-repair-token)가 맞을 때만 새 비밀번호로 바꾼다."""
+    _require_repair_token(request)
+    try:
+        repair_auth.change(req.new_password)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+    except OSError:
+        raise HTTPException(status_code=503, detail="지금은 저장할 수 없습니다.")
+    return {"ok": True}
 
 
 @app.post("/api/repair-log")

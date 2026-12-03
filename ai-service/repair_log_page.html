@@ -50,7 +50,7 @@
 
   <section class="card" id="login">
     <h2>비밀번호</h2>
-    <p class="muted">서버에 설정한 기록용 비밀번호를 입력하세요. 이 기기에 저장되어 다음부터는 묻지 않습니다.</p>
+    <p class="muted">기록용 비밀번호를 입력하세요(처음에는 기본 비밀번호 1234). 이 기기에 저장되어 다음부터는 묻지 않으며, 로그인 뒤 아래에서 바꿀 수 있습니다.</p>
     <form id="login-form" class="row">
       <input type="password" id="token" autocomplete="off" required style="flex:1 1 200px" aria-label="기록용 비밀번호">
       <button>확인</button>
@@ -59,6 +59,10 @@
   </section>
 
   <div id="app" hidden>
+    <section class="card" id="pw-warn" hidden style="border-color:var(--danger)">
+      <h2 style="color:var(--danger)">기본 비밀번호를 쓰고 있습니다</h2>
+      <p>기본 비밀번호(1234)는 공개된 값이라 누구나 알 수 있습니다. 이 페이지는 인터넷에 열려 있으므로 지금 아래 "비밀번호 바꾸기"에서 바꿔 주세요.</p>
+    </section>
     <section class="card" id="analyze-card">
       <h2>받은 자료로 분석 (선택)</h2>
       <p class="muted">미니덤프·이벤트 로그·하드웨어 정보 중 있는 것만 올리면 분석기와 같은 엔진으로 분석해 아래 분석 코드를 자동으로 채웁니다. 자료가 없으면 건너뛰고 증상만 기록해도 됩니다. 파일은 분석 뒤 저장되지 않고, 기록에는 정지 코드·후보별 점수 같은 분석 특징만 남습니다.</p>
@@ -104,6 +108,15 @@
       <p class="status" id="form-status" aria-live="polite"></p>
     </form>
 
+    <section class="card" id="pw-card">
+      <h2>비밀번호 바꾸기</h2>
+      <form id="pw-form">
+        <input type="password" id="pw-new" autocomplete="new-password" minlength="4" maxlength="64" placeholder="새 비밀번호 (4~64자, 1234 불가)" aria-label="새 비밀번호" style="margin-bottom:8px">
+        <input type="password" id="pw-new2" autocomplete="new-password" minlength="4" maxlength="64" placeholder="새 비밀번호 한 번 더" aria-label="새 비밀번호 확인" style="margin-bottom:8px">
+        <button>바꾸기</button>
+      </form>
+      <p class="status" id="pw-status" aria-live="polite"></p>
+    </section>
     <section class="card">
       <div class="row" style="justify-content:space-between">
         <h2 style="margin:0">최근 기록</h2>
@@ -277,6 +290,7 @@
       options = o;
       if (tokenOverride) setToken(tokenOverride);
       renderFields();
+      $('#pw-warn').hidden = !o.password_is_default;
       $('#login').hidden = true; $('#app').hidden = false;
       return refresh();
     });
@@ -287,6 +301,16 @@
     $('#login-status').textContent = '';
     start($('#token').value.trim()).then(function () { $('#token').value = ''; })
       .catch(function (err) { $('#login-status').textContent = err.message; });
+  });
+
+  $('#pw-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var st = $('#pw-status'), a = $('#pw-new').value, b = $('#pw-new2').value;
+    if (a !== b) { st.className = 'status error'; st.textContent = '두 번 입력한 비밀번호가 다릅니다.'; return; }
+    api('/api/repair-log/password', 'POST', { new_password: a }).then(function () {
+      setToken(a); $('#pw-new').value = ''; $('#pw-new2').value = ''; $('#pw-warn').hidden = true;
+      st.className = 'status ok'; st.textContent = '비밀번호를 바꿨습니다. 이 기기에는 새 비밀번호가 저장되었고, 다른 기기에서는 새 비밀번호로 다시 로그인하세요.';
+    }).catch(function (err) { st.className = 'status error'; st.textContent = err.message; });
   });
 
   $('#logout').addEventListener('click', function () { setToken(''); location.reload(); });
