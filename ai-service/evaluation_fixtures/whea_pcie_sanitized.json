@@ -1,0 +1,7 @@
+{
+  "id": "sanitized-whea-pcie-001",
+  "dumps": [{"stopCode": "0x124", "stopCodeName": "WHEA_UNCORRECTABLE_ERROR", "stopParams": ["0x4", "0x0", "0x0", "0x0"], "crashTime": "2026-01-01T00:00:00+00:00", "cpuCount": 16}],
+  "evtx": {"categoryCounts": {"gpu_link": 3}, "eventTimeline": [], "wheaDevices": [], "bugchecks": [], "kernelPower41": [], "analysisQuality": {"level": "high", "warnings": []}},
+  "expected": ["gpu_link", "pcie_device", "cpu_slot"],
+  "expectedHold": true
+}

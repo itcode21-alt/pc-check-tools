@@ -1,0 +1,7 @@
+{
+  "id": "sanitized-insufficient-evidence-001",
+  "dumps": [],
+  "evtx": null,
+  "expected": [],
+  "expectedHold": true
+}

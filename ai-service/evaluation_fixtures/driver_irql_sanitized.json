@@ -1,0 +1,7 @@
+{
+  "id": "sanitized-driver-irql-001",
+  "dumps": [{"stopCode": "0xd1", "stopCodeName": "DRIVER_IRQL_NOT_LESS_OR_EQUAL", "faultingModule": "netflt.sys", "faultingModuleBasis": "stack", "crashTime": "2026-01-01T00:00:00+00:00", "cpuCount": 16}],
+  "evtx": {"categoryCounts": {"driver": 3}, "eventTimeline": [], "wheaDevices": [], "bugchecks": [], "kernelPower41": [], "analysisQuality": {"level": "high", "warnings": []}},
+  "expected": ["driver_generic", "memory"],
+  "expectedHold": true
+}
