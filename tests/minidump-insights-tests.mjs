@@ -79,6 +79,10 @@ assert.equal(sum.canAnalyze, true); assert.ok(sum.missing.includes("덤프(.dmp)
 // System.evtx가 아닌 이름
 sum = I.summarizeChecks([await I.inspectFile(file("Other.evtx", EVTX))]);
 assert.equal(sum.checks.find((c) => c.id === "evtx").state, "warn");
+const threeEvtx = [];
+for (const name of ["System.evtx", "Application.evtx", "Third.evtx"]) threeEvtx.push(await I.inspectFile(file(name, EVTX)));
+sum = I.summarizeChecks(threeEvtx);
+assert.equal(sum.accepted.length, 2); assert.ok(sum.notes.some((n) => /최대 2개/.test(n)));
 // 덤프 9개 → 8개만
 const nine = [];
 for (let i = 0; i < 9; i++) nine.push(await I.inspectFile(file(`d${i}.dmp`, MDMP)));

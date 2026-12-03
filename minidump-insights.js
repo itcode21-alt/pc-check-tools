@@ -165,7 +165,7 @@
     if (unreadable.length) add('read', '읽기 가능 여부', 'bad', `${unreadable.map((i) => esc(i.name)).join(', ')}을(를) 읽지 못했습니다.`);
 
     return {
-      accepted: [...dumps.slice(0, MAX_DUMPS), ...evtx.slice(0, 1), ...json.slice(0, 1)].map((i) => i.file),
+      accepted: [...dumps.slice(0, MAX_DUMPS), ...evtx.slice(0, 2), ...json.slice(0, 1)].map((i) => i.file),
       dumpCount: dumps.length, evtxCount: evtx.length, jsonCount: json.length, blockedCount: blocked.length,
       canAnalyze: dumps.length + evtx.length + json.length > 0, checks, notes,
       missing: checks.filter((c) => c.state === 'warn').map((c) => c.label),
