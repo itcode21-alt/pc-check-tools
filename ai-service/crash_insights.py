@@ -498,6 +498,7 @@ def evidence_checklist(h: str, dumps: list, evtx: Optional[dict], hardware: Opti
             {"item": "덤프마다 지목 모듈이 다른지(드라이버 한 개로 모이지 않음)", "status": "확인됨" if len(_bsod(dumps)) >= 2 and not repeated else (_CHECK_NODATA if len(_bsod(dumps)) < 2 else "기록 없음")},
             human_item("mem_xmp"),
             human_item("mem_test"),
+            human_item("mem_single"),
         ]
     if h == "storage":
         return [
@@ -516,6 +517,7 @@ def evidence_checklist(h: str, dumps: list, evtx: Optional[dict], hardware: Opti
         return [
             {"item": "치명적 WHEA 오류 기록(WHEA-Logger 18 등)", "status": (_CHECK_NODATA if not evtx else ("확인됨" if any(w.get("eventId") == 18 or w.get("uncorrectable") for w in whea) else "기록 없음"))},
             human_item("cpu_bios"),
+            human_item("cpu_bios_new"),
             human_item("cpu_swap"),
         ]
     return []

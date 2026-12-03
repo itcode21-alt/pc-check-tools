@@ -399,6 +399,15 @@ def test_old_driver_check_refines_driver_findings():
     assert not any("gpu_olddrv" in f["when"] for f in findings_for({"gpu_clean"}))
 
 
+def test_memory_and_cpu_followup_checks_are_offered():
+    import human_checks as H
+    assert {"mem_single", "cpu_bios_new"} <= set(H.HUMAN_CHECKS)
+    import crash_insights as CI
+    assert "mem_single" in {c.get("id") for c in CI.evidence_checklist("memory", [], None, None, {})}
+    assert "cpu_bios_new" in {c.get("id") for c in CI.evidence_checklist("cpu_hw", [], None, None, {})}
+    assert any(f["when"] == {"mem_single": "one_module"} for f in H.FINDINGS)
+
+
 if __name__ == "__main__":
     import traceback
     fails = 0
