@@ -280,26 +280,180 @@
     return merged.slice(0, 3).map((m) => Object.assign({}, m.h, { title: m.titles.join(' · ') }));
   }
 
-  const CK_CLASS = { '확인됨': 'ok', '기록 없음': 'none', '자료 없음(미확인)': 'nodata', '직접 확인 필요': 'human' };
+  const CK_CLASS = { '확인됨': 'ok', '기록 없음': 'none', '자료 없음(미확인)': 'nodata', '직접 확인 필요': 'human', '확인함': 'ok' };
+  const TODO = 'todo';
 
-  /** 부품 가설별 "등급을 올리려면 확인할 증거" 카드. 서버가 hardwareHypotheses를 주지 않으면 빈 문자열이다. */
+  // ── 직접 확인한 내용(답변): 이 브라우저 안에서만 쓰고 서버로 보내지 않는다 ──────────────
+  let ckVerdict = null;
+  let ckAnswers = {};
+  function setCheckAnswer(id, value) { if (value) ckAnswers[id] = value; else delete ckAnswers[id]; }
+  function getCheckAnswers() { return Object.assign({}, ckAnswers); }
+  function resetChecks() { ckAnswers = {}; }
+
+  /** 체크리스트에 실제로 나온 '직접 확인' 항목을 id별로 모은다. */
+  function humanItems(v) {
+    const map = {};
+    ((v && v.hardwareHypotheses) || []).forEach((h) => (h.evidenceChecklist || []).forEach((c) => { if (c.id && !map[c.id]) map[c.id] = c; }));
+    return map;
+  }
+  function outcomeOf(item, value) { return item && item.outcomes ? item.outcomes[value] : null; }
+  function optionLabel(item, value) { const o = ((item && item.options) || []).find((x) => x.value === value); return o ? o.label : value; }
+
+  const likeOf = (share, seeded) => { const l = share >= 0.35 ? '높음' : share >= 0.15 ? '중간' : '낮음'; return seeded && l === '높음' ? '중간' : l; };
+
+  /**
+   * 사용자가 직접 확인한 답을 서버가 준 기준 점수(refineBase)에 더해 후보 순위를 다시 계산한다.
+   * 가감 크기는 규칙 기반 추정이며, 답을 하나도 안 했으면 null.
+   */
+  function refine(v, answers) {
+    const base = (v && v.refineBase) || [];
+    const items = humanItems(v);
+    const answered = Object.keys(answers || {}).filter((id) => items[id] && answers[id] && answers[id] !== TODO);
+    if (!base.length || !answered.length) return null;
+    const score = {};
+    base.forEach((b) => { score[b.key] = b.score; });
+    answered.forEach((id) => {
+      const o = outcomeOf(items[id], answers[id]);
+      Object.keys((o && o.shifts) || {}).forEach((k) => { score[k] = Math.max(0, (score[k] || 0) + o.shifts[k]); });
+    });
+    const titles = Object.assign({}, (v && v.hypothesisTitles) || {});
+    base.forEach((b) => { titles[b.key] = b.title; });
+    const seeded = !!(v && v.seeded);
+    const total = Object.keys(score).reduce((a, k) => a + score[k], 0) || 1;
+    const before = base.map((b) => b.key);
+    const beforeTotal = base.reduce((a, b) => a + b.score, 0) || 1;
+    const rows = Object.keys(score).map((k) => ({ key: k, title: titles[k], before: base.find((b) => b.key === k) ? base.find((b) => b.key === k).score / beforeTotal : 0, share: score[k] / total, score: score[k] }))
+      .filter((r) => r.score > 0).sort((x, y) => y.score - x.score);
+    rows.forEach((r, i) => { r.rank = i + 1; r.prevRank = before.indexOf(r.key) + 1; r.likelihood = likeOf(r.share, seeded); r.prevLikelihood = likeOf(r.before, seeded); });
+    const keyEq = (f) => Object.keys(f.when).every((id) => answers[id] === f.when[id]);
+    const matched = ((v && v.refineFindings) || []).filter(keyEq).sort((x, y) => Object.keys(y.when).length - Object.keys(x.when).length);
+    const shown = [];
+    matched.forEach((f) => {
+      const covered = shown.some((g) => Object.keys(f.when).every((id) => g.when[id] === f.when[id]));
+      if (!covered) shown.push(f);
+    });
+    const open = Object.keys(items).filter((id) => !answers[id] || answers[id] === TODO);
+    return { seeded, rows: rows.slice(0, 5), findings: shown, answered, unanswered: open.map((id) => items[id].item) };
+  }
+
+  function renderOutcome(item, value) {
+    const o = outcomeOf(item, value);
+    if (!o) return '';
+    const next = (o.next || []).map((t) => `<li>${esc(t)}</li>`).join('');
+    return `<div class="ck-outcome"><p><b>${value === TODO ? '아직 판단할 수 없습니다' : '이 답이 뜻하는 것'}</b> ${esc(o.meaning)}</p>`
+      + (o.effect ? `<p class="ck-effect">${esc(o.effect)}</p>` : '')
+      + (next ? `<p><b>${value === TODO ? '이렇게 확인해 보세요' : '다음에 할 일'}</b></p><ul>${next}</ul>` : '') + '</div>';
+  }
+
+  function renderHumanRow(c) {
+    const cur = ckAnswers[c.id];
+    const opts = (c.options || []).map((o) => `<label class="ck-opt${cur === o.value ? ' on' : ''}"><input type="radio" name="ck-${esc(c.id)}" data-ck-id="${esc(c.id)}" value="${esc(o.value)}"${cur === o.value ? ' checked' : ''}><span>${esc(o.label)}</span></label>`).join('');
+    const status = cur && cur !== TODO ? '확인함' : c.status;
+    return `<li class="ck-row ck-human"><div class="ck-line"><span class="ck-badge ${CK_CLASS[status] || ''}">${esc(status)}</span><span>${esc(c.item)}</span></div>`
+      + `<div class="ck-opts" role="radiogroup" aria-label="${esc(c.item)}">${opts}</div>${cur ? renderOutcome(c, cur) : ''}</li>`;
+  }
+
+  function renderRefined(r) {
+    if (!r) return '';
+    const findings = r.findings.map((f) => `<div class="ck-finding"><b>${esc(f.title)}</b><p>${esc(f.detail)}</p>`
+      + `<ul>${(f.next || []).map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>`).join('');
+    const mv = (x) => (x.prevRank === 0 ? '새로 등장' : x.prevRank > x.rank ? `▲ ${x.prevRank}위→${x.rank}위` : x.prevRank < x.rank ? `▼ ${x.prevRank}위→${x.rank}위` : '변동 없음');
+    const rows = r.rows.map((x) => `<tr><td>${esc(x.rank)}</td><td>${esc(x.title)}</td><td><span class="vd-likelihood ${LIKE_CLASS[x.likelihood] || ''}">${esc(x.likelihood)}</span>`
+      + `${x.prevLikelihood !== x.likelihood ? ` <small class="muted">(${esc(x.prevLikelihood)}→${esc(x.likelihood)})</small>` : ''}</td><td>${esc(mv(x))}</td></tr>`).join('');
+    const rest = r.unanswered.length ? `<p class="vd-note">아직 확인하지 않은 항목 ${esc(r.unanswered.length)}개: ${esc(r.unanswered.join(' · '))}</p>` : '';
+    return `<div class="ck-refined"><h4>내가 확인한 내용으로 좁힌 결과 <small>(직접 확인 ${esc(r.answered.length)}개 반영)</small></h4>`
+      + (r.seeded ? '<p class="vd-note"><b>참고용</b> 덤프·로그·하드웨어 근거 없이 증상 선택과 직접 확인만으로 만든 순위라, 가능성이 높아 보여도 확정 근거가 아닙니다.</p>' : '')
+      + (findings ? `<p class="ck-sub">가능성이 높은 세부 원인</p>${findings}` : '<p class="vd-note">지금까지의 답으로는 세부 원인을 하나로 좁히지 못했습니다. 남은 항목을 확인하면 더 좁혀집니다.</p>')
+      + `<p class="ck-sub">후보 순위 변화</p><div class="pc-table-wrap"><table class="pc-table"><thead><tr><th>순위</th><th>후보</th><th>가능성</th><th>변화</th></tr></thead><tbody>${rows}</tbody></table></div>${rest}</div>`;
+  }
+
+  /** 부품 가설별 "등급을 올리려면 확인할 증거" 카드. 직접 확인 항목은 답을 고르면 해석·다음 단계·순위 재계산이 나온다. */
   function renderEvidenceChecklist(v) {
+    ckVerdict = v;
     const list = mergedChecklists(v);
     const hold = v && v.verdictOnHold && v.holdReason ? `<p class="ck-hold"><b>판정 보류</b> ${esc(v.holdReason)}</p>` : '';
-    if (!list.length) return hold ? `<section class="in-card"><h3>부품별 확인 항목</h3>${hold}</section>` : '';
+    if (!list.length) return hold ? `<section class="in-card" data-ck-section><h3>부품별 확인 항목</h3>${hold}</section>` : '';
     const cards = list.map((h, idx) => {
       const items = h.evidenceChecklist;
-      const done = items.filter((c) => c.status === '확인됨').length;
-      const rows = items.map((c) => `<li class="ck-row"><span class="ck-badge ${CK_CLASS[c.status] || ''}">${esc(c.status)}</span><span>${esc(c.item)}</span></li>`).join('');
-      return `<details class="cand-card" ${idx === 0 ? 'open' : ''}>
+      const done = items.filter((c) => c.status === '확인됨' || (c.id && ckAnswers[c.id] && ckAnswers[c.id] !== TODO)).length;
+      const rows = items.map((c) => (c.id ? renderHumanRow(c)
+        : `<li class="ck-row"><div class="ck-line"><span class="ck-badge ${CK_CLASS[c.status] || ''}">${esc(c.status)}</span><span>${esc(c.item)}</span></div></li>`)).join('');
+      return `<details class="cand-card" ${idx === 0 || Object.keys(ckAnswers).length ? 'open' : ''}>
         <summary><span class="vd-likelihood ${LIKE_CLASS[h.likelihood] || ''}">${esc(h.likelihood)}</span>
           <b>${esc(h.title)}</b><span class="cand-share">증거 수준 ${esc(h.evidenceLevel)} · 확인됨 ${esc(done)}/${esc(items.length)}</span></summary>
         <div class="cand-body"><ul class="ck-list">${rows}</ul></div>
       </details>`;
     }).join('');
-    return `<section class="in-card"><h3>부품별 확인 항목</h3>
-      <p class="vd-note" style="margin-top:0">각 부품 후보의 등급을 올리거나 내리려면 아래를 확인해야 합니다. '직접 확인 필요'는 파일로는 알 수 없어 사용자가 확인해야 하는 항목입니다.</p>${hold}${cards}
+    return `<section class="in-card" data-ck-section><h3>부품별 확인 항목</h3>
+      <p class="vd-note" style="margin-top:0">직접 확인해 본 항목은 해당하는 답을 고르세요. 답에 따라 이 결과가 무엇을 뜻하는지, 다음에 할 일, 좁혀진 후보 순위가 아래에 나옵니다.</p>${hold}${renderRefined(refine(v, ckAnswers))}${cards}
+      <p class="vd-note">${esc(v.refineNote || '')}</p>
       <p class="in-cross">${esc(v.crossTestWarning || '부품을 교체하기 전에 교차 테스트로 먼저 확인하세요.')}</p></section>`;
+  }
+
+  /** 결과 영역에 한 번만 달아 두면 답을 고를 때마다 확인 항목 카드를 다시 그린다. */
+  function bindChecklist(root) {
+    if (!root || root.__ckBound) return;
+    root.__ckBound = true;
+    root.addEventListener('change', (e) => {
+      const el = e.target;
+      if (!el || !el.matches || !el.matches('input[data-ck-id]')) return;
+      setCheckAnswer(el.getAttribute('data-ck-id'), el.value);
+      const sec = root.querySelector('[data-ck-section]');
+      if (sec && ckVerdict) {
+        const tpl = document.createElement('template');
+        tpl.innerHTML = renderEvidenceChecklist(ckVerdict);
+        const fresh = tpl.content.firstElementChild;
+        if (fresh) sec.replaceWith(fresh);
+      }
+    });
+  }
+
+  // ── 분석 단계: 자료를 더 올려 다시 분석할 때 이전 단계와 비교한다 ─────────────────────
+  let stageHistory = [];
+  function setStageHistory(arr) { stageHistory = Array.isArray(arr) ? arr.slice(-6) : []; }
+  function getStageHistory() { return stageHistory.slice(); }
+
+  /** 단계 비교에 쓸 결과 요약(파일 이름·시각 같은 식별 정보는 넣지 않는다). */
+  function snapshot(v) {
+    if (!v) return null;
+    const top = (v.candidates || [])[0] || null;
+    const st = v.analysisStages || {};
+    return { top: top ? top.title : null, topKey: top ? top.key : null, likelihood: top ? top.likelihood : null,
+      confidence: v.confidence || null, filesDone: st.filesDone || 0, inputs: (st.inputs || []).filter((i) => i.state === 'done').map((i) => i.key) };
+  }
+
+  function compareSnapshots(prev, cur) {
+    if (!prev || !cur) return [];
+    const out = [];
+    const added = (cur.inputs || []).filter((k) => !(prev.inputs || []).includes(k));
+    const NAME = { dump: '덤프', evtx: '이벤트 로그', hardware: '하드웨어 정보' };
+    if (added.length) out.push(`이번에 추가된 자료: ${added.map((k) => NAME[k] || k).join(', ')}`);
+    if (prev.top && cur.top && prev.topKey !== cur.topKey) out.push(`1순위 후보가 '${prev.top}'에서 '${cur.top}'(으)로 바뀌었습니다.`);
+    else if (cur.top) out.push(`1순위 후보는 그대로 '${cur.top}'입니다${prev.likelihood && prev.likelihood !== cur.likelihood ? `(가능성 ${prev.likelihood}→${cur.likelihood})` : ''}.`);
+    if (prev.confidence && cur.confidence && prev.confidence !== cur.confidence) out.push(`근거 일치도가 ${prev.confidence}에서 ${cur.confidence}(으)로 달라졌습니다.`);
+    else if (cur.confidence) out.push(`근거 일치도는 ${cur.confidence}입니다.`);
+    return out;
+  }
+
+  const STATE_TEXT = { done: '완료', missing: '추가 가능', optional: '없어도 진행 가능', client: '아래에서 선택' };
+
+  /** 단계 카드: 지금 가진 자료, 추가하면 좋아지는 점, 이전 단계와의 비교. */
+  function renderStages(v) {
+    const st = v && v.analysisStages;
+    if (!st) return '';
+    const steps = (st.inputs || []).map((i, idx) => {
+      const answered = i.key === 'checks' ? Object.keys(ckAnswers).filter((k) => ckAnswers[k] && ckAnswers[k] !== TODO).length : 0;
+      const state = i.key === 'checks' && answered ? 'done' : i.state;
+      const detail = i.key === 'checks' ? (answered ? `${answered}개 확인 반영` : i.detail) : i.detail;
+      return `<li class="stg-step stg-${esc(state)}"><span class="stg-no">${idx + 1}</span><span class="stg-body"><b>${esc(i.title)}</b><small>${esc(STATE_TEXT[state] || '')} · ${esc(detail)}</small></span></li>`;
+    }).join('');
+    const nxt = (st.next || []).map((n) => `<li><b>${esc(n.title)}</b><p>${esc(n.why)}</p><p class="stg-how">${esc(n.how)}</p>`
+      + `<button type="button" class="btn secondary stg-add" data-stage-add="${esc(n.key)}">${n.optional ? '덤프가 생기면 올리기' : '추가 자료 올리기'}</button></li>`).join('');
+    const hist = stageHistory.length >= 2 ? compareSnapshots(stageHistory[stageHistory.length - 2], stageHistory[stageHistory.length - 1]) : [];
+    return `<section class="in-card stg-card" aria-label="분석 단계"><h3>분석 단계 <small>(자료 ${esc(st.filesDone)}/${esc(st.filesTotal)}종 반영)</small></h3>
+      <p class="vd-note" style="margin-top:0">${st.seeded ? '<b>참고용</b> ' : ''}${esc(st.message)}</p><ol class="stg-list">${steps}</ol>
+      ${hist.length ? `<div class="stg-diff"><b>이전 단계와 달라진 점</b><ul>${hist.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>` : ''}
+      ${nxt ? `<div class="stg-next"><b>다음 단계: 이 자료를 더하면</b><ul class="stg-next-list">${nxt}</ul></div>` : ''}</section>`;
   }
 
   const CTA_LINK = {
@@ -359,7 +513,7 @@
   /** 규칙 기반 분석 영역(요약 카드 아래) 전체. 서버가 새 필드를 주지 않으면 빈 문자열이다. */
   function renderRuleAnalysis(v) {
     if (!v) return '';
-    return [renderMismatch(v), renderCandidates(v), renderEvidenceChecklist(v), renderCta(v), renderCorrelation(v), renderTimeline(v), renderModuleReliability(v)].join('');
+    return [renderMismatch(v), renderStages(v), renderCandidates(v), renderEvidenceChecklist(v), renderCta(v), renderCorrelation(v), renderTimeline(v), renderModuleReliability(v)].join('');
   }
 
   // ── 결과 저장(PDF·텍스트)·카카오톡 상담용 요약 ───────────────────────────
@@ -474,6 +628,41 @@
     return out;
   }
 
+  /** 사용자가 직접 확인해 고른 답과, 그 답으로 좁힌 세부 원인·순위(저장·인쇄에 넣는다). */
+  function answeredBlock(v) {
+    const items = humanItems(v);
+    const answers = getCheckAnswers();
+    const done = Object.keys(answers).filter((id) => items[id] && answers[id]);
+    if (!done.length) return null;
+    const lines = done.map((id) => {
+      const o = outcomeOf(items[id], answers[id]);
+      return { item: items[id].item, label: optionLabel(items[id], answers[id]), meaning: o ? o.meaning : '', next: o ? (o.next || []) : [] };
+    });
+    return { lines, refined: refine(v, answers) };
+  }
+
+  function answeredTextLines(v) {
+    const b = answeredBlock(v);
+    if (!b) return [];
+    const out = [];
+    b.lines.forEach((l) => { out.push(`- ${l.item}: ${l.label}`); if (l.meaning) out.push(`  · 뜻: ${l.meaning}`); l.next.forEach((t) => out.push(`  · 다음: ${t}`)); });
+    if (b.refined) {
+      b.refined.findings.forEach((f) => { out.push(`- 가능성이 높은 세부 원인: ${f.title}`); out.push(`  · ${f.detail}`); (f.next || []).forEach((t) => out.push(`  · 다음: ${t}`)); });
+      out.push('- 후보 순위(직접 확인 반영): ' + b.refined.rows.map((r) => `${r.rank}. ${r.title}[${r.likelihood}]`).join(' / '));
+    }
+    return out;
+  }
+
+  function stageTextLines(v) {
+    const st = v && v.analysisStages;
+    if (!st) return [];
+    const out = [`- 자료 ${st.filesDone}/${st.filesTotal}종 반영: ` + (st.inputs || []).filter((i) => i.key !== 'checks').map((i) => `${i.title} ${i.state === 'done' ? '○' : '×'}`).join(', ')];
+    (st.next || []).forEach((n) => out.push(`  · 더하면 좋은 자료: ${n.title} — ${n.why}`));
+    const hist = stageHistory.length >= 2 ? compareSnapshots(stageHistory[stageHistory.length - 2], stageHistory[stageHistory.length - 1]) : [];
+    hist.forEach((t) => out.push(`  · 이전 단계 대비: ${t}`));
+    return out;
+  }
+
   function moduleTextLines(v) {
     const r = v.moduleReliability;
     if (!r || !r.items || !r.items.length) return ['- 외부 드라이버 모듈이 확인되지 않았거나 반복되지 않았습니다.'];
@@ -500,7 +689,9 @@
         `- 지금 할 일 1단계: ${s.step1}`, ...(s.step2 ? [`- 지금 할 일 2단계: ${s.step2}`] : []), `- 계속 발생하면: ${s.ifRepeats}`, '');
     }
     if ((v.candidates || []).length) top.push('◆ 원인 후보 (5가지 범주, 규칙 기반)', ...candidateTextLines(v), `  ※ ${v.crossTestWarning || ''}`, '');
+    if (stageTextLines(v).length) top.push('◆ 분석 단계', ...stageTextLines(v), '');
     if (checklistTextLines(v).length) top.push('◆ 부품별 확인 항목 (등급을 올리거나 내리려면 확인할 증거)', ...checklistTextLines(v), `  ※ ${v.crossTestWarning || ''}`, '');
+    if (answeredTextLines(v).length) top.push('◆ 내가 직접 확인한 내용과 좁혀진 결과', ...answeredTextLines(v), `  ※ ${v.refineNote || ''}`, '');
     if (v.moduleReliability && v.moduleReliability.total) top.push('◆ 반복 의심 모듈 (원인 확정 아님)', ...moduleTextLines(v), '');
     const ev = eventEvidence(ctx, 6);
     const corr = (v.eventCorrelation && v.eventCorrelation.items) || [];
@@ -543,6 +734,12 @@
         + `<p>원격 점검: ${esc((c.remote || {}).label)} · 방문 점검: ${esc((c.visit || {}).label)}</p>`).join('')
         + `<p class="rp-foot">${esc(v.crossTestWarning || '')}</p>`;
     }
+    const stg = v.analysisStages;
+    if (stg) {
+      top += `<h2>분석 단계 <span class="rp-meta">(자료 ${esc(stg.filesDone)}/${esc(stg.filesTotal)}종 반영)</span></h2><ul>`
+        + (stg.inputs || []).filter((i) => i.key !== 'checks').map((i) => `<li>${esc(i.title)}: ${i.state === 'done' ? '반영함' : '올리지 않음'}</li>`).join('')
+        + `</ul>` + ((stg.next || []).length ? `<p><strong>더하면 좋은 자료</strong></p><ul>${stg.next.map((n) => `<li>${esc(n.title)} — ${esc(n.why)}</li>`).join('')}</ul>` : '');
+    }
     const ckList = mergedChecklists(v);
     if (ckList.length || (v.verdictOnHold && v.holdReason)) {
       top += '<h2>부품별 확인 항목 <span class="rp-meta">(등급을 올리거나 내리려면 확인할 증거)</span></h2>'
@@ -550,6 +747,15 @@
         + ckList.map((h) => `<h3>[${esc(h.likelihood)}] ${esc(h.title)} <span class="rp-meta">증거 수준 ${esc(h.evidenceLevel)}</span></h3>`
           + `<ul>${h.evidenceChecklist.map((c) => `<li>[${esc(c.status)}] ${esc(c.item)}</li>`).join('')}</ul>`).join('')
         + `<p class="rp-foot">${esc(v.crossTestWarning || '')}</p>`;
+    }
+    const ab = answeredBlock(v);
+    if (ab) {
+      top += '<h2>내가 직접 확인한 내용과 좁혀진 결과</h2><ul>' + ab.lines.map((l) => `<li><strong>${esc(l.item)}</strong>: ${esc(l.label)}${l.meaning ? `<br>${esc(l.meaning)}` : ''}${l.next.length ? `<ul>${li(l.next)}</ul>` : ''}</li>`).join('') + '</ul>';
+      if (ab.refined) {
+        top += (ab.refined.findings.length ? '<p><strong>가능성이 높은 세부 원인</strong></p>' + ab.refined.findings.map((f) => `<h3>${esc(f.title)}</h3><p>${esc(f.detail)}</p><ul>${li(f.next || [])}</ul>`).join('') : '')
+          + `<p><strong>후보 순위(직접 확인 반영)</strong></p><ol>${ab.refined.rows.map((r) => `<li>${esc(r.title)} [${esc(r.likelihood)}]</li>`).join('')}</ol>`;
+      }
+      top += `<p class="rp-foot">${esc(v.refineNote || '')}</p>`;
     }
     if (v.moduleReliability && v.moduleReliability.items && v.moduleReliability.items.length) {
       const rows = v.moduleReliability.items.map((m) => `<tr><td>${esc(m.module)}</td><td>${esc(m.total)}</td><td>${esc(m.count)}</td><td>${esc(fmtKst(m.firstSeen) || '—')}</td><td>${esc(fmtKst(m.lastSeen) || '—')}</td><td>${esc(m.confidence)}</td></tr>`).join('');
@@ -572,7 +778,7 @@
   const api = {
     LIMITS, esc, fmtSize, inspectFile, summarizeChecks, renderPrecheck, coverageCheck, renderCoverage,
     REMOTE_POLICY, KAKAO_URL, REMOTE_CHOICES, fmtKst, buildKakaoSummary, exportTextSections, exportHtmlSections,
-    renderSummaryCard, renderRuleAnalysis, renderCandidates, renderEvidenceChecklist, renderCta, renderMismatch, renderCorrelation, renderTimeline, renderModuleReliability,
+    renderSummaryCard, renderRuleAnalysis, renderCandidates, renderEvidenceChecklist, bindChecklist, refine, renderStages, snapshot, compareSnapshots, setStageHistory, getStageHistory, setCheckAnswer, getCheckAnswers, resetChecks, renderCta, renderMismatch, renderCorrelation, renderTimeline, renderModuleReliability,
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.ITSVC_Insights = api;

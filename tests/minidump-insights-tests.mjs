@@ -202,4 +202,74 @@ const ckHtmlAll = ckHtml.head + ckHtml.top + ckHtml.bottom;
 assert.ok(ckHtmlAll.includes("부품별 확인 항목") && ckHtmlAll.includes("[기록 없음] PCIe 링크 오류") && !ckHtmlAll.includes("<b>x</b>"));
 assert.ok(!I.exportTextSections({ results: [], now: new Date() }).top.join("\n").includes("부품별 확인 항목"));
 
+// ── 직접 확인 답변 → 정밀 판단, 단계 카드, 저장·인쇄 반영 ──
+const mk = (id, item, options, outcomes) => ({ id, item, status: "직접 확인 필요", options, outcomes });
+const out = (shifts, next, meaning = "뜻", effect = "") => ({ meaning, effect, next, shifts });
+const gpuLoad = mk("gpu_load", "게임·3D 부하 중에만 발생하는지", [{ value: "load_only", label: "부하 중에만 발생" }, { value: "any", label: "가벼운 작업에도 발생" }, { value: "todo", label: "아직 모름" }],
+  { load_only: out({ gpu_hw: 1, power: 1.2 }, ["온도 기록"]), any: out({ gpu_link: 1, power: -0.8 }, ["케이블 교체"]), todo: out({}, ["가벼운 작업에서도 확인"]) });
+const gpuClean = mk("gpu_clean", "드라이버 클린 설치 후에도 재현되는지", [{ value: "persists", label: "클린 설치 후에도 재현" }, { value: "fixed", label: "사라짐" }, { value: "todo", label: "아직 안 함" }],
+  { persists: out({ gpu_driver: -1.5, gpu_hw: 1 }, ["다른 슬롯 교차 테스트"]), fixed: out({ gpu_driver: 2 }, ["지켜보기"]), todo: out({}, ["클린 설치"]) });
+const rv = { crossTestWarning: "교차 테스트 먼저", refineNote: "문서 외 일반 점검", verdictOnHold: false,
+  refineBase: [{ key: "gpu_driver", title: "그래픽 드라이버", score: 3 }, { key: "gpu_hw", title: "그래픽카드 자체", score: 1.5 }, { key: "power", title: "전원", score: 1 }, { key: "gpu_link", title: "슬롯·링크", score: 1 }],
+  refineFindings: [
+    { when: { gpu_clean: "persists" }, title: "재설치로 안 풀림", detail: "d1", next: ["이전 버전"] },
+    { when: { gpu_clean: "persists", gpu_load: "load_only" }, title: "부하에서 못 버팀", detail: "d2", next: ["다른 파워"] }],
+  hardwareHypotheses: [{ key: "gpu_hw", title: "그래픽카드 자체", likelihood: "중간", evidenceLevel: "낮음", evidenceChecklist: [{ item: "Display 이벤트", status: "확인됨" }, gpuLoad, gpuClean] }],
+  analysisStages: { filesDone: 1, filesTotal: 3, message: "1/3종", complete: false,
+    inputs: [{ key: "dump", title: "덤프", state: "done", detail: "2개" }, { key: "evtx", title: "이벤트 로그", state: "missing", detail: "올리지 않음" }, { key: "hardware", title: "하드웨어", state: "missing", detail: "올리지 않음" }, { key: "checks", title: "직접 확인", state: "client", detail: "선택" }],
+    next: [{ key: "evtx", title: "이벤트 로그 추가", why: "WHEA 확인", how: "System.evtx" }] } };
+I.resetChecks();
+assert.equal(I.refine(rv, I.getCheckAnswers()), null, "답이 없으면 재계산 없음");
+I.setCheckAnswer("gpu_clean", "persists");
+let rf = I.refine(rv, I.getCheckAnswers());
+assert.equal(rf.rows[0].key, "gpu_hw", "클린 설치 후에도 재현되면 드라이버가 내려가고 하드웨어가 올라간다");
+assert.equal(rf.findings.length, 1); assert.equal(rf.findings[0].title, "재설치로 안 풀림");
+I.setCheckAnswer("gpu_load", "load_only");
+rf = I.refine(rv, I.getCheckAnswers());
+assert.equal(rf.findings.length, 1); assert.equal(rf.findings[0].title, "부하에서 못 버팀", "더 구체적인 조합이 먼저, 포함되는 덜 구체적인 것은 숨김");
+assert.equal(rf.unanswered.length, 0);
+assert.ok(rf.rows.every((r) => r.score > 0) && rf.rows[0].rank === 1 && rf.rows.find((r) => r.key === "gpu_driver").prevRank === 1);
+I.setCheckAnswer("gpu_load", "todo");   // '아직 모름'은 점수에 반영하지 않는다
+rf = I.refine(rv, I.getCheckAnswers());
+assert.equal(rf.answered.length, 1); assert.equal(rf.unanswered.length, 1);
+const html1 = I.renderEvidenceChecklist(rv);
+assert.ok(html1.includes('data-ck-id="gpu_clean"') && html1.includes("이 답이 뜻하는 것") && html1.includes("내가 확인한 내용으로 좁힌 결과") && html1.includes("이렇게 확인해 보세요"));
+assert.ok(html1.includes('value="persists" checked') && html1.includes("후보 순위 변화"));
+// 저장·인쇄에 내가 확인한 내용이 들어간다
+I.setCheckAnswer("gpu_load", "load_only");
+const exCtx = { ...ctx, verdict: rv };
+const exT = I.exportTextSections(exCtx); const exTall = exT.head + exT.top + exT.bottom;
+assert.ok(exTall.includes("내가 직접 확인한 내용과 좁혀진 결과") && exTall.includes("드라이버 클린 설치 후에도 재현되는지: 클린 설치 후에도 재현") && exTall.includes("가능성이 높은 세부 원인: 부하에서 못 버팀") && exTall.includes("분석 단계"));
+const exH = I.exportHtmlSections(exCtx); const exHall = exH.head + exH.top + exH.bottom;
+assert.ok(exHall.includes("내가 직접 확인한 내용과 좁혀진 결과") && exHall.includes("부하에서 못 버팀") && exHall.includes("더하면 좋은 자료"));
+I.resetChecks();
+assert.ok(!(I.exportTextSections(exCtx).top.join("\n")).includes("내가 직접 확인한 내용"));
+// 단계 카드와 이전 단계 비교
+const snap1 = I.snapshot({ ...rv, candidates: [{ title: "드라이버", key: "driver", likelihood: "중간" }], confidence: "낮음" });
+const snap2 = I.snapshot({ ...rv, candidates: [{ title: "그래픽·PCIe", key: "gpu", likelihood: "높음" }], confidence: "중간",
+  analysisStages: { ...rv.analysisStages, filesDone: 2, inputs: [{ key: "dump", state: "done" }, { key: "evtx", state: "done" }] } });
+assert.deepEqual(snap1.inputs, ["dump"]); assert.ok(JSON.stringify(snap1).indexOf(".dmp") < 0);
+const diff = I.compareSnapshots(snap1, snap2);
+assert.ok(diff.some((t) => t.includes("이벤트 로그")) && diff.some((t) => t.includes("'드라이버'에서 '그래픽·PCIe'")) && diff.some((t) => t.includes("낮음에서 중간")));
+I.setStageHistory([snap1, snap2]);
+const stg = I.renderStages({ ...rv, analysisStages: { ...rv.analysisStages, filesDone: 2 } });
+assert.ok(stg.includes("분석 단계") && stg.includes('data-stage-add="evtx"') && stg.includes("이전 단계와 달라진 점") && stg.includes("2/3종"));
+I.setStageHistory([]);
+assert.equal(I.renderStages({}), "");
+assert.ok(I.renderRuleAnalysis(rv).indexOf("분석 단계") < I.renderRuleAnalysis(rv).indexOf("부품별 확인 항목"));
+I.resetChecks();
+
+// 증상만으로 시작한 참고용 결과: '높음'을 쓰지 않고, 기준 목록에 없던 후보도 이름이 나온다
+const seededV = { ...rv, seeded: true, hypothesisTitles: { gpu_driver: "그래픽 드라이버", gpu_hw: "그래픽카드 자체", power: "전원", gpu_link: "슬롯·링크", thermal: "과열" },
+  refineBase: [{ key: "gpu_hw", title: "그래픽카드 자체", score: 0.6 }], refineFindings: [] };
+I.resetChecks(); I.setCheckAnswer("gpu_load", "load_only");
+const sr = I.refine(seededV, I.getCheckAnswers());
+assert.ok(sr.seeded && sr.rows.every((r) => r.title && r.likelihood !== "높음"), "참고용 결과는 높음을 쓰지 않고 이름이 비지 않는다");
+assert.ok(I.renderEvidenceChecklist(seededV).includes("참고용"));
+I.resetChecks();
+const noDumpStage = I.renderStages({ ...rv, analysisStages: { ...rv.analysisStages, noDump: true, seeded: true, message: "참고용 시작",
+  inputs: [{ key: "dump", title: "덤프", state: "optional", detail: "없음 — 없어도 진행할 수 있습니다" }, { key: "evtx", title: "이벤트 로그", state: "missing", detail: "올리지 않음" }],
+  next: [{ key: "dump", title: "덤프 (생기면 추가)", optional: true, why: "w", how: "h" }] } });
+assert.ok(noDumpStage.includes("없어도 진행 가능") && noDumpStage.includes("덤프가 생기면 올리기") && noDumpStage.includes("참고용"));
+
 console.log("minidump-insights 검증 통과");

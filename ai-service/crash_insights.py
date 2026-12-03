@@ -467,6 +467,8 @@ def _evidence_level(srcs: set) -> str:
 # 부품 가설별 "등급을 올리려면 확인해야 할 증거". 자료에서 읽을 수 있는 것은 상태를 채우고, 읽을 수 없는 것은 사람이 확인하도록 남긴다.
 # 이벤트 범주(category)는 evtx_analyzer가 센 값이며, 여기서 새로운 이벤트 ID를 단정하지 않는다.
 _CHECK_HUMAN = "직접 확인 필요"
+import analysis_stages
+from human_checks import human_item, findings_for, NOTE as HUMAN_NOTE
 _CHECK_NODATA = "자료 없음(미확인)"
 
 
@@ -486,34 +488,34 @@ def evidence_checklist(h: str, dumps: list, evtx: Optional[dict], hardware: Opti
             {"item": "PCIe 링크 오류(WHEA-Logger 17) 기록", "status": pcie},
             {"item": "디스플레이 드라이버 오류 이벤트(Display)", "status": _cat_status(evtx, "display")},
             {"item": "하드웨어 수집에서 그래픽카드 링크 저하", "status": ("확인됨" if hsig.get("gpuLinkDegraded") else "기록 없음") if hardware else _CHECK_NODATA},
-            {"item": "게임·3D 부하 중에만 발생하는지", "status": _CHECK_HUMAN},
-            {"item": "드라이버 클린 설치 후에도 재현되는지", "status": _CHECK_HUMAN},
+            human_item("gpu_load"),
+            human_item("gpu_clean"),
         ]
     if h == "memory":
         return [
             {"item": "메모리 관련 WHEA 오류 이벤트", "status": _cat_status(evtx, "memory")},
             {"item": "덤프마다 지목 모듈이 다른지(드라이버 한 개로 모이지 않음)", "status": "확인됨" if len(_bsod(dumps)) >= 2 and not repeated else (_CHECK_NODATA if len(_bsod(dumps)) < 2 else "기록 없음")},
-            {"item": "XMP/EXPO·오버클럭을 끄면 사라지는지", "status": _CHECK_HUMAN},
-            {"item": "메모리 검사(MemTest86 등) 결과", "status": _CHECK_HUMAN},
+            human_item("mem_xmp"),
+            human_item("mem_test"),
         ]
     if h == "storage":
         return [
             {"item": "디스크·NTFS 오류 이벤트", "status": _cat_status(evtx, "storage")},
             {"item": "하드웨어 수집의 저장장치 건강 경고(SMART)", "status": ("확인됨" if hsig.get("diskFailing") else "기록 없음") if hardware else _CHECK_NODATA},
-            {"item": "케이블·슬롯 재장착 후 재현되는지", "status": _CHECK_HUMAN},
+            human_item("sto_reseat"),
         ]
     if h in ("power", "thermal"):
         ss = (evtx or {}).get("shutdownSummary") or {}
         return [
             {"item": "예기치 않은 종료(Kernel-Power 41) 기록", "status": (("확인됨" if ss.get("count") else "기록 없음") if evtx else _CHECK_NODATA)},
             {"item": "CPU 열·전력 제한 이벤트", "status": _cat_status(evtx, "thermal")},
-            {"item": "다른 파워로 교차 테스트", "status": _CHECK_HUMAN},
+            human_item("pwr_swap"),
         ]
     if h == "cpu_hw":
         return [
             {"item": "치명적 WHEA 오류 기록(WHEA-Logger 18 등)", "status": (_CHECK_NODATA if not evtx else ("확인됨" if any(w.get("eventId") == 18 or w.get("uncorrectable") for w in whea) else "기록 없음"))},
-            {"item": "BIOS 기본값·전력 제한 해제 후 재현되는지", "status": _CHECK_HUMAN},
-            {"item": "다른 CPU·메인보드로 교차 테스트", "status": _CHECK_HUMAN},
+            human_item("cpu_bios"),
+            human_item("cpu_swap"),
         ]
     return []
 
@@ -542,6 +544,12 @@ def layered_view(dumps: list, scores, rel: dict, hypotheses: dict, confidence: O
         "note": MODULE_CAUTION,
     } for i in rel.get("items", [])]
     ranked = _ranked(scores)
+    # 덤프·로그·하드웨어 근거가 하나도 없고 증상만 있으면, 증상에서 나온 상위 가설로 '참고용' 질문을 시작한다(진단 아님).
+    seeded = False
+    if not ranked or ranked[0][1] < 1.0:
+        sym = sorted(((h, v) for h, v in scores.score.items() if v > 0 and h in HARDWARE_HYPS), key=lambda kv: -kv[1])[:3]
+        if sym and not any(scores.sources[h] - {"symptom"} for h in scores.score):
+            ranked, seeded = sym, True
     total = sum(v for _, v in ranked) or 1.0
     hyps = []
     for h, v in ranked:
@@ -549,18 +557,23 @@ def layered_view(dumps: list, scores, rel: dict, hypotheses: dict, confidence: O
             continue
         share = v / total
         hyps.append({
-            "key": h, "title": hypotheses.get(h, h), "sharePercent": round(share * 100),
-            "likelihood": "높음" if share >= 0.35 else ("중간" if share >= 0.15 else "낮음"),
+            "key": h, "title": hypotheses.get(h, h), "sharePercent": round(share * 100), "score": round(v, 2),
+            "likelihood": "낮음" if seeded else ("높음" if share >= 0.35 else ("중간" if share >= 0.15 else "낮음")),
             "evidenceLevel": _evidence_level(scores.sources[h]),
             "evidenceSources": sorted(scores.sources[h] - {"symptom"}),
             "reasons": scores.reasons[h][:3],
             "evidenceChecklist": evidence_checklist(h, dumps, evtx, hardware, rel),
         })
-    hold = (not ranked) or ranked[0][1] < 1.0 or confidence == "낮음"
+    hold = seeded or (not ranked) or ranked[0][1] < 1.0 or confidence == "낮음"
+    # 정밀 판단(화면이 사용자의 직접 확인 답변을 더해 순위를 다시 계산)에 쓸 기준 점수. 드라이버 가설도 포함한다.
+    base = [{"key": h, "title": hypotheses.get(h, h), "score": round(v, 2)} for h, v in ranked[:8]]
+    ids = {c["id"] for hh in hyps for c in hh.get("evidenceChecklist", []) if c.get("id")}
     return {
+        "refineBase": base, "refineFindings": findings_for(ids), "refineNote": HUMAN_NOTE, "hypothesisTitles": dict(hypotheses),
         "crashSite": site, "suspectedModules": modules, "hardwareHypotheses": hyps[:5],
         "verdictOnHold": bool(hold),
-        "holdReason": ("근거가 적어 부품을 지목하지 않습니다. 같은 증상의 덤프·이벤트 로그를 더 올려 주세요." if hold else None),
+        "holdReason": (("덤프·로그·하드웨어 근거 없이 증상 선택만으로 시작한 참고용 결과입니다. 부품을 지목하지 않습니다." if seeded else "근거가 적어 부품을 지목하지 않습니다. 같은 증상의 덤프·이벤트 로그를 더 올려 주세요.") if hold else None),
+        "seeded": seeded,
         "rankingCode": ranking_code(scores, confidence),
     }
 
@@ -584,6 +597,10 @@ def derive(verdict: dict, dumps: list, evtx: Optional[dict], hardware: Optional[
             "crossTestWarning": CROSS_TEST_WARNING,
         })
         verdict.update(layered_view(dumps, scores, rel, hypotheses or {}, verdict.get("confidence"), evtx, hardware))
+        top_cat = cands[0]["key"] if cands else None
+        if not top_cat and verdict.get("hardwareHypotheses"):
+            top_cat = _HYP_TO_CAT.get(verdict["hardwareHypotheses"][0]["key"])
+        verdict["analysisStages"] = analysis_stages.plan(len(_bsod(dumps)), bool(evtx), bool(hardware), top_cat, bool(verdict.get("seeded")))
         q = (evtx or {}).get("analysisQuality")
         if isinstance(q, dict) and q.get("level") in ("medium", "low"):
             verdict["analysisQuality"] = {"level": q["level"], "warnings": [str(w)[:200] for w in (q.get("warnings") or [])[:6]]}

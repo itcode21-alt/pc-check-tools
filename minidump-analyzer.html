@@ -270,6 +270,38 @@
     .in-notice { border: 1px solid color-mix(in srgb, #f59e0b 55%, var(--line, #dadce0)); background: color-mix(in srgb, #f59e0b 9%, transparent); border-radius: 10px; padding: .7rem 1rem; margin: 0 0 1rem; font-size: .88rem; line-height: 1.6; }
     .in-notice ul { margin: .3rem 0 0; padding-left: 1.2rem; }
     .in-cross { font-size: .8rem; line-height: 1.6; margin: .6rem 0 0; padding: .5rem .7rem; border-left: 3px solid #f59e0b; background: color-mix(in srgb, #f59e0b 9%, transparent); border-radius: 4px; }
+    .stg-card h3 small { font-weight: 500; font-size: .8rem; color: var(--text-secondary, #5f6368); }
+    .stg-list { list-style: none; margin: .5rem 0 .8rem; padding: 0; display: grid; gap: .4rem; }
+    .stg-step { display: flex; gap: .65rem; align-items: center; padding: .45rem .6rem; border: 1px solid var(--line, #dadce0); border-radius: 9px; }
+    .stg-no { flex: 0 0 auto; width: 1.55rem; height: 1.55rem; border-radius: 50%; display: grid; place-items: center; font-size: .78rem; font-weight: 700; border: 1px solid var(--line, #dadce0); }
+    .stg-body { display: grid; gap: .05rem; font-size: .88rem; }
+    .stg-body small { color: var(--text-secondary, #5f6368); }
+    .stg-done { background: color-mix(in srgb, #10b981 8%, transparent); border-color: color-mix(in srgb, #10b981 35%, var(--line, #dadce0)); }
+    .stg-done .stg-no { background: color-mix(in srgb, #10b981 20%, transparent); }
+    .stg-diff { border-left: 3px solid #7c3aed; background: color-mix(in srgb, #7c3aed 7%, transparent); border-radius: 4px; padding: .5rem .8rem; margin: .6rem 0; font-size: .86rem; line-height: 1.6; }
+    .stg-diff ul, .stg-next-list { margin: .3rem 0 0; padding-left: 1.1rem; }
+    .stg-next-list { list-style: none; padding: 0; display: grid; gap: .6rem; }
+    .stg-next-list li { border: 1px solid var(--line, #dadce0); border-radius: 9px; padding: .6rem .8rem; font-size: .86rem; line-height: 1.6; }
+    .stg-next-list p { margin: .2rem 0; }
+    .stg-how { color: var(--text-secondary, #5f6368); }
+    .ck-row.ck-human { display: grid; gap: .4rem; }
+    .ck-line { display: flex; gap: .6rem; align-items: baseline; }
+    .ck-opts { display: flex; flex-wrap: wrap; gap: .4rem; margin-left: 6.8rem; }
+    .ck-opt { cursor: pointer; font-size: .8rem; padding: .22rem .7rem; border-radius: 20px; border: 1px solid var(--line, #dadce0); }
+    .ck-opt input { position: absolute; opacity: 0; pointer-events: none; }
+    .ck-opt.on { background: color-mix(in srgb, #7c3aed 14%, transparent); border-color: color-mix(in srgb, #7c3aed 50%, var(--line, #dadce0)); font-weight: 700; }
+    .ck-opt:focus-within { outline: 2px solid color-mix(in srgb, #7c3aed 60%, transparent); outline-offset: 1px; }
+    .ck-outcome { margin-left: 6.8rem; font-size: .84rem; line-height: 1.6; border-left: 3px solid color-mix(in srgb, #7c3aed 55%, var(--line, #dadce0)); padding: .3rem .7rem; background: color-mix(in srgb, var(--line, #dadce0) 22%, transparent); border-radius: 4px; }
+    .ck-outcome p { margin: .2rem 0; }
+    .ck-outcome ul { margin: .2rem 0 .2rem 1.1rem; padding: 0; }
+    .ck-effect { color: var(--text-secondary, #5f6368); }
+    .ck-refined { border: 1px solid color-mix(in srgb, #7c3aed 40%, var(--line, #dadce0)); border-radius: 10px; padding: .7rem .9rem; margin: .6rem 0 1rem; }
+    .ck-refined h4 { margin: 0 0 .4rem; font-size: .95rem; }
+    .ck-refined h4 small { font-weight: 500; color: var(--text-secondary, #5f6368); }
+    .ck-sub { margin: .6rem 0 .2rem; font-size: .82rem; font-weight: 700; }
+    .ck-finding { border: 1px solid var(--line, #dadce0); border-radius: 8px; padding: .5rem .75rem; margin: .35rem 0; font-size: .86rem; line-height: 1.6; }
+    .ck-finding p { margin: .2rem 0; }
+    .ck-finding ul { margin: .2rem 0 0 1.1rem; padding: 0; }
     .ck-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; }
     .ck-row { display: flex; gap: .6rem; align-items: baseline; font-size: .86rem; line-height: 1.55; }
     .ck-badge { flex: 0 0 auto; min-width: 6.2rem; text-align: center; font-size: .72rem; font-weight: 700; padding: .12rem .5rem; border-radius: 20px; border: 1px solid var(--line, #dadce0); color: var(--text-secondary, #5f6368); }
@@ -327,6 +359,7 @@
     .empty-help-buttons .btn { font-size: .84rem; padding: .4rem .8rem; text-decoration: none; }
     @media (max-width: 640px) {
       .cand-grid { grid-template-columns: 1fr; }
+      .ck-opts, .ck-outcome { margin-left: 0; }
       .tl-list li { grid-template-columns: 1fr; gap: .1rem; }
       .in-conclusion { font-size: 1.02rem; }
     }
@@ -451,6 +484,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\
           <button type="button" class="btn secondary" id="dmp-folder-btn">수집 결과 폴더 선택</button>
           <input type="file" id="dmp-folder-input" webkitdirectory multiple hidden>
         </div>
+        <input type="file" id="stage-add-input" accept=".dmp,.evtx,.json" multiple hidden>
         <div id="dmp-precheck"></div>
         <div class="pc-actions" id="dmp-stage-actions" hidden>
           <button type="button" class="btn primary" id="dmp-start-btn">분석 시작</button>
@@ -483,6 +517,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\
           </div>
           <label class="symptom-freq">하루 발생 횟수 <input type="number" id="sym-perday" min="0" max="100" step="0.5" placeholder="예: 2"> 회</label>
           <p class="vd-note">문진은 로그·덤프에 근거가 있는 원인 후보의 가중치만 조정하며, 증상만으로 진단하지 않습니다.</p>
+          <p class="vd-note">덤프나 로그가 없으면 증상만으로 시작할 수도 있습니다. 이 경우 진단이 아니라 직접 확인할 항목을 안내하는 참고용 결과만 나옵니다.</p>
+          <div class="pc-actions"><button type="button" class="btn secondary" id="sym-only-btn">자료 없이 증상만으로 시작(참고용)</button></div>
         </details>
 
         <div class="privacy-note" style="margin-top:.9rem">
@@ -734,7 +770,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\
   <p class="footer-links"><a href="editorial-policy.html">작성 기준</a> · <a href="terms.html">이용약관</a> · <a href="community-cases.html">해결 사례</a> · <a href="remote-support.html">원격지원</a> · <a href="contact.html">문의</a> · <a href="https://blog.naver.com/itcode21" target="_blank" rel="noopener">블로그</a></p></footer>
 
   <script src="site.js?v=nav-lang-20261129a"></script>
-  <script src="minidump-insights.js?v=ins-20261203c"></script>
+  <script src="minidump-insights.js?v=ins-20261203e"></script>
   <script>
   (() => {
     // 로컬 미리보기(localhost)에서는 같은 PC에서 띄운 분석 서버로 연결한다.
@@ -967,6 +1003,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\
       lastHardware = null;
       lastDisk = null;
       lastSymptoms = null;
+      lastSelected = [];
+      if (window.ITSVC_Insights) { window.ITSVC_Insights.setStageHistory([]); window.ITSVC_Insights.resetChecks(); }
     };
 
     // 마지막 분석 결과(파일명 + 백엔드 응답)를 캐싱해 텍스트 저장에 사용한다.
@@ -1594,9 +1632,16 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\
     document.getElementById('ai-summary-btn').addEventListener('click', requestAiSummary);
     document.getElementById('remote-form').addEventListener('submit', submitRemote);
 
-    async function analyze(files) {
+    // 이미 분석한 파일은 다시 올리지 않도록 결과를 이 브라우저에 잠시 보관한다(새로고침하면 사라진다).
+    const analysisCache = new Map();
+    let lastSelected = [];
+    const fileKey = (f) => `${f.webkitRelativePath || f._path || f.name}|${f.size}|${f.lastModified}`;
+
+    async function analyze(files, opts = {}) {
       const selected = [...(files || [])];
-      if (!selected.length) return;
+      if (!selected.length && !opts.symptomsOnly) return;
+      const refining = !!opts.refine;
+      if (!refining && window.ITSVC_Insights) { window.ITSVC_Insights.setStageHistory([]); window.ITSVC_Insights.resetChecks(); }
       clearAll();
       uploadCard.style.display = 'none';
       spinner.classList.add('visible');
@@ -1606,14 +1651,18 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\
       const notes = [];
       const errors = [];
       try {
-        if (!dumpFiles.length && !evtxFiles.length && !jsonFiles.length) throw new Error('.dmp, .evtx 또는 hardware.json 파일만 분석할 수 있습니다.');
+        if (!opts.symptomsOnly && !dumpFiles.length && !evtxFiles.length && !jsonFiles.length) throw new Error('.dmp, .evtx 또는 hardware.json 파일만 분석할 수 있습니다.');
         if (selected.length > dumpFiles.length + evtxFiles.length + jsonFiles.length) notes.push('지원하지 않는 형식의 파일은 건너뛰었습니다.');
 
         const results = [];
         const dumpTargets = dumpFiles.slice(0, 8);
         for (const file of dumpTargets) {
           setSpinnerText(`덤프 분석 중… (${results.length + errors.length + 1}/${dumpTargets.length})`);
-          try { results.push(await analyzeOne(file)); }
+          try {
+            const ck = 'd|' + fileKey(file);
+            if (!analysisCache.has(ck)) analysisCache.set(ck, await analyzeOne(file));
+            results.push(analysisCache.get(ck));
+          }
           catch (e) { errors.push({ name: file.name, message: e.message, kind: e.kind }); }
         }
         if (dumpFiles.length > 8) notes.push('덤프는 최대 8개만 분석했습니다. 나머지는 다음 분석에서 선택하세요.');
@@ -1622,10 +1671,15 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\
         let evtxComboHtml = '';
         if (evtxFiles.length) {
           setSpinnerText('이벤트 로그 분석 중… (큰 파일은 수십 초 걸릴 수 있습니다)');
-          try { evtx = await analyzeEvtx(evtxFiles[0]); }
-          catch (e) { errors.push({ name: evtxFiles[0].name, message: e.message, kind: e.kind }); }
+          const ek = 'e|' + fileKey(evtxFiles[0]);
+          if (analysisCache.has(ek)) { ({ evtx, evtxComboHtml } = analysisCache.get(ek)); }
+          else {
+            try { evtx = await analyzeEvtx(evtxFiles[0]); }
+            catch (e) { errors.push({ name: evtxFiles[0].name, message: e.message, kind: e.kind }); }
+            evtxComboHtml = await buildEvtxComboHtml(evtxFiles[0]);
+            if (evtx) analysisCache.set(ek, { evtx, evtxComboHtml });
+          }
           if (evtxFiles.length > 1) notes.push('이벤트 로그는 첫 번째 파일만 분석했습니다.');
-          evtxComboHtml = await buildEvtxComboHtml(evtxFiles[0]);
         }
 
         let hw = null;
@@ -1633,16 +1687,21 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\
         let hwParsed = null;
         if (jsonFiles.length) {
           setSpinnerText('하드웨어 정보 분석 중…');
-          try { hwParsed = await readHardwareJson(jsonFiles[0]); }
-          catch (e) { errors.push({ name: jsonFiles[0].name, message: e.message, kind: e.kind }); }
-          if (hwParsed) {
-            diskRes = evaluateDiskLocally(hwParsed);
-            try { hw = await analyzeHardware(hwParsed); }
+          const hk = 'h|' + fileKey(jsonFiles[0]);
+          if (analysisCache.has(hk)) { ({ hwParsed, diskRes, hw } = analysisCache.get(hk)); }
+          else {
+            try { hwParsed = await readHardwareJson(jsonFiles[0]); }
             catch (e) { errors.push({ name: jsonFiles[0].name, message: e.message, kind: e.kind }); }
+            if (hwParsed) {
+              diskRes = evaluateDiskLocally(hwParsed);
+              try { hw = await analyzeHardware(hwParsed); }
+              catch (e) { errors.push({ name: jsonFiles[0].name, message: e.message, kind: e.kind }); }
+              if (hw) analysisCache.set(hk, { hwParsed, diskRes, hw });
+            }
           }
         }
 
-        if (!results.length && !evtx && !hw && !evtxComboHtml && !diskRes) {
+        if (!opts.symptomsOnly && !results.length && !evtx && !hw && !evtxComboHtml && !diskRes) {
           if (errors.length === 1 && errors[0].kind === 'kernel_or_full_dump') renderKernelDumpGuide();
           else setError(errors.map((x) => `${x.name}: ${x.message}`).join(' / ') || '분석 중 오류가 발생했습니다.');
           uploadCard.style.display = '';
@@ -1663,8 +1722,13 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\
         lastHardware = hw;
         lastDisk = diskRes;
         lastSymptoms = symptoms;
-        lastFiles = (staged.length ? staged.filter((i) => selected.includes(i.file)) : []).map((i) => ({ name: i.name, sizeText: i.sizeText, typeLabel: i.typeLabel }));
-        if (!lastFiles.length) lastFiles = selected.map((f) => ({ name: f.name, sizeText: fmtSize(f.size || 0), typeLabel: '' }));
+        lastSelected = selected;
+        lastFiles = selected.map((f) => { const i = staged.find((x) => x.file === f); return i ? { name: i.name, sizeText: i.sizeText, typeLabel: i.typeLabel } : { name: f.name, sizeText: fmtSize(f.size || 0), typeLabel: '' }; });
+        if (window.ITSVC_Insights && verdict) {
+          const Ii = window.ITSVC_Insights;
+          const hist = refining ? Ii.getStageHistory() : [];
+          Ii.setStageHistory([...hist, Ii.snapshot(verdict)].filter(Boolean));
+        }
         lastAiBody = null;
         renderVerdict(verdict);
         renderInsights(verdict, results, evtx);
@@ -1691,6 +1755,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\
           result.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
         renderRepeatSummary(results);
+        if (refining) document.getElementById('res-rule').scrollIntoView({ behavior: 'smooth', block: 'start' });
         showAiAndRemote();
         updateBasketAddButton();
         const msgs = [...notes, ...errors.map((x) => `${x.name}: ${x.message}`)];
@@ -1881,6 +1946,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\
           + '<p class="in-repeat">아래 전문가 상세 정보에서 정지 코드와 이벤트 집계를 확인하거나, 원격 점검을 신청해 주세요.</p></section>';
       }
       ruleBox.innerHTML = I.renderRuleAnalysis(v);
+      if (I.bindChecklist) I.bindChecklist(ruleBox);
       const times = (results || []).map(({ data }) => data && data.dumpKind !== 'application' && data.crashTime).filter(Boolean);
       const cov = evtx ? I.coverageCheck(times, evtx.timeRange) : { state: 'unknown', text: '이벤트 로그가 없어 기간 겹침을 확인하지 못했습니다.' };
       covBox.innerHTML = I.renderCoverage(cov, stagedSummary ? stagedSummary.checks : []);
@@ -1974,9 +2040,37 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\
       const b = e.target.closest('.btn');
       if (b) track('analyzer_empty_help', { step: (b.textContent || '').trim().slice(0, 2) });
     });
+    const stageAddInput = document.getElementById('stage-add-input');
+    const STAGE_ACCEPT = { evtx: '.evtx', hardware: '.json', dump: '.dmp' };
+    document.getElementById('res-rule').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-stage-add]');
+      if (!b) return;
+      const kind = b.getAttribute('data-stage-add');
+      stageAddInput.accept = STAGE_ACCEPT[kind] || '.dmp,.evtx,.json';
+      track('analyzer_stage_add', { kind });
+      stageAddInput.click();
+    });
+    stageAddInput.addEventListener('change', () => {
+      const incoming = [...stageAddInput.files].filter((f) => /\.(dmp|evtx|json)$/i.test(f.name));
+      stageAddInput.value = '';
+      if (!incoming.length) return;
+      const hasEvtx = incoming.some((f) => /\.evtx$/i.test(f.name));
+      const hasJson = incoming.some((f) => /\.json$/i.test(f.name));
+      // 이벤트 로그·하드웨어 정보는 1개만 쓰므로 새로 고른 것이 이전 것을 바꾼다. 덤프는 이전 것에 더한다(최대 8개).
+      const kept = lastSelected.filter((f) => !(hasEvtx && /\.evtx$/i.test(f.name)) && !(hasJson && /\.json$/i.test(f.name)));
+      const seen = new Set(kept.map(fileKey));
+      incoming.forEach((f) => { if (!seen.has(fileKey(f))) { seen.add(fileKey(f)); kept.push(f); } });
+      analyze(kept, { refine: true });
+    });
     document.getElementById('res-rule').addEventListener('click', (e) => {
       const a = e.target.closest('.cta-item a');
       if (a) track('analyzer_cta_click', { cta_type: (a.closest('.cta-item') || {}).dataset ? a.closest('.cta-item').dataset.cta : '' });
+    });
+    document.getElementById('sym-only-btn').addEventListener('click', () => {
+      const sy = getSymptoms();
+      if (!sy || !sy.types.length) { setError('증상을 하나 이상 선택해 주세요.'); return; }
+      track('analyzer_symptoms_only', { count: sy.types.length });
+      analyze([], { symptomsOnly: true });
     });
     document.getElementById('dmp-clear-btn').addEventListener('click', () => { staged = []; stagedSkipped = 0; stagedSummary = null; renderStaged(); });
     document.getElementById('dmp-evtx-only-btn').addEventListener('click', () => {

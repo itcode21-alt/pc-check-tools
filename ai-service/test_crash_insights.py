@@ -346,6 +346,51 @@ def test_derive_adds_quality_limit_only_when_not_high():
     assert "analysisQuality" not in v2 and v2["limitations"] == []
 
 
+def test_stage_plan_puts_the_most_useful_missing_input_first():
+    gpu = V.build([dump(0x116, T0, "nvlddmkm.sys"), dump(0x116, T0 + timedelta(hours=2), "nvlddmkm.sys")], None)["analysisStages"]
+    assert [i["state"] for i in gpu["inputs"][:3]] == ["done", "missing", "missing"] and gpu["filesDone"] == 1
+    assert [n["key"] for n in gpu["next"]] == ["evtx", "hardware", "dump"] and "PCIe" in gpu["next"][0]["why"]
+    full = V.build([dump(0x116, T0 + timedelta(hours=h), "nvlddmkm.sys") for h in range(3)], evtx(cats={"display": 2}), {"summary": "x", "signals": {}})["analysisStages"]
+    assert full["complete"] is True and full["next"] == [] and full["filesDone"] == 3
+    # 덤프가 없는 경우가 흔하다: 덤프는 필수가 아니라 '있으면 더하는 자료'이고 맨 뒤에 안내한다
+    log_only = V.build([], evtx(cats={"storage": 3}))["analysisStages"]
+    assert log_only["noDump"] is True and log_only["inputs"][0]["state"] == "optional"
+    assert log_only["next"][-1]["key"] == "dump" and log_only["next"][-1].get("optional") is True and log_only["next"][0]["key"] != "dump"
+    done = V.build([], evtx(cats={"storage": 3}), {"summary": "x", "signals": {"diskFailing": True}})["analysisStages"]
+    assert done["complete"] is True, "덤프만 남았으면 더 올릴 필수 자료는 없다"
+
+
+def test_symptoms_only_start_is_a_reference_with_questions_not_a_diagnosis():
+    out = V.build([], None, None, {"types": ["screen-off", "load"]})
+    assert out["seeded"] is True and out["verdictOnHold"] is True and out["holdReason"] and out["candidates"] == []
+    assert out["hardwareHypotheses"] and all(h["likelihood"] == "낮음" for h in out["hardwareHypotheses"])
+    ids = {c["id"] for h in out["hardwareHypotheses"] for c in h["evidenceChecklist"] if c.get("id")}
+    assert {"gpu_load", "gpu_clean"} <= ids and out["refineBase"] and out["analysisStages"]["seeded"] is True
+    assert "참고용" in out["analysisStages"]["message"]
+    assert out["hypothesisTitles"].get("gpu_driver") and out["hypothesisTitles"].get("power")
+    nothing = V.build([], None)
+    assert nothing["seeded"] is False and nothing["hardwareHypotheses"] == [] and nothing["refineBase"] == []
+    # 근거가 있으면 증상으로 순위를 만들지 않는다
+    real = V.build([dump(0x116, T0, "nvlddmkm.sys"), dump(0x116, T0 + timedelta(hours=1), "nvlddmkm.sys")], None, None, {"types": ["power-off"]})
+    assert real["seeded"] is False
+
+
+def test_human_checks_data_is_consistent_and_exported():
+    import human_checks as H
+    for cid, spec in H.HUMAN_CHECKS.items():
+        assert {o["value"] for o in spec["options"]} == set(spec["outcomes"]), cid
+        assert H.TODO in spec["outcomes"] and all("shifts" in o and o["next"] for o in spec["outcomes"].values()), cid
+        for o in spec["outcomes"].values():
+            assert all(h in V.HYPOTHESES for h in o["shifts"]), cid
+    for f in H.FINDINGS:
+        assert f["next"] and all(c in H.HUMAN_CHECKS and v in H.HUMAN_CHECKS[c]["outcomes"] and v != H.TODO for c, v in f["when"].items())
+    out = V.build([dump(0x116, T0, "nvlddmkm.sys"), dump(0x116, T0 + timedelta(hours=1), "nvlddmkm.sys")], None)
+    ids = {c["id"] for h in out["hardwareHypotheses"] for c in h["evidenceChecklist"] if c.get("id")}
+    assert {"gpu_load", "gpu_clean"} <= ids
+    assert all(set(f["when"]) <= ids for f in out["refineFindings"]) and out["refineFindings"]
+    assert out["refineBase"] and all({"key", "title", "score"} <= set(b) for b in out["refineBase"])
+
+
 if __name__ == "__main__":
     import traceback
     fails = 0
