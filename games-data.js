@@ -5180,6 +5180,154 @@ const gameErrors = [
     keywords: ["서든어택","0xC0010002","부트 로더","커널 영역","Windows 재설치"],
     lastUpdated: "2026-12-03"
   },
+  {
+    id: "sa-windows10-lacking-important-updates",
+    game: "서든어택",
+    category: "실행/보안",
+    errorCode: "your windows 10 is lacking important updates",
+    title: "게임 실행 시 'your windows 10 is lacking important updates' 오류가 나타나는 문제",
+
+    overview: "서든어택 고객센터는 이용 중인 PC의 Windows 10 버전이 낮을 때 이 오류가 생길 수 있다며, 정품 Windows 환경에서 최신 버전으로 업데이트한 뒤 게임을 실행하라고 안내합니다(2026-12-03 확인).",
+
+    causes: ["Windows 10 버전이 낮은 경우(서든어택 고객센터 안내)"],
+
+    solutions: [
+      "**1단계 - 정품 Windows 최신 업데이트 (서든어택 공식 안내):**\n① 시작 → 설정 → 업데이트 및 보안 → Windows 업데이트에서 최신 버전으로 업데이트합니다.\n② 업데이트 후 게임을 실행합니다."
+    ],
+
+    officialSource: {"title":"서든어택 고객센터: 설치/접속/실행 오류 도움말(Easy Anti-Cheat 항목)","url":"https://cs.nexon.com/HelpBoard/Nexon?gamecode=156"},
+    communityReports: [],
+    keywords: ["서든어택","your windows 10 is lacking important updates","Windows 업데이트","EAC"],
+    lastUpdated: "2026-12-03"
+  },
+  {
+    id: "sa-eac-not-installed",
+    game: "서든어택",
+    category: "설치/보안모듈",
+    errorCode: "Easy Anti-Cheat가 설치되지 않았습니다",
+    title: "'Easy Anti-Cheat가 설치되지 않았습니다' 오류가 나타나는 문제",
+
+    overview: "서든어택 고객센터는 EAC가 설치되지 않을 때 명령 프롬프트에서 설치 폴더의 easyanticheat_eos_setup.exe를 install로 실행한 뒤 게임을 다시 실행하라고 안내합니다(2026-12-03 확인).",
+
+    causes: ["EAC가 설치되지 않았거나 설치가 완료되지 않은 경우(서든어택 고객센터 안내)"],
+
+    solutions: [
+      "**1단계 - Easy Anti-Cheat 설치 (서든어택 공식 안내):**\n① 명령 프롬프트를 실행합니다. 이 도움말에는 관리자 권한이 적혀 있지 않지만, EAC 설치 오류 도움말은 관리자 권한 실행을 안내합니다.\n② 서든어택 설치 폴더(기본 C:\\Nexon\\SuddenAttack)의 easyanticheat 폴더에 있는 easyanticheat_eos_setup.exe에 install과 공식 안내에 적힌 ID 값을 붙여 실행합니다. 설치 경로가 다르면 경로를 바꿔 입력하고, 정확한 명령어는 서든어택 고객센터의 해당 도움말을 보고 입력하세요.\n③ 게임을 다시 실행합니다."
+    ],
+
+    officialSource: {"title":"서든어택 고객센터: 설치/접속/실행 오류 도움말(Easy Anti-Cheat 항목)","url":"https://cs.nexon.com/HelpBoard/Nexon?gamecode=156"},
+    communityReports: [],
+    keywords: ["서든어택","Easy Anti-Cheat","EAC 설치","easyanticheat_eos_setup"],
+    lastUpdated: "2026-12-03"
+  },
+  {
+    id: "sa-eac-other-launcher-running",
+    game: "서든어택",
+    category: "실행/보안",
+    errorCode: "EAC 예상치 못한 오류(다른 런처가 이미 실행 중)",
+    title: "Easy Anti-Cheat 예상치 못한 오류(다른 런처가 이미 실행 중)가 나타나는 문제",
+
+    overview: "서든어택 고객센터는 이전에 실행한 런처가 정상 종료되지 못한 상태에서 게임을 다시 실행할 때 이 메시지가 나올 수 있다며, 작업 관리자에서 EACLaunch 프로세스를 종료하고 찾을 수 없으면 PC를 재부팅하라고 안내합니다(2026-12-03 확인).",
+
+    causes: ["이전에 실행한 EAC 런처가 정상 종료되지 못한 경우(서든어택 고객센터 안내)"],
+
+    solutions: [
+      "**1단계 - 작업 관리자에서 EACLaunch 종료 (서든어택 공식 안내):**\n① 작업 관리자를 실행합니다.\n② EACLaunch(또는 EACLaunch.exe)를 선택하고 마우스 우클릭 후 '작업 끝내기'를 선택합니다.\n③ 게임을 다시 실행합니다.",
+      "**2단계 - 프로세스가 없으면 재부팅 (서든어택 공식 안내):**\n① 작업 관리자에서 EAC 런처 프로세스를 찾을 수 없으면 PC를 재부팅한 뒤 게임을 실행합니다."
+    ],
+
+    officialSource: {"title":"서든어택 고객센터: 설치/접속/실행 오류 도움말(Easy Anti-Cheat 항목)","url":"https://cs.nexon.com/HelpBoard/Nexon?gamecode=156"},
+    communityReports: [],
+    keywords: ["서든어택","EAC","EACLaunch","다른 런처가 이미 실행 중"],
+    lastUpdated: "2026-12-03"
+  },
+  {
+    id: "sa-max-game-instances-reached",
+    game: "서든어택",
+    category: "실행/보안",
+    errorCode: "최대 동시 게임 인스턴스 수 도달",
+    title: "'최대 동시 게임 인스턴스 수에 도달했습니다' 오류가 나타나는 문제",
+
+    overview: "서든어택 고객센터는 서든어택이 클라이언트를 하나만 실행할 수 있다며, 이전 클라이언트가 정상 종료되지 못한 상태에서 다시 실행하면 이 오류가 생길 수 있다고 안내합니다. 작업 관리자에서 게임 프로세스를 종료하고, 찾을 수 없는데 증상이 반복되면 재부팅하라고 안내합니다(2026-12-03 확인).",
+
+    causes: ["이전에 실행한 게임 클라이언트가 정상 종료되지 못한 경우(서든어택 고객센터 안내)"],
+
+    solutions: [
+      "**1단계 - 작업 관리자에서 게임 프로세스 종료 (서든어택 공식 안내):**\n① 작업 관리자를 실행합니다.\n② SuddenAttack(또는 suddenattack.exe)을 선택하고 마우스 우클릭 후 '작업 끝내기'를 선택합니다.\n③ 게임을 다시 실행합니다.",
+      "**2단계 - 프로세스가 없고 반복되면 재부팅 (서든어택 공식 안내):**\n① 작업 관리자에서 게임 프로세스를 찾을 수 없는데 같은 증상이 계속 반복되면 PC를 재부팅한 뒤 게임을 실행합니다."
+    ],
+
+    officialSource: {"title":"서든어택 고객센터: 설치/접속/실행 오류 도움말(Easy Anti-Cheat 항목)","url":"https://cs.nexon.com/HelpBoard/Nexon?gamecode=156"},
+    communityReports: [],
+    keywords: ["서든어택","최대 동시 게임 인스턴스","suddenattack.exe","클라이언트 중복 실행"],
+    lastUpdated: "2026-12-03"
+  },
+  {
+    id: "sa-eac-30007-driver-signature",
+    game: "서든어택",
+    category: "실행/보안",
+    errorCode: "EAC 오류 코드 30007",
+    title: "Easy Anti-Cheat 실행 오류(오류 코드 30007)가 나타나는 문제",
+
+    overview: "서든어택 고객센터는 오류 코드 30007이 드라이버 서명이 비활성화된 상태에서 나올 수 있다며, bcdedit으로 TESTSIGNING과 NOINTEGRITYCHECKS를 OFF로 돌려 드라이버 서명 확인을 활성화하라고 안내합니다. 그래도 같으면 시작 설정에서 드라이버 서명 적용 사용 안함을 선택해 실행하는 방법도 안내하는데, 이는 Windows 10 기준 설명입니다(2026-12-03 확인).",
+
+    causes: ["드라이버 서명 확인이 비활성화된 경우(서든어택 고객센터 안내)"],
+
+    solutions: [
+      "**1단계 - 드라이버 서명 확인 활성화 (서든어택 공식 안내):**\n① 관리자 권한으로 명령 프롬프트(cmd)를 실행합니다.\n② `bcdedit -set TESTSIGNING OFF`와 `bcdedit -set NOINTEGRITYCHECKS OFF`를 입력합니다.\n③ Windows를 재시작합니다.",
+      "**2단계 - 같으면 드라이버 서명 적용 사용 안함으로 시작 (서든어택 공식 안내):**\n① 설정 → 업데이트 및 보안 → 복구 → 고급 시작 옵션의 '지금 다시 시작'을 누릅니다.\n② 문제 해결 → 고급 옵션 → 시작 설정 → 다시 시작을 차례로 누릅니다.\n③ 재부팅 후 시작 설정 화면에서 '드라이버 서명 적용 사용 안함'(키보드 7)을 선택하고 서든어택을 실행합니다.\n④ 이 방법은 서명되지 않은 드라이버를 로드할 수 있게 하는 설정이라 보안이 낮아진다는 점은 공식 안내에 적혀 있지 않은 문서 외 주의사항입니다. 해당 부팅에서만 쓰고 평소에는 켜 두지 마세요."
+    ],
+
+    officialSource: {"title":"서든어택 고객센터: 설치/접속/실행 오류 도움말(Easy Anti-Cheat 항목)","url":"https://cs.nexon.com/HelpBoard/Nexon?gamecode=156"},
+    communityReports: [],
+    keywords: ["서든어택","EAC","30007","드라이버 서명","bcdedit","TESTSIGNING"],
+    lastUpdated: "2026-12-03"
+  },
+  {
+    id: "sa-interception-driver-close-message",
+    game: "서든어택",
+    category: "실행/보안",
+    errorCode: "Interception 종료 안내 메시지",
+    title: "게임을 시작하기 전에 Interception을 종료하라는 메시지가 나타나는 문제",
+
+    overview: "서든어택 고객센터는 키보드·마우스를 제어하는 입력 장치 제어 프로그램이 중단됐거나, EAC 같은 게임 보안 프로그램이 이를 위험 요소로 보고 강제 종료할 때 나타날 수 있다고 안내합니다(2026-12-03 확인).",
+
+    causes: ["입력 장치 제어 프로그램(Interception 드라이버 사용)이 중단된 경우(서든어택 고객센터 안내)","게임 보안 프로그램(EAC 등)이 해당 프로그램을 위험 요소로 판단해 강제 종료한 경우(서든어택 고객센터 안내)"],
+
+    solutions: [
+      "**1단계 - Interception 드라이버 사용 프로그램 종료·삭제 (서든어택 공식 안내):**\n① 게임을 완전히 종료한 뒤 Interception 드라이버를 사용하는 프로그램을 모두 종료하거나 삭제합니다.",
+      "**2단계 - 재부팅 후 관리자 권한으로 실행 (서든어택 공식 안내):**\n① PC를 재부팅한 뒤 게임을 관리자 권한으로 다시 실행합니다. 실행 중 승인 창이 나오면 '예'를 누릅니다.",
+      "**3단계 - 백신·방화벽 예외 또는 일시 비활성화 (서든어택 공식 안내):**\n① 백신이나 방화벽에서 Interception 드라이버 관련 프로그램을 예외 처리하거나 일시적으로 비활성화합니다.\n② 확인이 끝나면 비활성화한 보호 기능을 다시 켭니다(문서 외 주의).",
+      "**4단계 - 계속되면 완전 제거 후 다른 입력 제어 프로그램 사용 (서든어택 공식 안내):**\n① 위 방법으로도 반복되면 Interception 드라이버를 완전히 제거하고 다른 입력 제어 프로그램으로 바꿔 쓰라고 안내합니다."
+    ],
+
+    officialSource: {"title":"서든어택 고객센터: 설치/접속/실행 오류 도움말(Easy Anti-Cheat 항목)","url":"https://cs.nexon.com/HelpBoard/Nexon?gamecode=156"},
+    communityReports: [],
+    keywords: ["서든어택","Interception","입력 장치 제어 프로그램","EAC"],
+    lastUpdated: "2026-12-03"
+  },
+  {
+    id: "sa-game-entry-error-e1-e2-e3",
+    game: "서든어택",
+    category: "접속/네트워크",
+    errorCode: "게임 입장 중 오류 E1 · E2 · E3",
+    title: "게임 입장 중 오류(E1, E2, E3)가 발생하는 문제",
+
+    overview: "서든어택 고객센터는 게임 시작 과정에서 호스트가 등록되지 않았거나 네트워크가 불안정할 때 E1·E2·E3 오류가 날 수 있다고 안내합니다. 랭크전·클랜전을 제외한 콘텐츠는 P2P 서버를 쓰기 때문에 참가자 중 호스트가 등록돼야 하고, 참여자 모두 공유기를 쓰면 플레이가 어렵다고 설명합니다(2026-12-03 확인).",
+
+    causes: ["랭크전·클랜전 외 콘텐츠에서 공유기를 쓰지 않는 호스트가 지정되지 않은 경우(서든어택 고객센터 안내)","네트워크가 불안정한 경우(서든어택 고객센터 안내)"],
+
+    solutions: [
+      "**1단계 - 랭크전·클랜전 외 콘텐츠의 호스트 조건 확인 (서든어택 공식 안내):**\n① 공유기 환경이 아닌 참가자가 호스트로 지정돼야 하며, 참여자 모두 공유기를 쓰면 게임 플레이가 어렵다고 안내합니다.",
+      "**2단계 - 무선 대신 유선 연결 (서든어택 공식 안내):**\n① 공유기 등 무선 네트워크보다 랜선으로 연결한 유선 네트워크를 이용합니다.",
+      "**3단계 - 호스트가 있거나 랭크전·클랜전에서 발생하면 로그와 함께 문의 (서든어택 공식 안내):**\n① 게임이 종료된 직후에 서든어택 설치 폴더(기본 C:\\Nexon\\SuddenAttack)에서 BlackCall.log, BlackCipher.log, launcher.log, SAClient.log, BlackXchg.log, NGClient.log, dmp 파일(없을 수 있음)을 검색해 바탕화면에 복사하고 ZIP으로 압축합니다.\n② 이벤트 뷰어 → Windows 로그 → 응용 프로그램에서 해당 시점의 오류(Application Error)를 우클릭해 '선택한 이벤트 저장'으로 저장합니다.\n③ 1:1 문의에 압축한 로그 파일을 첨부하고 PC 사양 '수집하기'를 누른 뒤 접수합니다."
+    ],
+
+    officialSource: {"title":"서든어택 고객센터: 설치/접속/실행 오류 도움말(Easy Anti-Cheat 항목)","url":"https://cs.nexon.com/HelpBoard/Nexon?gamecode=156"},
+    communityReports: [],
+    keywords: ["서든어택","E1","E2","E3","게임 입장 중 오류","P2P 호스트"],
+    lastUpdated: "2026-12-03"
+  },
 
   {
     id: "fco-launch-auto-close",
