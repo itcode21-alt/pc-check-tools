@@ -86,6 +86,12 @@
 **Bing**: 사이트맵 2개 등록(www 쪽은 중복, 삭제는 선택). IndexNow는 배포 때 바뀐 HTML만 제출하되 `?v=` 토큰만 바뀐 파일은 제외하도록 수정함(11/17). 효과(제출 수 감소)는 다음 배포 후 확인. 수동 URL 제출 할당량 하루 100건.
 
 ## 남은 일
+
+### 진행 중 (여러 도구가 같은 파일을 겹쳐 고치지 않도록, 작업 전에 적고 끝나면 지웁니다)
+
+| 도구 | 파일 범위 | 시작일 |
+|---|---|---|
+| (없음) | | |
 - [ ] 사용자: GA4 맞춤 측정기준(wizard, node, reason, action, place, entry, from_path, step_index, steps_done, target_path) 등록과 `wizard_solved`·`wizard_contact_click` 주요 이벤트 지정(11/21 추가한 자가진단 이벤트, 위 작업 이력 참고).
 - [ ] (11/18 이후) GA4에서 새 이벤트 `tool_click`, `outbound_official`, `affiliate_click`(선택: `game_status_report`)를 주요 이벤트로 지정. `next_page_click`은 일반 이벤트로 유지.
 - [ ] 사용자: 네이버 수집 요청 41개 제출, Daum 검색등록 제출(폼 값은 별도 안내), Bing www 사이트맵 삭제(선택).
@@ -134,6 +140,7 @@
 - **색인·수집 요청 후보(신규 페이지)**: `remote-support`, `device-test`, `inspection-report`, `as-center-finder`, `parts-support`, `hardware-pawnio-driver-guide` — 구글·네이버·Bing 요청 여부 미확인. 다른 장치에서 이미 요청했다면 알려 주세요.
 
 ## 작업 이력 (최신순)
+- 12/3 여러 도구 협업 최소 설정·분류·문구 정리: ①`AGENTS.md`(CLAUDE.md·WORKLOG를 가리키는 포인터)와 CLAUDE.md 9장(진행 중 표시, 외부 분석 검증, Co-Authored-By, 서버 실행, 공개 저장소 주의), WORKLOG "진행 중" 표 ②`error-codes-index.html` 증상 분류 불일치 8건 해소: 목록을 data.js `relatedSymptom`에 맞춤 — 0x800F0922→업데이트 반복 실패, 장치 관리자 24·45→USB 미인식(비게 된 블루투스 그룹은 제거), 새 그룹 3개(네트워크 드라이브 연결 오류: 0x80070079·0x800704B3 / 공유 프린터 연결 안 됨: 0x709 / 컴퓨터·노트북 느려짐: 0x80070102·0x80070718), 코드 목록·URL은 그대로 ③이지 안티치트·서든어택 넷프로텍트 점검 문장 8개와 Windows 업데이트 문장 2개를 가능성 표현·"문서 외 일반 점검"으로 정정, 백신을 끄는 단계에 "확인 뒤 다시 켜세요" 추가(data.js 재생성 파이프라인 실행) ④감사 규칙의 이름형 그룹 판정을 영문 2단어 이상으로 좁혀 NVMe 인식 지연 오탐 제거. 재감사 492건(높음 0·보통 184·낮음 308, `docs/audit-error-code-2026-12-03-rerun.md`). 남음: 같은 단정 패턴이 `windows-game-launch-error`의 뱅가드·서버 접속 항목 등 다른 게임 항목에 있음, EAC 원인 목록의 "Windows가 최신 업데이트 상태가 아닌 경우"는 근거 확인 전.
 - 12/3 `.codex/adsense-checklist-internal.md` 삭제(사용자 결정): "배포본에 노출되지 않는다"는 문서의 설명과 달리 `https://itsvc.co.kr/.codex/…`가 200으로 열렸음. 원인은 Pages가 `main` 루트를 그대로 서비스하고(`build_type: legacy`) `.nojekyll`이 있어 **저장소에 올라간 파일은 전부 사이트에 공개**되기 때문(CLAUDE.md·docs·scripts·.claude도 200, 미추적 `.env`는 404). 내용은 일반 점검 항목이라 민감하지 않았음. 일부 폴더만 배포에서 빼려면 Pages를 GitHub Actions 배포로 전환해야 하며(운영 호스팅 변경이라 보류), 내부용 메모는 앞으로 공개 저장소에 두지 말고 각 장치 로컬 메모리에 둔다.
 - 12/3 `error-codes-index.html`의 "Critical Process Died 블루스크린" 그룹 제목을 "블루스크린 정지 코드 (드라이버·메모리·핵심 프로세스 종료)"로 변경(사용자 승인): 그룹의 22개 코드 중 CRITICAL_PROCESS_DIED 계열은 0xEF·0xC000021A·0x9E 정도라 제목이 실제 내용과 맞지 않았음. 증상 가이드 링크 글자는 "(Critical Process Died 증상 가이드 보기)"로 바꿔 가이드가 어떤 주제인지 밝힘. **앵커 id `group-windows-bsod-critical-process`와 URL은 그대로**, 증상 가이드 페이지 제목·data.js 증상 이름은 건드리지 않음(다른 오류 코드 페이지의 "같은 증상" 목록에는 옛 증상 이름이 남아 있음 — 필요하면 별도 정리). 코드 목록 자체는 안 바꿈. 품질 감사 재실행 결과 이 그룹 지적이 사라짐(510→509건). 남은 분류 불일치: 8건(0x709·0x80070079·0x80070102·0x800704B3·0x80070718·0x800F0922·장치 관리자 24·45) 사용자 결정 대기.
 - 12/3 GA4 제안 변경 적용(사용자 승인): ①색인 페이지 3개(error-code-0x10e·0x122·0x135) GA 스니펫 추가 ②`analyzer_result`에 `run_kind`(first·refine·symptoms_only), "이벤트 로그만 분석" 버튼에 `analyzer_start`(evtx_only) ③허브(`app-diagnostic-tool.js`)·이벤트 로그 분석기에 `diag_start`·`diag_result`(허브는 패널별 페이지당 1회·성공만) ④event-log-analyzer(ko·en)의 `page_location`에서 `#s=` 해시 제외. 토큰 `diag-ga-20261203`·`ela-ga-20261203`. 로컬 서버에서 dataLayer로 확인(코드 패널 시작·결과 1회씩, 해시 제거, config 1회). 못 한 확인: 허브 AI·덤프·타임라인 패널과 분석기 재분석은 서버 응답이 필요해 실행 못 함. **남음(사용자, GA4 관리자)**: `remote_click` 이벤트 만들기, 키 이벤트(`analyzer_remote_submit` 우선), 맞춤 측정기준 등록, 향상된 측정의 폼 상호작용 끄기. 자세한 내용 `docs/ga4-conversion-plan-2026-12-03.md` 6장.

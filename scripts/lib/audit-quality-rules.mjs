@@ -159,7 +159,7 @@ export function runQualityRules(root) {
   for (const g of groups) {
     const tokens = (g.heading.match(/[A-Za-z]{3,}|[가-힣]{2,}/g) || []).filter((w) => !STOP_TOKENS.has(w)).map((w) => w.toLowerCase());
     const misfit = [];
-    const nameLike = /[A-Za-z]{4,}/.test(g.heading); // 'Critical Process Died'처럼 특정 오류 이름을 제목으로 쓴 그룹만 대조한다
+    const nameLike = (g.heading.match(/[A-Za-z]{3,}/g) || []).length >= 2; // 'Critical Process Died'처럼 특정 오류 이름을 제목으로 쓴 그룹만 대조한다
     for (const link of g.links) {
       const e = pageToEntry.get(link);
       if (!e) continue;
