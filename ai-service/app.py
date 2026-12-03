@@ -802,7 +802,7 @@ class AiSummaryRequest(BaseModel):
 
 
 def _verified_facts(tokens: List[str]) -> list:
-    # 덤프는 화면에서 최대 8개까지 분석되므로 덤프 8개 + 이벤트 로그 1개를 모두 받는다.
+    # 덤프는 화면에서 최대 8개, 이벤트 로그는 System·Application 최대 2개까지 분석된다.
     # 예전에는 5개에서 잘라, 덤프가 5개 이상이면 마지막에 붙는 이벤트 로그 근거가 AI 요약에서 빠졌다.
     # 이벤트 로그를 앞에 두어 입력이 길어져 잘리더라도 이벤트 근거가 남게 한다.
     dumps, logs = [], []
