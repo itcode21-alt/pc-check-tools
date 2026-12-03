@@ -191,4 +191,15 @@ assert.equal(I.renderEvidenceChecklist({}), "");
 assert.ok(I.renderEvidenceChecklist({ verdictOnHold: true, holdReason: "근거 부족" }).includes("판정 보류"));
 assert.ok(I.renderRuleAnalysis(ckV).includes("부품별 확인 항목"));
 
+// 확인 항목은 텍스트 저장·인쇄 보고서에도 들어가고, 인쇄에서는 값을 escape한다
+const ckCtx = { ...ctx, verdict: { ...(ctx.verdict || {}), ...ckV, rankingCode: "r1:gpu_hw>memory:m" } };
+const ckText = I.exportTextSections(ckCtx);
+const ckAll = ckText.head + ckText.top + ckText.bottom;
+assert.ok(ckAll.includes("부품별 확인 항목") && ckAll.includes("[직접 확인 필요] 게임·3D 부하 중에만 발생하는지") && ckAll.includes("분석 코드: r1:gpu_hw>memory:m"));
+assert.equal((ckAll.match(/PCIe 링크 오류\(WHEA-Logger 17\) 기록/g) || []).length, 1, "묶인 가설은 항목을 한 번만");
+const ckHtml = I.exportHtmlSections(ckCtx);
+const ckHtmlAll = ckHtml.head + ckHtml.top + ckHtml.bottom;
+assert.ok(ckHtmlAll.includes("부품별 확인 항목") && ckHtmlAll.includes("[기록 없음] PCIe 링크 오류") && !ckHtmlAll.includes("<b>x</b>"));
+assert.ok(!I.exportTextSections({ results: [], now: new Date() }).top.join("\n").includes("부품별 확인 항목"));
+
 console.log("minidump-insights 검증 통과");

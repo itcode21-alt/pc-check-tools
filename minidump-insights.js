@@ -268,11 +268,8 @@
       <p class="vd-note" style="margin-top:0">후보는 가능성 순입니다. '원인 드라이버'로 보이는 모듈도 오류가 감지된 위치일 뿐 확정이 아닙니다.</p>${cards}</section>`;
   }
 
-  const CK_CLASS = { '확인됨': 'ok', '기록 없음': 'none', '자료 없음(미확인)': 'nodata', '직접 확인 필요': 'human' };
-
-  /** 부품 가설별 "등급을 올리려면 확인할 증거" 카드. 서버가 hardwareHypotheses를 주지 않으면 빈 문자열이다. */
-  function renderEvidenceChecklist(v) {
-    // 같은 확인 항목을 쓰는 가설(예: 그래픽카드 결함·슬롯 접촉)은 한 카드로 묶어 같은 표가 반복되지 않게 한다.
+  /** 같은 확인 항목을 쓰는 가설(예: 그래픽카드 결함·슬롯 접촉)은 한 묶음으로 만들어 같은 표가 반복되지 않게 한다. 화면·텍스트·인쇄가 같이 쓴다. */
+  function mergedChecklists(v) {
     const merged = [];
     ((v && v.hardwareHypotheses) || []).filter((h) => (h.evidenceChecklist || []).length).forEach((h) => {
       const key = JSON.stringify(h.evidenceChecklist);
@@ -280,7 +277,14 @@
       if (same) { same.titles.push(h.title); return; }
       merged.push({ key, titles: [h.title], h });
     });
-    const list = merged.slice(0, 3).map((m) => Object.assign({}, m.h, { title: m.titles.join(' · ') }));
+    return merged.slice(0, 3).map((m) => Object.assign({}, m.h, { title: m.titles.join(' · ') }));
+  }
+
+  const CK_CLASS = { '확인됨': 'ok', '기록 없음': 'none', '자료 없음(미확인)': 'nodata', '직접 확인 필요': 'human' };
+
+  /** 부품 가설별 "등급을 올리려면 확인할 증거" 카드. 서버가 hardwareHypotheses를 주지 않으면 빈 문자열이다. */
+  function renderEvidenceChecklist(v) {
+    const list = mergedChecklists(v);
     const hold = v && v.verdictOnHold && v.holdReason ? `<p class="ck-hold"><b>판정 보류</b> ${esc(v.holdReason)}</p>` : '';
     if (!list.length) return hold ? `<section class="in-card"><h3>부품별 확인 항목</h3>${hold}</section>` : '';
     const cards = list.map((h, idx) => {
@@ -459,6 +463,17 @@
     return out;
   }
 
+  function checklistTextLines(v) {
+    const out = [];
+    mergedChecklists(v).forEach((h) => {
+      const items = h.evidenceChecklist;
+      out.push(`- [${h.likelihood}] ${h.title} · 증거 수준 ${h.evidenceLevel} · 확인됨 ${items.filter((c) => c.status === '확인됨').length}/${items.length}`);
+      items.forEach((c) => out.push(`  · [${c.status}] ${c.item}`));
+    });
+    if (v && v.verdictOnHold && v.holdReason) out.push(`- 판정 보류: ${v.holdReason}`);
+    return out;
+  }
+
   function moduleTextLines(v) {
     const r = v.moduleReliability;
     if (!r || !r.items || !r.items.length) return ['- 외부 드라이버 모듈이 확인되지 않았거나 반복되지 않았습니다.'];
@@ -473,6 +488,7 @@
     const head = [
       '[덤프·이벤트 로그 분석] 진단 결과',
       `분석 ID: ${ctx.analysisId || '(발급 안 됨)'}`,
+      ...(v.rankingCode ? [`분석 코드: ${v.rankingCode}`] : []),
       `생성 시각: ${ctx.now ? ctx.now.toLocaleString('ko-KR') : ''}`,
       `분석한 덤프: ${(ctx.results || []).length}개${ctx.evtx ? ' · 이벤트 로그 1개' : ''}`,
       `업로드 파일 (${(ctx.files || []).length}개):`, ...(fileListLines(ctx).length ? fileListLines(ctx) : ['  (목록 없음)']), '',
@@ -484,6 +500,7 @@
         `- 지금 할 일 1단계: ${s.step1}`, ...(s.step2 ? [`- 지금 할 일 2단계: ${s.step2}`] : []), `- 계속 발생하면: ${s.ifRepeats}`, '');
     }
     if ((v.candidates || []).length) top.push('◆ 원인 후보 (5가지 범주, 규칙 기반)', ...candidateTextLines(v), `  ※ ${v.crossTestWarning || ''}`, '');
+    if (checklistTextLines(v).length) top.push('◆ 부품별 확인 항목 (등급을 올리거나 내리려면 확인할 증거)', ...checklistTextLines(v), `  ※ ${v.crossTestWarning || ''}`, '');
     if (v.moduleReliability && v.moduleReliability.total) top.push('◆ 반복 의심 모듈 (원인 확정 아님)', ...moduleTextLines(v), '');
     const ev = eventEvidence(ctx, 6);
     const corr = (v.eventCorrelation && v.eventCorrelation.items) || [];
@@ -524,6 +541,14 @@
         + `<p><strong>판단 근거</strong></p><ul>${li(c.reasons || [])}</ul><p><strong>반대 근거·불확실성</strong></p><ul>${li(c.counterEvidence || [])}</ul>`
         + `<p><strong>다음 확인 방법</strong></p><ul>${li(c.nextChecks || [])}</ul>`
         + `<p>원격 점검: ${esc((c.remote || {}).label)} · 방문 점검: ${esc((c.visit || {}).label)}</p>`).join('')
+        + `<p class="rp-foot">${esc(v.crossTestWarning || '')}</p>`;
+    }
+    const ckList = mergedChecklists(v);
+    if (ckList.length || (v.verdictOnHold && v.holdReason)) {
+      top += '<h2>부품별 확인 항목 <span class="rp-meta">(등급을 올리거나 내리려면 확인할 증거)</span></h2>'
+        + (v.verdictOnHold && v.holdReason ? `<p><strong>판정 보류</strong> ${esc(v.holdReason)}</p>` : '')
+        + ckList.map((h) => `<h3>[${esc(h.likelihood)}] ${esc(h.title)} <span class="rp-meta">증거 수준 ${esc(h.evidenceLevel)}</span></h3>`
+          + `<ul>${h.evidenceChecklist.map((c) => `<li>[${esc(c.status)}] ${esc(c.item)}</li>`).join('')}</ul>`).join('')
         + `<p class="rp-foot">${esc(v.crossTestWarning || '')}</p>`;
     }
     if (v.moduleReliability && v.moduleReliability.items && v.moduleReliability.items.length) {
