@@ -177,4 +177,18 @@ assert.ok(!all.includes("<script>") && !all.includes("<img src=x>") && !all.incl
 assert.ok(h.head.includes("분석 ID") && all.includes("업로드 파일") && all.includes("원인 후보") && all.includes("반복 의심 모듈") && all.includes("AI 쉬운 설명") && all.includes("원격 점검 신청 안내"));
 assert.ok(I.exportHtmlSections({ results: [], now: new Date() }).bottom.includes("요청하지 않았습니다"));
 
+// 부품별 확인 항목 카드: 같은 확인 항목을 쓰는 가설은 한 카드로 묶고, 서버·사용자 값은 escape하며, 필드가 없으면 비어 있다
+const ckItems = [{ item: "PCIe 링크 오류(WHEA-Logger 17) 기록", status: "기록 없음" }, { item: "게임·3D 부하 중에만 발생하는지", status: "직접 확인 필요" }];
+const ckV = { crossTestWarning: "교차 테스트 먼저", hardwareHypotheses: [
+  { key: "gpu_hw", title: "그래픽카드 자체 결함", likelihood: "중간", evidenceLevel: "낮음", evidenceChecklist: ckItems },
+  { key: "gpu_link", title: "슬롯 접촉 <b>x</b>", likelihood: "중간", evidenceLevel: "낮음", evidenceChecklist: ckItems },
+  { key: "memory", title: "메모리", likelihood: "낮음", evidenceLevel: "낮음", evidenceChecklist: [{ item: "메모리 검사 결과", status: "자료 없음(미확인)" }] }] };
+const ck = I.renderEvidenceChecklist(ckV);
+assert.equal((ck.match(/<details/g) || []).length, 2, "같은 항목 가설은 한 카드");
+assert.ok(ck.includes("그래픽카드 자체 결함 · 슬롯 접촉 &lt;b&gt;x&lt;/b&gt;") && !ck.includes("<b>x</b>"));
+assert.ok(ck.includes("ck-badge none") && ck.includes("ck-badge human") && ck.includes("ck-badge nodata") && ck.includes("확인됨 0/2"));
+assert.equal(I.renderEvidenceChecklist({}), "");
+assert.ok(I.renderEvidenceChecklist({ verdictOnHold: true, holdReason: "근거 부족" }).includes("판정 보류"));
+assert.ok(I.renderRuleAnalysis(ckV).includes("부품별 확인 항목"));
+
 console.log("minidump-insights 검증 통과");

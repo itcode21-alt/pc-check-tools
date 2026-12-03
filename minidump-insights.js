@@ -268,6 +268,36 @@
       <p class="vd-note" style="margin-top:0">후보는 가능성 순입니다. '원인 드라이버'로 보이는 모듈도 오류가 감지된 위치일 뿐 확정이 아닙니다.</p>${cards}</section>`;
   }
 
+  const CK_CLASS = { '확인됨': 'ok', '기록 없음': 'none', '자료 없음(미확인)': 'nodata', '직접 확인 필요': 'human' };
+
+  /** 부품 가설별 "등급을 올리려면 확인할 증거" 카드. 서버가 hardwareHypotheses를 주지 않으면 빈 문자열이다. */
+  function renderEvidenceChecklist(v) {
+    // 같은 확인 항목을 쓰는 가설(예: 그래픽카드 결함·슬롯 접촉)은 한 카드로 묶어 같은 표가 반복되지 않게 한다.
+    const merged = [];
+    ((v && v.hardwareHypotheses) || []).filter((h) => (h.evidenceChecklist || []).length).forEach((h) => {
+      const key = JSON.stringify(h.evidenceChecklist);
+      const same = merged.find((m) => m.key === key);
+      if (same) { same.titles.push(h.title); return; }
+      merged.push({ key, titles: [h.title], h });
+    });
+    const list = merged.slice(0, 3).map((m) => Object.assign({}, m.h, { title: m.titles.join(' · ') }));
+    const hold = v && v.verdictOnHold && v.holdReason ? `<p class="ck-hold"><b>판정 보류</b> ${esc(v.holdReason)}</p>` : '';
+    if (!list.length) return hold ? `<section class="in-card"><h3>부품별 확인 항목</h3>${hold}</section>` : '';
+    const cards = list.map((h, idx) => {
+      const items = h.evidenceChecklist;
+      const done = items.filter((c) => c.status === '확인됨').length;
+      const rows = items.map((c) => `<li class="ck-row"><span class="ck-badge ${CK_CLASS[c.status] || ''}">${esc(c.status)}</span><span>${esc(c.item)}</span></li>`).join('');
+      return `<details class="cand-card" ${idx === 0 ? 'open' : ''}>
+        <summary><span class="vd-likelihood ${LIKE_CLASS[h.likelihood] || ''}">${esc(h.likelihood)}</span>
+          <b>${esc(h.title)}</b><span class="cand-share">증거 수준 ${esc(h.evidenceLevel)} · 확인됨 ${esc(done)}/${esc(items.length)}</span></summary>
+        <div class="cand-body"><ul class="ck-list">${rows}</ul></div>
+      </details>`;
+    }).join('');
+    return `<section class="in-card"><h3>부품별 확인 항목</h3>
+      <p class="vd-note" style="margin-top:0">각 부품 후보의 등급을 올리거나 내리려면 아래를 확인해야 합니다. '직접 확인 필요'는 파일로는 알 수 없어 사용자가 확인해야 하는 항목입니다.</p>${hold}${cards}
+      <p class="in-cross">${esc(v.crossTestWarning || '부품을 교체하기 전에 교차 테스트로 먼저 확인하세요.')}</p></section>`;
+  }
+
   const CTA_LINK = {
     remote: ['#remote-card', '아래 원격 점검 신청으로 이동'],
     crosscheck: ['#remote-card', '교차 점검 상담을 원격 점검 신청으로 접수'],
@@ -325,7 +355,7 @@
   /** 규칙 기반 분석 영역(요약 카드 아래) 전체. 서버가 새 필드를 주지 않으면 빈 문자열이다. */
   function renderRuleAnalysis(v) {
     if (!v) return '';
-    return [renderMismatch(v), renderCandidates(v), renderCta(v), renderCorrelation(v), renderTimeline(v), renderModuleReliability(v)].join('');
+    return [renderMismatch(v), renderCandidates(v), renderEvidenceChecklist(v), renderCta(v), renderCorrelation(v), renderTimeline(v), renderModuleReliability(v)].join('');
   }
 
   // ── 결과 저장(PDF·텍스트)·카카오톡 상담용 요약 ───────────────────────────
@@ -517,7 +547,7 @@
   const api = {
     LIMITS, esc, fmtSize, inspectFile, summarizeChecks, renderPrecheck, coverageCheck, renderCoverage,
     REMOTE_POLICY, KAKAO_URL, REMOTE_CHOICES, fmtKst, buildKakaoSummary, exportTextSections, exportHtmlSections,
-    renderSummaryCard, renderRuleAnalysis, renderCandidates, renderCta, renderMismatch, renderCorrelation, renderTimeline, renderModuleReliability,
+    renderSummaryCard, renderRuleAnalysis, renderCandidates, renderEvidenceChecklist, renderCta, renderMismatch, renderCorrelation, renderTimeline, renderModuleReliability,
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.ITSVC_Insights = api;
