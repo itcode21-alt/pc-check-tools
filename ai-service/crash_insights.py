@@ -490,6 +490,7 @@ def evidence_checklist(h: str, dumps: list, evtx: Optional[dict], hardware: Opti
             {"item": "하드웨어 수집에서 그래픽카드 링크 저하", "status": ("확인됨" if hsig.get("gpuLinkDegraded") else "기록 없음") if hardware else _CHECK_NODATA},
             human_item("gpu_load"),
             human_item("gpu_clean"),
+            human_item("gpu_olddrv"),
         ]
     if h == "memory":
         return [

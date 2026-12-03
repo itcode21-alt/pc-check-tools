@@ -788,7 +788,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\
   <p class="footer-links"><a href="editorial-policy.html">작성 기준</a> · <a href="terms.html">이용약관</a> · <a href="community-cases.html">해결 사례</a> · <a href="remote-support.html">원격지원</a> · <a href="contact.html">문의</a> · <a href="https://blog.naver.com/itcode21" target="_blank" rel="noopener">블로그</a></p></footer>
 
   <script src="site.js?v=nav-lang-20261129a"></script>
-  <script src="minidump-insights.js?v=ins-20261203f"></script>
+  <script src="minidump-insights.js?v=ins-20261203g"></script>
   <script>
   (() => {
     // 로컬 미리보기(localhost)에서는 같은 PC에서 띄운 분석 서버로 연결한다.
@@ -1741,6 +1741,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\
         lastHardware = hw;
         lastDisk = diskRes;
         lastSymptoms = symptoms;
+        if (window.ITSVC_Insights) window.ITSVC_Insights.setCheckHints(window.ITSVC_Insights.hintsFromSymptoms(symptoms));
         lastSelected = selected;
         lastFiles = selected.map((f) => { const i = staged.find((x) => x.file === f); return i ? { name: i.name, sizeText: i.sizeText, typeLabel: i.typeLabel } : { name: f.name, sizeText: fmtSize(f.size || 0), typeLabel: '' }; });
         if (window.ITSVC_Insights && verdict) {

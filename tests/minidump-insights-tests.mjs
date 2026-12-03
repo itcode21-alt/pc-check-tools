@@ -287,4 +287,13 @@ const allNone = I.renderSlots(I.slotStates([], { dump: "none", evtx: "none", har
 assert.ok(allNone.includes('data-src-symptoms="1"') && allNone.includes("참고용"));
 assert.ok(I.renderSlots(I.slotStates([{ kind: "dump", status: "ok", name: "<img src=x>.dmp" }], {})).includes("&lt;img src=x&gt;.dmp"));
 
+// 문진 증상 → 직접 확인 항목 안내(답을 미리 채우지 않음)
+{
+  const h = I.hintsFromSymptoms({ types: ["load"] });
+  assert.ok(h.gpu_load && /문진/.test(h.gpu_load), "load 증상 안내 없음");
+  assert.equal(Object.keys(I.hintsFromSymptoms({ types: ["freeze"] })).length, 0);
+  assert.equal(I.getCheckAnswers().gpu_load, undefined, "답이 미리 채워짐");
+}
+
 console.log("minidump-insights 검증 통과");
+

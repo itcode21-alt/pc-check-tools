@@ -390,6 +390,14 @@ def test_human_checks_data_is_consistent_and_exported():
     assert all(set(f["when"]) <= ids for f in out["refineFindings"]) and out["refineFindings"]
     assert out["refineBase"] and all({"key", "title", "score"} <= set(b) for b in out["refineBase"])
 
+def test_old_driver_check_refines_driver_findings():
+    from human_checks import HUMAN_CHECKS, FINDINGS, findings_for
+    assert "gpu_olddrv" in HUMAN_CHECKS
+    offered = {f["title"] for f in findings_for({"gpu_clean", "gpu_olddrv"})}
+    assert any(f["when"] == {"gpu_clean": "persists", "gpu_olddrv": "gone"} and f["title"] in offered for f in FINDINGS)
+    assert any(f["when"] == {"gpu_clean": "persists", "gpu_olddrv": "persists"} and f["title"] in offered for f in FINDINGS)
+    assert not any("gpu_olddrv" in f["when"] for f in findings_for({"gpu_clean"}))
+
 
 if __name__ == "__main__":
     import traceback

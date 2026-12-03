@@ -289,6 +289,13 @@
   function setCheckAnswer(id, value) { if (value) ckAnswers[id] = value; else delete ckAnswers[id]; }
   function getCheckAnswers() { return Object.assign({}, ckAnswers); }
   function resetChecks() { ckAnswers = {}; }
+  // 문진에서 이미 고른 증상이 있으면 해당 항목에 안내만 붙인다. 서버가 문진 가중치를 이미 반영하므로 답을 미리 채우지 않는다(이중 반영 방지).
+  let ckHints = {};
+  function setCheckHints(h) { ckHints = h || {}; }
+  function hintsFromSymptoms(sym) {
+    const t = (sym && sym.types) || [];
+    return t.includes('load') ? { gpu_load: '문진에서 "게임·고부하 작업 중에만 발생"을 고르셨습니다. 실제로 그런지 한 번 더 확인해 답을 골라 주세요(이미 판단에는 반영돼 있어 답을 고르면 더 좁혀집니다).' } : {};
+  }
 
   /** 체크리스트에 실제로 나온 '직접 확인' 항목을 id별로 모은다. */
   function humanItems(v) {
@@ -349,7 +356,8 @@
     const cur = ckAnswers[c.id];
     const opts = (c.options || []).map((o) => `<label class="ck-opt${cur === o.value ? ' on' : ''}"><input type="radio" name="ck-${esc(c.id)}" data-ck-id="${esc(c.id)}" value="${esc(o.value)}"${cur === o.value ? ' checked' : ''}><span>${esc(o.label)}</span></label>`).join('');
     const status = cur && cur !== TODO ? '확인함' : c.status;
-    return `<li class="ck-row ck-human"><div class="ck-line"><span class="ck-badge ${CK_CLASS[status] || ''}">${esc(status)}</span><span>${esc(c.item)}</span></div>`
+    const hint = !cur && ckHints[c.id] ? `<p class="vd-note">${esc(ckHints[c.id])}</p>` : '';
+    return `<li class="ck-row ck-human"><div class="ck-line"><span class="ck-badge ${CK_CLASS[status] || ''}">${esc(status)}</span><span>${esc(c.item)}</span></div>${hint}`
       + `<div class="ck-opts" role="radiogroup" aria-label="${esc(c.item)}">${opts}</div>${cur ? renderOutcome(c, cur) : ''}</li>`;
   }
 
@@ -826,7 +834,7 @@
   const api = {
     LIMITS, esc, fmtSize, inspectFile, summarizeChecks, renderPrecheck, coverageCheck, renderCoverage,
     REMOTE_POLICY, KAKAO_URL, REMOTE_CHOICES, fmtKst, buildKakaoSummary, exportTextSections, exportHtmlSections,
-    renderSummaryCard, renderRuleAnalysis, renderCandidates, renderEvidenceChecklist, bindChecklist, refine, renderStages, slotStates, renderSlots, SLOT_DEFS, snapshot, compareSnapshots, setStageHistory, getStageHistory, setCheckAnswer, getCheckAnswers, resetChecks, renderCta, renderMismatch, renderCorrelation, renderTimeline, renderModuleReliability,
+    renderSummaryCard, renderRuleAnalysis, renderCandidates, renderEvidenceChecklist, bindChecklist, refine, renderStages, slotStates, renderSlots, SLOT_DEFS, snapshot, compareSnapshots, setStageHistory, getStageHistory, setCheckAnswer, getCheckAnswers, resetChecks, setCheckHints, hintsFromSymptoms, renderCta, renderMismatch, renderCorrelation, renderTimeline, renderModuleReliability,
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.ITSVC_Insights = api;
