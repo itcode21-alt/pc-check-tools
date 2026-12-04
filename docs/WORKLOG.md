@@ -92,7 +92,7 @@
 | 도구 | 파일 범위 | 시작일 |
 |---|---|---|
 | (없음) | | |
-- [ ] 사용자: GA4 맞춤 측정기준(wizard, node, reason, action, place, entry, from_path, step_index, steps_done, target_path) 등록과 `wizard_solved`·`wizard_contact_click` 주요 이벤트 지정(11/21 추가한 자가진단 이벤트, 위 작업 이력 참고).
+- [x] 12/4 완료: GA4 맞춤 측정기준(이벤트 범위) 14개 등록 — wizard, node, reason, action, place, entry, from_path, step_index, steps_done, target_path, mode, run_kind, cta_action, top_category. `wizard_solved`·`wizard_contact_click`은 주요 이벤트로 지정. 등록 이후 데이터부터 보고서에서 값별로 나눌 수 있음.
 - [x] 12/4 완료: GA4에서 `tool_click`, `outbound_official`, `affiliate_click`, `game_status_report`를 주요 이벤트로 지정(`next_page_click`은 일반 유지). 효과 비교는 12/4 이후 데이터부터 1~2주 뒤.
 - [ ] 사용자: 네이버 수집 요청 41개 제출, Daum 검색등록 제출(폼 값은 별도 안내), Bing www 사이트맵 삭제(선택).
 - [ ] 게임 허브 대조 계속: 로스트아크·배틀그라운드·검은사막·메이플·던파·서든어택·FC온라인·PoE2, 롤의 나머지 항목, 발로란트 나머지 항목. 블리자드·넥슨 문서는 로그인·차단으로 본문 확인이 어려움. Steam 문서는 제목만 확인됨.
@@ -140,6 +140,7 @@
 - **색인·수집 요청 후보(신규 페이지)**: `remote-support`, `device-test`, `inspection-report`, `as-center-finder`, `parts-support`, `hardware-pawnio-driver-guide` — 구글·네이버·Bing 요청 여부 미확인. 다른 장치에서 이미 요청했다면 알려 주세요.
 
 ## 작업 이력 (최신순)
+- 12/4 GA4 사용자 할 일 처리(관리 화면): ①`wizard_solved`·`wizard_contact_click` 주요 이벤트 지정(주요 이벤트 총 7개 + 기본 3개) ②맞춤 측정기준 14개 등록(이벤트 범위, 이름=매개변수 이름 동일; `run_kind`는 아직 데이터가 없어 목록에 없었지만 직접 입력으로 등록됨). **아직 남음**: `analyzer_remote_submit`·`analyzer_cta_click`·`analyzer_kakao_copy`는 이벤트 목록에 나타난 뒤(발생해야 보임) 주요 이벤트 지정, `remote_click` 이벤트 만들기, 향상된 측정의 폼 상호작용 끄기(스트림 설정).
 - 12/4 GA4 주요 이벤트 지정(관리 > 데이터 표시 > 이벤트): `affiliate_click`·`outbound_official`·`tool_click`·`game_status_report` 별표 지정(기존 `repair_cta` 포함 사이트 이벤트 5개). 작업 중 `next_page_click`이 잘못 지정돼 바로 해제(일반 이벤트 유지). 주의: 해제하면 확인 창이 떠서, 창이 열려 있는 동안 다른 클릭은 무시됨. 지정 이후 데이터부터 전환으로 집계되므로 소스별·페이지별 비교는 1~2주 뒤. 아직 사용자 할 일로 남은 것: 자가진단 `wizard_solved`·`wizard_contact_click`, 분석기 `analyzer_remote_submit` 등 지정과 맞춤 측정기준 등록.
 - 12/4 밤 색인 보고서 276개 분류(발견됨 250·크롤링됨 15 등)와 방침 기록, `about`·`beginner-guide` 접수, `pricing`에서 "할당량 초과"로 중단(`privacy` 접수 불명). 다음 순서는 `docs/google-index-request-list.md`.
 - 12/4 저녁 맥북 구글 색인 요청 이어서(할당량 초과 없음): `game-common`·`game-fconline`·`game-aion2`·`game-specialforce`·`game-dfo`·`game-diablo4`·`game-valorant`·`game-battlenet` 접수, `game-poe2`는 크롤링(12/4 19:40)이 수정 뒤라 불필요. 12/4 총 12건 접수, 대기 목록 없음. 상세는 `docs/google-index-request-list.md`.
