@@ -15132,60 +15132,6 @@ window.SITE_DATA = {
         "releaseDate": "2021-04"
     },
     {
-        "id": "samsung-9100-pro",
-        "manufacturer": "Samsung",
-        "series": "9100 Pro",
-        "model": "9100 Pro",
-        "type": "NVMe",
-        "interface": "PCIe 5.0",
-        "formFactor": "M.2 2280",
-        "capacity": [
-            1,
-            2,
-            4
-        ],
-        "nand": "TLC",
-        "totalBytesWritten": {
-            "1TB": 600,
-            "2TB": 1200,
-            "4TB": 2400
-        },
-        "speed": {
-            "read": 14800,
-            "write": 13400
-        },
-        "tier": "flagship",
-        "releaseDate": "2024-07"
-    },
-    {
-        "id": "crucial-t705",
-        "manufacturer": "Crucial",
-        "series": "T705",
-        "model": "T705",
-        "type": "NVMe",
-        "interface": "PCIe 5.0",
-        "formFactor": "M.2 2280",
-        "capacity": [
-            0.5,
-            1,
-            2,
-            4
-        ],
-        "nand": "TLC",
-        "totalBytesWritten": {
-            "500GB": 300,
-            "1TB": 600,
-            "2TB": 1200,
-            "4TB": 2400
-        },
-        "speed": {
-            "read": 14500,
-            "write": 12700
-        },
-        "tier": "flagship",
-        "releaseDate": "2023-11"
-    },
-    {
         "id": "wd-black-sn770",
         "manufacturer": "WD",
         "series": "Black SN770",
@@ -15353,7 +15299,7 @@ window.SITE_DATA = {
             "write": 12700
         },
         "tier": "flagship",
-        "releaseDate": "2024-12"
+        "releaseDate": "2024-03"
     }
 ],
   "gpus": [
