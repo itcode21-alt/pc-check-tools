@@ -53,6 +53,9 @@
     .visit-head > div { flex: 1 1 auto; min-width: 0; }
     .visit-head img { flex: none; width: 104px; height: auto; }
     @media (max-width: 560px) { .visit-head img { width: 76px; } }
+  
+    .svc-page .route-grid{grid-template-columns:repeat(3,1fr)}
+    @media (max-width:640px){.svc-page .route-grid{grid-template-columns:1fr}}
   </style>
 </head>
 <body class="ui-tint">
@@ -85,8 +88,8 @@
 
         <section class="section" aria-labelledby="route-title">
       <h2 id="route-title">어떤 방법으로 해결할까요?</h2>
-      <p>증상에 따라 가장 부담이 적은 방법부터 안내합니다. 어느 쪽인지 모르겠다면 카카오톡으로 증상만 보내 주세요.</p>
-      <div class="can-grid">
+      <p>증상에 따라 가장 부담이 적은 방법부터 안내합니다.</p>
+      <div class="can-grid route-grid">
         <div class="can-card">
           <h3>직접 해결</h3>
           <p>간단한 설정·연결 문제라면 <a href="diagnostic.html">진단 도구</a>와 증상별 자가진단으로 먼저 확인합니다.</p>
@@ -95,13 +98,13 @@
           <h3>원격 점검</h3>
           <p>윈도우·프로그램·드라이버·네트워크 문제는 화면을 함께 보며 원인을 확인합니다. 기본 점검은 30분 1만원입니다.</p>
         </div>
-        <div class="can-card cannot">
+        <div class="can-card">
           <h3>방문 출장</h3>
-          <p>전원·화면 불량이나 부품 확인·교체처럼 손으로 확인해야 하는 문제는 방문 가능 지역과 비용을 먼저 안내합니다.</p>
+          <p>전원·화면 불량, 부품 확인·교체처럼 직접 봐야 하는 문제입니다. 방문비 3만원부터(지역별), <a href="#visit-title">지역별 요금 보기</a></p>
         </div>
       </div>
       <div class="btn-row">
-        <a class="kakao-btn" href="https://pf.kakao.com/_xgExbWX/chat" target="_blank" rel="noopener" data-repair-cta="remote-route">증상만 보내고 가능 여부 묻기</a>
+        <a class="kakao-btn" href="https://pf.kakao.com/_xgExbWX/chat" target="_blank" rel="noopener" data-repair-cta="remote-route">카카오톡으로 증상 보내기 <span class="sr-only">(새 창)</span></a>
       </div>
     </section>
 

@@ -91,7 +91,7 @@
 
 | 도구 | 파일 범위 | 시작일 |
 |---|---|---|
-| Codex | `remote-support.html`, `docs/WORKLOG.md` | 2026-12-04 |
+| (없음) | | |
 - [ ] 사용자: GA4 맞춤 측정기준(wizard, node, reason, action, place, entry, from_path, step_index, steps_done, target_path) 등록과 `wizard_solved`·`wizard_contact_click` 주요 이벤트 지정(11/21 추가한 자가진단 이벤트, 위 작업 이력 참고).
 - [ ] (11/18 이후) GA4에서 새 이벤트 `tool_click`, `outbound_official`, `affiliate_click`(선택: `game_status_report`)를 주요 이벤트로 지정. `next_page_click`은 일반 이벤트로 유지.
 - [ ] 사용자: 네이버 수집 요청 41개 제출, Daum 검색등록 제출(폼 값은 별도 안내), Bing www 사이트맵 삭제(선택).
@@ -584,3 +584,5 @@
 - 11/17 GA4 행동 이벤트 추가(`outbound_official`, `affiliate_click`, `tool_click`, `next_page_click`, `game_status_report`), IndexNow가 캐시 토큰만 바뀐 HTML을 제외하도록 수정.
 - 11/16~17 장치 관리자 오류 코드 전체(개별 12 + 공유 페이지 9 + 짧은 일반 코드 9)를 Microsoft 공식 문서 기준으로 보강. 공식 문서가 정의만 주는 코드는 그 사실을 밝히고 점검은 "문서 외 일반 점검"으로 구분.
 - 11/14~16 0x800F0922, 1603·0x80070643 병합, 오류 코드 템플릿 중복 정리, 게임 출시·패치 선점 체계, 수리 사례 기록 양식, 게임 접속 신고 위젯, 낡은 내용 점검 스크립트(`scripts/audit-stale-content.mjs`).
+
+- 2026-12-04: Codex가 `remote-support.html`의 해결 경로 카드·방문비 안내·카카오톡 CTA 접근성을 보강했고 클로드 리뷰 3건을 반영함.
