@@ -63,7 +63,7 @@
 - **여러 장치(맥북·윈도우 PC·맥미니) 규칙(11/26)**: 장치를 바꾸기 전에 커밋·푸시, 바꾼 뒤 첫 작업은 `git pull --no-rebase origin main`. 로컬 메모리는 장치별이라 다른 장치에 필요한 것은 이 파일에 적는다. `.gitattributes`로 줄바꿈을 LF로 고정(윈도우 Git 기본값이 셸 스크립트·훅을 깨뜨리던 문제 방지). 윈도우 PC 첫 설정은 `CLAUDE.md` 8번 참고. 맥미니 배포는 맥미니에서만, WinDbg 대조는 윈도우 PC에서만 가능.
 
 ## 현황 요약 (2026-11-17 기준)
-- 유입(GA4, 28일, 세션 3,618): 네이버 검색·블로그 약 78%, Bing 11%, 직접 8%, 구글 0.9%(구글은 적지만 참여 품질이 가장 높음). 주요 이벤트는 `repair_cta`만 지정.
+- 유입(GA4, 28일, 세션 3,618): 네이버 검색·블로그 약 78%, Bing 11%, 직접 8%, 구글 0.9%(구글은 적지만 참여 품질이 가장 높음). 주요 이벤트는 12/4부터 `repair_cta`·`tool_click`·`outbound_official`·`affiliate_click`·`game_status_report` 5개 지정.
 - 구글 서치콘솔 기준값(2026-11-10): 색인 201 / 미색인 317, 클릭 61 / 노출 1,384. 2~4주 뒤 재비교.
 - Bing AI 성능(Copilot 인용, 3개월): 인용 6.7K. 상위: 이벤트 뷰어 가이드, 장치 관리자 코드 45, 네트워크 가이드, 복구 도구 가이드 등.
 - 네이버 검색 키워드 상위(11/17 스크린샷): 뱅가드 해결방법, 0x00000709, 메이플 실행 안 될 때, 피파 실행 오류, 스타크래프트 배틀넷 오류 등.
@@ -93,7 +93,7 @@
 |---|---|---|
 | (없음) | | |
 - [ ] 사용자: GA4 맞춤 측정기준(wizard, node, reason, action, place, entry, from_path, step_index, steps_done, target_path) 등록과 `wizard_solved`·`wizard_contact_click` 주요 이벤트 지정(11/21 추가한 자가진단 이벤트, 위 작업 이력 참고).
-- [ ] (11/18 이후) GA4에서 새 이벤트 `tool_click`, `outbound_official`, `affiliate_click`(선택: `game_status_report`)를 주요 이벤트로 지정. `next_page_click`은 일반 이벤트로 유지.
+- [x] 12/4 완료: GA4에서 `tool_click`, `outbound_official`, `affiliate_click`, `game_status_report`를 주요 이벤트로 지정(`next_page_click`은 일반 유지). 효과 비교는 12/4 이후 데이터부터 1~2주 뒤.
 - [ ] 사용자: 네이버 수집 요청 41개 제출, Daum 검색등록 제출(폼 값은 별도 안내), Bing www 사이트맵 삭제(선택).
 - [ ] 게임 허브 대조 계속: 로스트아크·배틀그라운드·검은사막·메이플·던파·서든어택·FC온라인·PoE2, 롤의 나머지 항목, 발로란트 나머지 항목. 블리자드·넥슨 문서는 로그인·차단으로 본문 확인이 어려움. Steam 문서는 제목만 확인됨.
 - [ ] 오류 코드 공식 문서 대조는 12/4 기준 읽을 수 있는 출처는 모두 대조함. 남은 것: 로그인이 필요한 출처(PUBG 제재 이의 제기), 챗봇 화면이라 본문이 안 보이는 넥슨 고객센터(FC 온라인 메인·서든어택 HelpBoard gamecode=156), 녹스·LDPlayer 개별 문서 재확인. 새 해결방법이 나오면 카드에 바로 반영.
@@ -140,6 +140,7 @@
 - **색인·수집 요청 후보(신규 페이지)**: `remote-support`, `device-test`, `inspection-report`, `as-center-finder`, `parts-support`, `hardware-pawnio-driver-guide` — 구글·네이버·Bing 요청 여부 미확인. 다른 장치에서 이미 요청했다면 알려 주세요.
 
 ## 작업 이력 (최신순)
+- 12/4 GA4 주요 이벤트 지정(관리 > 데이터 표시 > 이벤트): `affiliate_click`·`outbound_official`·`tool_click`·`game_status_report` 별표 지정(기존 `repair_cta` 포함 사이트 이벤트 5개). 작업 중 `next_page_click`이 잘못 지정돼 바로 해제(일반 이벤트 유지). 주의: 해제하면 확인 창이 떠서, 창이 열려 있는 동안 다른 클릭은 무시됨. 지정 이후 데이터부터 전환으로 집계되므로 소스별·페이지별 비교는 1~2주 뒤. 아직 사용자 할 일로 남은 것: 자가진단 `wizard_solved`·`wizard_contact_click`, 분석기 `analyzer_remote_submit` 등 지정과 맞춤 측정기준 등록.
 - 12/4 밤 색인 보고서 276개 분류(발견됨 250·크롤링됨 15 등)와 방침 기록, `about`·`beginner-guide` 접수, `pricing`에서 "할당량 초과"로 중단(`privacy` 접수 불명). 다음 순서는 `docs/google-index-request-list.md`.
 - 12/4 저녁 맥북 구글 색인 요청 이어서(할당량 초과 없음): `game-common`·`game-fconline`·`game-aion2`·`game-specialforce`·`game-dfo`·`game-diablo4`·`game-valorant`·`game-battlenet` 접수, `game-poe2`는 크롤링(12/4 19:40)이 수정 뒤라 불필요. 12/4 총 12건 접수, 대기 목록 없음. 상세는 `docs/google-index-request-list.md`.
 - 12/4 배틀넷 840·1389(영문 문서로 본문 확인, 카드와 일치)·발로란트 오류 코드 표(VAN 51·59·-81 등 카드와 일치) 재대조: 840의 캐시·디스크 원인은 '문서 외 가능성', 발로란트 매치메이킹 개요의 '많습니다'는 '공식 문서로 확인된 원인은 아닙니다'로 완화. 던파 FAQ는 클릭하면 열리는 구조라 find로 ref를 잡아 클릭해야 본문이 읽힘(JS로 한꺼번에 클릭하면 토글이 닫힘). 토큰 `e7-20261203zl`, 점검 5종 통과.
