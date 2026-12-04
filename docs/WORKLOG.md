@@ -140,6 +140,7 @@
 - **색인·수집 요청 후보(신규 페이지)**: `remote-support`, `device-test`, `inspection-report`, `as-center-finder`, `parts-support`, `hardware-pawnio-driver-guide` — 구글·네이버·Bing 요청 여부 미확인. 다른 장치에서 이미 요청했다면 알려 주세요.
 
 ## 작업 이력 (최신순)
+- 12/4 저녁 맥북 구글 색인 요청 이어서(할당량 초과 없음): `game-common`·`game-fconline`·`game-aion2`·`game-specialforce`·`game-dfo`·`game-diablo4`·`game-valorant`·`game-battlenet` 접수, `game-poe2`는 크롤링(12/4 19:40)이 수정 뒤라 불필요. 12/4 총 12건 접수, 대기 목록 없음. 상세는 `docs/google-index-request-list.md`.
 - 12/4 배틀넷 840·1389(영문 문서로 본문 확인, 카드와 일치)·발로란트 오류 코드 표(VAN 51·59·-81 등 카드와 일치) 재대조: 840의 캐시·디스크 원인은 '문서 외 가능성', 발로란트 매치메이킹 개요의 '많습니다'는 '공식 문서로 확인된 원인은 아닙니다'로 완화. 던파 FAQ는 클릭하면 열리는 구조라 find로 ref를 잡아 클릭해야 본문이 읽힘(JS로 한꺼번에 클릭하면 토글이 닫힘). 토큰 `e7-20261203zl`, 점검 5종 통과.
 - 12/4 네이버 수집 요청 대기 갱신(사용자 직접 제출): `docs/naver-request-list.md` 17순위 — 12/3 16순위 작성 이후 본문이 바뀐 게임 허브 19개(공식 문서 대조 결과 반영)와 키워드 직결 오류 코드 페이지 12개를 후순위로 추가. 16순위(신규 1·수정 5·후순위 5)는 아직 미제출 상태.
 - 12/4 맥북 구글 색인 요청 4건 접수, `game-common`에서 "할당량 초과"로 중단: `game-steam`·`game-battlenet`·`game-apex`·`game-minecraft`. 남은 대기(전체 주소)는 `docs/google-index-request-list.md` 맨 위 12/4 항목: `game-common`·`game-fconline`·`game-poe2`·`game-aion2`·`game-specialforce`·`game-dfo`·`game-diablo4`. 함정: 결과 창을 닫고 3초 뒤에 다음 URL을 입력해야 함.

@@ -1,6 +1,6 @@
 # 구글 서치콘솔 색인 요청 목록
 
-마지막 갱신: 2026-12-04(4건 접수, 할당량 초과로 중단). 상태 기록은 `docs/WORKLOG.md`의 "색인 요청" 항목과 함께 본다.
+마지막 갱신: 2026-12-04(저녁까지 총 12건 접수, 대기 목록 완료). 상태 기록은 `docs/WORKLOG.md`의 "색인 요청" 항목과 함께 본다.
 
 ## 진행 방법
 1. 서치콘솔(sc-domain:itsvc.co.kr) 상단 검색창에 아래 URL을 넣어 URL 검사를 한다.
@@ -17,16 +17,7 @@
 `game-battlenet`·`game-aion2`는 11/30 오후(카드 추가, 아이온2 카드 3개·배틀넷 1389)에 본문이 바뀌어 이번에 목록에 추가했다. 마지막 크롤링이 수정(11/30 13:11 이후)보다 앞설 때만 요청한다. 후순위(변경이 작음): 오류 코드 FAQ 스키마 27개·검토일 15개(11/29 정합성 수정)는 목록에 올리지 않았고 크롤링이 자연스럽게 따라오는지 보고 필요하면 따로 정리한다.
 요청 후에는 아래 "접수 기록"에 날짜·URL을 한 줄로 남기고 `docs/WORKLOG.md`의 "색인 요청" 항목도 갱신한 뒤 푸시한다. 요청 불필요 판정은 마지막 **내용** 수정일 기준이며 `?v=` 토큰만 바뀐 커밋은 내용 수정이 아니다.
 
-**12/4 진행(맥북, 4건 접수, `game-common`에서 "할당량 초과"로 중단)**: 접수된 것(순서): `game-steam`(마지막 크롤링 11/28)·`game-battlenet`(12/3)·`game-apex`(11/24)·`game-minecraft`(11/28). 12/3~12/4에 공식 문서 대조로 본문이 바뀐 게임 허브다. **다음에 할 것(이 순서, 전체 주소)** — 먼저 URL 검사로 마지막 크롤링이 12/4 수정 뒤인지 보고, 앞설 때만 요청한다:
-```
-https://itsvc.co.kr/game-common.html
-https://itsvc.co.kr/game-fconline.html
-https://itsvc.co.kr/game-poe2.html
-https://itsvc.co.kr/game-aion2.html
-https://itsvc.co.kr/game-specialforce.html
-https://itsvc.co.kr/game-dfo.html
-https://itsvc.co.kr/game-diablo4.html
-```
+**12/4 진행(맥북, 4건 접수, `game-common`에서 "할당량 초과"로 중단)**: 접수된 것(순서): `game-steam`(마지막 크롤링 11/28)·`game-battlenet`(12/3)·`game-apex`(11/24)·`game-minecraft`(11/28). 12/3~12/4에 공식 문서 대조로 본문이 바뀐 게임 허브다. **12/4 저녁 이어서(맥북, 추가 7건 접수, 할당량 초과 없음 — 대기 목록 완료)**: `game-common`(12/4 앞서 접수)·`game-fconline`(크롤링 11/23)·`game-aion2`(12/3)·`game-specialforce`(11/24)·`game-dfo`(11/23)·`game-diablo4`(12/3)·`game-valorant`(11/30)·`game-battlenet`(12/4 00:40, 00:45 재수정 뒤라 재요청) 접수. `game-poe2`는 마지막 크롤링 12/4 19:40이 수정(12/4 00:13) 뒤라 요청 불필요. **현재 대기 없음.** 새 수정이 생기면 여기에 전체 URL 코드 블록으로 새로 적는다.
 함정: 요청 직후 결과 창을 닫고 3초 기다린 뒤 검색창에 다음 URL을 넣어야 검사 대상이 바뀐다(바로 넣으면 이전 URL이 그대로 남음). 신규 미등록 페이지는 없었다.
 
 ## 접수 기록(최신 위)
