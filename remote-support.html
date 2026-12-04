@@ -53,6 +53,18 @@
     .visit-head > div { flex: 1 1 auto; min-width: 0; }
     .visit-head img { flex: none; width: 104px; height: auto; }
     @media (max-width: 560px) { .visit-head img { width: 76px; } }
+  
+    .svc-page .route-grid{grid-template-columns:repeat(3,1fr)}
+    @media (max-width:640px){.svc-page .route-grid{grid-template-columns:1fr}}
+  
+    .remote-mobile-cta{display:none}
+    @media (max-width:720px){
+      body:has(.remote-mobile-cta){padding-bottom:76px}
+      .remote-mobile-cta{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--panel-strong);border-top:1px solid var(--line);box-shadow:0 -2px 10px rgba(0,0,0,.08)}
+      .remote-mobile-cta a{flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:8px;font-weight:800;text-decoration:none!important}
+      .remote-mobile-cta .remote-mobile-cta__kakao{background:#FEE500;color:#191919!important}
+      .remote-mobile-cta .remote-mobile-cta__price{background:var(--accent-link);color:#fff!important}
+    }
   </style>
 </head>
 <body class="ui-tint">
@@ -83,7 +95,29 @@
       </div>
     </section>
 
-    <section class="section" aria-labelledby="steps-title">
+        <section class="section" aria-labelledby="route-title">
+      <h2 id="route-title">어떤 방법으로 해결할까요?</h2>
+      <p>증상에 따라 가장 부담이 적은 방법부터 안내합니다.</p>
+      <div class="can-grid route-grid">
+        <div class="can-card">
+          <h3>직접 해결</h3>
+          <p>간단한 설정·연결 문제라면 <a href="diagnostic.html">진단 도구</a>와 증상별 자가진단으로 먼저 확인합니다.</p>
+        </div>
+        <div class="can-card">
+          <h3>원격 점검</h3>
+          <p>윈도우·프로그램·드라이버·네트워크 문제는 화면을 함께 보며 원인을 확인합니다. 기본 점검은 30분 1만원입니다.</p>
+        </div>
+        <div class="can-card">
+          <h3>방문 출장</h3>
+          <p>전원·화면 불량, 부품 확인·교체처럼 직접 봐야 하는 문제입니다. 방문비 3만원부터(지역별), <a href="#visit-title">지역별 요금 보기</a></p>
+        </div>
+      </div>
+      <div class="btn-row">
+        <a class="kakao-btn" href="https://pf.kakao.com/_xgExbWX/chat" target="_blank" rel="noopener" data-repair-cta="remote-route">카카오톡으로 증상 보내기 <span class="sr-only">(새 창)</span></a>
+      </div>
+    </section>
+
+<section class="section" aria-labelledby="steps-title">
       <h2 id="steps-title">진행 순서 4단계</h2>
       <ol class="steps">
         <li><b>카카오톡 문의</b>카카오톡 채널로 증상을 보내 주세요. 오류 화면 사진이나 이 사이트에서 보신 페이지 이름을 함께 보내 주시면 빠릅니다.</li>
@@ -189,7 +223,11 @@
       </ul>
     </section>
   </main>
-  <footer class="site-footer">
+    <nav class="remote-mobile-cta" aria-label="원격지원 빠른 문의">
+    <a class="remote-mobile-cta__kakao" href="https://pf.kakao.com/_xgExbWX/chat" target="_blank" rel="noopener" data-repair-cta="remote-mobile-kakao">카카오톡 문의 <span class="sr-only">(새 창)</span></a>
+    <a class="remote-mobile-cta__price" href="#visit-title" data-repair-cta="remote-mobile-price">요금·출장비 보기</a>
+  </nav>
+<footer class="site-footer">
     <p>© <span data-year>2026</span> PC 윈도우 진단 센터</p>
     <p class="footer-links"><a href="about.html">소개</a> · <a href="editorial-policy.html">작성 기준</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="terms.html">이용약관</a> · <a href="games-diagnostic.html">게임</a> · <a href="nas-diagnostic.html">NAS</a> · <a href="community-cases.html">해결 사례</a> · <a href="remote-support.html">원격지원</a> · <a href="contact.html">문의</a> · <a href="https://blog.naver.com/itcode21" target="_blank" rel="noopener">블로그</a></p>
   </footer>
