@@ -18,6 +18,18 @@
 요청 후에는 아래 "접수 기록"에 날짜·URL을 한 줄로 남기고 `docs/WORKLOG.md`의 "색인 요청" 항목도 갱신한 뒤 푸시한다. 요청 불필요 판정은 마지막 **내용** 수정일 기준이며 `?v=` 토큰만 바뀐 커밋은 내용 수정이 아니다.
 
 **12/4 진행(맥북, 4건 접수, `game-common`에서 "할당량 초과"로 중단)**: 접수된 것(순서): `game-steam`(마지막 크롤링 11/28)·`game-battlenet`(12/3)·`game-apex`(11/24)·`game-minecraft`(11/28). 12/3~12/4에 공식 문서 대조로 본문이 바뀐 게임 허브다. **12/4 저녁 이어서(맥북, 추가 7건 접수, 할당량 초과 없음 — 대기 목록 완료)**: `game-common`(12/4 앞서 접수)·`game-fconline`(크롤링 11/23)·`game-aion2`(12/3)·`game-specialforce`(11/24)·`game-dfo`(11/23)·`game-diablo4`(12/3)·`game-valorant`(11/30)·`game-battlenet`(12/4 00:40, 00:45 재수정 뒤라 재요청) 접수. `game-poe2`는 마지막 크롤링 12/4 19:40이 수정(12/4 00:13) 뒤라 요청 불필요. **현재 대기 없음.** 새 수정이 생기면 여기에 전체 URL 코드 블록으로 새로 적는다.
+**12/4 밤 색인 보고서 분류(276개, 사용자 승인 후 진행)**: 발견됨 250(영문 이벤트 87·한국어 이벤트 76·오류 코드 36·윈도우/하드웨어 등 약 50, `about`·`beginner-guide`·`privacy`·`pricing` 포함 — 크롤링 순서 미배정이라 품질 거부 아님), 크롤링됨-미색인 15(`windows-11-26h2-update-guide`·`windbg-dump-analysis-guide`·`windows-dxgi-device-removed-error`·`windows-bitlocker-recovery-key`·`hardware-pawnio-driver-guide`·`hardware-game-lag-fps-drop`·`error-code-1603`·영문 이벤트 3 등), 표준 태그 대체 7, 404 2, noindex 1, 리디렉션 1. **방침**: 250개 전체 요청은 하지 않고 핵심만 요청, 나머지는 내부 링크·사이트맵으로 두고 1~2주 뒤 보고서 감소 확인. 영문 이벤트 87개는 6~8주 뒤 재비교 때 판단.
+접수: `about`·`beginner-guide`(둘 다 "발견됨", 요청 접수). `privacy`는 요청 클릭 뒤 확인 창이 없어 접수 불명, `pricing`은 "할당량 초과"로 중단. **다음에 할 것(이 순서, 전체 주소)** — `privacy`는 URL 검사로 접수 여부를 먼저 보고 안 됐으면 요청:
+```
+https://itsvc.co.kr/privacy.html
+https://itsvc.co.kr/pricing.html
+https://itsvc.co.kr/windows-bitlocker-recovery-key.html
+https://itsvc.co.kr/windows-dxgi-device-removed-error.html
+https://itsvc.co.kr/windbg-dump-analysis-guide.html
+https://itsvc.co.kr/windows-11-26h2-update-guide.html
+https://itsvc.co.kr/error-code-1603.html
+```
+크롤링됨-미색인 15개는 요청 전에 본문이 얇거나 비슷하지 않은지 확인한다. 이벤트 해설·오류 코드 허브에서 개별 페이지로 가는 내부 링크도 점검할 것.
 함정: 요청 직후 결과 창을 닫고 3초 기다린 뒤 검색창에 다음 URL을 넣어야 검사 대상이 바뀐다(바로 넣으면 이전 URL이 그대로 남음). 신규 미등록 페이지는 없었다.
 
 ## 접수 기록(최신 위)
