@@ -1,7 +1,7 @@
 """공개된 글에서 원인이 한 가지로 가려진 수리 사례 요약.
 
 수리 기록이 적은 초기에 참고용으로만 보여 준다.
-- 한 가지 변경·검사로 원인이 가려졌고 이후 증상이 멈췄다고 글쓴이가 밝힌 글만 넣는다. 여러 부품을 한꺼번에 바꾼 글, 해결 안 된 글, 후기 없는 글은 넣지 않는다.
+- 한 가지 변경·검사로 원인이 가려졌고 이후 증상이 멈췄다고 글쓴이가 밝힌 글만 넣는다(예외: 0x1A 램 사례는 원인 스틱이 가려진 단계까지만 확인된 글이며 '한계'에 그렇게 적었다). 여러 부품을 한꺼번에 바꾼 글, 해결 안 된 글, 후기 없는 글은 넣지 않는다.
 - 글을 복사하지 않고 한국어로 줄여 적었으며 출처 링크를 붙인다. 개인이 올린 글이라 사실 여부와 일반화는 보장되지 않는다.
 - 순위·점수·적중률(수리 기록 집계)에는 쓰지 않는다. 우리가 직접 처리한 사례가 아니므로 '수리 기록'과 섞지 않는다.
 """
@@ -9,7 +9,7 @@ from typing import Optional
 
 from repair_log_store import PARTS
 
-CHECKED_ON = "2026-12-03"
+CHECKED_ON = "2026-12-03"  # 사례에 checked_on이 있으면 그 날짜를 쓴다
 MAX_SHOWN = 3
 
 # {"code": "0x124", "part": PARTS 키, "symptom": 한 줄, "did": 한 일, "isolation": 어떻게 원인이 가려졌는지,
@@ -30,6 +30,11 @@ PUBLIC_CASES: list = [
      "isolation": "파워 교체는 효과가 없었고 드라이버 버전을 내렸을 때 안정화됨.",
      "limit": "'며칠째 안정'이라는 짧은 확인이고, GPU 전력 제한 변경 등 여러 시도 끝의 결과라 마지막 롤백만이 원인이라는 근거는 약함.",
      "site": "Microsoft Q&A", "url": "https://learn.microsoft.com/en-us/answers/questions/5858963/constant-dpc-watchdog-violation-while-playing-cert"},
+    {"code": "0x1A", "part": "ram", "symptom": "램 4개(8GB×4)를 새로 꽂은 뒤 무작위로, 종료 버튼을 누르는 순간에도 MEMORY_MANAGEMENT 블루스크린",
+     "did": "램을 한 개씩 따로 memtest86에 돌리자 3개는 통과했고 1개는 시작하자마자 오류 130개가 나와, 그 한 개를 판매처에 문의하겠다고 함.",
+     "isolation": "같은 시험을 개별 스틱마다 반복해 한 개만 즉시 오류를 냈음.",
+     "limit": "글쓴이가 그 스틱을 빼거나 교체한 뒤 블루스크린이 멈췄는지는 적지 않음(원인 스틱이 가려진 단계까지만 확인). 불량 스틱인지 슬롯 문제인지도 따로 구분하지 않음.",
+     "site": "Tom's Hardware 포럼", "url": "https://forums.tomshardware.com/threads/bsod-memory_management.3789786/", "checked_on": "2026-12-04"},
 ]
 
 
@@ -47,7 +52,7 @@ def public_cases_for(stop_codes: list) -> list:
     out = []
     for case in PUBLIC_CASES:
         if _code_int(case["code"]) in wanted:
-            out.append(dict(case, partLabel=PARTS[case["part"]], checkedOn=CHECKED_ON))
+            out.append(dict(case, partLabel=PARTS[case["part"]], checkedOn=case.get("checked_on", CHECKED_ON)))
         if len(out) >= MAX_SHOWN:
             break
     return out
