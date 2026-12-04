@@ -8,6 +8,11 @@
 // - 상단 띠배너(2026-11-17)는 이 스크립트가 들어간 모든 페이지에 뜬다. 닫으면 그 탭 세션 동안 숨긴다.
 // - 연락처·가격·지역은 아래 REPAIR 값만 고치면 전 페이지에 반영된다.
 (() => {
+  const feedbackScript = document.createElement("script");
+  feedbackScript.src = "guide-feedback.js?v=feedback-20261204a";
+  feedbackScript.defer = true;
+  document.head.append(feedbackScript);
+
   if (window.__itsvcRepairCta) return;
   window.__itsvcRepairCta = true;
 
@@ -145,12 +150,15 @@
   };
 
   const buildMessage = () => {
+    const feedback = window.itsvcRepairContext || {};
     const lines = [
       "[itsvc.co.kr 문의 참고]",
       `페이지: ${document.title.trim()}`,
       `주소: ${location.href}`,
     ];
     const result = collectResultText();
+    if (feedback.pageCode) lines.push("페이지 코드:", feedback.pageCode);
+    if (feedback.stuckStep) lines.push("막힌 단계:", feedback.stuckStepLabel || feedback.stuckStep);
     if (result) lines.push("진단 결과:", result);
     lines.push("증상: ", "언제부터: ", "지역(방문 희망 시): ");
     return lines.join("\n");
