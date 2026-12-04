@@ -287,7 +287,11 @@
       ${partsLinksHtml()}`;
 
     box.querySelector(".repair-cta__kakao").addEventListener("click", () => track("kakao"));
-    box.querySelector("[data-remote-link]").addEventListener("click", () => track("remote_page"));
+    box.querySelector("[data-remote-link]").addEventListener("click", () => {
+      track("remote_page");
+      // GA4 이벤트 만들기로는 매개변수 조건 이벤트를 못 만들어 원격 점검 안내 클릭을 직접 전송(주요 이벤트 후보).
+      try { if (typeof window.gtag === "function") window.gtag("event", "remote_click", { cta_action: "remote_page", page_path: location.pathname }); } catch (error) { /* 측정 실패는 무시 */ }
+    });
     box.querySelectorAll("[data-as-link]").forEach((link) => link.addEventListener("click", () => track(`as_${link.dataset.asLink}`)));
 
     const copyBtn = box.querySelector(".repair-cta__copy");
