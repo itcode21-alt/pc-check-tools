@@ -141,6 +141,7 @@
 - **색인·수집 요청 후보(신규 페이지)**: `remote-support`, `device-test`, `inspection-report`, `as-center-finder`, `parts-support`, `hardware-pawnio-driver-guide` — 구글·네이버·Bing 요청 여부 미확인. 다른 장치에서 이미 요청했다면 알려 주세요.
 
 ## 작업 이력 (최신순)
+- 12/6 업데이트 트래커·뉴스에 PxHlpa64.sys 구버전(3.1.16 이하) 드라이버 부팅 불가 문제 카드 추가(Microsoft Learn 25H2 알려진 문제, 12/2 확인됨, 해결 업데이트는 "며칠 내" 예정 → 다음 점검 때 해결 여부 확인). 복구 환경 명령은 Windows에서 실행해 보지 못함(원문 안내만 옮김). 홈 카드는 자동 갱신으로 이미 있었음.
 - 12/4 `repair-cta.js`: 원격 점검 안내 링크(`[data-remote-link]`) 클릭 때 기존 `repair_cta`(cta_action=remote_page)에 더해 GA4 `remote_click`(cta_action, page_path)을 직접 전송(GA4 UI로 조건 이벤트를 못 만들어서). 로컬에서 클릭 1회에 두 이벤트 1개씩 발화 확인. 토큰 `cta-rel-20261204a`(HTML 478개). 배포 후 24시간쯤 지나 이벤트 목록에 `remote_click`이 나타나면 **주요 이벤트로 지정**(사용자/다음 작업). 위저드(`wizard_contact_click` action=remote)·분석기는 따로 두었음.
 - 12/4 GA4 스트림 설정: 향상된 측정의 **양식 상호작용 끔**(저장 확인, 켜진 항목 +4→+3). **`remote_click` 이벤트는 만들지 못함** — 이 속성의 "이벤트 만들기"(이벤트 화면·스트림 화면 모두)는 트리거로 `page_view`·`form_submit`+URL 조건만 지원해 `repair_cta`+`cta_action=remote_page` 조건을 쓸 수 없음(계획 문서 3단계 ③의 방법은 불가). 대안: ①탐색 보고서에서 `repair_cta`를 `cta_action`(맞춤 측정기준으로 등록됨)으로 필터 ②원하면 `repair-cta.js`가 원격 점검 클릭 때 `remote_click`을 직접 보내도록 코드 수정(사용자 결정). 맞춤 측정기준 `cta_action` 등록 완료.
 - 12/4 GA4 사용자 할 일 처리(관리 화면): ①`wizard_solved`·`wizard_contact_click` 주요 이벤트 지정(주요 이벤트 총 7개 + 기본 3개) ②맞춤 측정기준 14개 등록(이벤트 범위, 이름=매개변수 이름 동일; `run_kind`는 아직 데이터가 없어 목록에 없었지만 직접 입력으로 등록됨). **아직 남음**: `analyzer_remote_submit`·`analyzer_cta_click`·`analyzer_kakao_copy`는 이벤트 목록에 나타난 뒤(발생해야 보임) 주요 이벤트 지정, `remote_click` 이벤트 만들기, 향상된 측정의 폼 상호작용 끄기(스트림 설정).
