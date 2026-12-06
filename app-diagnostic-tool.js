@@ -219,6 +219,7 @@ const parseHWiNFOCsv = (text) => {
     // 같은 시간 기반 지표가 모든 HWiNFO 기본 로그에서 항상 0/빈 값이었다.
     const dateColIndex = headers.findIndex((header) => /^date$|^날짜$/i.test(header.trim()));
     const timeColIndex = headers.findIndex((header) => /^time$|^시간$/i.test(header.trim()));
+    const itsvcUtcIndex = headers.findIndex((header) => /^ITSVC Live Monitor UTC Timestamp(?:\s*\(HWiNFO CSV compatible\))?$/i.test(header.trim()));
     const combinedColIndex = headers.findIndex((header) => /date[ /-]?time|timestamp|날짜\s*[/-]?\s*시간/i.test(header) && !/^date$|^time$/i.test(header.trim()));
     // 날짜 형식은 Windows 지역 설정에 따라 30.7.2026(일.월.년, 한국판 HWiNFO),
     // 7/30/2026(미국), 30/07/2026(영국), 2026-07-30(ISO)로 제각각이다. 앞의 두 값이
@@ -316,7 +317,13 @@ const parseHWiNFOCsv = (text) => {
       else devices.board = devices.board || value;
     });
     let timestamps = [];
-    if (dateColIndex >= 0 && timeColIndex >= 0 && dateColIndex !== timeColIndex) {
+    if (itsvcUtcIndex >= 0) {
+      timestamps = rows.map((row) => {
+        const value = String(row[itsvcUtcIndex] || "").trim();
+        const ms = /Z$/i.test(value) ? Date.parse(value) : NaN;
+        return Number.isFinite(ms) ? ms : null;
+      });
+    } else if (dateColIndex >= 0 && timeColIndex >= 0 && dateColIndex !== timeColIndex) {
       timestamps = rows.map((row) => {
         const rawDate = String(row[dateColIndex] || "").trim();
         const rawTime = String(row[timeColIndex] || "").trim();
@@ -385,7 +392,7 @@ const parseHWiNFOCsv = (text) => {
       // 있는 열만 이 카테고리로 잡는다.
       { key: "fan", label: "팬 회전수", unit: "RPM", pattern: /(?:cpu|gpu|system|chassis|case|시스템|케이스).*(?:rpm|회전)/i },
       { key: "cpuPower", label: "CPU 패키지 전력", unit: "W", pattern: /(?:cpu|시피유).*(?:power|전력)/i },
-      { key: "gpuPower", label: "GPU 전력", unit: "W", pattern: /(?:gpu|그래픽).*(?:power|전력)/i },
+      { key: "gpuPower", label: "GPU 전체 전력", unit: "W", pattern: /^(?:(?:총\s*|total\s+)?(?:gpu|그래픽)\s*(?:(?:total|board|package|전체|총)\s*)?(?:power(?:\s+(?:draw|consumption))?|전력(?:\s*소비)?)|total\s+board\s+power)\s*(?:\[W\])?$/i },
       { key: "cpuVoltage", label: "CPU 전압", unit: "V", pattern: /(?:cpu|시피유).*(?:core voltage|voltage|vid|전압)/i },
       { key: "gpuVoltage", label: "GPU 전압", unit: "V", pattern: /(?:gpu|그래픽).*(?:core voltage|voltage|전압)/i },
       // PSU/12V 레일 전압: 게임 중 GPU 부하 스파이크로 12V 레일이 ATX 규격
@@ -410,7 +417,17 @@ const parseHWiNFOCsv = (text) => {
       { key: "physicalMemoryLoad", label: "물리 메모리 사용량", unit: "%", pattern: /(?:physical\s*memory|물리적\s*메모리).*(?:load|usage|utilization|사용량|사용률|부하)/i, thresholds: [85, 95] },
       { key: "virtualMemoryLoad", label: "가상 메모리 사용량", unit: "%", pattern: /(?:virtual\s*memory|가상\s*메모리).*(?:load|usage|utilization|사용량|사용률|부하)/i, thresholds: [90, 98] },
       { key: "cpuClock", label: "CPU 유효 클럭", unit: "MHz", pattern: /(?:cpu|시피유).*(?:effective|core|clock|클럭).*(?:clock|mhz|클럭)/i },
-      { key: "gpuClock", label: "GPU 클럭", unit: "MHz", pattern: /(?:gpu|그래픽).*(?:clock|mhz|클럭)/i },
+      { key: "gpuClock", label: "GPU 코어 클럭", unit: "MHz", pattern: /^(?:gpu|그래픽)\s*(?:(?:core|graphics|코어)\s*)?(?:clock|클럭)\s*(?:\((?:effective|measured|측정값)\))?\s*(?:\[MHz\])?$/i },
+      { key: "diskInternalTemp", label: "디스크 내부 채널 온도", unit: "°C", pattern: /(?:디스크|disk|drive|ssd|nvme).*(?:온도|temp(?:erature)?)\s*(?:센서\s*|sensor\s*)?#?\d+\b/i, perChannel: true },
+      { key: "diskLife", label: "디스크 남은 수명", unit: "%", pattern: /디스크\s*남은\s*수명|(?:drive|disk).*(?:remaining life|life remaining)/i, perChannel: true },
+      { key: "diskSpare", label: "디스크 가용 스페어", unit: "%", pattern: /사용\s*가능한\s*스페어|available\s*spare(?!\s*threshold)/i, perChannel: true },
+      { key: "ryzenLimit", label: "CPU 전력·전류 한도 사용률", unit: "%", pattern: /\b(?:PPT|TDC|EDC)\b.*(?:limit|제한|한도).*\[%\]/i, perChannel: true },
+      { key: "ryzenC6", label: "CPU C6 점유율", unit: "%", pattern: /\b(?:package|core)\b.*\bC6\b.*(?:residency|점유율)/i, perChannel: true },
+      { key: "vrmCurrent", label: "VRM 전류", unit: "A", pattern: /current\s*\((?:iout|iin)\)|(?:vrm|vr)\s.*(?:current|전류)/i, perChannel: true },
+      { key: "vrmPower", label: "VRM 전력", unit: "W", pattern: /(?:power|전력).*\((?:pout|pin|입력|출력)\)/i, perChannel: true },
+      { key: "vrmEfficiency", label: "VRM 효율", unit: "%", pattern: /\bvrm\b.*(?:efficiency|효율)/i, perChannel: true },
+      { key: "frameRate", label: "PresentMon FPS", unit: "FPS", pattern: /(?:framerate|프레임\s*속도).*(?:presented|displayed)/i, perChannel: true },
+      { key: "frameTime", label: "PresentMon 프레임 시간", unit: "ms", pattern: /(?:frame\s*time|프레임\s*시간).*(?:presented|displayed)/i, perChannel: true },
     ];
     // rows와 timestamps는 같은 인덱스로 정렬되어 있어, 특정 값이 찍힌 시점을
     // 그대로 시각으로 되짚어볼 수 있다(최고 온도가 정확히 몇 시 몇 분에
@@ -425,7 +442,10 @@ const parseHWiNFOCsv = (text) => {
       const candidates = headers.map((header, index) => ({ header, index }))
         .filter(({ header }) => category.pattern.test(header)
           && !/\[\s*(?:yes\s*\/\s*no|예\s*\/\s*아니[오요])\s*\]/i.test(header)
-          && !(category.key === "gpuTemp" && /hot spot|hotspot|junction/i.test(header))
+          && !(category.key === "gpuTemp" && /hot[ -]?spot|junction|핫\s*스팟|접합|메모리|memory|vrm|limit|한계|제한/i.test(header))
+          && !(category.key === "diskTemp" && /(?:온도|temp(?:erature)?)\s*(?:센서\s*|sensor\s*)?#?\d+\b|airflow|기류|최고|maximum/i.test(header))
+          && !(category.key === "gpuVoltage" && /\b(?:8-?pin|12v|pcie|input)\b|입력|라인/i.test(header))
+          && (!category.perChannel || /\[([^\]]+)\]\s*$/.exec(header)?.[1].toLowerCase() === category.unit.toLowerCase())
           // 단위가 %인 항목(사용률)에는 [MB]·[MHz]·[ms] 같은 다른 단위의 열을 넣지 않는다. 열 이름 끝의 [단위]가 %가 아니면 제외.
           && !(category.unit === "%" && /\[[^\]%]*\]\s*$/.test(header.trim()))
           // GPU 사용률에 VRAM(메모리) 사용량이 섞이지 않게 한다. HWiNFO 영문판의 "GPU Memory Usage [%]"도 해당.
@@ -484,11 +504,20 @@ const parseHWiNFOCsv = (text) => {
           : "info";
         return { ...category, ...best, status };
       };
-      if (category.key === "fan") {
+      if (category.key === "fan" || category.perChannel) {
         // CPU 팬, GPU 팬1/2, 케이스 팬은 서로 다른 부품이다. 점수가 가장 높은
         // 팬 하나만 대표로 보여주면, 다른 팬 하나가 죽어도(0 RPM) 화면에는
         // 안 나타난다 — 팬은 예외적으로 감지된 모든 열을 각각 카드로 낸다.
-        summaries.forEach((summary) => metrics.push(buildMetric(summary)));
+        const headersSeen = new Map();
+        summaries.forEach((item) => {
+          const name = `${item.sourceName || ""}\u0000${item.header}`;
+          headersSeen.set(name, (headersSeen.get(name) || 0) + 1);
+        });
+        summaries.forEach((summary) => {
+          const name = `${summary.sourceName || ""}\u0000${summary.header}`;
+          const label = headersSeen.get(name) > 1 ? `${summary.header} (파일 열 ${summary.index + 1})` : summary.header;
+          metrics.push(buildMetric({ ...summary, label }));
+        });
       } else {
         // 드라이브·센서가 여러 개라 열 이름이 같거나 점수가 같을 때는 첫 열이 아니라
         // 가장 걱정스러운 값(높을수록 위험하면 최대값이 큰 쪽, 낮을수록 위험하면 최소값이
@@ -601,17 +630,35 @@ const parseHWiNFOCsv = (text) => {
     if (gpuCore && gpuHot && gpuCore.index === gpuHot.index) metrics.splice(metrics.indexOf(gpuHot), 1);
     // WHEA(하드웨어 오류) 개수는 "출처가 Windows Hardware Errors (WHEA)"인 숫자 열에서 읽는다.
     // 예전에는 꼬리 행의 이 이름만 보고 "WHEA 관련 문구가 있습니다"라고 경고했다.
-    let wheaMax = 0;
-    let wheaColumns = 0;
-    if (sourceRow) {
-      headers.forEach((header, index) => {
-        if (!/whea|hardware errors/i.test(String(sourceRow[index] || ""))) return;
-        const values = rows.map((row) => numericValue(row[index])).filter((value) => value !== null);
-        if (!values.length) return;
-        wheaColumns += 1;
-        wheaMax = Math.max(wheaMax, ...values);
+    const hardwareSignals = headers.flatMap((header, index) => {
+      const source = String(sourceRow?.[index] || "");
+      const kind = /^(?:디스크\s*(?:오류|경고)|(?:drive|disk)\s*(?:failure|warning))\b|^디스크\s*(?:오류|경고)\s*\[/i.test(header) ? "smart"
+        : /PCI(?:e|\s*Express).*error\s*counter|PCIe.*오류\s*카운터/i.test(header) ? "pcie"
+        : /whea|hardware errors/i.test(source) || /\bwhea\b.*(?:errors?|count)|\bwhea\b.*오류/i.test(header) ? "whea" : null;
+      if (!kind) return [];
+      const observations = [];
+      let last = null, max = 0, total = 0, count = 0;
+      rows.forEach((row, rowIndex) => {
+        const raw = String(row[index] || "").trim();
+        const value = kind === "smart"
+          ? /^(yes|true|on|예|1)$/i.test(raw) ? 1 : /^(no|false|off|아니요|아니오|0)$/i.test(raw) ? 0 : null
+          : numericValue(raw);
+        if (value === null || !Number.isSafeInteger(value) || value < 0) { last = null; return; }
+        count++;
+        max = Math.max(max, value);
+        const change = kind === "smart" ? (value === 1 && last !== 1 ? 1 : 0)
+          : last !== null && value >= last ? value - last : 0;
+        if (change > 0) {
+          total += change;
+          if (Number.isFinite(timestamps[rowIndex])) observations.push({ t: timestamps[rowIndex], change, value });
+        }
+        last = value;
       });
-    }
+      return count ? [{ header, source: cleanSource(source), kind, max, total, observations }] : [];
+    });
+    const wheaSignals = hardwareSignals.filter((signal) => signal.kind === "whea");
+    const wheaColumns = wheaSignals.length;
+    const wheaMax = Math.max(0, ...wheaSignals.map((signal) => signal.max));
     // ── 시간축 종합 리포트용 압축 시계열 ─────────────────────────────────────────
     // 온도·전력·전압 열을 구간(버킷)별 최댓값(전압은 최솟값)으로 줄여 둔다. 행 전체를 보관하면 수 MB가 되지만
     // 버킷으로 줄이면 수 KB라 카트(sessionStorage)에도 담을 수 있다. 크래시 직전 몇 분의 상태를 이벤트·덤프 시각과
@@ -627,9 +674,11 @@ const parseHWiNFOCsv = (text) => {
       if (spanMs <= 0) return null;
       const bucketMs = Math.max(10000, Math.ceil(spanMs / 400 / 1000) * 1000);
       const count = Math.floor(spanMs / bucketMs) + 1;
-      const wanted = ["cpuTemp", "gpuTemp", "gpuHotspot", "vrmTemp", "diskTemp", "hddTemp", "chipsetTemp", "cpuPower", "gpuPower", "psuMain12v", "psuMain5v", "gpu12vInput", "cpuUsage", "gpuUsage"];
+      const wanted = ["cpuTemp", "gpuTemp", "gpuHotspot", "vrmTemp", "diskTemp", "hddTemp", "chipsetTemp", "cpuPower", "gpuPower", "psuMain12v", "psuMain5v", "gpu12vInput", "gpu8pinInput", "cpuUsage", "gpuUsage", "gpuClock"];
+      const timelineMetrics = new Map(metrics.filter((metric) => wanted.includes(metric.key) || metric.key === "fan" || metric.perChannel)
+        .map((metric) => [metric.key === "fan" || metric.perChannel ? `${metric.key}:${metric.index}` : metric.key, metric]));
       const series = {};
-      metrics.filter((metric) => wanted.includes(metric.key) && metric.index !== undefined).forEach((metric) => {
+      timelineMetrics.forEach((metric, key) => {
         const low = metric.direction === "low";
         const values = new Array(count).fill(null);
         valid.forEach(({ t, i }) => {
@@ -639,14 +688,14 @@ const parseHWiNFOCsv = (text) => {
           values[bucket] = values[bucket] === null ? value : (low ? Math.min(values[bucket], value) : Math.max(values[bucket], value));
         });
         const scale = metric.unit === "V" ? 1000 : 10;
-        series[metric.key] = { label: metric.label, unit: metric.unit, low, thresholds: metric.thresholds || null, header: metric.header, source: metric.sourceName || "", values: values.map((v) => (v === null ? null : Math.round(v * scale) / scale)) };
+        series[key] = { label: metric.label, unit: metric.unit, low, thresholds: metric.thresholds || null, header: metric.header, source: metric.sourceName || "", values: values.map((v) => (v === null ? null : Math.round(v * scale) / scale)) };
       });
       // 로그가 크래시로 끊긴 경우 "끊기기 직전 2분"이 가장 중요하다. 버킷 경계 때문에 구간이 밀리지 않도록 마지막
       // 1시간(최대 4,000행)은 원본 행 값을 그대로 보관한다(이 값은 메모리에만 있고 카트·저장소에는 들어가지 않는다).
       const tailRows = valid.filter((point) => point.t >= endMs - 60 * 60000).slice(-4000);
       const tail = { rel: tailRows.map((point) => point.t - endMs), series: {}, throttle: [], pmic: [] };
       Object.keys(series).forEach((key) => {
-        const metric = metrics.find((item) => item.key === key && item.index !== undefined);
+        const metric = timelineMetrics.get(key);
         const scale = metric.unit === "V" ? 1000 : 10;
         tail.series[key] = tailRows.map(({ i }) => {
           const value = numericValue(rows[i][metric.index]);
@@ -665,10 +714,10 @@ const parseHWiNFOCsv = (text) => {
         });
         return flags;
       };
-      return { startMs, endMs, bucketMs, count, series, tail, throttle: flagBuckets(throttleColumns, ["power", "thermal"]), pmic: flagBuckets(pmicColumns, null) };
+      return { startMs, endMs, bucketMs, count, series, tail, absoluteTime: itsvcUtcIndex >= 0, throttle: flagBuckets(throttleColumns, ["power", "thermal"]), pmic: flagBuckets(pmicColumns, null) };
     })();
 
-    return { metrics, sampleCount: rows.length, quality, throttleEvents, throttleInferences, pmicEvents, devices, wheaMax, wheaColumns, timeline };
+    return { metrics, sampleCount: rows.length, quality, throttleEvents, throttleInferences, pmicEvents, devices, wheaMax, wheaColumns, hardwareSignals, timeline };
   };
 
 // dxdiag·msinfo32 내보내기는 "라벨: 값"(dxdiag) 또는 "라벨<탭>값"(msinfo32) 형식이고,
@@ -1619,6 +1668,14 @@ const analyzeHardwareLog = (rawValue, forcedFormat) => {
       if (benignThrottle.length && !meaningfulThrottle.length) {
         addDiagnosis("info", "GPU 전압 상한은 정상 부스트 동작일 가능성이 높습니다", `${benignThrottle.map((event) => `${event.header} ${Math.round(event.ratio * 100)}%`).join(" · ")} 구간에서 활성화되었습니다. 이는 NVIDIA/AMD 부스트 알고리즘이 신뢰성 전압·최대 작동 전압 상한에 걸어두는 정상적인 동작으로, 대부분의 정상 카드에서도 항상 관측됩니다. 전력 소비·온도 제한 사유가 함께 뜨지 않는 한 단독으로는 고장 근거로 보기 어렵습니다.`, "low");
       }
+      const storageAndLinkSignals = (hwinData.hardwareSignals || []).filter((signal) =>
+        signal.kind === "smart" ? signal.max > 0 : signal.kind === "pcie" && signal.total > 0);
+      if (storageAndLinkSignals.length) {
+        const detail = storageAndLinkSignals.map((signal) => [signal.source, signal.header,
+          signal.kind === "smart" ? "경고 관측" : `기록 중 +${signal.total}`].filter(Boolean).join(" · ")).join(" / ");
+        addDiagnosis("medium", "저장장치 또는 PCIe 오류 신호가 기록되었습니다",
+          `${detail}. 사건 시각의 저장장치·WHEA 이벤트와 대조하세요.`, "verify");
+      }
       if (hwinPmicEvents.length) {
         addDiagnosis("high", "메모리(DIMM) 전원부 과전압/저전압이 기록되었습니다", `${hwinPmicEvents.map((event) => `${event.header}${event.firstTime ? ` (최초 ${event.firstTime})` : ""}`).join(" · ")}. RAM 전원 관리 칩(PMIC)이 전압 이상을 감지했다는 뜻으로, 메모리 모듈 불량·XMP/EXPO 오버클럭 불안정·메인보드 DIMM 전원부 문제를 우선 의심하세요.`, "high");
         addItem(parts, "메모리(RAM) 모듈");
@@ -1897,6 +1954,7 @@ const analyzeHardwareLog = (rawValue, forcedFormat) => {
       batteryVerdicts: battery ? battery.batteries : [],
       metrics: hwinMetrics,
       timeline: hwinData.timeline || null,
+      hardwareSignals: hwinData.hardwareSignals || [],
       sampleCount: hwinData.sampleCount,
       quality: hwinQuality,
       throttleEvents: hwinThrottleEvents,
@@ -1981,20 +2039,23 @@ const renderLogAnalysis = (report, keySuffix = "") => {
       ${report.quality ? `<p class="log-quality-note">데이터 품질: ${report.quality.acceptedRows}/${report.quality.dataRows}개 행 분석 · ${report.quality.timestampCount ? `기록 ${Math.max(0, Math.round(report.quality.durationSeconds / 60))}분 · 중앙 간격 ${report.quality.medianInterval ? `${report.quality.medianInterval.toFixed(1)}초` : "확인 불가"}` : "시간 열 확인 불가"}${report.quality.droppedRows ? ` · 제외 ${report.quality.droppedRows}행` : ""}${report.quality.gapCount ? ` · 큰 공백 ${report.quality.gapCount}회` : ""}</p>` : ""}
       ${report.throttleEvents?.length ? `<p class="log-metric-note log-metric-note--warn">쓰로틀링 기록: ${report.throttleEvents.map((event) => `${escapeEventText(event.header)} ${event.activeCount}회(${Math.round(event.ratio * 100)}%)`).join(", ")}</p>` : ""}
     ` : "";
+    const prioritizedDiagnoses = rankDiagnosticFindings(report.diagnoses);
+    const diagnosticRanks = new Map(prioritizedDiagnoses.map((item, index) => [item, index + 1]));
     const diagnosisList = report.diagnoses?.length ? `
-      <h4>분석 결론</h4>
+      <h4>센서 로그 기준 점검 우선순위</h4>
+      ${prioritizedDiagnoses.length ? "" : '<p class="muted">이 로그만으로는 우선 점검 대상을 정할 근거가 부족합니다.</p>'}
       <div class="log-diagnosis-list">
-        ${report.diagnoses.map((item) => `
+        ${[...prioritizedDiagnoses, ...report.diagnoses.filter((item) => !diagnosticRanks.has(item))].map((item) => `
           <div class="log-diagnosis log-diagnosis--${item.tone}">
             <div class="log-diagnosis-head">
-              <strong>${escapeEventText(item.title)}</strong>
+              <strong>${diagnosticRanks.has(item) ? `${diagnosticRanks.get(item)}순위 · ` : ""}${escapeEventText(item.title)}</strong>
               ${confidenceBadge(item.confidence)}
             </div>
             <p>${escapeEventText(item.detail)}</p>
           </div>
         `).join("")}
       </div>
-    ` : "";
+    ` : report.sampleCount ? '<p class="muted">이 로그에서 우선 점검 대상을 정할 만한 이상 신호를 찾지 못했습니다.</p>' : "";
     const linkList = report.links.length ? `
       <div class="log-link-list">
         ${report.links.map((item) => `<a href="${item.href}">${item.label}</a>`).join("")}
@@ -2072,7 +2133,7 @@ const renderLogAnalysis = (report, keySuffix = "") => {
             quality: report.quality || null,
             sampleCount: report.sampleCount || 0,
           },
-        }) : ""}
+        }).replace(">진단 카트에 담기</button>", ">이 결과로 종합진단 계속하기</button>") : ""}
         <p class="log-privacy-note">서버 전송 없이 브라우저에서 만들어지며, 컴퓨터 이름·사용자 이름·경로는 저장 전 자동으로 가려집니다.</p>
       </div>
       ${report.fields.length || report.alerts.length ? `<div class="ai-log-summary-result" aria-live="polite" data-ai-log-summary-result></div>` : ""}
@@ -2142,6 +2203,12 @@ const renderAiMissingNotice = (reason) => `
 const TONE_RANK = { high: 3, medium: 2, low: 1, info: 0 };
 
 const toneRank = (tone) => TONE_RANK[tone] ?? 0;
+
+const rankDiagnosticFindings = (findings = []) => {
+  const confidenceRank = { high: 3, verify: 2, low: 1 };
+  return findings.filter((item) => item?.title && item.confidence && toneRank(item.tone) >= 2)
+    .sort((a, b) => toneRank(b.tone) - toneRank(a.tone) || (confidenceRank[b.confidence] || 0) - (confidenceRank[a.confidence] || 0));
+};
 
 const recordMissingEvent = ({ id, source, level, time }) => {
     if (!id) return readMissingEventReports().length;
@@ -3203,7 +3270,7 @@ if (diagnosticRoot) {
         <button type="button" class="diagnostic-mode-tab" role="tab" aria-selected="false" aria-controls="diagnostic-code" data-diagnostic-mode="code"><strong>오류 코드</strong><span>코드 직접 입력</span></button>
         <button type="button" class="diagnostic-mode-tab" role="tab" aria-selected="false" aria-controls="diagnostic-parts" data-diagnostic-mode="parts"><strong>PC 부품</strong><span>이미지에서 선택</span></button>
         <button type="button" class="diagnostic-mode-tab" role="tab" aria-selected="false" aria-controls="diagnostic-event" data-diagnostic-mode="event"><strong>이벤트 뷰어</strong><span>ID·원본으로 찾기</span></button>
-        <button type="button" class="diagnostic-mode-tab" role="tab" aria-selected="false" aria-controls="diagnostic-log" data-diagnostic-mode="log"><strong>로그 분석</strong><span>고급 진단</span></button>
+        <button type="button" class="diagnostic-mode-tab" role="tab" aria-selected="false" aria-controls="diagnostic-log" data-diagnostic-mode="log"><strong>센서 로그 분석</strong><span>온도·전력·클럭 확인</span></button>
         <a class="diagnostic-mode-tab" href="minidump-analyzer.html"><strong>미니덤프·이벤트 종합 분석</strong><span>BSOD 덤프+로그 정밀 판정</span></a>
         <button type="button" class="diagnostic-mode-tab" role="tab" aria-selected="false" aria-controls="diagnostic-ai" data-diagnostic-mode="ai"><strong>AI에게 물어보기</strong><span>자유롭게 질문하기</span></button>
         <button type="button" class="diagnostic-mode-tab diagnostic-mode-tab--combined" role="tab" aria-selected="false" aria-controls="diagnostic-combined" data-diagnostic-mode="combined"><strong>종합진단<span class="basket-tab-badge" data-basket-tab-count hidden>0</span></strong><span>모아서 한번에 분석</span></button>
@@ -3280,10 +3347,11 @@ if (diagnosticRoot) {
       <section id="diagnostic-log" class="diagnostic-mode-panel log-panel" role="tabpanel" data-diagnostic-panel="log" hidden>
         <div class="code-panel-head">
           <div>
-            <p class="eyebrow">하드웨어 정보 로그</p>
-            <h3>로그 파일을 올리거나 붙여넣으면 핵심 정보를 읽어줍니다</h3>
+            <p class="eyebrow">센서 로그 분석</p>
+            <h3>온도·전력·클럭 기록 확인</h3>
+            <p>센서 기록에서 점검할 지점을 확인합니다. 오류 기록과 함께 판단하려면 결과를 종합진단으로 가져가세요.</p>
           </div>
-          <p class="muted">예: dxdiag, msinfo32, CrystalDiskInfo, HWiNFO 텍스트</p>
+          <p class="muted">HWiNFO·ITSVC CSV, CrystalDiskInfo, dxdiag, msinfo32</p>
         </div>
         <p class="log-privacy-note"><strong>브라우저 내 처리</strong> 파일과 입력 내용은 서버로 전송되지 않습니다.</p>
         <div class="log-format-picker">
@@ -3535,6 +3603,10 @@ if (diagnosticRoot) {
           </ol>
           <p class="combined-howto-note"><strong>참고:</strong> 항목이 많다고 진단이 더 정확해지는 것은 아닙니다. 같은 증상과 발생 시점에 관련된 자료부터 담아 주세요.</p>
         </section>
+        <div class="result-card-actions" aria-label="종합진단에 자료 추가">
+          <a class="btn secondary" href="minidump-analyzer.html">덤프·이벤트 분석 추가</a>
+          <a class="btn secondary" href="#diagnostic-log" data-diagnostic-goto="log">센서 로그 분석 추가</a>
+        </div>
         <div class="diagnosis-basket" data-diagnosis-basket></div>
       </section>
 
@@ -3712,7 +3784,7 @@ if (diagnosticRoot) {
       : "";
     let lastLogBasketBundle = null;
     const renderLogBatchButton = () => lastLogBasketBundle?.sessions?.length
-      ? `<div class="event-batch-actions"><p>업로드한 ${lastLogBasketBundle.sessions.length}개 로그 세션의 분석 결과를 하나로 묶어 담을 수 있습니다.</p><button type="button" class="btn primary code-button" data-basket-add-all-logs>전체 로그 세션 분석 결과를 진단 카트에 담기</button></div>`
+      ? `<div class="event-batch-actions"><p>업로드한 ${lastLogBasketBundle.sessions.length}개 로그 세션의 분석 결과를 하나로 묶습니다.</p><button type="button" class="btn primary code-button" data-basket-add-all-logs>이 결과로 종합진단 계속하기</button></div>`
       : "";
     const renderHardwareLog = (value) => {
       // selectedLogFormat: 사용자가 로그 종류 칩을 직접 선택했다면 그 형식을
@@ -5029,18 +5101,30 @@ if (diagnosticRoot) {
         </section>
       `;
     };
-    const openBasketConfirm = (item) => {
+    const focusCombined = () => {
+      window.location.hash = "diagnostic-combined";
+      activateDiagnosticMode("combined");
+      basketRoot.scrollIntoView({ block: "start" });
+      const next = basketRoot.querySelector("[data-basket-analyze]");
+      next?.focus({ preventScroll: true });
+    };
+    const openBasketConfirm = (item, continueToCombined = false) => {
+      if (basketItems.some((existing) => existing.key === item.key) && continueToCombined) {
+        focusCombined();
+        return;
+      }
       openConfirmDialog({
-        title: "진단 카트에 담기",
+        title: continueToCombined ? "이 결과로 종합진단 계속하기" : "진단 카트에 담기",
         item: `[${typeLabelLookup[item.type] || item.type}] ${item.title}`,
-        message: "이 항목을 진단 카트에 담을까요? 나중에 종합진단 탭에서 모아서 분석할 수 있습니다.",
-        okLabel: "담기",
+        message: continueToCombined ? "이 결과를 담고 종합진단으로 이동합니다. 다른 자료를 추가한 뒤 분석할 수 있습니다." : "이 결과를 담으면 종합진단에서 다른 자료와 함께 분석할 수 있습니다.",
+        okLabel: continueToCombined ? "담고 이동" : "담기",
         onConfirm: () => {
           if (!basketItems.some((existing) => existing.key === item.key)) {
             basketItems = [...basketItems, item];
             writeBasket(basketItems);
             renderBasket();
           }
+          if (continueToCombined) focusCombined();
         },
       });
     };
@@ -5077,6 +5161,14 @@ if (diagnosticRoot) {
           <button type="button" class="basket-chip-remove" data-basket-remove="${escapeEventText(item.key)}" aria-label="담은 항목 제거">×</button>
         </span>
       `).join("");
+      const details = basketItems.filter((item) => item.type === "log" || item.type === "minidump" || item.type === "event").map((item) => `
+        <details>
+          <summary>${escapeEventText(item.title)} · 저장된 근거</summary>
+          ${item.timeStart || item.time ? `<p>${escapeEventText(item.timeStart || item.time)}${item.timeEnd && item.timeEnd !== item.timeStart ? ` ~ ${escapeEventText(item.timeEnd)}` : ""}</p>` : ""}
+          ${item.summary ? `<p>${escapeEventText(item.summary)}</p>` : ""}
+          ${item.causes?.length ? `<ul class="mini-list">${item.causes.map((cause) => `<li>${escapeEventText(cause)}</li>`).join("")}</ul>` : ""}
+        </details>
+      `).join("");
       basketRoot.innerHTML = `
         ${renderSessionTools()}
         <div class="basket-head">
@@ -5084,6 +5176,7 @@ if (diagnosticRoot) {
           <button type="button" class="btn primary code-button" data-basket-analyze>종합 분석하기</button>
         </div>
         <div class="basket-chip-list">${chips}</div>
+        ${details ? `<section aria-label="자료별 분석 근거">${details}</section>` : ""}
         ${renderTimeAnalysis()}
         <div class="basket-analysis-result" data-basket-analysis-result></div>
         ${renderChecklist()}
@@ -5230,18 +5323,41 @@ if (diagnosticRoot) {
         "다음은 사용자가 진단 과정에서 모은 정보입니다. 전부 같은 PC에서 발생한 문제일 가능성이 높습니다.",
         "각 항목의 '이미 확인된 점검 절차'는 사이트가 이미 검증한 점검 방법이니 새로 지어내지 말고, 이를 바탕으로 어떤 원인일 때 어떤 순서로 확인하면 되는지 우선순위를 정리하세요.",
         "이벤트 뷰어 자료가 있으면 이벤트의 발생 시각과 ID를 1차 기준으로 삼고, HWiNFO 로그는 해당 시각 전후의 온도·전력·팬·사용률을 확인하는 보조 근거로만 해석하세요.",
-        "이들을 종합해서 가장 가능성 높은 원인과, 우선순위가 있는 점검·조치 순서를 알려주세요.",
+        "이들을 종합하여 '점검 우선순위' 제목 아래 1순위부터 번호를 붙여 후보를 제시하세요. 각 후보마다 근거 자료와 권장 점검을 표시하고, 시각이나 장치가 일치하는지 확인할 수 없으면 그 한계를 명시하세요. 유효한 근거가 부족하면 해당 순위를 만들지 마세요.",
         ...(items.some((item) => item.evidence?.kind === "timeline-report") ? ["'시간축 종합 리포트'는 HWiNFO·이벤트 로그·덤프를 같은 시각으로 겹쳐 사건 직전 온도·전압을 확인한 결과입니다. 사건별 판정(고온/전압 처짐/이상 없음)과 HWiNFO 기록이 사건 시각에 끊겼는지를 가장 강한 근거로 삼고, 근거가 없는 부분은 추측하지 말고 부족하다고 말해 주세요."] : []),
         "",
         ...sections,
       ].join("\n");
+    };
+    const renderCombinedPriorities = (items) => {
+      const findings = items.flatMap((item) => {
+        const evidence = item.evidence || {};
+        const candidates = [
+          ...(evidence.diagnoses || []),
+          ...(evidence.priorityCauses || []),
+          ...(evidence.sessions || []).flatMap((session) => session.diagnoses || []),
+        ];
+        return candidates.map((candidate) => ({ ...candidate, source: item.title }));
+      });
+      const selected = new Map();
+      rankDiagnosticFindings(findings).forEach((item) => {
+        const key = item.title.trim().toLowerCase();
+        if (!selected.has(key)) selected.set(key, { ...item, sources: new Set() });
+        selected.get(key).sources.add(item.source);
+      });
+      const ranked = [...selected.values()].slice(0, 8);
+      return `<section aria-label="로그 근거 기준 점검 우선순위">
+        <h4>로그 근거 기준 점검 우선순위</h4>
+        ${ranked.length ? `<p class="muted">담은 자료에서 이상으로 분류된 기록의 점검 순서입니다.</p><ol class="mini-list">${ranked.map((item, index) =>
+          `<li><strong>${index + 1}순위 · ${escapeEventText(item.title)}</strong><p>${escapeEventText(item.detail || "")}</p><small>${escapeEventText([...item.sources].join(" · "))}</small></li>`).join("")}</ol>` : '<p class="muted">담은 자료에 순위를 정할 만한 측정·오류 근거가 부족합니다.</p>'}
+      </section>`;
     };
     const buildBasketFallback = (items, reason) => {
       const causes = [...new Set(items.flatMap((item) => item.causes))];
       const checks = [...new Set(items.flatMap((item) => item.checks))];
       return `
         ${renderAiMissingNotice(reason || "AI 서비스에 연결할 수 없었습니다.")}
-        <p class="muted">AI가 종합 판단한 결과 대신, 담은 항목마다 사이트 자체 오류 데이터베이스(증상·오류코드·이벤트·로그·미니덤프·AI 질문 데이터) 기준으로 정리된 원인·점검 항목을 안내합니다. 여러 항목 간 우선순위까지 종합하지는 않으니, 어떤 항목이 지금 상황과 더 가까운지는 직접 판단해 주세요.</p>
+        <p class="muted">위 점검 순위는 담은 자료의 경고와 기록을 기준으로 계산했습니다. 아래는 각 자료에서 확인할 수 있는 원인과 점검 절차입니다.</p>
         ${causes.length ? `<p><strong>원인 후보(사이트 데이터 기준)</strong></p><ul>${causes.map((value) => `<li>${escapeEventText(value)}</li>`).join("")}</ul>` : ""}
         ${checks.length ? `<p><strong>점검·조치 항목(사이트 데이터 기준)</strong></p><ol>${checks.map((value) => `<li>${escapeEventText(value)}</li>`).join("")}</ol>` : ""}
       `;
@@ -5250,7 +5366,8 @@ if (diagnosticRoot) {
       const resultBox = basketRoot.querySelector("[data-basket-analysis-result]");
       const analysisItems = getAnalysisItems();
       if (!resultBox || !analysisItems.length) return;
-      resultBox.innerHTML = `<p class="muted">담은 항목을 종합해 분석하는 중입니다… (최대 1분 정도 걸릴 수 있습니다)</p>`;
+      const priorityHtml = renderCombinedPriorities(analysisItems);
+      resultBox.innerHTML = `${priorityHtml}<p class="muted">담은 항목을 종합해 분석하는 중입니다… (최대 1분 정도 걸릴 수 있습니다)</p>`;
       try {
         const controller = new AbortController();
         const timeout = setTimeout(() => controller.abort(), AI_ASK_TIMEOUT_MS);
@@ -5267,10 +5384,10 @@ if (diagnosticRoot) {
           ? renderMarkdownLite(data.answer)
           : buildBasketFallback(analysisItems, "AI가 종합 분석 결과를 만들지 못했습니다.");
         basketAnalysisText = data.answer || "[AI 분석 누락] AI가 종합 분석 결과를 만들지 못해 사이트 자체 오류 데이터베이스 기준으로 원인·점검 항목을 안내했습니다.";
-        resultBox.innerHTML = `${answerHtml}${renderAiSources(data.sources)}`;
+        resultBox.innerHTML = `${priorityHtml}${answerHtml}${renderAiSources(data.sources)}`;
       } catch {
         basketAnalysisText = "[AI 분석 누락] AI 서비스에 연결할 수 없어 사이트 자체 오류 데이터베이스 기준으로 원인·점검 항목을 안내했습니다.";
-        resultBox.innerHTML = buildBasketFallback(analysisItems, "AI 서비스에 연결할 수 없었습니다.");
+        resultBox.innerHTML = priorityHtml + buildBasketFallback(analysisItems, "AI 서비스에 연결할 수 없었습니다.");
       }
     };
     renderBasket();
@@ -5335,16 +5452,15 @@ if (diagnosticRoot) {
           evidence: lastLogBasketBundle,
           tone: hotCount > 0 ? "danger" : (normalCount === sessions.length && sessions.length >= 2 ? "warning" : "neutral"),
         };
-        openBasketConfirm(bundleItem);
+        openBasketConfirm(bundleItem, true);
         return;
       }
       const addBtn = event.target.closest("[data-basket-add]");
       if (addBtn) {
         try {
           const item = JSON.parse(addBtn.dataset.basketItem);
-          if (!basketItems.some((existing) => existing.key === item.key)) {
-            openBasketConfirm(item);
-          }
+          if (item.type === "log" || !basketItems.some((existing) => existing.key === item.key))
+            openBasketConfirm(item, item.type === "log");
         } catch {
           // Ignore malformed payloads.
         }
@@ -6042,10 +6158,13 @@ if (diagnosticRoot) {
         const id = (xml.match(/<EventID[^>]*>(\d+)<\/EventID>/i) || [])[1];
         if (!id) return null;
         const timeAttr = (xml.match(/<TimeCreated[^>]*SystemTime=["']([^"']+)["']/i) || [])[1];
-        const t = fallbackTime instanceof Date && !Number.isNaN(fallbackTime.getTime()) ? fallbackTime.getTime() : (timeAttr ? Date.parse(timeAttr.replace(" ", "T")) : NaN);
+        const hasFallback = fallbackTime instanceof Date && !Number.isNaN(fallbackTime.getTime());
+        const t = hasFallback ? fallbackTime.getTime() : (timeAttr ? Date.parse(timeAttr.replace(" ", "T")) : NaN);
         if (Number.isNaN(t)) return null;
         return {
           t,
+          // EVTX 레코드 시각은 FILETIME(UTC)이다. 텍스트·XML은 SystemTime에 Z/오프셋이 있을 때만 UTC 명시로 본다.
+          utc: hasFallback ? true : hasExplicitZone(timeAttr),
           id,
           source: (xml.match(/<Provider[^>]*Name=["']([^"']+)["']/i) || [])[1] || "",
           level: levelOf((xml.match(/<Level>(\d+)<\/Level>/i) || [])[1]),
@@ -6089,7 +6208,7 @@ if (diagnosticRoot) {
               const data = await res.json();
               const t = data.crashTime ? Date.parse(data.crashTime) : NaN;
               if (Number.isNaN(t)) { next.notes.push(`${name}: 발생 시각을 읽지 못해 시간축에 올릴 수 없음`); continue; }
-              next.dumps.push({ name, t, data });
+              next.dumps.push({ name, t, data, utc: hasExplicitZone(data.crashTime) });
               next.sizes.dumps += 1;
             } else if (ext === "evtx") {
               if (file.size > 64 * 1024 * 1024) { next.notes.push(`${name}: 64MB를 넘어 건너뜀`); continue; }
@@ -6102,7 +6221,8 @@ if (diagnosticRoot) {
               if (!added) next.notes.push(`${name}: 이벤트를 읽지 못함`);
               next.sizes.events += added;
             } else if (["csv", "txt", "log", "xml"].includes(ext)) {
-              if (file.size > 40 * 1024 * 1024) { next.notes.push(`${name}: 40MB를 넘어 건너뜀`); continue; }
+              const maxMiB = timelineLogLimitMiB(ext);
+              if (file.size > maxMiB * 1024 * 1024) { next.notes.push(`${name}: ${maxMiB} MiB를 넘어 건너뜀. 오류 전후 구간을 별도 파일로 기록해 분석하세요.`); continue; }
               const text = await decodeHardwareFile(file);
               if (isHwinfoText(text)) {
                 currentHardwareLogMeta = { name, size: file.size, type: file.type };
@@ -6126,7 +6246,7 @@ if (diagnosticRoot) {
           } catch (error) {
             next.notes.push(`${name}: 읽지 못함(${(error && error.message) || "오류"})`);
           }
-          for (let i = eventsBefore; i < next.events.length; i += 1) next.events[i].file = fileIndex;
+          for (let i = eventsBefore; i < next.events.length; i += 1) { next.events[i].file = fileIndex; next.events[i].fileName = name; }
         }
         // 같은 이벤트가 서로 다른 두 파일에 겹쳐 있을 때만 한 번으로 센다. 한 파일 안에서는 같은 시각·같은 ID의
         // 서로 다른 기록이 실제로 있으므로(예: 1초 안에 여러 번) 합치지 않는다.
@@ -6141,8 +6261,13 @@ if (diagnosticRoot) {
       };
 
       // ── 분석 ──────────────────────────────────────────────────────────────
+      // @timeline-evidence:begin (timeline-evidence-check.cjs가 이 구간을 그대로 불러와 검사한다)
+      const timelineLogLimitMiB = (extension) => /^(?:csv|log)$/i.test(extension) ? 64 : 40;
+      const NEAR_MS = 90000; // 사건 직전에 끝난 로그를 "사건을 덮는 로그"로 채택하는 허용 간격(기존 값)
+      const STALE_MS = 24 * 60 * MIN; // 이보다 오래 전에 끝난 로그는 "구간 밖"으로 본다
+      const hasExplicitZone = (raw) => /(?:Z|[+-]\d{2}:?\d{2})\s*$/i.test(String(raw || "").trim());
       const HEAT_KEYS = ["cpuTemp", "gpuTemp", "gpuHotspot", "vrmTemp", "diskTemp", "hddTemp", "chipsetTemp"];
-      const RAIL_KEYS = ["psuMain12v", "psuMain5v", "gpu12vInput"];
+      const RAIL_KEYS = ["psuMain12v", "psuMain5v", "gpu12vInput", "gpu8pinInput"];
       const bucketRange = (tl, from, to) => {
         const first = Math.max(0, Math.floor((from - tl.startMs) / tl.bucketMs));
         const last = Math.min(tl.count - 1, Math.floor((to - tl.startMs) / tl.bucketMs));
@@ -6155,17 +6280,19 @@ if (diagnosticRoot) {
         if (from < abs[0]) return null;
         const picked = [];
         abs.forEach((t, i) => { if (t >= from && t <= to) picked.push(i); });
-        return picked.length ? picked : null;
+        return picked;
       };
       const seriesStat = (tl, key, from, to) => {
         const series = tl.series[key];
         if (!series) return null;
         const values = [];
+        let lastAt = null; // 마지막 표본의 시각(원본 행이면 정확, 버킷이면 버킷 시작 시각)
+        let lastAtKind = "";
         const picked = tailIndexes(tl, from, to);
-        if (picked && tl.tail.series[key]) picked.forEach((i) => { const v = tl.tail.series[key][i]; if (v !== null && v !== undefined) values.push(v); });
+        if (picked && tl.tail.series[key]) picked.forEach((i) => { const v = tl.tail.series[key][i]; if (v !== null && v !== undefined) { values.push(v); lastAt = tl.endMs + tl.tail.rel[i]; lastAtKind = "row"; } });
         else {
           const [first, last] = bucketRange(tl, from, to);
-          for (let i = first; i <= last; i += 1) if (series.values[i] !== null && series.values[i] !== undefined) values.push(series.values[i]);
+          for (let i = first; i <= last; i += 1) if (series.values[i] !== null && series.values[i] !== undefined) { values.push(series.values[i]); lastAt = tl.startMs + i * tl.bucketMs; lastAtKind = "bucket"; }
         }
         if (!values.length) return null;
         const lastValue = values[values.length - 1];
@@ -6176,7 +6303,7 @@ if (diagnosticRoot) {
           if (series.low) level = extreme <= crit ? "crit" : extreme <= warn ? "warn" : "ok";
           else level = extreme >= crit ? "crit" : extreme >= warn ? "warn" : "ok";
         }
-        return { key, label: series.label, unit: series.unit, source: series.source, low: series.low, extreme, lastValue, level, warn, crit, samples: values.length };
+        return { key, label: series.label, unit: series.unit, source: series.source, low: series.low, extreme, lastValue, level, warn, crit, samples: values.length, lastAt, lastAtKind, bucketMs: tl.bucketMs, min: Math.min(...values), max: Math.max(...values) };
       };
       const flagIn = (tl, kind, from, to) => {
         const picked = tailIndexes(tl, from, to);
@@ -6216,13 +6343,18 @@ if (diagnosticRoot) {
       };
 
       const analyze = (data, offsetMs) => {
-        const sessions = data.sessions.map((s) => ({ ...s, tl: { ...s.report.timeline, startMs: s.report.timeline.startMs + offsetMs, endMs: s.report.timeline.endMs + offsetMs } }));
+        const sessions = data.sessions.map((s) => {
+          const timeline = s.report.timeline;
+          const shift = timeline.absoluteTime ? 0 : offsetMs;
+          return { ...s, shift, tl: { ...timeline, startMs: timeline.startMs + shift, endMs: timeline.endMs + shift } };
+        });
         const incidents = [];
         data.dumps.forEach((dump) => incidents.push({ kind: "dump", label: dump.data.stopCode ? `블루스크린 덤프 ${String(dump.data.stopCode).replace(/^0x/i, "0x").toUpperCase().replace("0X", "0x")}${dump.data.stopCodeName ? ` ${dump.data.stopCodeName}` : ""}` : `프로그램 크래시 덤프${dump.data.exceptionName ? ` ${dump.data.exceptionName}` : ""}`, from: dump.t, to: dump.t, exact: true, dump }));
         findShutdownIncidents(data.events).forEach((incident) => {
           // 덤프와 같은 사건(10분 안)이면 덤프로 합친다.
-          const twin = incidents.find((other) => other.kind === "dump" && Math.abs(other.from - incident.to) <= 10 * MIN);
-          if (twin) { twin.merged = incident; return; }
+          const twins = incidents.filter((other) => other.kind === "dump" && Math.abs(other.from - incident.to) <= 10 * MIN);
+          const twin = twins[0];
+          if (twin) { twin.merged = incident; twin.mergeCandidates = twins.length; return; }
           incidents.push(incident);
         });
         incidents.sort((a, b) => a.from - b.from);
@@ -6235,24 +6367,40 @@ if (diagnosticRoot) {
             incident.nearby.set(key, { source: e.source, id: e.id, count: (incident.nearby.get(key)?.count || 0) + 1, level: Math.min(e.level, incident.nearby.get(key)?.level || 9) });
           });
           incident.nearby = [...incident.nearby.values()].sort((a, b) => a.level - b.level || b.count - a.count).slice(0, 6);
+          // 근거 섹션용 원본 이벤트(공급자·ID·실제 시각·파일을 그대로 보존). 공급자가 다르면 같은 ID라도 별개 행이다.
+          const windowEvents = data.events.filter((e) => e.level <= 3 && Number.isFinite(e.t) && e.t >= incident.window.from && e.t <= incident.window.to);
+          incident.evidenceEventTotal = windowEvents.length;
+          incident.evidenceEvents = windowEvents.slice(0, 40).map((e) => ({ t: e.t, source: e.source, id: e.id, level: e.level, fileName: e.fileName || "", rec: e.rec, utc: !!e.utc, rebootLogged: sourceIs(e, /kernel-power/i) && e.id === "41" }));
+          // 세션별 커버리지 상태(센서 없음/구간 밖/사건 전 종료/값 없음/값 있음)
+          incident.coverage = sessions.map((s) => ({ file: s.name, ...sessionCoverage(s, incident) }));
           // 이 사건을 덮는 HWiNFO 세션 찾기: 로그가 사건 구간의 끝을 지나 있거나, 사건 직전에 끝났으면 채택
-          const covering = sessions.find((s) => s.tl.startMs <= incident.to && s.tl.endMs >= incident.from - 90000);
+          const coveringList = sessions.filter((s, i) => incident.coverage[i].reach);
+          incident.hardwareSignals = [];
+          if (coveringList.length === 1) {
+            const session = coveringList[0];
+            const observations = (session.report.hardwareSignals || []).flatMap((signal) =>
+              signal.observations.map((point) => ({ ...point, t: point.t + session.shift, header: signal.header,
+                source: signal.source, kind: signal.kind, file: session.name })));
+            incident.hardwareSignals = observations.filter((point) => point.t >= incident.from - 5 * MIN && point.t <= incident.to)
+              .sort((a, b) => b.t - a.t);
+          }
           incident.hw = null;
-          if (!covering) { incident.hwGap = sessions.length ? "range" : "none"; return; }
+          if (!coveringList.length) { incident.hwGap = sessions.length ? "range" : "none"; return; }
+          // 덮는 로그가 둘 이상이면 어느 쪽이 맞는지 알 수 없으므로 임의로 첫 로그를 고르지 않는다.
+          if (coveringList.length > 1) { incident.hwGap = "ambiguous"; incident.hwCandidates = coveringList.map((s) => s.name); return; }
+          const covering = coveringList[0];
           const tl = covering.tl;
-          const preEnd = Math.min(incident.to, tl.endMs);
-          const preStart = Math.max(tl.startMs, preEnd - 2 * MIN);
-          const stats = [...HEAT_KEYS, ...RAIL_KEYS, "cpuPower", "gpuPower"].map((key) => seriesStat(tl, key, preStart, preEnd)).filter(Boolean);
+          const { preStart, preEnd, stats, supporting } = preStatsFor(tl, incident);
           const cleanStop = (covering.report.quality?.footerRows || 0) > 0;
           incident.hw = {
-            file: covering.name, from: preStart, to: preEnd, stats, cleanStop,
+            file: covering.name, from: preStart, to: preEnd, stats, supporting, cleanStop,
             throttle: flagIn(tl, "throttle", preStart, preEnd), pmic: flagIn(tl, "pmic", preStart, preEnd),
             logEndedAtIncident: !cleanStop && tl.endMs >= incident.from - 90000 && tl.endMs <= incident.to + 90000,
             logEnd: tl.endMs,
           };
           const hot = stats.filter((s) => HEAT_KEYS.includes(s.key) && s.level !== "ok");
           const sag = stats.filter((s) => RAIL_KEYS.includes(s.key) && s.level !== "ok");
-          incident.verdict = hot.some((s) => s.level === "crit") || (hot.length && hot.some((s) => s.level === "warn") && incident.hw.throttle) ? "heat"
+          incident.verdict = !stats.length && !incident.hw.throttle && !incident.hw.pmic ? "nodata" : hot.some((s) => s.level === "crit") || (hot.length && hot.some((s) => s.level === "warn") && incident.hw.throttle) ? "heat"
             : sag.length ? "voltage" : incident.hw.pmic ? "pmic" : incident.hw.throttle ? "throttle" : "clean";
         });
 
@@ -6281,17 +6429,152 @@ if (diagnosticRoot) {
       };
 
       // 시간대 차이 감지: HWiNFO와 사건이 겹치지 않지만 정수 시간만큼 옮기면 겹치는 경우
-      const suggestOffset = (data, offsetMs) => {
-        if (!data.sessions.length) return null;
-        const anchors = [...data.dumps.map((d) => d.t), ...data.events.filter((e) => /kernel-power/i.test(e.source) && e.id === "41").map((e) => e.t)];
-        if (!anchors.length) return null;
-        const covers = (shiftMs) => data.sessions.some((s) => anchors.some((a) => a >= s.report.timeline.startMs + shiftMs - 5 * MIN && a <= s.report.timeline.endMs + shiftMs + 5 * MIN));
-        if (covers(offsetMs)) return null;
+      // 후보를 전부 모은다. 둘 이상이면 하나로 정할 수 없으므로 호출한 쪽이 모호함을 알려야 한다.
+      // 이 함수는 어떤 보정도 적용하지 않는다(적용은 사용자가 버튼을 눌러 시간 보정 입력을 바꿀 때만).
+      // 앵커 중 덤프 crashTime·EVTX 시각은 UTC가 명시된 경우 정확한 시각이고, Kernel-Power 41은 재부팅 때 기록된 시각이라 근사치다.
+      const suggestOffsets = (data, offsetMs) => {
+        const empty = { candidates: [], explicitUtcAnchors: 0, approxAnchors: 0 };
+        const localSessions = data.sessions.filter((s) => !s.report.timeline.absoluteTime);
+        if (!localSessions.length) return empty;
+        const anchors = [
+          ...data.dumps.map((d) => ({ t: d.t, utc: !!d.utc, approx: false })),
+          ...data.events.filter((e) => /kernel-power/i.test(e.source) && e.id === "41").map((e) => ({ t: e.t, utc: !!e.utc, approx: true })),
+        ].filter((a) => Number.isFinite(a.t));
+        if (!anchors.length) return empty;
+        const covers = (shiftMs) => localSessions.some((s) => anchors.some((a) => a.t >= s.report.timeline.startMs + shiftMs - 5 * MIN && a.t <= s.report.timeline.endMs + shiftMs + 5 * MIN));
+        const base = { explicitUtcAnchors: anchors.filter((a) => a.utc && !a.approx).length, approxAnchors: anchors.filter((a) => a.approx).length };
+        if (covers(offsetMs)) return { candidates: [], ...base };
+        const candidates = [];
         for (let k = 1; k <= 14; k += 1) {
-          for (const sign of [1, -1]) if (covers(sign * k * 60 * MIN)) return sign * k;
+          for (const sign of [1, -1]) if (covers(sign * k * 60 * MIN)) candidates.push(sign * k);
         }
-        return null;
+        return { candidates, ...base };
       };
+      // 이전 호출부 호환: 후보가 정확히 하나일 때만 값을 돌려준다.
+      const suggestOffset = (data, offsetMs) => {
+        const { candidates } = suggestOffsets(data, offsetMs);
+        return candidates.length === 1 ? candidates[0] : null;
+      };
+
+      // ── 근거 섹션 / 세션별 커버리지 ────────────────────────────────────────
+      const fmtT = (ms) => (Number.isFinite(ms) ? fmtFull(ms) : "시각 정보 없음");
+      const fmtGap = (ms) => {
+        if (!Number.isFinite(ms)) return "알 수 없음";
+        const s = Math.round(Math.abs(ms) / 1000);
+        if (s < 60) return `${s}초`;
+        if (s < 3600) return `${Math.floor(s / 60)}분 ${s % 60}초`;
+        return `${Math.floor(s / 3600)}시간 ${Math.floor((s % 3600) / 60)}분`;
+      };
+      const preStatsFor = (tl, incident) => {
+        const preEnd = Math.min(incident.to, tl.endMs);
+        const preStart = Math.max(tl.startMs, preEnd - 2 * MIN);
+        const primary = [...HEAT_KEYS, ...RAIL_KEYS, "cpuPower", "gpuPower"];
+        const supporting = Object.keys(tl.series).filter((key) => !primary.includes(key));
+        const read = (keys) => keys.map((key) => seriesStat(tl, key, preStart, preEnd)).filter(Boolean);
+        return { preStart, preEnd, stats: read(primary), supporting: read(supporting) };
+      };
+      // 한 센서 로그(세션)가 한 사건에 대해 어떤 상태인지. reach=true이면 기존처럼 사건을 덮는 로그로 채택된다.
+      const sessionCoverage = (s, incident) => {
+        const tl = s.tl;
+        if (![incident.from, incident.to, tl.startMs, tl.endMs].every(Number.isFinite)) return { state: "no-time", reach: false };
+        if (tl.startMs > incident.to) return { state: "outside", side: "after", gapMs: tl.startMs - incident.to, reach: false };
+        if (tl.endMs < incident.from) {
+          const gapMs = incident.from - tl.endMs;
+          if (gapMs > STALE_MS) return { state: "outside", side: "before", gapMs, reach: false };
+          const reach = gapMs <= NEAR_MS;
+          return { state: "ended-before", gapMs, lastSampleAt: tl.endMs, reach };
+        }
+        const readings = preStatsFor(tl, incident);
+        const stats = readings.stats.concat(readings.supporting);
+        if (!stats.length) return { state: "empty", reason: Object.keys(tl.series || {}).length ? "values" : "columns", reach: true, stats };
+        return { state: "populated", reach: true, stats };
+      };
+      const COVERAGE_LABEL = {
+        none: "센서 로그 없음", outside: "사건 구간 밖의 로그", "ended-before": "사건 전에 끝난 로그", empty: "센서 없음·값 없음",
+        populated: "측정값 있음", ambiguous: "로그가 둘 이상이라 구분 불가", "no-time": "시각 정보 없음",
+      };
+      const coverageDetail = (c) => {
+        if (c.state === "outside") return c.side === "after" ? `로그가 사건보다 ${fmtGap(c.gapMs)} 뒤에 시작합니다.` : `로그가 사건보다 ${fmtGap(c.gapMs)} 전에 끝났습니다(24시간 초과).`;
+        if (c.state === "ended-before") return `로그 마지막 기록 ${fmtT(c.lastSampleAt)} · 사건 시작까지 ${fmtGap(c.gapMs)} 공백(측정).${c.reach ? "" : " 공백이 커서 사건 직전 값으로 쓰지 않습니다."}`;
+        if (c.state === "empty") return c.reason === "columns" ? "이 로그에는 온도·전압·전력 센서 열이 없습니다." : "사건 직전 2분 구간에 값이 있는 센서가 없습니다.";
+        if (c.state === "populated") return `${c.stats.length}개 센서 항목에 값이 있습니다.`;
+        return "";
+      };
+      const sensorRows = (stats) => stats.map((s) => {
+        const fmt = (v) => v.toFixed(s.unit === "V" ? 3 : 1);
+        const at = s.lastAtKind === "bucket" ? `${fmtT(s.lastAt)} (≈${fmtGap(s.bucketMs)} 구간 시작 기준)` : fmtT(s.lastAt);
+        return `<tr><td>${esc(s.label)}${s.source ? `<br><small class="muted">${esc(s.source)}</small>` : ""}</td><td>${esc(at)}</td><td>${esc(fmt(s.lastValue))}${esc(s.unit)}</td><td>${esc(fmt(s.min))}~${esc(fmt(s.max))}${esc(s.unit)}</td><td>${s.samples}</td></tr>`;
+      }).join("");
+      const sensorTable = (stats) => `<div style="overflow-x:auto"><table class="event-batch-table" style="width:100%;font-size:.84rem"><thead><tr><th>항목</th><th>마지막 표본 시각</th><th>마지막 값</th><th>구간 범위</th><th>표본 수</th></tr></thead><tbody>${sensorRows(stats)}</tbody></table></div>`;
+      const fmtStop = (data) => (data.stopCode ? `${String(data.stopCode).replace(/^0x/i, "0x").toUpperCase().replace("0X", "0x")}${data.stopCodeName ? ` ${data.stopCodeName}` : ""}` : "");
+      const LEVEL_NAME = { 1: "치명적", 2: "오류", 3: "경고", 4: "정보" };
+      const hardwareSignalText = (point) => [fmtT(point.t), point.source, point.header,
+        point.kind === "smart" ? "경고 관측" : `+${point.change} (누계 ${point.value})`, point.file].filter(Boolean).join(" · ");
+      // 사실(기록·측정된 값)과 후보·해석을 따로 보여 준다. 이 안의 모든 사용자 유래 문자열은 esc를 거친다.
+      const renderEvidenceSection = (incident, index, opts = {}) => {
+        const facts = [];
+        const dump = incident.dump;
+        if (dump) {
+          const stop = fmtStop(dump.data);
+          facts.push(`덤프 파일 <strong>${esc(dump.name)}</strong> — ${stop ? `STOP 코드 <strong>${esc(stop)}</strong>` : "STOP 코드 없음(프로그램 크래시 덤프)"} · 기록 시각 ${esc(fmtT(dump.t))} · ${dump.utc ? "UTC 명시(브라우저 시간대로 변환)" : "시간대 표기 없음(브라우저 시간대로 해석)"}`);
+          if (incident.mergeCandidates > 1) facts.push(`같은 시각대(±10분)에 덤프가 ${incident.mergeCandidates}개 있어 첫 덤프에 묶었습니다. 어느 덤프가 이 재부팅과 같은 사건인지는 확정하지 못했습니다.`);
+        }
+        const reboot = incident.merged || (incident.kind === "shutdown" ? incident : null);
+        if (reboot) {
+          facts.push(`Kernel-Power 41 기록 시각 ${esc(fmtT(reboot.loggedAt))} — 재부팅 뒤에 기록되는 이벤트라 전원이 끊긴 시각이 아닙니다.`);
+          if (reboot.bugcheck) facts.push(`이벤트 기록의 BugcheckCode ${esc(reboot.bugcheck)}`);
+          if (incident.kind === "shutdown") facts.push(`마지막 기록 ~ 재부팅 사이: ${esc(fmtT(incident.from))} ~ ${esc(fmtT(incident.to))} (실제 종료 시각은 이 사이 어딘가이며 알 수 없음)`);
+        }
+        const events = incident.evidenceEvents || [];
+        const eventRows = events.map((e) => `<tr><td>${esc(fmtT(e.t))}</td><td>${esc(e.source || "공급자 미상")}</td><td>${esc(String(e.id))}</td><td>${esc(LEVEL_NAME[e.level] || "")}</td><td>${esc(e.fileName || "—")}${e.rec !== undefined ? ` #${esc(String(e.rec))}` : ""}${e.rebootLogged ? "<br><small class=\"muted\">재부팅 뒤 기록됨</small>" : ""}</td></tr>`).join("");
+        const eventHtml = events.length
+          ? `<details><summary>사건 ±5분 오류·경고 이벤트 ${incident.evidenceEventTotal}건 — 공급자·ID·기록 시각·원본 파일</summary><div style="overflow-x:auto"><table class="event-batch-table" style="width:100%;font-size:.84rem"><thead><tr><th>기록 시각</th><th>공급자</th><th>ID</th><th>수준</th><th>원본</th></tr></thead><tbody>${eventRows}</tbody></table></div>${incident.evidenceEventTotal > events.length ? `<p class="muted">앞의 ${events.length}건만 표시했습니다.</p>` : ""}</details>`
+          : `<p class="muted">사건 ±5분 안에 오류·경고 이벤트 기록이 없습니다(이벤트 로그를 올리지 않았다면 이 결과는 "없음"이 아니라 "알 수 없음"입니다).</p>`;
+        // 센서
+        let sensorHtml;
+        const cov = incident.coverage || [];
+        if (!cov.length) sensorHtml = `<p>센서 로그(HWiNFO)를 올리지 않아 사건 직전 온도·전압 값이 없습니다.</p>`;
+        else {
+          const rows = cov.map((c) => `<tr><td>${esc(c.file)}</td><td><strong>${esc(COVERAGE_LABEL[c.state] || c.state)}</strong></td><td>${esc(coverageDetail(c))}</td></tr>`).join("");
+          const amb = incident.hwGap === "ambiguous" ? `<p><strong>${esc(COVERAGE_LABEL.ambiguous)}:</strong> ${incident.hwCandidates.map(esc).join(", ")} — 어느 로그가 이 PC의 것인지 알 수 없어 판정에 쓰지 않았습니다.</p>` : "";
+          const readings = incident.hw && (incident.hw.stats.length || incident.hw.supporting?.length)
+            ? `<p>사건 직전 센서 표본(${esc(fmtT(incident.hw.from))} ~ ${esc(fmtT(incident.hw.to))}, 파일 ${esc(incident.hw.file)})</p>${incident.hw.stats.length ? sensorTable(incident.hw.stats) : ""}${incident.hw.supporting?.length ? `<details><summary>보조 측정값 ${incident.hw.supporting.length}개</summary>${sensorTable(incident.hw.supporting)}</details>` : ""}`
+            : "";
+          sensorHtml = `<div style="overflow-x:auto"><table class="event-batch-table" style="width:100%;font-size:.84rem"><thead><tr><th>센서 로그 파일</th><th>상태</th><th>내용</th></tr></thead><tbody>${rows}</tbody></table></div>${amb}${readings}`;
+        }
+        // 후보·해석: 사실이 아니며 시각이 가깝다는 이유로 부품을 지목하지 않는다.
+        const cands = [];
+        if (incident.hw && incident.verdict && incident.verdict !== "nodata" && opts.verdict && opts.verdict[incident.verdict]) cands.push(`센서 기준 후보: ${opts.verdict[incident.verdict][0]}`);
+        if (incident.kind === "shutdown" || incident.merged) cands.push("재부팅 사건은 전원 공급·열·메모리·드라이버 등 여러 원인이 가능합니다. 이 자료만으로는 원인을 가릴 수 없습니다.");
+        const chartLink = incident.hw ? ` <a href="#tl-chart-${index + 1}" data-tl-link>사건 주변 확대 그림으로 이동</a>` : "";
+        const signals = incident.hardwareSignals || [];
+        const signalHtml = signals.length ? `<details open><summary>사건 직전 SMART 경고·PCIe·WHEA 증가 (${signals.length}건)</summary><ul class="mini-list">${signals.slice(0, 20).map((point) => `<li>${esc(hardwareSignalText(point))}</li>`).join("")}</ul>${signals.length > 20 ? '<p class="muted">최근 20건을 표시합니다.</p>' : ""}</details>` : "";
+        return `<div id="tl-ev-${index + 1}" data-tl-evidence><h5 style="margin:.6rem 0 .2rem">근거 자료 — 기록·측정된 사실${chartLink}</h5>${facts.length ? `<ul class="mini-list">${facts.map((f) => `<li>${f}</li>`).join("")}</ul>` : ""}${eventHtml}${sensorHtml}${signalHtml}<h5 style="margin:.6rem 0 .2rem">후보·해석 — 사실이 아닌 추정</h5>${cands.length ? `<ul class="mini-list">${cands.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>` : `<p class="muted">센서 근거가 없어 후보를 제시하지 않습니다.</p>`}<p class="muted">시각이 가깝다는 사실만으로 특정 부품을 고장으로 단정하지 않습니다. 교차 테스트로 확인하세요.</p></div>`;
+      };
+      const evidenceText = (incident) => {
+        const lines = [];
+        const dump = incident.dump;
+        if (dump) lines.push(`  근거: 덤프 ${dump.name} STOP ${fmtStop(dump.data) || "없음"} (${fmtT(dump.t)})`);
+        (incident.evidenceEvents || []).slice(0, 10).forEach((e) => lines.push(`  이벤트: ${e.source || "공급자 미상"} ${e.id} ${fmtT(e.t)}${e.fileName ? ` [${e.fileName}]` : ""}${e.rebootLogged ? " (재부팅 뒤 기록)" : ""}`));
+        (incident.coverage || []).forEach((c) => lines.push(`  센서 ${c.file}: ${COVERAGE_LABEL[c.state] || c.state}${coverageDetail(c) ? ` — ${coverageDetail(c)}` : ""}`));
+        (incident.hardwareSignals || []).slice(0, 20).forEach((point) => lines.push(`  상태 변화: ${hardwareSignalText(point)}`));
+        (incident.hw?.supporting || []).forEach((stat) => lines.push(`  보조 측정: ${stat.label} ${stat.lastValue}${stat.unit} (${fmtT(stat.lastAt)})`));
+        if (incident.hwGap === "ambiguous") lines.push(`  센서 로그 구분 불가: ${incident.hwCandidates.join(", ")}`);
+        return lines;
+      };
+      const renderOffsetHint = (sug) => {
+        const { candidates } = sug;
+        if (!candidates.length) return "";
+        const basis = sug.explicitUtcAnchors ? "덤프·이벤트 시각은 UTC가 명시되어 정확히 변환되었고, HWiNFO 시각은 시간대 표기가 없어 PC 현지 시각으로 해석했습니다." : "비교한 사건 시각 중 UTC가 명시된 것이 없거나 재부팅 이벤트(근사 시각)뿐입니다.";
+        const fmtH = (h) => `${h > 0 ? "+" : ""}${h}시간`;
+        const buttons = candidates.length <= 3 ? candidates.map((h) => `<button type="button" class="btn secondary code-button" data-timeline-apply-offset="${h}">${fmtH(h)} 보정해서 다시 분석</button>`).join(" ") : "";
+        const lead = candidates.length === 1
+          ? `PC 시간대가 브라우저와 다르다면 HWiNFO 시각을 ${fmtH(candidates[0])} 옮길 때 사건과 겹칩니다. 우연한 일치일 수 있으니 PC 시간대를 확인한 뒤 직접 적용하세요.`
+          : candidates.length <= 3 ? `옮기면 겹치는 시간 후보가 ${candidates.length}개(${candidates.map(fmtH).join(", ")})라 하나로 정할 수 없습니다. PC 시간대를 확인해 맞는 것만 직접 적용하세요.`
+            : `옮기면 겹치는 시간 후보가 ${candidates.length}개로 너무 많아 제안하지 않습니다. 시간 보정 입력에 직접 시간을 넣어 보세요.`;
+        return `<div class="log-alert log-alert--medium" data-timeline-offset-hint><strong>HWiNFO 시각이 사건과 겹치지 않습니다(시간대 차이일 수도 있음)</strong><p>${esc(lead)}</p><p class="muted">${esc(basis)} 자동으로 적용하지 않았습니다.</p>${buttons ? `<p>${buttons}</p>` : ""}</div>`;
+      };
+      // @timeline-evidence:end
 
       // ── 그림(SVG) ─────────────────────────────────────────────────────────
       const LINE_COLORS = { cpuTemp: "#e5484d", gpuTemp: "#3e63dd", gpuHotspot: "#8e4ec6", vrmTemp: "#f76b15", diskTemp: "#12a594", hddTemp: "#a18072", chipsetTemp: "#978365" };
@@ -6394,6 +6677,7 @@ if (diagnosticRoot) {
       // ── 화면 ──────────────────────────────────────────────────────────────
       const LEVEL_BADGE = { ok: ["정상 범위", "#15803d"], warn: ["높음(주의)", "#b45309"], crit: ["기준 초과", "#b91c1c"] };
       const VERDICT = {
+        nodata: ["사건 직전 센서 값이 없어 판단할 수 없습니다", "#6b7280", "로그는 사건 시각을 덮지만 온도·전압 센서 값이 비어 있습니다. HWiNFO 센서 선택을 확인하고 다시 기록해 보세요."],
         heat: ["종료 직전 고온이 확인됩니다", "#b91c1c", "사건 직전 2분 동안 온도가 기준을 넘었습니다. 발열(쿨러·써멀·통풍)을 1순위로 확인하세요."],
         voltage: ["종료 직전 전원 레일 전압이 처졌습니다", "#b91c1c", "사건 직전 12V·5V 등 전원 레일 전압이 규격 아래로 내려갔습니다. 파워서플라이·전원 케이블·커넥터를 우선 의심하세요."],
         pmic: ["메모리 전원부(PMIC) 이상 플래그가 있습니다", "#b91c1c", "RAM 전원 관리 칩이 전압 이상을 기록했습니다. 메모리 모듈과 XMP/EXPO 설정을 확인하세요."],
@@ -6414,7 +6698,8 @@ if (diagnosticRoot) {
             lines.push(`  HWiNFO(${incident.hw.file}) 종료 직전 2분: ${incident.hw.stats.map((s) => `${s.label} ${s.low ? "최저" : "최대"} ${s.extreme}${s.unit}`).join(", ") || "값 없음"}`);
             lines.push(`  판단: ${VERDICT[incident.verdict][0]}`);
             if (incident.hw.logEndedAtIncident) lines.push("  HWiNFO 기록이 이 시각에 끊겼습니다(정상 종료 표식 없음).");
-          } else lines.push(`  HWiNFO: ${incident.hwGap === "none" ? "올리지 않음" : "기록 범위 밖이라 비교할 수 없음"}`);
+          } else lines.push(`  HWiNFO: ${incident.hwGap === "none" ? "올리지 않음" : incident.hwGap === "ambiguous" ? "덮는 로그가 둘 이상이라 구분할 수 없음" : "기록 범위 밖이라 비교할 수 없음"}`);
+          evidenceText(incident).forEach((line) => lines.push(line));
           if (incident.nearby.length) lines.push(`  ±5분 이벤트: ${incident.nearby.map((n) => `${n.source} ${n.id} ${n.count}건`).join(", ")}`);
         });
         notes.forEach((note) => lines.push("", `※ ${note}`));
@@ -6429,8 +6714,8 @@ if (diagnosticRoot) {
         analysis.dumps = model.dumps;
         lastAnalysis = analysis;
         const hints = [];
-        const suggested = suggestOffset(model, offsetHours * 60 * MIN);
-        if (suggested !== null) hints.push(`<div class="log-alert log-alert--medium"><strong>HWiNFO 시각이 사건과 겹치지 않습니다</strong><p>PC 시간대가 브라우저와 달라서일 수 있습니다. HWiNFO 시각을 ${suggested > 0 ? "+" : ""}${suggested}시간 옮기면 사건과 겹칩니다. <button type="button" class="btn secondary code-button" data-timeline-apply-offset="${suggested}">${suggested > 0 ? "+" : ""}${suggested}시간 보정해서 다시 분석</button></p></div>`);
+        const offsetHint = renderOffsetHint(suggestOffsets(model, offsetHours * 60 * MIN));
+        if (offsetHint) hints.push(offsetHint);
         const counts = `HWiNFO 로그 ${model.sessions.length}개 · 이벤트 ${model.events.length.toLocaleString()}건 · 덤프 ${model.dumps.length}개`;
         const notes = model.notes.slice();
         const html = [];
@@ -6441,8 +6726,8 @@ if (diagnosticRoot) {
           html.push(`<div class="log-alert log-alert--low"><strong>재부팅·블루스크린 사건을 찾지 못했습니다</strong><p>이벤트 기록에 Kernel-Power 41이 없고 덤프도 없습니다. 증상이 있었던 날의 시스템 이벤트 로그(.evtx)와 덤프(.dmp)를 함께 올려 보세요.</p></div>`);
         }
         // 전체 요약
-        const withHw = analysis.incidents.filter((i) => i.hw);
-        const tally = (name) => withHw.filter((i) => i.verdict === name).length;
+        const withHw = analysis.incidents.filter((i) => i.hw && i.verdict !== "nodata");
+        const tally =(name) => withHw.filter((i) => i.verdict === name).length;
         if (analysis.incidents.length) {
           const summaryLines = [`사건 ${analysis.incidents.length}건 중 HWiNFO 기록으로 비교할 수 있는 것은 ${withHw.length}건입니다.`];
           if (withHw.length) {
@@ -6496,10 +6781,11 @@ if (diagnosticRoot) {
               <div class="log-alert" style="border-left:4px solid ${color}"><strong style="color:${color}">${esc(title)}</strong><p>${esc(advice)}</p>${flagNote ? `<p>${esc(flagNote)}</p>` : ""}</div>
               ${logNote}
               <div style="overflow-x:auto"><table class="event-batch-table" style="width:100%;font-size:.84rem"><thead><tr><th>항목</th><th>사건 직전 2분(${esc(fmtClock(incident.hw.from))}~${esc(fmtClock(incident.hw.to))})</th><th>마지막 값</th><th>판정</th></tr></thead><tbody>${incident.hw.stats.map(statusRow).join("")}</tbody></table></div>
-              ${renderChart(analysis, { from: incident.window.from - 8 * MIN, to: incident.window.to + 2 * MIN }, `사건 ${index + 1} 주변 확대`)}`;
+              <div id="tl-chart-${index + 1}">${renderChart(analysis, { from: incident.window.from - 8 * MIN, to: incident.window.to + 2 * MIN }, `사건 ${index + 1} 주변 확대`)}</div>`;
           } else {
-            body = `<p class="muted">${incident.hwGap === "none" ? "HWiNFO 로그를 올리지 않아 이 시각의 온도·전압은 알 수 없습니다. 증상이 재현될 때 HWiNFO 로깅을 켜 두고 다시 올려 보세요." : "올린 HWiNFO 로그의 기록 범위 밖이라 이 시각의 온도·전압은 비교할 수 없습니다."}</p>`;
+            body = `<p class="muted">${incident.hwGap === "none" ? "HWiNFO 로그를 올리지 않아 이 시각의 온도·전압은 알 수 없습니다. 증상이 재현될 때 HWiNFO 로깅을 켜 두고 다시 올려 보세요." : incident.hwGap === "ambiguous" ? "사건 시각을 덮는 HWiNFO 로그가 둘 이상이라 어느 것이 이 PC의 것인지 알 수 없어 비교하지 않았습니다." : "올린 HWiNFO 로그의 기록 범위 밖이라 이 시각의 온도·전압은 비교할 수 없습니다."}</p>`;
           }
+          body += renderEvidenceSection(incident, index, { verdict: VERDICT });
           const nearby = incident.nearby.length ? `<p><strong>±5분 안의 오류·경고 이벤트</strong>: ${incident.nearby.map((n) => `${esc(n.source)} ${esc(n.id)}(${n.count}건)`).join(", ")}</p>` : `<p class="muted">±5분 안에 다른 오류·경고 이벤트는 없었습니다.</p>`;
           html.push(`<section class="card" style="margin:.8rem 0;padding:.8rem 1rem"><h4 style="margin:0 0 .2rem">사건 ${index + 1} · ${esc(incident.label)}</h4><p class="muted" style="margin:0 0 .4rem">${esc(when)}</p>${twin}${body}${nearby}</section>`);
         });
@@ -6514,7 +6800,7 @@ if (diagnosticRoot) {
           }).join("")}</ul>`);
         }
         html.push(`<p class="muted" style="font-size:.84rem">한계: HWiNFO는 보통 1~2초 간격 기록이라 그보다 짧은 순간 이상은 보이지 않습니다. 재부팅 사건의 정확한 시각은 이벤트 로그가 알려 주지 못해 "마지막 기록~재부팅 사이"로 표시했습니다. 이 리포트는 근거를 겹쳐 보여 주는 도구이며 부품 고장을 확정하지 않습니다.</p>`);
-        html.push(`<div class="result-card-actions" style="display:flex;flex-wrap:wrap;gap:.5rem"><button type="button" class="btn primary code-button" data-timeline-cart>진단 카트에 담아 AI 종합 분석하기</button><button type="button" class="btn secondary code-button" data-timeline-print>인쇄·PDF 저장</button><button type="button" class="btn secondary code-button" data-timeline-copy>리포트 텍스트 복사</button></div><p class="muted" data-timeline-copy-status aria-live="polite"></p>`);
+        html.push(`<div class="result-card-actions" style="display:flex;flex-wrap:wrap;gap:.5rem"><button type="button" class="btn primary code-button" data-timeline-cart>이 결과로 종합진단 계속하기</button><button type="button" class="btn secondary code-button" data-timeline-print>인쇄·PDF 저장</button><button type="button" class="btn secondary code-button" data-timeline-copy>리포트 텍스트 복사</button></div><p class="muted" data-timeline-copy-status aria-live="polite"></p>`);
         resultBox.innerHTML = html.join("\n");
         resultBox.dataset.reportText = buildText(analysis, notes);
         clearBtn.hidden = false;
@@ -6529,13 +6815,13 @@ if (diagnosticRoot) {
           timeKind: incident.exact ? "정확한 시각" : "마지막 기록~재부팅 사이",
           from: iso(incident.from),
           to: iso(incident.to),
-          judgement: incident.hw ? VERDICT[incident.verdict][0] : (incident.hwGap === "none" ? "HWiNFO 로그 없음" : "HWiNFO 기록 범위 밖(비교 불가)"),
+          judgement: incident.hw ? VERDICT[incident.verdict][0] : (incident.hwGap === "none" ? "HWiNFO 로그 없음" : incident.hwGap === "ambiguous" ? "HWiNFO 로그가 둘 이상이라 구분 불가" : "HWiNFO 기록 범위 밖(비교 불가)"),
           hwinfoLogEndedAtIncident: incident.hw ? incident.hw.logEndedAtIncident : undefined,
           last2min: incident.hw ? incident.hw.stats.map((stat) => `${stat.label} ${stat.low ? "최저" : "최대"} ${stat.extreme}${stat.unit}(${stat.warn === undefined ? "기준 없음" : LEVEL_BADGE[stat.level][0]})`) : [],
           limitFlags: incident.hw ? [incident.hw.throttle ? "쓰로틀링 플래그" : "", incident.hw.pmic ? "메모리 전원부(PMIC) 플래그" : ""].filter(Boolean) : [],
           nearbyEvents: incident.nearby.map((n) => `${n.source} ${n.id} ${n.count}건`),
         }));
-        const withHw = analysis.incidents.filter((incident) => incident.hw);
+        const withHw = analysis.incidents.filter((incident) => incident.hw && incident.verdict !== "nodata");
         const worst = withHw.some((i) => i.verdict === "heat" || i.verdict === "voltage" || i.verdict === "pmic") ? "danger" : withHw.length ? "warning" : "neutral";
         const verdicts = [...new Set(withHw.map((i) => i.verdict))];
         const advice = verdicts.map((v) => VERDICT[v][2]);
@@ -6562,6 +6848,8 @@ if (diagnosticRoot) {
       const printableHtml = () => {
         const clone = resultBox.cloneNode(true);
         clone.querySelectorAll(".result-card-actions, [data-timeline-copy-status], [data-timeline-apply-offset]").forEach((node) => node.remove());
+        clone.querySelectorAll("a[data-tl-link]").forEach((node) => node.remove()); // 인쇄본에서는 쪽 이동 링크가 의미 없다
+        clone.querySelectorAll("details").forEach((node) => node.setAttribute("open", "")); // 접힌 원본 기록도 인쇄에 포함
         const customer = (tlRoot.querySelector("[data-timeline-customer]")?.value || "").trim();
         const memo = (tlRoot.querySelector("[data-timeline-memo]")?.value || "").trim();
         const today = new Date().toLocaleDateString("ko-KR", { year: "numeric", month: "long", day: "numeric" });
@@ -6626,7 +6914,7 @@ if (diagnosticRoot) {
         const apply = event.target.closest("[data-timeline-apply-offset]");
         if (apply) { offsetInput.value = apply.dataset.timelineApplyOffset; render(); return; }
         if (event.target.closest("[data-timeline-cart]")) {
-          if (lastAnalysis) openBasketConfirm(cartItemFor(lastAnalysis));
+          if (lastAnalysis) openBasketConfirm(cartItemFor(lastAnalysis), true);
           return;
         }
         if (event.target.closest("[data-timeline-print]")) {

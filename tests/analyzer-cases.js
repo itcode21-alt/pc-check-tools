@@ -43,19 +43,19 @@ window.ANALYZER_CASES = (() => {
   add("hwinfo/real-device-names", "CPU 이름을 무선랜 이름으로 읽던 문제, 장치 이름은 꼬리 출처 행에서", "log", "hw_ko_real_footer.csv", [
     ["has", /CPU\s*AMD Ryzen 9 5900X/], ["has", /NVIDIA GeForce GTX 1050 Ti/], ["has", /GIGABYTE X470 AORUS GAMING 7 WIFI/], ["not", /Intel Wireless-AC/],
   ], "HWiNFO");
-  add("hwinfo/real-ssd-not-cpu", "디스크 온도 3은 CPU가 아니라 SSD 센서임을 밝히고 SSD 조치를 안내", "log", "hw_ko_real_footer.csv", [
-    ["has", /SSD 온도가 높게 기록되었습니다/], ["has", /SAMSUNG MZVLB512HBJQ-00A00 \[C:\]의 "디스크 온도 3" 최대 84\.0°C·평균 83\.0°C/],
-    ["has", /CPU 온도가 아니라 저장장치 자체 센서/], ["has", /그래픽카드 아래 슬롯/], ["has", /CPU와 그래픽카드 사이/],
+  add("hwinfo/real-ssd-not-cpu", "SSD 기본 온도와 내부 온도 채널을 구분해 기본 온도 기준의 오경고를 막는다", "log", "hw_ko_real_footer.csv", [
+    ["has", /디스크 온도\s*최대 54\.0°C/], ["has", /디스크 온도 3[^\n]*최대 84\.0°C/],
+    ["not", /SSD 온도가 높게 기록되었습니다/],
     ["not", /발열이 1순위 원인 후보입니다/], ["not", /CPU 쿨러 밀착 상태와 써멀구리스/],
   ], "HWiNFO");
   add("hwinfo/real-no-keyword-false-positive", "센서 이름의 WHEA·Error 문구로 경고하지 않음", "log", "hw_ko_real_footer.csv", [
     ["not", /WHEA 관련 문구/], ["not", /메모리\/시스템 안정성 점검/], ["not", /드라이버 반응 확인/], ["not", /온도 또는 냉각 점검/],
   ], "HWiNFO");
-  add("hwinfo/real-gpu-single-card", "GPU 온도 열이 하나뿐이면 코어/핫스팟 카드를 두 번 만들지 않음", "log", "hw_ko_real_footer.csv", [
-    ["has", /GPU 코어 온도\s*최대/], ["not", /GPU 핫스팟\s+최대/],
+  add("hwinfo/real-gpu-core-and-hotspot", "실제 로그의 GPU 코어 온도와 핫스팟 열을 각각 사용한다", "log", "hw_ko_real_footer.csv", [
+    ["has", /GPU 코어 온도\s*최대 36\.7°C/], ["has", /GPU 핫스팟\s+최대 44\.7°C/],
   ], "HWiNFO");
-  add("hwinfo/real-hdd-hidden-behind-ssd", "SSD가 더 뜨거워도 뜨거운 HDD를 따로 잡아 HDD 조치 안내", "log", "hw_ko_real_hdd_hot.csv", [
-    ["has", /SSD 온도가 높게 기록되었습니다/], ["has", /HDD 온도가 높게 기록되었습니다/], ["has", /ST2000VN004-2E4164 \[D:\]/], ["has", /앞쪽 드라이브 베이/],
+  add("hwinfo/real-hdd-hidden-behind-ssd", "SSD 내부 온도가 더 높아도 HDD 기본 온도 경고를 놓치지 않는다", "log", "hw_ko_real_hdd_hot.csv", [
+    ["not", /SSD 온도가 높게 기록되었습니다/], ["has", /\d순위 · HDD 온도가 높게 기록되었습니다/], ["has", /ST2000VN004-2E4164 \[D:\]/], ["has", /앞쪽 드라이브 베이/],
   ], "HWiNFO");
 
   // ── dxdiag ────────────────────────────────────────────────────────────────
@@ -143,7 +143,8 @@ window.ANALYZER_CASES = (() => {
   add("timeline/hwinfo-only", "이벤트가 없으면 사건을 만들지 않고 안내", "timeline", ["tl_heat.csv"], [["has", /재부팅·블루스크린 사건을 찾지 못했습니다/], ["has", /HWiNFO 로그 1개 · 이벤트 0건/]]);
   add("timeline/events-only", "HWiNFO 없이 이벤트만 → 사건은 표시하고 온도는 비교 불가 안내", "timeline", ["tl_events.txt"], [["has", /예기치 않은 종료 뒤 재부팅/], ["has", /HWiNFO 로그를 올리지 않아 이 시각의 온도·전압은 알 수 없습니다/]]);
   add("timeline/timezone-hint", "HWiNFO가 9시간 어긋나 있으면 보정을 제안", "timeline", ["tl_heat_tz9.csv", "tl_events.txt"], [
-    ["has", /HWiNFO 시각이 사건과 겹치지 않습니다/], ["has", /-9시간 옮기면 사건과 겹칩니다/], ["has", /기록 범위 밖이라 이 시각의 온도·전압은 비교할 수 없습니다/],
+    ["has", /HWiNFO 시각이 사건과 겹치지 않습니다/], ["has", /-9시간 보정해서 다시 분석/],
+    ["has", /자동으로 적용하지 않았습니다/], ["has", /기록 범위 밖이라 이 시각의 온도·전압은 비교할 수 없습니다/],
   ]);
   // 실제 PC 로그(2026-07-30 20:17에 꺼진 사례)에서 잘라 낸 HWiNFO 마지막 100행 + 그 시각의 이벤트.
   // 기대값은 원본 CSV에서 파이썬으로 따로 계산한 값(사건 직전 2분의 최대·최저·마지막 값)과 같다.

@@ -671,10 +671,12 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\
         </section>
         <div class="dmp-result-actions">
           <button class="btn primary" id="dmp-report-btn" type="button">진단 보고서 인쇄·PDF 저장</button>
-          <button class="btn secondary basket-add-btn" id="dmp-basket-add-btn" type="button">진단 카트에 담기</button>
+          <button class="btn secondary basket-add-btn" id="dmp-basket-add-btn" type="button">이 결과로 종합진단 계속하기</button>
           <button class="dmp-reset-btn" id="dmp-save-text-btn" onclick="downloadMinidumpText()">텍스트로 저장</button>
           <button class="dmp-reset-btn" id="dmp-reset-btn" onclick="resetAnalyzer()">↺ 다른 파일 분석하기</button>
         </div>
+        <p id="dmp-basket-status" role="status"></p>
+        <p>덤프·이벤트 기록에서 찾은 점검 후보입니다. 센서 기록을 함께 비교하려면 종합진단에서 이어서 분석하세요.</p>
         <p class="privacy-note" style="margin-top:.5rem"><span>🔒</span><span>모듈 경로는 파일명만 남기고 분석되어 사용자 이름·개인 경로가 포함되지 않습니다.</span></p>
       </div>
 
@@ -685,7 +687,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\
           <p class="muted" data-confirm-message></p>
           <div class="basket-confirm-actions">
             <button type="button" class="btn secondary code-button" data-confirm-cancel>취소</button>
-            <button type="button" class="btn primary code-button" data-confirm-ok>담기</button>
+            <button type="button" class="btn primary code-button" data-confirm-ok>담고 이동</button>
           </div>
         </div>
       </div>
@@ -824,8 +826,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\
       catch { return []; }
     };
     const writeBasket = (items) => {
-      try { sessionStorage.setItem(BASKET_KEY, JSON.stringify(items)); }
-      catch { /* 저장 공간 문제는 무시하고 현재 화면은 계속 사용 가능하게 둔다. */ }
+      try { sessionStorage.setItem(BASKET_KEY, JSON.stringify(items)); return true; }
+      catch { return false; }
     };
 
     const confirmOverlay = document.querySelector('[data-confirm-overlay]');
@@ -856,12 +858,13 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\
         const causes = [first.stopCodeDesc, first.faultingModuleDesc].filter(Boolean);
         const checks = [first.faultingModuleAction, 'STOP 코드·결함 드라이버가 반복되는지 재부팅 후 다시 확인'].filter(Boolean);
         return {
-          key: `minidump:${results[0].file.name}-${Date.now()}`,
+          key: `minidump:${JSON.stringify([results[0].file.name, first.crashTime || "", first.stopCode || ""])}`,
           type: 'minidump',
           title: `미니덤프 분석: ${stopLabel(first)}`,
           summary: first.stopCodeDesc || (first.stopCode ? `STOP 코드 ${stopLabel(first)}` : 'STOP 코드를 식별하지 못했습니다.'),
           causes,
           checks,
+          time: first.crashTime || "",
           evidence: {
             kind: 'minidump',
             fileName: results[0].file.name,
@@ -885,7 +888,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\
       ];
       if (!causes.length) causes.push('공통으로 반복된 드라이버·STOP 코드는 확인되지 않았습니다.');
       return {
-        key: `minidump:batch:${Date.now()}`,
+        key: `minidump:batch:${JSON.stringify(results.map(({file, data}) => [file.name, data.crashTime || "", data.stopCode || ""]))}`,
         type: 'minidump',
         title: `미니덤프 전체 분석 · ${results.length}개 덤프`,
         summary: `업로드한 ${results.length}개 덤프 파일의 STOP 코드·결함 드라이버를 비교했습니다.`,
@@ -900,6 +903,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\
           dumps: results.map(({ file, data }) => ({
             fileName: file.name, stopCode: data.stopCode || '', stopCodeName: data.stopCodeName || '',
             faultingModule: data.faultingModule || '',
+            time: data.crashTime || '',
           })),
         },
         tone: repeatedDrivers.length || repeatedCodes.length ? 'warning' : 'neutral',
@@ -908,38 +912,53 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\
     function buildEvtxBasketItem(ev) {
       const findings = ev.findings || [];
       return {
-        key: `minidump:evtx-${Date.now()}`,
+        key: `minidump:evtx-${JSON.stringify([ev.timeRange?.start, ev.timeRange?.end, ev.totalEvents, ev.wheaTotal, findings.map((finding) => finding.title)])}`,
         type: 'minidump',
         title: `이벤트 로그 분석 · ${ev.totalEvents.toLocaleString('ko-KR')}건`,
         summary: findings.length ? findings[0].title : '이벤트 로그에서 두드러진 이상 징후는 발견되지 않았습니다.',
         causes: findings.map((f) => `${f.title} — ${f.detail}`),
         checks: ['오류가 기록된 장치(슬롯)의 접촉·링크 상태 확인', 'BIOS·칩셋·그래픽 드라이버 최신화', '같은 증상 때 생성된 덤프(.dmp)를 함께 올려 종합 분석'],
-        evidence: { kind: 'evtx', total: ev.totalEvents, wheaTotal: ev.wheaTotal || 0 },
+        timeStart: ev.timeRange?.start || '',
+        timeEnd: ev.timeRange?.end || '',
+        evidence: { kind: 'evtx', total: ev.totalEvents, wheaTotal: ev.wheaTotal || 0,
+          priorityCauses: rankEvtxFindings(findings).map((f) => ({ title: f.title, detail: f.detail,
+            tone: evtxPriorityLevel(f.level) === 2 ? 'high' : 'medium', confidence: 'verify' })) },
         tone: findings.length ? 'warning' : 'neutral',
       };
     }
     function updateBasketAddButton() {
-      basketAddBtn.textContent = (lastResults.length > 1 || (lastResults.length && lastEvtx))
-        ? '분석 결과 전체를 진단 카트에 담기'
-        : '진단 카트에 담기';
+      document.getElementById('dmp-basket-status').textContent = '';
     }
     basketAddBtn.addEventListener('click', () => {
       if (!lastResults.length && !lastEvtx) return;
-      const item = lastResults.length ? buildMinidumpBasketItem(lastResults) : buildEvtxBasketItem(lastEvtx);
-      if (lastVerdict && lastVerdict.headline && lastResults.length) {
-        item.causes = [lastVerdict.headline, ...(item.causes || [])];
-        item.checks = [...(lastVerdict.steps || []).slice(0, 3), ...(item.checks || [])];
+      const items = [];
+      if (lastResults.length) {
+        const dump = buildMinidumpBasketItem(lastResults);
+        if (lastVerdict?.headline) {
+          dump.causes = [lastVerdict.headline, ...(dump.causes || [])];
+          dump.checks = [...(lastVerdict.steps || []).slice(0, 3), ...(dump.checks || [])];
+          dump.evidence.priorityCauses = rankVerdictCauses(lastVerdict.causes).filter((cause) => verdictPriorityLevel(cause.likelihood) >= 2).map((cause) => ({
+            title: cause.title, detail: (cause.reasons || []).join(' · '),
+            tone: cause.likelihood === '높음' ? 'high' : 'medium', confidence: 'verify',
+          }));
+        }
+        items.push(dump);
       }
+      if (lastEvtx) items.push(buildEvtxBasketItem(lastEvtx));
       openConfirmDialog({
-        title: '진단 카트에 담기',
-        item: `[미니덤프] ${item.title}`,
-        message: '이 항목을 진단 카트에 담을까요? 진단 페이지의 종합진단 탭에서 모아서 분석할 수 있습니다.',
+        title: '이 결과로 종합진단 계속하기',
+        item: items.map((item) => item.title).join(' · '),
+        message: '분석 결과 요약을 담고 종합진단으로 이동합니다.',
         onConfirm: () => {
           const basket = readBasket();
-          if (!basket.some((existing) => existing.key === item.key)) {
-            basket.push(item);
-            writeBasket(basket);
+          items.forEach((item) => {
+            if (!basket.some((existing) => existing.key === item.key)) basket.push(item);
+          });
+          if (!writeBasket(basket)) {
+            document.getElementById('dmp-basket-status').textContent = '분석 결과를 브라우저에 저장하지 못했습니다.';
+            return;
           }
+          window.location.assign('diagnostic.html#diagnostic-combined');
         },
       });
     });
@@ -1288,15 +1307,28 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\
       return res.json();
     }
 
+    const verdictPriorityLevel = (likelihood) => ({ '높음': 3, '중간': 2, '낮음': 1 })[likelihood] || 0;
+    const evtxPriorityLevel = (level) => ({ critical: 2, error: 2, warning: 1, high: 2, medium: 1 })[level] || 0;
+    function rankVerdictCauses(causes = []) {
+      return causes.filter((cause) => cause?.title && verdictPriorityLevel(cause.likelihood) > 0)
+        .sort((a, b) => verdictPriorityLevel(b.likelihood) - verdictPriorityLevel(a.likelihood));
+    }
+    function rankEvtxFindings(findings = []) {
+      return findings.filter((finding) => finding?.title && evtxPriorityLevel(finding.level) > 0)
+        .sort((a, b) => evtxPriorityLevel(b.level) - evtxPriorityLevel(a.level));
+    }
     function renderVerdict(v) {
       const box = document.getElementById('res-verdict');
-      if (!v || !v.headline) { box.innerHTML = ''; return; }
+      if (!v || !v.headline) {
+        box.innerHTML = '<p class="muted">덤프와 이벤트 기록을 바탕으로 우선 점검 대상을 정할 수 없습니다.</p>';
+        return;
+      }
       const likeClass = (l) => (l === '높음' ? 'hi' : l === '중간' ? 'mid' : '');
-      const causes = (v.causes || []).map((c) => `
+      const causes = rankVerdictCauses(v.causes).map((c, index) => `
         <div class="vd-cause">
           <span class="vd-likelihood ${likeClass(c.likelihood)}">${esc(c.likelihood)}</span>
           <div>
-            <p class="vd-cause-title">${esc(c.title)}</p>
+            <p class="vd-cause-title">${index + 1}순위 · ${esc(c.title)}</p>
             <ul class="vd-cause-reasons">${(c.reasons || []).map((r) => `<li>${esc(r)}</li>`).join('')}</ul>
           </div>
         </div>`).join('');
@@ -1317,7 +1349,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\
           <p class="vd-eyebrow">종합 판단</p>
           <p class="vd-headline">${esc(v.headline)}</p>
           <span class="vd-conf">근거 일치도: ${esc(v.confidence)}</span>
-          ${causes ? `<h4>원인 후보 (가능성 순)</h4>${causes}` : ''}
+          ${causes ? `<h4>덤프·이벤트 기준 점검 우선순위</h4>${causes}` : '<p class="muted">우선 점검 대상을 정할 근거가 부족합니다.</p>'}
           ${steps ? `<h4>점검 순서 (쉬운 것부터)</h4><ol class="vd-list">${steps}</ol>` : ''}
           ${scores ? `<h4>원인 후보별 점수 비중</h4><div class="vd-scores">${scores}</div><p class="vd-note">점수는 신호를 규칙으로 합산한 추정치이며 고장 확률이 아닙니다.</p>` : ''}
           ${evidence ? `<h4>판단 근거</h4><ul class="vd-list">${evidence}</ul>` : ''}
@@ -1331,9 +1363,10 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\
     function renderEvtx(ev) {
       const box = document.getElementById('res-evtx');
       if (!ev) { box.innerHTML = ''; return; }
-      const findings = (ev.findings || []).map((f) => {
+      const ranked = rankEvtxFindings(ev.findings);
+      const findings = [...ranked, ...(ev.findings || []).filter((f) => !ranked.includes(f))].map((f, index) => {
         const h = safeHref(f.detailPage);
-        return `<li><strong>${esc(f.title)}</strong> — ${esc(f.detail)}${h ? ` <a href="${h}">자세히 →</a>` : ''}</li>`;
+        return `<li><strong>${index < ranked.length ? `${index + 1}순위 · ` : ''}${esc(f.title)}</strong> — ${esc(f.detail)}${h ? ` <a href="${h}">자세히 →</a>` : ''}</li>`;
       }).join('');
       const maxCount = Math.max(1, ...((ev.wheaDevices || []).map((w) => w.count)));
       const devRows = (ev.wheaDevices || []).map((w) => {
@@ -1401,7 +1434,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\
             ${ev.skippedRecords ? `<span class="info-chip">해석 못한 레코드 ${ev.skippedRecords}건</span>` : ''}
             ${ev.truncated ? '<span class="info-chip">시간 제한으로 일부만 분석됨</span>' : ''}
           </div>
-          ${findings ? `<ul class="vd-list">${findings}</ul>` : '<p class="muted">이벤트 로그만으로 두드러진 이상 징후는 발견되지 않았습니다.</p>'}
+          ${ranked.length ? '<h4>이벤트 로그 기준 점검 우선순위</h4>' : '<p class="muted">이벤트 로그만으로는 우선 점검 대상을 정할 근거가 부족합니다.</p>'}
+          ${findings ? `<ul class="vd-list">${findings}</ul>` : ''}
           ${sdSection}
           ${incidentSection}
           ${devRows ? `<h4>하드웨어 오류(WHEA-Logger) 발생 위치</h4>
