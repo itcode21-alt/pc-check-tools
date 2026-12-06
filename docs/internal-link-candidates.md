@@ -79,3 +79,9 @@
 - 후보에 적었던 `bluescreen-find-stop-code-guide`는 사이드바가 한 줄 형식이고 `0xD8`을 넣을 자연스러운 자리가 없어 `error-code-0x000000c5`로 대신했다.
 - 점검: `check-links`(깨진 링크 0)·`check-asset-versions`·`check-page-data-sources`·`check-content-quality`·`check-rss-freshness` 통과.
 - 효과 확인: 푸시·배포 1~2주 뒤 서치콘솔 색인 보고서에서 "발견됨" 수(12/4 기준 250)와 위 6개의 상태 변화를 비교한다.
+
+**12/6 2순위(이벤트군) 적용(미커밋)**: 원천 22개 페이지 사이드바에 "🧾 관련 이벤트 기록" 블록(진단 도구 앞)을 만들어 주제가 맞는 이벤트 해설 1~3개씩 `<li>`로 연결했다. 본문·`dateModified`·토큰은 그대로. 이벤트 중 맥락 링크 0~1개: 36 → 21.
+- 연결: Kernel-Power·프로세서 전원(과열 종료·절전 복귀·게임 재부팅·전원 안 켜짐), 디스크·NVMe(`hardware-nvme-delay`·`ssd-smart-health-guide`·`windows-disk-usage-100`), 서비스(`windows-startup-slow`·`windows-app-not-launching`), Schannel(인증서·특정 사이트), MSI(오류 1603·1719·install-access-denied), WHEA, 업데이트, 프로필, 네트워크·USB.
+- 못 한 것: `ransomware-first-hour-guide`(사이드바 형식이 달라 `event-defender-5007` 보류), `pc-storage-check`(사이드바 없음 → `event-ntfs-98/-137`·`event-volmgr-161`·`event-vss-8194` 원천 없음), 시간·일반 커널·성능 이벤트(`event-time-service-158`·`event-kernel-general-*`·`event-diagnostics-performance-200`)는 맞는 원천이 없어 억지로 걸지 않음.
+- 점검: `check-links`(0)·`check-asset-versions`·`check-page-data-sources`·`check-content-quality`·`check-rss-freshness` 통과(앞의 Node 오류는 재실행 시 사라짐).
+
