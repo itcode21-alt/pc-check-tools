@@ -301,7 +301,43 @@ https://itsvc.co.kr/index.html
 https://itsvc.co.kr/error-code-0x0000001e.html
 ```
 
+## 17순위: 12/3~12/4 게임 허브·오류 코드 본문 변경 (31개, 2026-12-06 제출 완료)
+```
+https://itsvc.co.kr/game-suddenattack.html
+https://itsvc.co.kr/game-lostark.html
+https://itsvc.co.kr/game-diablo4.html
+https://itsvc.co.kr/game-battlegrounds.html
+https://itsvc.co.kr/game-valorant.html
+https://itsvc.co.kr/game-maplestory.html
+https://itsvc.co.kr/game-overwatch2.html
+https://itsvc.co.kr/game-minecraft.html
+https://itsvc.co.kr/game-common.html
+https://itsvc.co.kr/game-apex.html
+https://itsvc.co.kr/game-lol.html
+https://itsvc.co.kr/game-blackdesert.html
+https://itsvc.co.kr/game-steam.html
+https://itsvc.co.kr/game-poe2.html
+https://itsvc.co.kr/game-starcraft2.html
+https://itsvc.co.kr/game-dfo.html
+https://itsvc.co.kr/game-specialforce.html
+https://itsvc.co.kr/game-fconline.html
+https://itsvc.co.kr/game-roblox.html
+https://itsvc.co.kr/error-code-vanguard-error.html
+https://itsvc.co.kr/error-code-maplestory-error.html
+https://itsvc.co.kr/error-code-fconline-error.html
+https://itsvc.co.kr/error-code-battlenet-error.html
+https://itsvc.co.kr/error-code-easyanticheat-error.html
+https://itsvc.co.kr/error-code-lostark-error.html
+https://itsvc.co.kr/error-code-lol-patch-error.html
+https://itsvc.co.kr/error-code-steam-connection-fail.html
+https://itsvc.co.kr/error-code-suddenattack-error.html
+https://itsvc.co.kr/error-code-0x80070079.html
+https://itsvc.co.kr/error-code-c0000142.html
+https://itsvc.co.kr/minidump-analyzer.html
+```
+
 ## 요청 기록
+- 2026-12-06: 17순위 31개(게임 허브 19·오류 코드·도구 12)를 모두 제출 완료(총 262개).
 - 2026-12-06: 16순위 11개(본문 6 + 후순위 5)를 `error-code-0x0000001e`까지 모두 제출 완료(총 231개).
 - 2026-11-29: 14순위 4개·15순위 15개를 모두 제출 완료(총 219개). 후순위 `https://itsvc.co.kr/error-codes-index.html`도 같은 날 제출(총 220개).
 
