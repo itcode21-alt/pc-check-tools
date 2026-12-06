@@ -1,6 +1,6 @@
 # 구글 서치콘솔 색인 요청 목록
 
-마지막 갱신: 2026-12-04(저녁까지 총 12건 접수, 대기 목록 완료). 상태 기록은 `docs/WORKLOG.md`의 "색인 요청" 항목과 함께 본다.
+마지막 갱신: 2026-12-06(10건 접수, 대기 목록 완료). 상태 기록은 `docs/WORKLOG.md`의 "색인 요청" 항목과 함께 본다.
 
 ## 진행 방법
 1. 서치콘솔(sc-domain:itsvc.co.kr) 상단 검색창에 아래 URL을 넣어 URL 검사를 한다.
@@ -19,16 +19,8 @@
 
 **12/4 진행(맥북, 4건 접수, `game-common`에서 "할당량 초과"로 중단)**: 접수된 것(순서): `game-steam`(마지막 크롤링 11/28)·`game-battlenet`(12/3)·`game-apex`(11/24)·`game-minecraft`(11/28). 12/3~12/4에 공식 문서 대조로 본문이 바뀐 게임 허브다. **12/4 저녁 이어서(맥북, 추가 7건 접수, 할당량 초과 없음 — 대기 목록 완료)**: `game-common`(12/4 앞서 접수)·`game-fconline`(크롤링 11/23)·`game-aion2`(12/3)·`game-specialforce`(11/24)·`game-dfo`(11/23)·`game-diablo4`(12/3)·`game-valorant`(11/30)·`game-battlenet`(12/4 00:40, 00:45 재수정 뒤라 재요청) 접수. `game-poe2`는 마지막 크롤링 12/4 19:40이 수정(12/4 00:13) 뒤라 요청 불필요. **현재 대기 없음.** 새 수정이 생기면 여기에 전체 URL 코드 블록으로 새로 적는다.
 **12/4 밤 색인 보고서 분류(276개, 사용자 승인 후 진행)**: 발견됨 250(영문 이벤트 87·한국어 이벤트 76·오류 코드 36·윈도우/하드웨어 등 약 50, `about`·`beginner-guide`·`privacy`·`pricing` 포함 — 크롤링 순서 미배정이라 품질 거부 아님), 크롤링됨-미색인 15(`windows-11-26h2-update-guide`·`windbg-dump-analysis-guide`·`windows-dxgi-device-removed-error`·`windows-bitlocker-recovery-key`·`hardware-pawnio-driver-guide`·`hardware-game-lag-fps-drop`·`error-code-1603`·영문 이벤트 3 등), 표준 태그 대체 7, 404 2, noindex 1, 리디렉션 1. **방침**: 250개 전체 요청은 하지 않고 핵심만 요청, 나머지는 내부 링크·사이트맵으로 두고 1~2주 뒤 보고서 감소 확인. 영문 이벤트 87개는 6~8주 뒤 재비교 때 판단.
-접수: `about`·`beginner-guide`(둘 다 "발견됨", 요청 접수). `privacy`는 요청 클릭 뒤 확인 창이 없어 접수 불명, `pricing`은 "할당량 초과"로 중단. **다음에 할 것(이 순서, 전체 주소)** — `privacy`는 URL 검사로 접수 여부를 먼저 보고 안 됐으면 요청:
-```
-https://itsvc.co.kr/privacy.html
-https://itsvc.co.kr/pricing.html
-https://itsvc.co.kr/windows-bitlocker-recovery-key.html
-https://itsvc.co.kr/windows-dxgi-device-removed-error.html
-https://itsvc.co.kr/windbg-dump-analysis-guide.html
-https://itsvc.co.kr/windows-11-26h2-update-guide.html
-https://itsvc.co.kr/error-code-1603.html
-```
+접수: `about`·`beginner-guide`(12/4, 둘 다 "발견됨"). 12/4 밤 목록의 나머지는 **12/6에 모두 처리**(아래 기록).
+**12/6 진행(맥북, 10건 접수, 할당량 초과 없음) — 대기 목록 완료**: 접수 순서: `pricing`(발견됨-미등록)·`windows-bitlocker-recovery-key`·`windows-dxgi-device-removed-error`·`windbg-dump-analysis-guide`·`windows-11-26h2-update-guide`(위 4개는 "크롤링됨-현재 색인 생성 안 됨", 요청 전 본문 3,900~5,900자·내부 링크 20개 이상 확인), `windows-update-tracker`(크롤링 12/4 01:01 < 12/6 00:29 PxHlpa64.sys 항목 추가)·`news`(크롤링 11/21)·`minidump-analyzer`(11/28, 12/3~12/6 분석 안내 변경)·`remote-support`(11/28 접수했던 페이지가 다시 "발견됨"으로 돌아가 있어 재접수)·`windows-update-network-broken`(발견됨, 12/5 FAQ 추가). 요청 불필요: `privacy`(12/4 요청 뒤 "등록되어 있음"으로 확인)·`error-code-1603`(크롤링 12/5 05:23, 이미 색인됨). **현재 대기 없음.** 크롤링됨-미색인 페이지 중 영문 이벤트 3개는 6~8주 뒤 재비교에서 판단. 새 수정이 생기면 여기에 전체 URL 코드 블록으로 새로 적는다.
 크롤링됨-미색인 15개는 요청 전에 본문이 얇거나 비슷하지 않은지 확인한다. 이벤트 해설·오류 코드 허브에서 개별 페이지로 가는 내부 링크도 점검할 것.
 함정: 요청 직후 결과 창을 닫고 3초 기다린 뒤 검색창에 다음 URL을 넣어야 검사 대상이 바뀐다(바로 넣으면 이전 URL이 그대로 남음). 신규 미등록 페이지는 없었다.
 

@@ -1,0 +1,81 @@
+# 내부 링크 보강 후보 (구글 "발견됨 - 현재 색인이 생성되지 않음" 250개 기준)
+
+작성: 2026-12-06. 서치콘솔 색인 보고서의 "발견됨" 250개 중 한국어 163개를 대상으로, 사이트 안의 다른 페이지에서 오는 링크 수를 셌다. 영문 이벤트 87개는 6~8주 뒤 재비교 때 판단하기로 해서 제외했다.
+
+## 센 방법과 한계
+- 각 HTML의 `<main>` 안에 있는 `href`만 센다. 모든 페이지에 같은 헤더·푸터 링크는 신호가 아니라서 뺐다. `sitemap.xml`도 센 것이 아니다.
+- **맥락 링크** = 허브(`guides`·`error-codes-index`·`event-codes-index`·`index`·`common-error-codes`·`tools`·`diagnostic`·`community-cases`) 밖의 개별 페이지에서 오는 링크. 허브는 목록이라 연결이 얕다.
+- 이 수치는 사이트 내부 링크의 **존재만** 본다. 링크가 늘면 구글이 크롤링 우선순위를 더 줄 수 있다는 것은 일반적으로 알려진 설명이고, 이 사이트에서 효과를 측정한 것은 아니다.
+- 아래 "추천 연결 원천"은 주제 일치로 고른 **제안**이다. 적용 전에 원천 페이지 본문에서 자연스럽게 들어갈 자리가 있는지 확인하고, 없으면 억지로 넣지 않는다(저품질 방지 규칙).
+- 12/4~12/6에 이미 색인 요청을 한 페이지는 후보에서 뺐다: `about`·`beginner-guide`·`privacy`·`pricing`·`remote-support`·`windows-update-network-broken`.
+
+## 요약
+| 분류 | 개수 | 맥락 링크 0~1개 |
+|---|---|---|
+| 이벤트(`event-*`) | 76 | **36** |
+| 오류 코드(`error-code-*`) | 36 | **6** |
+| 윈도우 가이드 | 22 | 0 |
+| 하드웨어 가이드 | 19 | 0 |
+| 기타 | 10 | 1 |
+
+핵심: **이벤트 76개 중 36개는 `event-codes-index` 한 곳에서만 링크가 온다.** 윈도우·하드웨어 가이드는 서로 이미 2~7개씩 연결돼 있어 보강 우선순위가 낮다.
+
+## 1순위: 오류 코드 6개 (맥락 링크 0~1개)
+| 대상 | 현재 맥락 링크 | 추천 연결 원천(제안) |
+|---|---|---|
+| `error-code-fconline-error` | 0 | `game-fconline`, `game-common` |
+| `error-code-0x8007274c` | 1 | `network-connection-guide`, `windows-update-network-broken` |
+| `error-code-explorer-network-drive-freeze` | 1 | `windows-explorer-freeze`, `nas-drive-sync-fail` |
+| `error-code-shell-extension-conflict` | 1 | `windows-explorer-freeze`, `windows-shell-multiple-apps-not-opening`, `windows-copy-paste-not-working` |
+| `error-code-steam-connection-fail` | 1 | `game-steam`, `windows-game-connection-error` |
+| `error-code-0x000000d8` | 1 | `error-code-0x000000d1`, `bluescreen-find-stop-code-guide` |
+
+이어서 맥락 링크 2개인 `error-code-0x8007232b`·`error-code-0xc0000225`·`error-code-c0000005`·`error-code-install-access-denied`·`error-code-0x000000c2`·`error-code-0x000000fe`·`error-code-0x0000012b`도 후순위로 본다. `error-code-c0000005`는 검색 수요가 큰 코드라 위 6개 다음으로 우선한다.
+
+## 2순위: 이벤트 36개 (허브 링크만 있음, 주제군별)
+| 주제군 | 대상 | 추천 연결 원천(제안) |
+|---|---|---|
+| Kernel-Power·전원 | `event-kernel-power-109`·`-172`·`-577`, `event-kernel-processor-power-55` | `hardware-overheat-shutdown`, `windows-sleep-resume-fail`, `hardware-gaming-reboot`, `hardware-no-power` |
+| 디스크·파일 시스템 | `event-disk-15`·`-52`, `event-ntfs-98`·`-137`, `event-stornvme-11`·`-129`, `event-volmgr-161`, `event-vss-8194` | `pc-storage-check`, `windows-startup-slow` |
+| 서비스 | `event-service-7022`·`-7024`·`-7026`·`-7032`·`-7040`·`-7045` | `windows-startup-slow`, `windows-app-not-launching` |
+| 인증서·보안 채널 | `event-schannel-36874`·`-36888` | `windows-certificate-not-recognized`, `network-specific-website-not-loading` |
+| 설치(MSI) | `event-msiinstaller-1033`·`-11708` | `error-code-1603`, `error-code-1719`, `error-code-install-access-denied` |
+| 하드웨어 오류 | `event-whea-logger-1` | `error-code-0x00000124`, `memory-test-guide` |
+| 업데이트 | `event-windowsupdateclient-31` | `windows-update-errors-guide` |
+| 로그인·프로필 | `event-user-profile-service-1530` | `windows-login-screen-freeze`, `windows-ms-account-login-fail` |
+| 보안 | `event-defender-5007` | `ransomware-first-hour-guide` |
+| 네트워크·장치 | `event-e1rexpress-27`, `event-deviceassociationservice-3502` | `network-connection-guide`, `hardware-wifi-disconnect`, `hardware-usb-not-detected` |
+| 성능·기타 | `event-diagnostics-performance-200`, `event-time-service-158`, `event-distributedcom-10005`·`-10029`, `event-kernel-general-1`·`-12`·`-13`, `event-kernel-pnp-411` | 주제가 겹치는 원천을 본문에서 찾아 확인(자동 제안 없음) |
+
+방법 제안: 새 문장을 만들기보다, 원천 페이지에 이미 있는 "함께 확인할 이벤트 ID" 같은 자리에 이벤트 해설 링크를 한 줄로 추가한다. `data.js`가 원본인 페이지는 `data.js`를 고치고 파생 파일을 다시 만든다(CLAUDE.md 4번).
+
+## 3순위: 맥락 링크 2개 이하인 일반 가이드
+| 대상 | 현재 맥락 링크 | 추천 연결 원천(제안) |
+|---|---|---|
+| `windows-10-support-ended-guide` | 2 | `windows-11-26h2-update-guide`, `guides` 소개 |
+| `ram-ssd-price-surge-guide` | 2 | `ram-upgrade-checker`, `laptop-upgrade-guide` |
+| `hardware-earphone-one-side-no-sound` | 2 | `hardware-sound-not-working` 관련 문단 |
+| `hardware-gamepad-controller-not-detected` | 2 | `game-common`, `hardware-usb-not-detected` |
+| `laptop-bios-entry-guide` | 2 | `bios-boot-guide` |
+| `laptop-external-monitor-flicker` | 2 | `hardware-screen-flicker` |
+
+## 적용 순서 제안
+1. 1순위 6개 → 2. 이벤트 중 Kernel-Power·디스크·서비스군(검색 수요가 큰 편) → 3. 나머지 이벤트군 → 4. 3순위 일반 가이드.
+2. 변경 후 `check-links`·`check-asset-versions` 등 CLAUDE.md 6번 점검을 통과해야 한다. 원천 페이지의 `dateModified`가 바뀌면 `rss.xml`을 다시 만든다.
+3. 적용 1~2주 뒤 서치콘솔 색인 보고서의 "발견됨" 수(250)가 줄었는지 비교한다. 줄지 않으면 링크가 아니라 크롤링 우선순위나 품질 쪽을 의심한다.
+
+## 적용 기록
+**12/6 1순위 6개 적용(미커밋 → 커밋 시 갱신)**: 원천 12개 페이지의 사이드바 "관련 오류코드"(또는 "비슷한 오류"·"관련 Windows 문제") 목록에 `<li>` 한 줄씩 추가했다. 본문 문장은 건드리지 않았고 `dateModified`·캐시 토큰도 바꾸지 않았다. 맥락 링크 수(전 → 후):
+| 대상 | 전 → 후 | 추가한 원천 |
+|---|---|---|
+| `error-code-shell-extension-conflict` | 1 → 5 | `windows-explorer-freeze`, `windows-taskbar-freeze`, `windows-shell-multiple-apps-not-opening`, `windows-copy-paste-not-working` |
+| `error-code-explorer-network-drive-freeze` | 1 → 4 | `windows-explorer-freeze`, `windows-network-drive-error`, `nas-drive-sync-fail` |
+| `error-code-0x8007274c` | 1 → 3 | `network-connection-guide`, `windows-update-network-broken` |
+| `error-code-0x000000d8` | 1 → 3 | `error-code-0x000000d1`, `error-code-0x000000c5` |
+| `error-code-steam-connection-fail` | 1 → 2 | `windows-game-connection-error` |
+| `error-code-fconline-error` | 0 → 1 | `windows-game-launch-error` |
+
+- 후보에 적었던 `game-fconline`·`game-steam`·`game-common`은 게임 허브 페이지라 쓰지 않았다. 허브는 `games-data.js`와 `game-*.html`을 함께 고쳐야 하고 사이드(`game-side`)가 생성된 구조라, 1순위 범위에서는 일반 가이드(`windows-game-launch-error` 등)에서 연결하는 쪽으로 대신했다. 허브에서 오류 코드 페이지로 거는 것은 별도 작업으로 남긴다.
+- 후보에 적었던 `bluescreen-find-stop-code-guide`는 사이드바가 한 줄 형식이고 `0xD8`을 넣을 자연스러운 자리가 없어 `error-code-0x000000c5`로 대신했다.
+- 점검: `check-links`(깨진 링크 0)·`check-asset-versions`·`check-page-data-sources`·`check-content-quality`·`check-rss-freshness` 통과.
+- 효과 확인: 푸시·배포 1~2주 뒤 서치콘솔 색인 보고서에서 "발견됨" 수(12/4 기준 250)와 위 6개의 상태 변화를 비교한다.
