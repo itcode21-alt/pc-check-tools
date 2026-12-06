@@ -85,3 +85,7 @@
 - 못 한 것: `ransomware-first-hour-guide`(사이드바 형식이 달라 `event-defender-5007` 보류), `pc-storage-check`(사이드바 없음 → `event-ntfs-98/-137`·`event-volmgr-161`·`event-vss-8194` 원천 없음), 시간·일반 커널·성능 이벤트(`event-time-service-158`·`event-kernel-general-*`·`event-diagnostics-performance-200`)는 맞는 원천이 없어 억지로 걸지 않음.
 - 점검: `check-links`(0)·`check-asset-versions`·`check-page-data-sources`·`check-content-quality`·`check-rss-freshness` 통과(앞의 Node 오류는 재실행 시 사라짐).
 
+
+**12/6 2순위 추가분(미커밋)**: `windbg-dump-analysis-guide`·`windows-bsod-critical-process` 사이드바에 `event-volmgr-161`, `ransomware-first-hour-guide`(한 줄 사이드바)에 `event-defender-5007`·`event-service-7045`를 "관련 이벤트 기록"으로 연결했다. 이벤트 중 맥락 링크 0~1개: 21 → 20(세 페이지는 0 → 1이라 아직 1개 상태).
+- 나머지 이벤트(`event-ntfs-98`·`-137`, `event-vss-8194`, `event-service-7032`·`-7040`, `event-distributedcom-10029`, `event-diagnostics-performance-200`, `event-time-service-158`, `event-kernel-general-1`·`-12`·`-13` 등)는 사이트에 해당 주제를 다루는 가이드가 없고(전체 검색에서 본문 언급 0건) 억지로 걸면 저품질 위험이 있어 보류했다. 이들은 새 가이드(예: 종료·시간 동기화·볼륨 섀도 복사)를 만들 때 함께 연결한다.
+- 점검 5종 통과.
