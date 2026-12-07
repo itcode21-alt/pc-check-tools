@@ -1,41 +1,16 @@
 # 게임 오류 검색어 갭 점검
 
-마지막 점검: 2026-12-04 · 수집 3074건 · 오류 관련 2574건 중 사이트에 있는 것 2113건, 누락 후보 461건 · 이번에 새로 나온 후보 28건
-엔진별 수집 횟수: naver 334, google 2100, youtube 1396, duckduckgo 901
+마지막 점검: 2026-12-07 · 수집 3067건 · 오류 관련 2570건 중 사이트에 있는 것 2111건, 누락 후보 459건 · 이번에 새로 나온 후보 3건
+엔진별 수집 횟수: naver 331, google 2101, youtube 1392, duckduckgo 905
 
 방법: 게임명×오류 접미어 조합을 각 엔진 자동완성에 넣고, 나온 문구의 핵심 단어가 games-data.js·game-*.html·error-code-*.html 본문에 있는지 확인한다. 단어 단위 일치라서 같은 단어가 다른 맥락에 있으면 "있음"으로 잘못 판단될 수 있고, 게임 밖 말(캐릭터 이름 등)이 섞일 수 있다. 추가 전 공식 문서로 확인한다. 자동완성 순위는 검색량이 아니라 인기도 신호다.
 
-## 이번에 새로 나온 후보 (28)
+## 이번에 새로 나온 후보 (3)
 | 검색어 | 게임 | 엔진 | 사이트에 없는 단어 |
 |---|---|---|---|
-| 롤 에러004 | lol | duckduckgo | 에러004 |
-| 마인크래프트 오류 65542 | minecraft | duckduckgo | 65542 |
-| 스팀 에러코드 0x11c7 | steam | google | 0x11c7 |
-| 오버워치 오류코드 lc-pf61 | overwatch2 | google | lc-pf61 |
-| 발로란트 트래커 로그인 오류 | valorant | google·youtube | 트래커 |
-| 발로란트 트래커 실행 안됨 | valorant | google·youtube | 트래커 |
-| 녹스 앱플레이어 렉 줄이는법 | emulator | youtube | 앱플레이어 줄이는법 |
-| 디아블로2 레저 렉션 룬워드 | d2 | google | 레저 렉션 룬워드 |
-| 디아블로2 레저렉션 다운로드 방법 | d2 | youtube | 레저렉션 다운로드 |
-| 디아블로4 가격 오류 | diablo4 | google | 가격 |
-| 로블록스 렉걸릴때 | roblox | duckduckgo | 렉걸릴때 |
-| 롤 렉줄이기 | lol | naver | 렉줄이기 |
-| 롤 크리티컬 에러 해결법 | lol | youtube | 크리티컬 |
-| 롤 프레임 드랍 cpu사용량 | lol | naver | cpu사용량 |
-| 마인크래프트 렉안걸리는 쉐이더 | minecraft | duckduckgo | 렉안걸리는 쉐이더 |
-| 마인크래프트 프레임 올리는법 | minecraft | youtube | 올리는법 |
-| 메이플 경매장 오류 | maplestory | youtube | 경매장 |
-| 메이플 렉 심함 | maplestory | google | 심함 |
-| 메이플 렉 없애는법 | maplestory | google | 없애는법 |
-| 메이플 튕김 버프 | maplestory | google | 버프 |
-| 발로란트 렉잡는법 | valorant | naver | 렉잡는법 |
-| 발로란트 아섭 계속 튕김 | valorant | youtube | 아섭 계속 |
-| 배그 렉걸림 해결 | battlegrounds | naver | 렉걸림 |
-| 배그 실행 오류 푸는법 | battlegrounds | naver | 푸는법 |
-| 배틀넷 설치오류코드 | battlenet | naver | 설치오류코드 |
-| 오버워치 렉 푸는법 | overwatch2 | naver | 푸는법 |
-| 와우 포에버 설치 오류 | wow | google | 포에버 |
-| 와우 포에버 튕김 | wow | youtube | 포에버 |
+| 검은사막 ��행 오류 | blackdesert | duckduckgo | ��행 |
+| 롤 프레임 드랍 마우스 폴링레이트 | lol | google | 마우스 폴링레이트 |
+| 배그 렉 없애는 방법 | battlegrounds | naver | 없애는 |
 
 ## 코드·번호가 있는 누락 후보 (우선 확인)
 | 검색어 | 게임 | 엔진 | 사이트에 없는 단어 |
@@ -134,7 +109,6 @@
 | 원신 오류코드 4201 | genshin | duckduckgo | 4201 |
 | 원신 오류코드 9908 | genshin | duckduckgo | 9908 |
 | 패스오브엑자일2 오류 코드 14362611 | poe2 | duckduckgo | 14362611 |
-| fc온라인 오류코드 90000002, -1 | fconline | naver | fc온라인 90000002, -1 |
 
 ## 그 외 누락 후보 (상위 80)
 | 검색어 | 게임 | 엔진 | 사이트에 없는 단어 |
@@ -143,6 +117,7 @@
 | 롤 렉걸림 | lol | duckduckgo·google·naver·youtube | 렉걸림 |
 | 발로란트 렉걸림 | valorant | duckduckgo·google·naver·youtube | 렉걸림 |
 | 녹스 렉 없애는법 | emulator | duckduckgo·naver·youtube | 없애는법 |
+| 롤 강제종료단계 | lol | duckduckgo·naver·youtube | 강제종료단계 |
 | 메이플 렉걸림 | maplestory | duckduckgo·google·youtube | 렉걸림 |
 | 발로란트 렉 없애는법 | valorant | duckduckgo·google·youtube | 없애는법 |
 | 배그 렉걸림 | battlegrounds | duckduckgo·google·youtube | 렉걸림 |
@@ -160,7 +135,6 @@
 | 로스트아크 렉걸림 | lostark | duckduckgo·google | 렉걸림 |
 | 로아 렉 심해짐 | lostark | duckduckgo·google | 심해짐 |
 | 로아 렉걸림 | lostark | duckduckgo·google | 렉걸림 |
-| 롤 강제종료단계 | lol | duckduckgo·youtube | 강제종료단계 |
 | 롤 렉 걸릴 사양이 아닌데 렉 걸림 | lol | duckduckgo·google | 걸릴 사양이 아닌데 걸림 |
 | 롤 렉걸리는 이유 | lol | google·youtube | 렉걸리는 |
 | 롤 렉걸림 해결 | lol | duckduckgo·google | 렉걸림 |
@@ -204,6 +178,7 @@
 | 검은사막 초상화 오류 | blackdesert | google | 초상화 |
 | 검은사막 트레이모드 튕김 | blackdesert | google | 트레이모드 |
 | 검은사막 흑정령의 모험 렉 | blackdesert | google | 흑정령의 모험 |
+| 검은사막 ��행 오류 | blackdesert | duckduckgo | ��행 |
 | 넥슨 게임 설치.오류 | nexon | google | 게임 설치.오류 |
 | 넥슨 낙원 튕김 | nexon | google | 낙원 |
 | 넥슨 빌딩 렉 | nexon | google | 빌딩 |
@@ -218,4 +193,3 @@
 | 녹스 앱플레이어 렉 줄이는법 | emulator | youtube | 앱플레이어 줄이는법 |
 | 녹스 좀비고 튕김 | emulator | google | 좀비고 |
 | 녹스 플레이스토어 오류 | emulator | google | 플레이스토어 |
-| 던파 렉걸림 | dfo | duckduckgo | 렉걸림 |
