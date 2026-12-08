@@ -4905,6 +4905,7 @@ if (diagnosticRoot) {
     let checklistState = {};
     let swapState = {};   // 부품 교체·정상 여부 확인 답: { psu: { result: "repeated", date: "2026-12-08T21:00" }, ... }
     let basketAnalysisText = "";
+    let finalAnalysisText = "";   // 체크를 마치고 받은 최종 종합 결과(AI 부분)
     let timeAnalysisScope = null;
     const readDiagnosisSessions = () => {
       try {
@@ -5294,8 +5295,8 @@ if (diagnosticRoot) {
       const card = (group, rank) => {
         const items = group.items.map((key) => SWAP_BY_KEY[key]);
         const done = items.filter((item) => swapState[item.key]?.result).length;
-        // 로그 신호가 있는 부품, 이미 답한 부품, 흔히 먼저 해 보는 파워·그래픽카드·메모리(MemTest86)는 펼쳐 둔다.
-        const open = group.rel > 0 || done > 0 || ["power", "gpu", "memory"].includes(group.id);
+        // 로그 신호가 있는 부품과 이미 답한 부품은 펼쳐 둔다. 신호가 하나도 없을 때만 흔히 먼저 보는 파워·그래픽카드·메모리를 펼친다.
+        const open = group.rel > 0 || done > 0 || (!hasSignal && ["power", "gpu", "memory"].includes(group.id));
         const level = !group.rel ? "로그 근거 없음" : group.rel >= 4 ? "로그 근거 강함" : group.rel >= 2 ? "로그 근거 있음" : "로그 근거 약함";
         const evidence = group.rel
           ? `<p class="part-ev-title">이 부품을 가리킨 기록</p><ul class="mini-list part-ev">${(group.lines.length ? group.lines.slice(0, 4) : ["담은 자료의 분석 데이터(이벤트·진단 세부값)"]).map((line) => `<li>${escapeEventText(line.length > 160 ? `${line.slice(0, 160)}…` : line)}</li>`).join("")}</ul>`
@@ -5306,21 +5307,24 @@ if (diagnosticRoot) {
           <div class="part-body">${evidence}<p class="part-ev-title">직접 확인</p><ol class="swap-list">${items.map((item) => renderSwapRow({ ...item, reason: "" })).join("")}</ol></div>
         </details>`;
       };
+      // 로그 근거가 있는 부품(또는 이미 답한 부품)만 목록에 두고, 근거 없는 부품은 맨 아래 접힌 목록으로 뺀다.
+      // 근거가 하나도 없으면 흔히 먼저 확인하는 파워·그래픽카드·메모리를 보여 준다.
+      const isShown = (group) => group.rel > 0 || group.items.some((key) => swapState[key]?.result) || (!hasSignal && ["power", "gpu", "memory"].includes(group.id));
+      const shown = groups.filter(isShown);
+      const hidden = groups.filter((group) => !isShown(group));
       const orderNote = hasSignal
-        ? "담은 로그·덤프 분석 내용이 가리키는 부품부터 보여 줍니다. 카드마다 그 부품을 가리킨 기록과, 직접 해 볼 교체·검사 질문이 있습니다."
+        ? "담은 로그·덤프 분석 내용이 가리키는 부품만 관련 높은 순으로 보여 줍니다. 카드마다 그 부품을 가리킨 기록과, 직접 해 볼 교체·검사 질문이 있습니다."
         : "담은 자료에서 특정 부품을 가리키는 기록을 찾지 못해, 흔히 먼저 확인하는 파워·그래픽카드·메모리를 펼쳐 두었습니다.";
       return `
         <section class="diagnosis-checklist swap-check" data-swap-check aria-labelledby="swap-check-title">
           <div class="diagnosis-checklist-head">
-            <div><p class="eyebrow">다음 단계 · 부품 교체·정상 여부 확인</p><h4 id="swap-check-title">부품별 확인 항목 ${hasSignal ? "(로그 분석과 관련 높은 순)" : ""}</h4></div>
+            <div><p class="eyebrow">부품 교체·정상 여부 확인</p><h4 id="swap-check-title">부품별 확인 항목 ${hasSignal ? "(로그 분석과 관련 높은 순)" : ""}</h4></div>
             <span>${answered}개 답함</span>
           </div>
-          <p class="muted">CPU·메인보드를 뺀 부품(파워·그래픽카드·메모리·SSD 등)은 규격만 맞으면 다른 부품으로 바꿔 볼 수 있습니다. 해 본 것만 답하고 <strong>답 반영해 다시 종합 분석</strong>을 누르면 판단에 반영됩니다.</p>
+          <p class="muted">CPU·메인보드를 뺀 부품(파워·그래픽카드·메모리·SSD 등)은 규격만 맞으면 다른 부품으로 바꿔 볼 수 있습니다. 해 본 것만 답하세요. 답은 아래 <strong>최종 결과</strong>에 반영됩니다.</p>
           <p class="muted swap-order-note">${escapeEventText(orderNote)}</p>
-          <div class="part-cards">${groups.map(card).join("")}</div>
-          <h5>교체·검사 결과로 좁힌 후보</h5>
-          <div data-swap-narrow>${renderSwapNarrow()}</div>
-          <div class="result-card-actions"><button type="button" class="btn primary code-button" data-swap-reanalyze>답 반영해 다시 종합 분석</button></div>
+          <div class="part-cards">${shown.map(card).join("")}</div>
+          ${hidden.length ? `<details class="swap-more"><summary>로그 근거 없는 부품 ${hidden.length}개 (이미 교체·검사했다면 여기서 답하세요)</summary><div class="part-cards">${hidden.map((group, i) => card(group, shown.length + i)).join("")}</div></details>` : ""}
         </section>
       `;
     };
@@ -5356,6 +5360,98 @@ if (diagnosticRoot) {
         .swap-check .swap-more summary { cursor: pointer; font-size: .9rem; }
         .swap-check h5 { margin: 14px 0 6px; }
         .swap-check .swap-narrow-service { margin: 0 0 6px; padding: 8px 10px; border-radius: 8px; background: color-mix(in srgb, var(--accent-link) 8%, transparent); }
+      `;
+      document.head.appendChild(style);
+    }
+    // ── 2단계: 점검하고 체크하기 → 3단계: 최종 종합 결과 ─────────────────────────
+    const renderCheckStep = () => `
+      <section class="check-step" data-check-step-section>
+        <p class="eyebrow">2단계</p>
+        <h4>점검하고 체크하기</h4>
+        <p class="muted">위 종합 분석을 보고 권장 점검을 해 본 뒤 체크하고, 부품을 바꿔 보거나 검사한 결과를 답하세요. 모두 마치면 <strong>체크 완료 · 최종 결과 보기</strong>를 누르세요. 체크한 내용과 답을 모아 최종 종합 결과를 알려 드립니다.</p>
+        ${renderChecklist()}
+        ${renderSwapCheck()}
+        <div class="result-card-actions check-step-actions"><button type="button" class="btn primary code-button" data-final-run>체크 완료 · 최종 결과 보기</button></div>
+      </section>`;
+    const showCheckStep = () => {
+      const host = basketRoot.querySelector("[data-check-step]");
+      if (host) host.innerHTML = renderCheckStep();
+    };
+    // 최종 결과 중 규칙으로 만드는 부분: 체크한 점검, 교체·검사 답, 남은 의심 부품, A/S 안내.
+    const renderFinalRuleSummary = () => {
+      const items = getChecklistItems();
+      const doneItems = items.filter((item) => checklistState[item.id]);
+      const openItems = items.filter((item) => !checklistState[item.id]);
+      const answers = getSwapAnswers();
+      const narrowed = narrowBySwaps();
+      const { score } = rankSwapItems();
+      const by = Object.fromEntries(answers.map((a) => [a.key, a.result]));
+      const cleared = (group) => group.items.some((key) => ["repeated", "ok"].includes(by[key])) && !group.items.some((key) => ["resolved", "error"].includes(by[key]));
+      const suspects = PART_GROUPS.map((group) => ({ ...group, rel: group.hyps.reduce((sum, hyp) => sum + (score[hyp] || 0), 0) }))
+        .filter((group) => group.rel > 0 && !cleared(group)).sort((a, b) => b.rel - a.rel);
+      const li = (arr) => arr.map((t) => `<li>${escapeEventText(t)}</li>`).join("");
+      const parts = [];
+      parts.push(`<div class="final-block"><p class="final-title">결론</p>${narrowed?.service
+        ? `<p class="final-service"><strong>${escapeEventText(narrowed.service)}</strong></p>`
+        : suspects.length
+          ? `<p class="final-service"><strong>로그 근거로 남은 의심 부품: ${escapeEventText(suspects.slice(0, 3).map((g) => g.title).join(", "))}.</strong> 이 부품의 교체·검사 결과를 답하면 더 좁혀집니다.</p>`
+          : '<p class="final-service">교체·검사 답과 로그 근거만으로는 의심 부품을 정하지 못했습니다. 아래 AI 최종 분석과 남은 점검을 확인하세요.</p>'}</div>`);
+      if (narrowed?.lines?.length) parts.push(`<div class="final-block"><p class="final-title">교체·검사로 좁힌 내용</p><ul class="mini-list">${li(narrowed.lines)}</ul></div>`);
+      if (suspects.length && narrowed?.service) parts.push(`<div class="final-block"><p class="final-title">로그 근거로 남은 의심 부품</p><ul class="mini-list">${li(suspects.slice(0, 4).map((g) => g.title))}</ul></div>`);
+      parts.push(`<div class="final-block"><p class="final-title">권장 점검 ${doneItems.length}/${items.length} 완료</p>${doneItems.length ? `<ul class="mini-list">${li(doneItems.map((item) => `✓ ${item.text}`))}</ul>` : '<p class="muted">체크한 점검이 없습니다.</p>'}`
+        + (openItems.length ? `<p class="muted">아직 체크하지 않은 점검 ${openItems.length}개: ${escapeEventText(openItems.slice(0, 5).map((item) => item.text).join(" · "))}${openItems.length > 5 ? " 외" : ""}</p>` : "") + "</div>");
+      parts.push(`<div class="final-block"><p class="final-title">부품 교체·정상 여부 답 ${answers.length}개</p>${answers.length ? `<ul class="mini-list">${li(answers.map((a) => `${a.q} → ${swapAnswerLabel(a, a.result)}${a.date ? ` (${a.date.replace("T", " ")})` : ""}`))}</ul>` : '<p class="muted">답한 항목이 없습니다. 해 본 교체·검사가 있으면 위에서 답하면 결론이 좁혀집니다.</p>'}</div>`);
+      return parts.join("");
+    };
+    const runFinalResult = async () => {
+      const box = basketRoot.querySelector("[data-final-result]");
+      const analysisItems = getAnalysisItems();
+      if (!box || !analysisItems.length) return;
+      const items = getChecklistItems();
+      const doneItems = items.filter((item) => checklistState[item.id]);
+      const rule = renderFinalRuleSummary();
+      const head = '<p class="eyebrow">3단계</p><h4>최종 종합 결과</h4>';
+      box.innerHTML = `<section class="final-result">${head}${rule}<p class="muted">체크한 점검과 답을 반영해 AI가 최종 결론을 정리하는 중입니다… (최대 1분 정도 걸릴 수 있습니다)</p></section>`;
+      box.scrollIntoView({ behavior: "smooth", block: "start" });
+      const checkSection = [
+        "[사용자가 직접 해 본 권장 점검]",
+        ...(doneItems.length ? doneItems.map((item) => `- 완료: ${item.text}`) : ["- 체크한 점검 없음"]),
+        ...items.filter((item) => !checklistState[item.id]).slice(0, 10).map((item) => `- 아직 안 함: ${item.text}`),
+        "",
+        "이것은 사용자가 점검을 마친 뒤 요청한 최종 결과입니다. 맨 앞에 '최종 결론' 제목으로 가장 의심되는 부품(또는 원인)과 A/S를 맡길지 여부를 한두 문장으로 쓰고, 이어서 근거와 아직 남은 확인 사항을 짧게 정리하세요. 해 본 점검과 교체·검사 결과로 배제된 원인은 다시 권하지 마세요.",
+        "",
+      ].join("\n");
+      try {
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), AI_ASK_TIMEOUT_MS);
+        const res = await fetch(`${AI_SERVICE_BASE_URL}/api/ask`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ question: `${checkSection}\n${buildBasketPrompt(analysisItems)}` }),
+          signal: controller.signal,
+        });
+        clearTimeout(timeout);
+        if (!res.ok) throw new Error(`status ${res.status}`);
+        const data = await res.json();
+        finalAnalysisText = data.answer || "";
+        box.innerHTML = `<section class="final-result">${head}${rule}${data.answer ? `<div class="final-block"><p class="final-title">AI 최종 분석 <span class="muted">(참고용)</span></p>${renderMarkdownLite(data.answer)}${renderAiSources(data.sources)}</div>` : renderAiMissingNotice("AI가 최종 분석을 만들지 못했습니다. 위 규칙 기반 결과를 참고하세요.")}</section>`;
+      } catch {
+        finalAnalysisText = "";
+        box.innerHTML = `<section class="final-result">${head}${rule}${renderAiMissingNotice("AI 서비스에 연결할 수 없었습니다. 위 규칙 기반 결과를 참고하세요.")}</section>`;
+      }
+    };
+    if (!document.getElementById("check-step-style")) {
+      const style = document.createElement("style");
+      style.id = "check-step-style";
+      style.textContent = `
+        .check-step { margin-top: 18px; padding: 14px 16px; border: 2px solid var(--accent-link); border-radius: 12px; background: var(--panel); }
+        .check-step > h4, .final-result > h4 { margin: .1rem 0 .4rem; }
+        .check-step .diagnosis-checklist { margin-top: 12px; }
+        .check-step-actions { margin-top: 14px; }
+        .final-result { margin-top: 18px; padding: 14px 16px; border: 2px solid #16a34a; border-radius: 12px; background: color-mix(in srgb, #16a34a 4%, var(--panel)); }
+        .final-block { margin: 10px 0; }
+        .final-title { margin: 0 0 4px; font-weight: 700; }
+        .final-service { margin: 0; padding: 8px 10px; border-radius: 8px; background: color-mix(in srgb, var(--accent-link) 8%, transparent); }
       `;
       document.head.appendChild(style);
     }
@@ -5437,8 +5533,8 @@ if (diagnosticRoot) {
         ${details ? `<section aria-label="자료별 분석 근거">${details}</section>` : ""}
         ${renderTimeAnalysis()}
         <div class="basket-analysis-result" data-basket-analysis-result></div>
-        ${renderChecklist()}
-        ${renderSwapCheck()}
+        <div data-check-step></div>
+        <div class="basket-final-result" data-final-result></div>
       `;
     };
     const getCurrentSession = () => ({
@@ -5450,6 +5546,7 @@ if (diagnosticRoot) {
       checklist: checklistState,
       swaps: swapState,
       analysisText: basketAnalysisText,
+      finalText: finalAnalysisText,
       timeScope: timeAnalysisScope,
     });
     const saveCurrentSession = () => {
@@ -5489,6 +5586,10 @@ if (diagnosticRoot) {
       renderBasket();
       const result = basketRoot.querySelector("[data-basket-analysis-result]");
       if (result && basketAnalysisText) result.innerHTML = `<p><strong>저장된 종합 분석 결과</strong></p><p>${escapeEventText(basketAnalysisText).replaceAll("\n", "<br>")}</p>`;
+      finalAnalysisText = session.finalText || "";
+      if (basketAnalysisText || Object.keys(swapState).length || Object.keys(checklistState).length) showCheckStep();
+      const finalBox = basketRoot.querySelector("[data-final-result]");
+      if (finalBox && finalAnalysisText) finalBox.innerHTML = `<section class="final-result"><p class="eyebrow">3단계</p><h4>저장된 최종 종합 결과</h4>${renderFinalRuleSummary()}<div class="final-block"><p class="final-title">AI 최종 분석 <span class="muted">(참고용)</span></p><p>${escapeEventText(finalAnalysisText).replaceAll("\n", "<br>")}</p></div></section>`;
       setSessionStatus("저장된 진단 결과를 불러왔습니다.");
     };
     const resetDiagnosisSession = () => {
@@ -5496,6 +5597,7 @@ if (diagnosticRoot) {
       checklistState = {};
       swapState = {};
       basketAnalysisText = "";
+      finalAnalysisText = "";
       timeAnalysisScope = null;
       writeBasket(basketItems);
       renderBasket();
@@ -5636,9 +5738,12 @@ if (diagnosticRoot) {
       const resultBox = basketRoot.querySelector("[data-basket-analysis-result]");
       const analysisItems = getAnalysisItems();
       if (!resultBox || !analysisItems.length) return;
-      const narrowed = narrowBySwaps();
-      const priorityHtml = renderCombinedPriorities(analysisItems)
-        + (narrowed ? `<section aria-label="교체·검사 결과로 좁힌 후보"><h4>교체·검사 결과로 좁힌 후보</h4>${renderSwapNarrow()}</section>` : "");
+      const priorityHtml = renderCombinedPriorities(analysisItems);
+      // 종합 분석 다음 단계(2단계: 점검하고 체크하기). AI 답과 별도 칸이라 기다리는 동안에도 체크할 수 있다.
+      showCheckStep();
+      const finalBox = basketRoot.querySelector("[data-final-result]");
+      if (finalBox) finalBox.innerHTML = "";
+      finalAnalysisText = "";
       resultBox.innerHTML = `${priorityHtml}<p class="muted">담은 항목을 종합해 분석하는 중입니다… (최대 1분 정도 걸릴 수 있습니다)</p>`;
       try {
         const controller = new AbortController();
@@ -5695,8 +5800,6 @@ if (diagnosticRoot) {
           if (done) done.textContent = `확인 ${card.querySelectorAll(".swap-row.is-answered").length}/${card.querySelectorAll(".swap-row").length}`;
           const count = section.querySelector(".diagnosis-checklist-head > span");
           if (count) count.textContent = `${getSwapAnswers().length}개 답함`;
-          const narrow = section.querySelector("[data-swap-narrow]");
-          if (narrow) narrow.innerHTML = renderSwapNarrow();
         }
         return;
       }
@@ -5809,10 +5912,10 @@ if (diagnosticRoot) {
         runCombinedAnalysis();
         return;
       }
-      if (event.target.closest("[data-swap-reanalyze]")) {
-        if (!getSwapAnswers().length) { setSessionStatus("해 본 교체·검사에 하나 이상 답해 주세요."); window.alert("해 본 교체·검사에 하나 이상 답해 주세요."); return; }
-        runCombinedAnalysis();
-        basketRoot.querySelector("[data-basket-analysis-result]")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (event.target.closest("[data-final-run]")) {
+        const checked = getChecklistItems().filter((item) => checklistState[item.id]).length;
+        if (!checked && !getSwapAnswers().length && !window.confirm("체크한 점검과 답한 교체·검사가 없습니다. 이대로 최종 결과를 볼까요?")) return;
+        runFinalResult();
         return;
       }
       if (event.target.closest("[data-confirm-ok]")) {
@@ -7281,13 +7384,17 @@ if (diagnosticRoot) {
         VERDICT_CORE.forEach((k) => { if (!list.some((x) => x.part === k)) todo.push(k); });
         if (v.cpuVsBoard) ["cpu", "board"].forEach((k) => { if (!list.some((x) => x.part === k)) todo.push(k); });
         todo = todo.filter((k) => SWAP_BY_KEY[k]);
-        const main = todo.filter((k, i) => i < 6 || VERDICT_CORE.includes(k) || k === "cpu" || k === "board");
+        // 서버가 로그 근거로 관련 있다고 준 항목(+CPU·보드 후보면 교차 확인)만 기본으로 보이고, 근거 없이 덧붙인 기본 항목은 접는다.
+        // 근거 있는 항목이 하나도 없을 때만 파워·그래픽카드·MemTest86을 펼친다.
+        const evidenced = new Set(list.map((x) => x.part).concat(v.cpuVsBoard ? ["cpu", "board"] : []));
+        const anyEvidence = list.some((x) => !x.result) || !!v.cpuVsBoard;
+        const main = todo.filter((k) => (evidenced.has(k) && todo.indexOf(k) < 7) || (!anyEvidence && VERDICT_CORE.includes(k)));
         const more = todo.filter((k) => !main.includes(k));
         const row = (k) => renderSwapRow(SWAP_BY_KEY[k], "v");
         out.push(`<div class="tl-v-box swap-check"><p class="tl-v-title">부품 교체·정상 여부 확인 (관련성 높은 순)</p>
           <p class="muted">CPU·메인보드를 뺀 부품은 규격만 맞으면 다른 부품으로 바꿔 볼 수 있습니다. 해 본 것만 답하고(날짜는 선택) <strong>결과 반영해 다시 판단</strong>을 누르면, 파일을 다시 올리지 않고 의심 부품과 A/S 안내를 다시 계산합니다.</p>
           <ol class="swap-list">${did.filter((k) => SWAP_BY_KEY[k]).concat(main).map(row).join("")}</ol>
-          ${more.length ? `<details class="swap-more"><summary>다른 교체·검사 ${more.length}개 더 보기</summary><ol class="swap-list">${more.map(row).join("")}</ol></details>` : ""}
+          ${more.length ? `<details class="swap-more"><summary>로그 근거 없는 교체·검사 ${more.length}개 (이미 해 봤다면 여기서 답하세요)</summary><ol class="swap-list">${more.map(row).join("")}</ol></details>` : ""}
           <div class="result-card-actions"><button type="button" class="btn primary code-button" data-tl-swap-apply>결과 반영해 다시 판단</button></div></div>`);
         const c = v.cpuVsBoard;
         if (c && c.text) out.push(`<div class="tl-v-box"><p class="tl-v-title">CPU와 메인보드 중 어느 쪽?</p><p>${esc(c.text)}</p></div>`);
