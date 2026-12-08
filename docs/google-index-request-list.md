@@ -10,6 +10,13 @@
 5. 함정: 성공 팝업이 떠 있으면 검색창 입력이 먹지 않는다. 팝업을 닫고, 검사 결과의 URL이 바뀐 것을 확인한 뒤 요청한다.
 
 ## 다음에 할 것
+**▶▶▶ 12/8 대기 목록(웹 클로드가 정리 — 서치콘솔은 이 환경에서 열 수 없어 요청은 하지 못함, 권한 있는 Chrome에서 위에서부터 진행)**: 12/6 요청 세션 이후 본문이 바뀐 페이지다. URL 검사에서 마지막 크롤링이 아래 수정 시각보다 앞설 때만 요청한다. ① 본문 실제 변경(우선): `game-overwatch2`(12/7 11:41 콘솔 BN-564 안내), `game-roblox`(12/7 11:45 오류 262 추가), `minidump-analyzer`(12/9 부품 교체 문진·종합진단 연결), `diagnostic`(12/9 종합진단 3단계 개편). ② 후순위(링크 문단만 추가, 크롤링이 따라오는지 보고 판단): 12/6 22:51~23:06 내부 링크 보강 대상 중 `windows-update-network-broken`·`error-code-0x000000c5`·`error-code-0x000000d1`·`windows-bsod-critical-process`·`windbg-dump-analysis-guide`.
+```
+https://itsvc.co.kr/game-overwatch2.html
+https://itsvc.co.kr/game-roblox.html
+https://itsvc.co.kr/minidump-analyzer.html
+https://itsvc.co.kr/diagnostic.html
+```
 **▶▶▶ 대기 목록(11/29 정리, 어느 장치에서든 이 순서로 진행)** — 11/29 오전 11:40~11:56 커밋으로 본문이 바뀐 페이지다. 11/29는 이미 10건을 접수해 할당량이 찰 가능성이 커서 **다음 날 이후**에 한다. 각 URL은 URL 검사 후 "페이지 색인 생성" 행을 펼쳐 **마지막 크롤링이 11/29 11:56 이전이면 요청**, 그 뒤면 건너뛴다(마지막 크롤링은 날짜만 보이는 경우가 많다. 날짜가 11/29이면 시각을 알 수 없으니 11/30 이후 검사에서 날짜가 11/30 이후인지로 판단한다). 이 목록은 요청할 때마다 접수한 것을 지워 나간다.
 **목록 작성 규칙(고정, 사용자 지시 11/29)**: 대기 목록은 항상 전체 주소로, 한 줄에 하나씩 코드 블록에 적어 복사해 바로 붙여넣을 수 있게 한다. 순서는 오류 코드 4 → 게임 허브 8(`game-blackdesert`는 오늘 요청했으나 11:40 이후 수정본 반영 여부 불명) → `pc-storage-check`(11:56 커밋, 11/29 크롤링이 그 뒤였는지 불명) → 영문 `en/pc-storage-check` → 후순위 `error-codes-index`.
 **11/30 진행(맥북, 앞 8건 + 이어서 3건 = 11건 접수, `game-diablo4`에서 "할당량 초과"로 중단)**: 앞 세션이 `error-code-0x800f0821`(크롤링 11/3)·`error-code-0x800f0983`(발견됨-미색인)·`error-code-2502`(10/27)·`error-code-2503`(발견됨-미색인)·`game-maplestory`(11/26)·`game-overwatch2`(11/23)·`game-valorant`(11/28)·`game-battlegrounds`(11/23)를 접수했다. 이어서 이 세션에서 `error-code-0x00000709`(URL 검사 결과 **Google에 등록되어 있지 않음** — 미등록 신규 취급으로 접수), `game-overwatch2`(앞 세션이 이미 접수한 것을 모르고 다시 접수 — 중복이라 할당량만 썼으니 다음엔 목록의 접수 기록을 먼저 읽을 것), `game-starcraft2`(마지막 크롤링 11/14)를 접수했고 `game-diablo4`(마지막 크롤링 11/23) 요청에서 **"할당량 초과"**가 떠 멈췄다. 이 세션 검사에서 이미 크롤링이 수정 뒤라 요청하지 않은 것: `error-code-0x800f0821`·`0x800f0983`·`2502`·`2503`(11/30 오후 1:16~1:20 크롤링), `game-maplestory`(11/30 1:20), `game-valorant`(11/30 1:24), `game-battlegrounds`(11/30 1:26 — 앞 세션 접수 뒤 크롤링됨), `game-blackdesert`(11/29 11:56). 마지막 크롤링은 `game-lostark` 11/24. **내일 첫 번째는 신규 `windows-shared-printer-not-working`(11/30 신규 가이드, 미등록 우선 규칙), 그다음 `game-diablo4`**(할당량에 걸린 URL) — 아래가 남은 목록(위에서부터).
