@@ -1046,6 +1046,23 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\
             document.getElementById('dmp-basket-status').textContent = '분석 결과를 브라우저에 저장하지 못했습니다.';
             return;
           }
+          // 종합진단이 파일을 다시 올리지 않고도 서버 판정(1단계)·전원 꺼짐 문진(2단계)·BIOS 경고·A/S 안내(3단계)를 이어 가도록 판정 재료를 넘긴다.
+          try {
+            if (lastVerdict) {
+              const base = { ...(lastSymptoms || {}) };
+              delete base.swaps; delete base.powerOff;
+              sessionStorage.setItem('pc_diagnosis_verdict_ctx', JSON.stringify({
+                keys: items.map((item) => item.key),
+                analysisTokens,
+                dumps: lastResults.map(({ file, data }) => ({ ...data, fileName: file.name, modules: undefined })),
+                evtx: lastEvtx || null,
+                hardware: lastHardware || null,
+                symptoms: base,
+                po: { ...powerOffAnswers },
+                biosWarning: lastVerdict.biosWarning || '',
+              }));
+            } else sessionStorage.removeItem('pc_diagnosis_verdict_ctx');
+          } catch (e) { try { sessionStorage.removeItem('pc_diagnosis_verdict_ctx'); } catch (e2) { /* 저장소 없음 */ } }
           try { sessionStorage.setItem('pc_diagnosis_autorun', '1'); } catch (e) { /* 못 쓰면 종합진단에서 직접 누르면 된다 */ }
           window.location.assign('diagnostic.html#diagnostic-combined');
         },

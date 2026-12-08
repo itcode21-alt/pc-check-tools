@@ -5030,7 +5030,35 @@ if (diagnosticRoot) {
     // 시간축 리포트(아래 IIFE)가 채우는 분석 서버 규칙 판정 연결: 올린 이벤트 로그·덤프로 /api/crash/verdict를 부른다.
     // 카트의 1단계(판정 표시)·2단계(전원 꺼짐 추가 질문)·3단계(A/S 안내)가 이것을 쓴다.
     let tlVerdictBridge = null;
-    const verdictFlow = () => !!(tlVerdictBridge && tlVerdictBridge.available() && basketItems.some((item) => String(item.key).startsWith("timeline:")));
+    // 덤프 분석기에서 '이 결과로 종합진단 계속하기'로 넘긴 서버 판정 재료(덤프·이벤트 로그 분석 결과·문진 답).
+    // 카트에 그때 담은 항목이 남아 있을 때만 쓴다. 파일을 다시 올리지 않고 1~3단계 판정·문진·BIOS 경고를 이어 간다.
+    const VERDICT_CTX_KEY = "pc_diagnosis_verdict_ctx";
+    let verdictCtxCache = { raw: null, value: null };
+    const readVerdictCtx = () => {
+      let raw = null;
+      try { raw = sessionStorage.getItem(VERDICT_CTX_KEY); } catch { return null; }
+      if (raw !== verdictCtxCache.raw) {
+        let value = null;
+        try { value = JSON.parse(raw || "null"); } catch { value = null; }
+        verdictCtxCache = { raw, value };
+      }
+      const ctx = verdictCtxCache.value;
+      return ctx && Array.isArray(ctx.keys) && basketItems.some((item) => ctx.keys.includes(item.key)) ? ctx : null;
+    };
+    const hasTimelineVerdict = () => !!(tlVerdictBridge && tlVerdictBridge.available() && basketItems.some((item) => String(item.key).startsWith("timeline:")));
+    const verdictFlow = () => !!(tlVerdictBridge && (hasTimelineVerdict() || readVerdictCtx()));
+    // 저절로 꺼지는 PC에서 BIOS를 업데이트하다 전원이 끊기면 메인보드가 부팅되지 않을 수 있다.
+    // 꺼짐 근거(서버 판정의 BIOS 경고, 카트 항목의 Kernel-Power 41·6008·전원 차단 등)가 있으면 'BIOS 업데이트' 점검을 CMOS 초기화로 바꾸고 AI에도 권하지 말라고 한다.
+    const POWER_OFF_RE = /Kernel-Power|이벤트\s*41|ID\s*41\b|\b6008\b|저절로 꺼|전원 차단|전원이 (?:갑자기 )?꺼|예기치 않(?:은|게) 종료|블루스크린 없이 꺼/;
+    const powerOffEvident = () => !!(tlVerdictBridge?.verdict?.biosWarning || readVerdictCtx()?.biosWarning
+      || basketItems.some((item) => POWER_OFF_RE.test([item.title, item.summary, ...(item.causes || [])].join(" "))));
+    const BIOS_HOLD_NOTE = "저절로 꺼지는 PC라 BIOS 업데이트는 하지 말고, 설정 문제는 CMOS 초기화(기본값)로 확인하세요. 업데이트는 꺼짐 원인을 해결한 뒤나 A/S 센터에서 하세요.";
+    const guardBiosText = (text) => {
+      const s = String(text || "");
+      if (!/BIOS/.test(s) || !/최신|업데이트|갱신|플래시/.test(s)) return s;
+      const stripped = s.replace(/BIOS\s*[·,/]\s*/g, "").trim();
+      return stripped && !/BIOS/.test(stripped) ? `${stripped} (${BIOS_HOLD_NOTE})` : `BIOS 업데이트 보류: ${BIOS_HOLD_NOTE}`;
+    };
     let timeAnalysisScope = null;
     const readDiagnosisSessions = () => {
       try {
@@ -5049,10 +5077,11 @@ if (diagnosticRoot) {
     };
     const getChecklistItems = () => {
       const seen = new Set();
+      const guard = powerOffEvident();
       return basketItems.flatMap((item) => (item.checks || []).map((text, index) => ({
         id: `${item.key}:${index}`,
         source: item.title,
-        text,
+        text: guard ? guardBiosText(text) : text,
       }))).filter((item) => {
         const normalized = item.text.trim();
         if (!normalized || seen.has(normalized)) return false;
@@ -5524,7 +5553,7 @@ if (diagnosticRoot) {
     const renderCheckStep = () => `
       <section class="check-step" data-check-step-section>
         <p class="eyebrow">2단계</p>
-        <h4>점검하고 체크하기</h4>
+        <h4 id="check-step-title" tabindex="-1">점검하고 체크하기</h4>
         <p class="muted">위 종합 분석을 보고 권장 점검을 해 본 뒤 체크하고, 부품을 바꿔 보거나 검사한 결과를 답하세요. 모두 마치면 <strong>체크 완료 · 최종 결과 보기</strong>를 누르세요. 체크한 내용과 답을 모아 최종 종합 결과를 알려 드립니다.</p>
         ${renderChecklist()}
         ${renderPowerOffQuestions()}
@@ -5599,6 +5628,7 @@ if (diagnosticRoot) {
         ...(verdict.biosWarning ? [`- 주의: ${verdict.biosWarning}`] : []),
         "",
       ] : [];
+      if (powerOffEvident()) verdictSection.push("이 PC는 저절로 꺼지는(전원이 끊기는) 기록·증상이 있습니다. BIOS 업데이트를 권하지 말고, BIOS 설정 문제는 CMOS 초기화(기본값)로 확인하도록 쓰세요. 업데이트는 꺼짐 원인을 해결한 뒤나 A/S 센터에서 하라고 쓰세요.", "");
       box.innerHTML = `<section class="final-result">${head}${rule}${aiProgressHtml("체크한 점검과 답을 반영해 AI가 최종 결론을 정리하는 중입니다…")}</section>`;
       const progress = startAiProgress(box, 25);
       box.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -5701,6 +5731,9 @@ if (diagnosticRoot) {
       const style = document.createElement("style");
       style.id = "check-step-style";
       style.textContent = `
+        .basket-analysis-result, .check-step, .basket-final-result { scroll-margin-top: 96px; }
+        .step-next { margin: 14px 0 0; padding: 12px 14px; border: 1px dashed var(--accent-link); border-radius: 12px; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: space-between; }
+        .step-next p { margin: 0; flex: 1 1 18rem; }
         .check-step { margin-top: 18px; padding: 14px 16px; border: 2px solid var(--accent-link); border-radius: 12px; background: var(--panel); }
         .check-step > h4, .final-result > h4 { margin: .1rem 0 .4rem; }
         .check-step .diagnosis-checklist { margin-top: 12px; }
@@ -5715,6 +5748,14 @@ if (diagnosticRoot) {
     const focusCombined = () => {
       window.location.hash = "diagnostic-combined";
       activateDiagnosticMode("combined");
+      // 분석이 시작됐거나 끝났으면 카트 머리(담은 항목 칩)가 아니라 1단계 제목으로 바로 보낸다.
+      const stepOne = basketRoot.querySelector("[data-basket-analysis-result]");
+      if (stepOne && stepOne.innerHTML.trim()) {
+        stepOne.scrollIntoView({ block: "start" });
+        const title = stepOne.querySelector("[data-step-one-title]");
+        title?.focus({ preventScroll: true });
+        return;
+      }
       basketRoot.scrollIntoView({ block: "start" });
       const next = basketRoot.querySelector("[data-basket-analyze]");
       next?.focus({ preventScroll: true });
@@ -5722,8 +5763,9 @@ if (diagnosticRoot) {
     // '이 결과로 종합진단 계속하기'는 담고 나서 '종합 분석하기'를 한 번 더 누르게 하지 않고 바로 종합 분석을 시작한다.
     // 이미 다른 자료가 담겨 있으면 그 자료까지 함께 분석되므로 그때만 한 번 묻는다.
     const startCombinedNow = () => {
-      focusCombined();
-      if (!combinedPending && !finalPending && basketItems.length) runCombinedAnalysis();
+      activateDiagnosticMode("combined");
+      if (!combinedPending && !finalPending && basketItems.length) runCombinedAnalysis(); // 1단계 칸을 먼저 채운 뒤
+      focusCombined(); // 그 제목으로 이동
     };
     const openBasketConfirm = (item, continueToCombined = false) => {
       if (continueToCombined && item.type === "log" && String(item.key).startsWith("timeline:")) {
@@ -5808,6 +5850,7 @@ if (diagnosticRoot) {
         ${renderTimeAnalysis()}
         <div class="basket-analysis-result" data-basket-analysis-result></div>
         <div data-verdict-step></div>
+        <div data-step-next></div>
         <div data-check-step></div>
         <div class="basket-final-result" data-final-result></div>
       `;
@@ -5956,13 +5999,14 @@ if (diagnosticRoot) {
       // AI가 새로 지어내지 않고 이를 바탕으로 우선순위만 정리하도록 함께 전달한다.
       const causeLimit = (type) => (type === "log" ? 8 : 4);
       const checkLimit = (type) => (type === "log" ? 6 : 4);
+      const biosGuard = powerOffEvident();
       const sections = ["symptom", "code", "event", "log", "minidump", "ai"].map((type) => {
         const group = items.filter((item) => item.type === type);
         if (!group.length) return "";
         const lines = group.map((item) => {
           const timeLabel = item.time || item.timeStart ? ` [발생 시각: ${formatSessionTime(item.time || item.timeStart)}]` : "";
           const causeLabel = item.causes?.length ? ` (원인: ${item.causes.slice(0, causeLimit(type)).join(" / ")})` : "";
-          const checkLabel = item.checks?.length ? ` (이미 확인된 점검 절차: ${item.checks.slice(0, checkLimit(type)).join(" / ")})` : "";
+          const checkLabel = item.checks?.length ? ` (이미 확인된 점검 절차: ${item.checks.slice(0, checkLimit(type)).map((c) => (biosGuard ? guardBiosText(c) : c)).join(" / ")})` : "";
           const evidenceJson = item.evidence ? JSON.stringify(summarizeEvidenceForPrompt(item.evidence)) : "";
           const evidenceLabel = evidenceJson ? ` (추출된 분석 데이터: ${evidenceJson.slice(0, 12000)}${evidenceJson.length > 12000 ? "…(요약 한도 초과)" : ""})` : "";
           return `- ${item.title}: ${item.summary}${timeLabel}${causeLabel}${checkLabel}${evidenceLabel}`;
@@ -5976,6 +6020,7 @@ if (diagnosticRoot) {
         "이벤트 뷰어 자료가 있으면 이벤트의 발생 시각과 ID를 1차 기준으로 삼고, HWiNFO 로그는 해당 시각 전후의 온도·전력·팬·사용률을 확인하는 보조 근거로만 해석하세요.",
         "이들을 종합하여 '점검 우선순위' 제목 아래 1순위부터 번호를 붙여 후보를 제시하세요. 각 후보마다 근거 자료와 권장 점검을 표시하고, 시각이나 장치가 일치하는지 확인할 수 없으면 그 한계를 명시하세요. 유효한 근거가 부족하면 해당 순위를 만들지 마세요.",
         ...(items.some((item) => item.evidence?.kind === "timeline-report") ? ["'시간축 종합 리포트'는 HWiNFO·이벤트 로그·덤프를 같은 시각으로 겹쳐 사건 직전 온도·전압을 확인한 결과입니다. 사건별 판정(고온/전압 처짐/이상 없음)과 HWiNFO 기록이 사건 시각에 끊겼는지를 가장 강한 근거로 삼고, 근거가 없는 부분은 추측하지 말고 부족하다고 말해 주세요."] : []),
+        ...(biosGuard ? ["이 PC는 저절로 꺼지는(전원이 끊기는) 기록·증상이 있습니다. BIOS 업데이트 도중 전원이 꺼지면 메인보드가 부팅되지 않을 수 있으니 BIOS 업데이트를 권하지 마세요. BIOS 설정 문제는 CMOS 초기화(기본값)로 확인하도록 안내하고, 업데이트는 꺼짐 원인을 해결한 뒤나 A/S 센터에서 하라고 쓰세요."] : []),
         "",
         ...swapSection,
         ...sections,
@@ -6017,7 +6062,7 @@ if (diagnosticRoot) {
     // ── 분석 서버 규칙 판정(1단계 아래) ────────────────────────────────────────
     const verdictLi = (arr) => (arr || []).map((t) => `<li>${escapeEventText(t)}</li>`).join("");
     const renderVerdictStep = (v) => {
-      const out = [`<p class="eyebrow">1단계 · 로그 규칙 판정 <span class="muted">(분석 서버)</span></p><h4 class="tl-v-headline" style="margin:.1rem 0 .3rem">${escapeEventText(v.headline || "")}</h4><p class="muted">근거 일치도: ${escapeEventText(v.confidence || "")} · 부품 교체·검사 답은 3단계 최종 결과에서 반영합니다.</p>`];
+      const out = [`<p class="eyebrow">1단계 · 로그 규칙 판정 <span class="muted">(분석 서버)</span></p><h4 class="tl-v-headline" style="margin:.1rem 0 .3rem">${escapeEventText(v.headline || "")}</h4><p class="muted">근거 일치도: ${escapeEventText(v.confidence || "")} · ${(() => { const n = getSwapAnswers().length; return n ? `지금까지 답한 교체·검사 ${n}개 반영 · 새로 답한 내용은 3단계 최종 결과에서 반영합니다.` : "부품 교체·검사 답은 3단계 최종 결과에서 반영합니다."; })()}</p>`];
       if (v.biosWarning) out.push(`<div class="tl-v-warn" role="alert">⚠ ${escapeEventText(v.biosWarning)}</div>`);
       if (v.cpuVsBoard?.text) out.push(`<div class="tl-v-box"><p class="tl-v-title">CPU와 메인보드 중 어느 쪽?</p><p>${escapeEventText(v.cpuVsBoard.text)}</p></div>`);
       const scores = (v.scores || []).slice(0, 5);
@@ -6034,7 +6079,7 @@ if (diagnosticRoot) {
       host.innerHTML = '<section class="tl-verdict-card"><p class="eyebrow">1단계 · 로그 규칙 판정</p><p class="muted">분석 서버가 이벤트 로그·덤프로 의심 부품을 판정하는 중입니다… (큰 로그는 1분 정도 걸릴 수 있습니다)</p></section>';
       tlVerdictBridge.run(false).then((v) => {
         host.innerHTML = renderVerdictStep(v);
-        if (v.powerOffFollowup?.questions?.length) showCheckStep(); // 2단계에 전원 꺼짐 추가 질문을 넣는다
+        if (v.powerOffFollowup?.questions?.length || v.biosWarning) showCheckStep(); // 2단계에 전원 꺼짐 추가 질문·BIOS 보류를 넣는다
       }).catch((error) => {
         host.innerHTML = `<section class="tl-verdict-card"><p class="eyebrow">1단계 · 로그 규칙 판정</p><p class="muted">분석 서버 판정을 받지 못했습니다: ${escapeEventText((error && error.message) || "연결 실패")}. AI 종합 분석과 아래 점검은 그대로 진행할 수 있습니다.</p></section>`;
       });
@@ -6064,7 +6109,9 @@ if (diagnosticRoot) {
       const finalBox = basketRoot.querySelector("[data-final-result]");
       if (finalBox) finalBox.innerHTML = "";
       finalAnalysisText = "";
-      const stepHead = '<p class="eyebrow">1단계</p><h4 style="margin:.1rem 0 .5rem">종합 분석</h4>';
+      const stepHead = '<p class="eyebrow">1단계</p><h4 style="margin:.1rem 0 .5rem" tabindex="-1" data-step-one-title>종합 분석</h4>';
+      const stepNext = basketRoot.querySelector("[data-step-next]");
+      if (stepNext) stepNext.innerHTML = "";
       resultBox.innerHTML = `${stepHead}${priorityHtml}${aiProgressHtml("AI가 담은 항목을 종합해 분석하는 중입니다…")}`;
       const progress = startAiProgress(resultBox, 35);
       runVerdictStep();
@@ -6094,6 +6141,7 @@ if (diagnosticRoot) {
         setFinalRunState();
         const againBtn = basketRoot.querySelector("[data-basket-analyze]");
         if (againBtn) { againBtn.textContent = "자료를 바꿨다면 다시 분석"; againBtn.classList.replace("primary", "secondary"); }
+        if (stepNext) stepNext.innerHTML = `<div class="step-next" role="status"><p><strong>1단계 종합 분석이 끝났습니다. 다음: 2단계 점검하고 체크하기</strong><br><span class="muted">위 분석${verdictFlow() ? "과 로그 규칙 판정" : ""}을 보고 권장 점검을 해 본 뒤 체크하고, 부품 교체·검사 결과를 답하세요.</span></p><button type="button" class="btn primary code-button" data-goto-check>2단계로 이동 ↓</button></div>`;
       }
     };
     renderBasket();
@@ -6251,6 +6299,12 @@ if (diagnosticRoot) {
         timeAnalysisScope = null;
         renderBasket();
         setSessionStatus("시간 통합 없이 전체 항목을 분석합니다.");
+        return;
+      }
+      if (event.target.closest("[data-goto-check]")) {
+        const step = basketRoot.querySelector("[data-check-step-section]");
+        step?.scrollIntoView({ behavior: "smooth", block: "start" });
+        basketRoot.querySelector("#check-step-title")?.focus({ preventScroll: true });
         return;
       }
       if (event.target.closest("[data-basket-analyze]")) {
@@ -7864,13 +7918,28 @@ self.onmessage = async (event) => {
         if (!res.ok) { const b = await res.json().catch(() => ({})); throw new Error(typeof b.detail === "string" ? b.detail : b.detail?.message || `분석 서버 오류 (HTTP ${res.status})`); }
         return res.json();
       };
-      const verdictSymptoms = () => ({
-        types: Object.keys(vState.po).length ? ["power-off"] : [],
-        swaps: getSwapAnswers().map((a) => ({ part: a.key, result: a.result, date: a.date || null })),
-        powerOff: { ...vState.po },
-      });
+      const verdictSymptoms = (base = null) => {
+        const types = new Set(Array.isArray(base?.types) ? base.types : []);
+        if (Object.keys(vState.po).length) types.add("power-off");
+        return {
+          ...(base || {}),
+          types: [...types],
+          swaps: getSwapAnswers().map((a) => ({ part: a.key, result: a.result, date: a.date || null })),
+          powerOff: { ...vState.po },
+        };
+      };
       // 분석 서버 규칙 판정(카트의 1~3단계에서 씀). 이벤트 로그(.evtx)는 1단계에서 한 번만 보내고, 3단계에서는 읽은 결과를 다시 쓴다.
       const fetchVerdict = async (reuse) => {
+        // 시간축 리포트가 카트에 없고 덤프 분석기에서 넘어온 자료만 있으면, 분석기가 받은 결과로 판정한다(파일 재전송 없음).
+        const ctx = hasTimelineVerdict() ? null : readVerdictCtx();
+        if (ctx) {
+          if (!vState.ctxSeeded) {
+            vState.ctxSeeded = true;
+            Object.entries(ctx.po || {}).forEach(([key, value]) => { if (value && !vState.po[key]) vState.po[key] = value; });
+          }
+          vState.verdict = await postJson("/api/crash/verdict", { analysisTokens: ctx.analysisTokens || [], dumps: ctx.dumps || [], evtx: ctx.evtx || null, hardware: ctx.hardware || null, symptoms: verdictSymptoms(ctx.symptoms) });
+          return vState.verdict;
+        }
         if (!reuse || !vState.evtxResult) {
           vState.evtxResult = null;
           // 시스템 로그가 꺼짐·하드웨어 오류를 담으므로 System을 우선 보낸다(최대 1개).
