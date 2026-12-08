@@ -9,6 +9,8 @@
 """
 from typing import Optional
 
+import shutdown_tracker
+
 QUESTIONS = [
     {"id": "preWindows", "q": "Windows 로고가 뜨기 전(제조사 로고·BIOS 화면·부팅 중)에도 꺼진 적이 있나요?",
      "options": [["yes", "있음 — 부팅 전에도 꺼짐"], ["no", "없음 — Windows를 쓰는 중에만 꺼짐"], ["unknown", "모름"]]},
@@ -129,7 +131,11 @@ def followup(evtx: Optional[dict], symptoms: Optional[dict], ans: dict) -> Optio
     picked = isinstance(sym, list) and any(t in ("power-off", "reboot") for t in sym)
     if not cuts and not picked and not ans:
         return None
-    reason = (f"이벤트 로그에서 블루스크린 없이 꺼진 종료가 {cuts}회 확인됐습니다." if cuts else "전원이 꺼지는 증상을 고르셨습니다.")
+    total = (ss or {}).get("count") or 0
+    rest = shutdown_tracker.describe_kinds({k: v for k, v in kinds.items() if k not in ("power-cut", "unknown")})
+    # 전체 예기치 않은 종료 중 블루스크린·전원 버튼 종료는 '저절로 꺼짐'이 아니어서 뺀다. 숫자가 달라 보이지 않게 나머지를 밝힌다.
+    of_total = f"(예기치 않은 종료 {total}회 중 {rest}는 제외)" if cuts and rest and total > cuts else ""
+    reason = (f"이벤트 로그에서 블루스크린 없이 꺼진 종료가 {cuts}회{of_total} 확인됐습니다." if cuts else "전원이 꺼지는 증상을 고르셨습니다.")
     return {"reason": reason + " 로그는 Windows가 켜져 있을 때만 기록되므로, 아래 질문에 답하면 하드웨어와 Windows 쪽을 더 정확히 가릴 수 있습니다.",
             "questions": QUESTIONS, "answers": ans}
 

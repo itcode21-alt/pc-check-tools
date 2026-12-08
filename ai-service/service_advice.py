@@ -7,6 +7,7 @@
 from typing import Optional
 
 import part_swaps
+import shutdown_tracker
 
 # 가설 → (A/S 대상 이름, 접수 팁). power_ext·driver_generic·thermal은 부품 A/S 대상이 아니다.
 TARGETS = {
@@ -89,7 +90,9 @@ def _handoff(swaps: list, symptoms: Optional[dict], evtx: Optional[dict], hwinfo
         lines.append(f"블루스크린 덤프 {sum(codes.values())}개: " + ", ".join(f"{c} {n}개" for c, n in codes.most_common(4)))
     ss = (evtx or {}).get("shutdownSummary") or {}
     if ss.get("count"):
-        lines.append(f"이벤트 로그상 예기치 않은 종료 {ss['count']}회(기간 {ss.get('spanDays')}일)")
+        kinds = shutdown_tracker.describe_kinds(ss.get("kinds"))
+        detail = f"{kinds}, " if kinds and len([v for v in (ss.get("kinds") or {}).values() if v]) > 1 else ""
+        lines.append(f"이벤트 로그상 예기치 않은 종료 {ss['count']}회({detail}기간 {ss.get('spanDays')}일)")
     if hwinfo and hwinfo.get("abrupt"):
         lines.append(f"HWiNFO 기록 중 꺼짐 {hwinfo['abrupt']}회" + (f"(그중 저부하·저온 상태 {hwinfo['idleCuts']}회)" if hwinfo.get("idleCuts") else ""))
     res = {"repeated": "바꿔도 반복", "resolved": "바꾼 뒤 사라짐", "ok": "정상", "error": "오류 발견"}

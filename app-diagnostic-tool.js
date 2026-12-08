@@ -3620,11 +3620,11 @@ if (diagnosticRoot) {
 
       <section id="diagnostic-combined" class="diagnostic-mode-panel" role="tabpanel" data-diagnostic-panel="combined" hidden>
         <div class="code-panel-head">
-          <div><p class="eyebrow">종합진단</p><h3>모아둔 증상·오류코드·이벤트·로그·미니덤프·AI 질문을 한 번에 분석합니다</h3></div>
+          <div><p class="eyebrow">종합진단</p><h3>로그 파일을 올려 진단하거나, 모아 둔 진단 결과를 한 번에 분석합니다</h3></div>
         </div>
         <section class="timeline-report" data-timeline-report aria-labelledby="timeline-report-title" style="border:1px solid var(--line);border-radius:12px;padding:1rem;margin:0 0 1rem;background:var(--panel)">
-          <details class="tl-collector" open style="border:1px dashed var(--line);border-radius:10px;padding:.7rem .9rem;margin:0 0 .9rem;background:var(--bg-soft)">
-            <summary style="cursor:pointer;font-weight:700">로그 수집 파일 내려받기 (더블클릭 한 번으로 로그·덤프 모으기)</summary>
+          <details class="tl-collector" style="border:1px dashed var(--line);border-radius:10px;padding:.7rem .9rem;margin:0 0 .9rem;background:var(--bg-soft)">
+            <summary style="cursor:pointer;font-weight:700">아직 파일이 없나요? 로그 수집 파일 내려받기 <span class="muted" style="font-weight:400">(더블클릭 한 번으로 이벤트 로그·덤프 모으기)</span></summary>
             <p class="muted" style="margin:.4rem 0">이벤트 로그를 손으로 내보내다 필터가 걸리거나 기간이 빠지는 실수를 막고, 시스템·응용 프로그램 로그와 미니덤프를 <strong>바탕화면 폴더 하나</strong>로 모읍니다.</p>
             <ol class="mini-list" style="margin:.2rem 0 .5rem">
               <li>아래 버튼으로 <strong>수집 파일</strong>(<code>itsvc-collect-logs.bat</code>)을 내려받아 <strong>더블클릭</strong>하고, 권한 확인 창이 뜨면 <strong>"예"</strong>를 누릅니다.</li>
@@ -3664,29 +3664,37 @@ if (diagnosticRoot) {
               <span class="log-file-icon" aria-hidden="true">📁</span> 수집 폴더 선택
               <input type="file" multiple webkitdirectory data-timeline-folder>
             </label>
-            <label class="muted" style="display:inline-flex;align-items:center;gap:.4rem">HWiNFO 시각 보정(시간)
-              <input class="code-input" type="number" min="-14" max="14" step="1" value="0" data-timeline-offset style="width:5rem" aria-label="HWiNFO 시각 보정(시간)">
-            </label>
-            <details class="tl-offset-min" style="display:inline-block">
-              <summary class="muted" style="cursor:pointer">분 단위 보정</summary>
-              <label class="muted" style="display:inline-flex;align-items:center;gap:.4rem;margin-top:.3rem">분
-                <input class="code-input" type="number" min="-59" max="59" step="1" value="0" data-timeline-offset-min style="width:4.5rem" aria-label="HWiNFO 시각 보정(분)" aria-describedby="tl-offset-min-help">
-              </label>
-              <small class="muted" id="tl-offset-min-help" style="display:block">PC 시계가 몇 분 틀린 경우에만 씁니다. HWiNFO 시각에 더할 분(빼려면 음수).</small>
-            </details>
             <button type="button" class="btn secondary code-button" data-timeline-clear hidden>지우기</button>
           </div>
-          <div style="display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.5rem">
-            <input class="code-input" type="text" maxlength="60" placeholder="사용자/장소 (인쇄 보고서용, 선택)" data-timeline-customer style="flex:1 1 14rem" aria-label="사용자 또는 장소">
-            <input class="code-input" type="text" maxlength="200" placeholder="메모 (선택)" data-timeline-memo style="flex:2 1 20rem" aria-label="메모">
-          </div>
-          ${renderImproveConsentHtml("dump", "덤프 원본과 이벤트·HWiNFO 내용은 서버에 저장하지 않습니다. 체크하면 정지 코드·결함 모듈 이름·OS 빌드만 사이트 진단 규칙 개선용으로 저장하고, 이 요약은 90일 뒤 삭제합니다.")}
+          <details class="tl-settings" data-tl-settings style="margin-top:.6rem;border:1px solid var(--line);border-radius:10px;padding:.5rem .8rem">
+            <summary style="cursor:pointer;font-weight:700">시각 보정·보고서·전송 설정 <span class="muted" style="font-weight:400">(필요할 때만)</span></summary>
+            <p class="muted" style="margin:.4rem 0">HWiNFO 시각이 사건과 어긋나면 결과에 보정 안내가 뜨고 이 칸이 자동으로 펼쳐집니다.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:.6rem;align-items:center">
+              <label class="muted" style="display:inline-flex;align-items:center;gap:.4rem">HWiNFO 시각 보정(시간)
+                <input class="code-input" type="number" min="-14" max="14" step="1" value="0" data-timeline-offset style="width:5rem" aria-label="HWiNFO 시각 보정(시간)">
+              </label>
+              <label class="muted" style="display:inline-flex;align-items:center;gap:.4rem">분
+                <input class="code-input" type="number" min="-59" max="59" step="1" value="0" data-timeline-offset-min style="width:4.5rem" aria-label="HWiNFO 시각 보정(분)" aria-describedby="tl-offset-min-help">
+              </label>
+              <small class="muted" id="tl-offset-min-help" style="flex-basis:100%">분 보정은 PC 시계가 몇 분 틀린 경우에만 씁니다. HWiNFO 시각에 더할 값(빼려면 음수).</small>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.5rem">
+              <input class="code-input" type="text" maxlength="60" placeholder="사용자/장소 (인쇄 보고서용, 선택)" data-timeline-customer style="flex:1 1 14rem" aria-label="사용자 또는 장소">
+              <input class="code-input" type="text" maxlength="200" placeholder="메모 (인쇄 보고서용, 선택)" data-timeline-memo style="flex:2 1 20rem" aria-label="메모">
+            </div>
+            ${renderImproveConsentHtml("dump", "덤프 원본과 이벤트·HWiNFO 내용은 서버에 저장하지 않습니다. 체크하면 정지 코드·결함 모듈 이름·OS 빌드만 사이트 진단 규칙 개선용으로 저장하고, 이 요약은 90일 뒤 삭제합니다.")}
+          </details>
           <p class="sr-only" role="status" data-timeline-status></p>
           <div class="result-box" data-timeline-result></div>
-          <div class="tl-verdict" data-timeline-verdict aria-live="polite"></div>
+          <div class="tl-verdict" id="tl-verdict-anchor" data-timeline-verdict aria-live="polite"></div>
         </section>
-        <section class="combined-howto" aria-labelledby="combined-howto-title">
-          <h4 id="combined-howto-title">종합진단 이용 방법</h4>
+        <div class="combined-cart-head" style="margin:1.6rem 0 .4rem;padding-top:1rem;border-top:2px solid var(--line)">
+          <p class="eyebrow">진단 카트</p>
+          <h4 style="margin:.1rem 0 .3rem">다른 진단 결과를 모아 함께 분석하기</h4>
+          <p class="muted" style="margin:0">위 파일 분석과는 따로 쓰는 기능입니다. 증상·오류코드·이벤트·센서 로그·미니덤프 진단에서 <b>진단 카트에 담기</b>로 모은 결과를 비교해 점검 순서와 최종 결과를 정리합니다. 위 리포트 끝의 <b>이 결과로 종합진단 계속하기</b>를 누르면 파일 분석 결과도 여기에 담깁니다.</p>
+        </div>
+        <details class="combined-howto" style="margin:.6rem 0 1rem;padding:.7rem 1rem">
+          <summary style="cursor:pointer;font-weight:700" id="combined-howto-title">진단 카트 이용 방법</summary>
           <p class="combined-howto-lead">각 진단 화면에서 확인한 단서를 한곳에 모아, 서로 관련이 있는지 비교하고 우선 점검 순서를 정리하는 기능입니다.</p>
           <ol class="combined-howto-steps">
             <li><strong>진단 화면에서 단서 찾기</strong><span>증상, 오류 코드, 이벤트 뷰어, 로그 분석 탭이나 <a href="minidump-analyzer.html">미니덤프·이벤트 종합 분석</a>에서 현재 문제와 관련된 결과를 확인합니다.</span></li>
@@ -3695,7 +3703,7 @@ if (diagnosticRoot) {
             <li><strong>종합 분석하기</strong><span>버튼을 누르면 모은 정보를 비교해 가능성 높은 원인과 먼저 확인할 점검 순서를 보여줍니다.</span></li>
           </ol>
           <p class="combined-howto-note"><strong>참고:</strong> 항목이 많다고 진단이 더 정확해지는 것은 아닙니다. 같은 증상과 발생 시점에 관련된 자료부터 담아 주세요.</p>
-        </section>
+        </details>
         <div class="result-card-actions" aria-label="종합진단에 자료 추가">
           <a class="btn secondary" href="minidump-analyzer.html">덤프·이벤트 분석 추가</a>
           <a class="btn secondary" href="#diagnostic-log" data-diagnostic-goto="log">센서 로그 분석 추가</a>
@@ -6789,7 +6797,7 @@ if (diagnosticRoot) {
           return `<tr><td>${esc(r.name)}<br><small class="muted">${esc(r.kind || "")}</small></td><td style="white-space:nowrap;color:${color};font-weight:600"><span aria-hidden="true">${icon}</span> ${label}</td><td>${esc(r.scope || "—")}</td><td>${r.excluded.length ? r.excluded.map(esc).join("<br>") : "—"}</td><td>${esc(range(r))}</td><td>${esc(r.where)}</td></tr>`;
         }).join("");
         const anyProblem = receipts.some((r) => r.status !== "ok");
-        return `<details class="tl-receipts"${receipts.length <= 8 || anyProblem ? " open" : ""}><summary><strong>파일별 처리 결과</strong> (${receipts.length}개 · ${esc(summary)})</summary>`
+        return `<details class="tl-receipts"${anyProblem ? " open" : ""}><summary><strong>파일별 처리 결과</strong> (${receipts.length}개 · ${esc(summary)})</summary>`
           + `<div style="overflow-x:auto"><table class="event-batch-table" style="width:100%;font-size:.84rem"><thead><tr><th scope="col">파일</th><th scope="col">상태</th><th scope="col">분석 범위</th><th scope="col">제외·참고</th><th scope="col">기간</th><th scope="col">처리 위치</th></tr></thead><tbody>${rows}</tbody></table></div>`
           + `<p class="muted" style="margin:.3rem 0 0">덤프(.dmp)만 분석 서버로 보내고 원본은 저장하지 않습니다. 이벤트 로그는 아래 ‘종합 판단 받기’를 누를 때만 서버로 보냅니다. 기간은 이 PC의 시각 그대로이며 시각 보정 전 값입니다.</p></details>`;
       };
@@ -7372,7 +7380,7 @@ self.onmessage = async (event) => {
         const lead = candidates.length === 1
           ? `PC 시간대가 브라우저와 다르다면 HWiNFO 시각을 ${fmtH(candidates[0])} 옮길 때 사건과 겹칩니다. 우연한 일치일 수 있으니 PC 시간대를 확인한 뒤 직접 적용하세요.`
           : candidates.length <= 3 ? `옮기면 겹치는 시간 후보가 ${candidates.length}개(${candidates.map(fmtH).join(", ")})라 하나로 정할 수 없습니다. PC 시간대를 확인해 맞는 것만 직접 적용하세요.`
-            : `옮기면 겹치는 시간 후보가 ${candidates.length}개로 너무 많아 제안하지 않습니다. 시간 보정 입력에 직접 시간을 넣어 보세요.`;
+            : `옮기면 겹치는 시간 후보가 ${candidates.length}개로 너무 많아 제안하지 않습니다. 위 '시각 보정·보고서·전송 설정'(펼쳐 두었습니다)의 시간 보정 칸에 직접 넣어 보세요.`;
         return `<div class="log-alert log-alert--medium" data-timeline-offset-hint><strong>HWiNFO 시각이 사건과 겹치지 않습니다(시간대 차이일 수도 있음)</strong><p>${esc(lead)}</p><p class="muted">${esc(basis)} 자동으로 적용하지 않았습니다.</p>${buttons ? `<p>${buttons}</p>` : ""}</div>`;
       };
       // @timeline-evidence:end
@@ -7507,6 +7515,12 @@ self.onmessage = async (event) => {
         return lines.join("\n");
       };
 
+      // 사건이 많을 때 자세히 볼 사건 고르기: HWiNFO 기록과 겹친 사건 → 덤프가 있는 사건 → 최근 사건 순.
+      // 사건 번호(no)는 시간 순서 그대로 두어 그림·근거·카트에서 같은 번호를 쓴다.
+      const DETAIL_INCIDENTS = 12, OPEN_INCIDENTS = 3;
+      const prioritizedIncidents = (analysis) => analysis.incidents
+        .map((incident, i) => ({ incident, no: i + 1, rank: incident.hw && incident.verdict !== "nodata" ? 0 : incident.kind === "dump" ? 1 : 2 }))
+        .sort((a, b) => a.rank - b.rank || b.incident.to - a.incident.to);
       const render = () => {
         if (!model) return;
         const offsetHours = Number(offsetInput.value || 0) || 0;
@@ -7524,10 +7538,12 @@ self.onmessage = async (event) => {
         const hints = [];
         const offsetHint = renderOffsetHint(suggestOffsets(model, offsetTotalMin * MIN));
         if (offsetHint) hints.push(offsetHint);
+        if (offsetHint || offsetTotalMin) { const settings = tlRoot.querySelector("[data-tl-settings]"); if (settings) settings.open = true; } // 보정 칸을 바로 보이게
         const counts = `HWiNFO 로그 ${model.sessions.length}개 · 이벤트 ${model.events.length.toLocaleString()}건 · 덤프 ${model.dumps.length}개`;
         const notes = model.notes.slice();
         const html = [];
         html.push(`<div class="log-source log-source--high"><strong>시간축 종합 리포트</strong><span>${esc(counts)}${offsetLabel ? ` · HWiNFO 시각 ${offsetLabel} 보정` : ""}</span></div>`);
+        const summaryAt = html.length; // '한눈에 보기'를 여기(맨 위)에 끼워 넣는다
         html.push(renderReceipts(model.receipts));
         const colChanged = model.sessions.filter((s) => s.report.quality?.columnChange);
         if (colChanged.length) {
@@ -7556,7 +7572,13 @@ self.onmessage = async (event) => {
           }
           const cut = withHw.filter((i) => i.hw.logEndedAtIncident).length;
           if (cut) summaryLines.push(`HWiNFO 기록이 사건 시각에 그대로 끊긴 것이 ${cut}건입니다(PC가 그 순간 꺼졌다는 물증).`);
-          html.push(`<div class="log-alert log-alert--high"><strong>한눈에 보기</strong><p>${summaryLines.map(esc).join("<br>")}</p></div>`);
+          const ranked = prioritizedIncidents(analysis);
+          const focus = ranked.filter((x) => x.rank === 0).slice(0, 3).map((x) => `사건 ${x.no}`);
+          if (focus.length) summaryLines.push(`먼저 볼 사건: ${focus.join(", ")} (센서 기록과 겹친 사건부터 아래에 펼쳐 두었습니다)`);
+          else if (analysis.incidents.length > 1) summaryLines.push(`센서 기록과 겹친 사건이 없어, 덤프가 있는 사건과 최근 사건부터 아래에 보여 드립니다.`);
+          const verdictLink = vState.evtxFiles.length || vState.dumps.length
+            ? `<p style="margin:.4rem 0 0"><a href="#tl-verdict-anchor" data-tl-link>의심 부품·A/S 안내(종합 판단) 받기로 이동 ↓</a></p>` : "";
+          html.splice(summaryAt, 0, `<div class="log-alert log-alert--high"><strong>한눈에 보기</strong><p>${summaryLines.map(esc).join("<br>")}</p>${verdictLink}</div>`);
         }
         // 그림: HWiNFO 구간(있으면) 또는 사건 주변
         const all = [...model.events.map((e) => e.t), ...model.dumps.map((d) => d.t)];
@@ -7578,16 +7600,19 @@ self.onmessage = async (event) => {
           ? `<details class="muted" style="margin:.4rem 0"><summary>반복되는 일반 Windows 이벤트 ${routine.reduce((sum, g) => sum + g.times.length, 0).toLocaleString()}건(${routine.length}종)은 직접 원인일 가능성이 낮아 우선순위에서 뺐습니다 — 목록 보기</summary><ul class="mini-list">${routine.map((g) => `<li>${esc(g.source)} ${esc(g.id)} · ${g.times.length.toLocaleString()}건</li>`).join("")}</ul></details>`
           : "";
         if (topGroups.length || routine.length) {
-          html.push(`<h4>오류·경고 이벤트 요약</h4>${routineNote}<ul class="mini-list">${topGroups.map((group) => {
+          html.push(`<details class="tl-event-groups" style="margin:.6rem 0"><summary style="cursor:pointer;font-weight:700">오류·경고 이벤트 요약 (${topGroups.length}종${routine.length ? ` · 일반 이벤트 ${routine.length}종 따로 정리` : ""})</summary>${routineNote}<ul class="mini-list">${topGroups.map((group) => {
             const first = group.times[0];
             const last = group.times[group.times.length - 1];
             const overlaps = analysis.incidents.map((incident, i) => ({ i, hit: group.times.some((t) => t >= incident.from - 10 * MIN && t <= incident.to + 10 * MIN) })).filter((o) => o.hit).map((o) => `사건 ${o.i + 1}`);
             const relation = overlaps.length ? `${overlaps.slice(0, 4).join("·")}의 ±10분 안에도 발생` : analysis.incidents.length ? "어떤 사건 시각과도 ±10분 안에 겹치지 않음(사건의 직접 원인이라기보다 같은 문제의 지속 신호일 수 있음)" : "";
             return `<li><strong>${esc(group.source)} ${esc(group.id)}</strong> ${group.times.length.toLocaleString()}건 · ${esc(fmtFull(first))}${last !== first ? ` ~ ${esc(fmtFull(last))}` : ""}${relation ? ` — ${esc(relation)}` : ""}</li>`;
-          }).join("")}</ul>`);
+          }).join("")}</ul></details>`);
         }
         // 사건별 카드
-        analysis.incidents.slice(0, 12).forEach((incident, index) => {
+        const rankedCards = prioritizedIncidents(analysis);
+        const cards = [];
+        rankedCards.slice(0, DETAIL_INCIDENTS).forEach(({ incident, no }) => {
+          const index = no - 1; // 사건 번호·그림 id는 시간 순서 그대로
           const when = incident.exact ? fmtFull(incident.to) : `${fmtFull(incident.from)} ~ ${fmtFull(incident.to)} 사이(재부팅 때 기록됨: ${fmtFull(incident.loggedAt || incident.to)})`;
           const twin = incident.merged ? `<p class="muted">같은 시각에 Kernel-Power 41도 기록되어 하나의 사건으로 묶었습니다.</p>` : "";
           let body;
@@ -7607,9 +7632,18 @@ self.onmessage = async (event) => {
           }
           body += renderEvidenceSection(incident, index, { verdict: VERDICT });
           const nearby = incident.nearby.length ? `<p><strong>±5분 안의 오류·경고 이벤트</strong>: ${incident.nearby.map((n) => `${esc(n.source)} ${esc(n.id)}(${n.count}건)`).join(", ")}</p>` : `<p class="muted">±5분 안에 다른 오류·경고 이벤트는 없었습니다.</p>`;
-          html.push(`<section class="card" style="margin:.8rem 0;padding:.8rem 1rem"><h4 style="margin:0 0 .2rem">사건 ${index + 1} · ${esc(incident.label)}</h4><p class="muted" style="margin:0 0 .4rem">${esc(when)}</p>${twin}${body}${nearby}</section>`);
+          cards.push(`<section class="card" style="margin:.8rem 0;padding:.8rem 1rem"><h4 style="margin:0 0 .2rem">사건 ${index + 1} · ${esc(incident.label)}</h4><p class="muted" style="margin:0 0 .4rem">${esc(when)}</p>${twin}${body}${nearby}</section>`);
         });
-        if (analysis.incidents.length > 12) html.push(`<p class="muted">사건이 많아 앞의 12건만 자세히 보여 드립니다(전체 ${analysis.incidents.length}건).</p>`);
+        if (analysis.incidents.length > OPEN_INCIDENTS) html.push(`<p class="muted">사건이 ${analysis.incidents.length}건이라 <strong>센서 기록과 겹친 사건 → 덤프가 있는 사건 → 최근 사건</strong> 순으로 ${OPEN_INCIDENTS}건을 펼쳐 두었습니다. 사건 번호는 시간 순서입니다.</p>`);
+        html.push(...cards.slice(0, OPEN_INCIDENTS));
+        const restCards = cards.slice(OPEN_INCIDENTS);
+        const others = rankedCards.slice(DETAIL_INCIDENTS).sort((a, b) => a.no - b.no);
+        if (restCards.length || others.length) {
+          const otherList = others.length
+            ? `<p class="muted" style="margin:.6rem 0 .2rem">나머지 ${others.length}건(시각만 표시):</p><ul class="mini-list">${others.map(({ incident, no }) => `<li>사건 ${no} · ${esc(fmtFull(incident.to))} · ${esc(incident.label)}</li>`).join("")}</ul>`
+            : "";
+          html.push(`<details class="tl-more-incidents" style="margin:.6rem 0"><summary style="cursor:pointer;font-weight:700">다른 사건 ${restCards.length + others.length}건 더 보기</summary>${restCards.join("")}${otherList}</details>`);
+        }
         // 이벤트-온도 상관
         const corr = analysis.correlations.filter((c) => c.n >= 3).sort((a, b) => (b.atMean - b.allMean) - (a.atMean - a.allMean)).slice(0, 6);
         if (corr.length) {
@@ -7629,8 +7663,10 @@ self.onmessage = async (event) => {
       // ── 진단 카트(AI 종합 분석)에 담기 ─────────────────────────────────────────
       const cartItemFor = (analysis) => {
         const iso = (ms) => new Date(ms).toISOString();
-        const incidents = analysis.incidents.slice(0, 12).map((incident, i) => ({
-          no: i + 1,
+        // 카트(AI 분석)에도 화면과 같은 기준으로 고른 사건을 넘긴다. 예전에는 가장 오래된 12건만 넘어가
+        // HWiNFO 기록과 겹친 최근 사건이 빠질 수 있었다.
+        const incidents = prioritizedIncidents(analysis).slice(0, DETAIL_INCIDENTS).map(({ incident, no }) => ({
+          no,
           label: incident.label,
           timeKind: incident.exact ? "정확한 시각" : "마지막 기록~재부팅 사이",
           from: iso(incident.from),
@@ -7935,6 +7971,17 @@ self.onmessage = async (event) => {
       clearBtn.addEventListener("click", () => { model = null; resultBox.innerHTML = ""; clearBtn.hidden = true; vState = { evtxFiles: [], dumps: [], evtxResult: null, verdict: null, po: {} }; if (verdictBox) verdictBox.innerHTML = ""; });
       tlRoot.addEventListener("click", async (event) => {
         if (event.target.closest("[data-timeline-cancel]")) { cancelReading(); return; }
+        // 리포트 안 이동 링크: 주소(해시)를 바꾸지 않고, 접힌 곳 안에 있으면 펼친 뒤 그 위치로 스크롤한다.
+        const jump = event.target.closest("a[data-tl-link]");
+        if (jump) {
+          const target = document.getElementById((jump.getAttribute("href") || "").slice(1));
+          if (target) {
+            event.preventDefault();
+            for (let d = target.closest("details"); d; d = d.parentElement?.closest("details")) d.open = true;
+            target.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+          return;
+        }
         const apply = event.target.closest("[data-timeline-apply-offset]");
         if (apply) { offsetInput.value = apply.dataset.timelineApplyOffset; if (offsetMinInput) offsetMinInput.value = "0"; render(); return; }
         if (event.target.closest("[data-timeline-cart]")) {

@@ -229,3 +229,13 @@ def test_drop_answered_steps_needs_both_parts_for_cross_test():
     assert V.drop_answered_steps([cross, "x"], [{"part": "cpu", "result": "repeated"}, {"part": "board", "result": "repeated"}]) == ["x"]
     assert V.drop_answered_steps(["[함께 확인 · 외부 전원] 멀티탭을 빼고 벽면 콘센트에 직접 꽂고"], [{"part": "outlet", "result": "repeated"}]) == \
         ["[함께 확인 · 외부 전원] 멀티탭을 빼고 벽면 콘센트에 직접 꽂고"]     # 전부 빠지면 원래 목록 유지
+
+
+def test_shutdown_counts_explain_the_difference_between_total_and_power_cuts():
+    # '블루스크린 없이 꺼짐 24회'와 '예기치 않은 종료 25회'가 함께 나올 때, 빠진 1회가 무엇인지 밝힌다.
+    ev = _evtx_cuts(CUTS)
+    ev["shutdownSummary"].update({"count": 25, "kinds": {"power-cut": 23, "unknown": 1, "power-button": 1}})
+    v = V.build([], ev, None, {"types": ["power-off"], "swaps": [{"part": "psu", "result": "repeated"}, {"part": "gpu", "result": "repeated"}]})
+    assert "24회(예기치 않은 종료 25회 중 전원 버튼 강제 종료 1회는 제외)" in v["powerOffFollowup"]["reason"]
+    lines = v["serviceAdvice"].get("handoff") or []
+    assert any("예기치 않은 종료 25회(블루스크린 없이 전원 차단 23회" in h and "전원 버튼 강제 종료 1회" in h for h in lines)

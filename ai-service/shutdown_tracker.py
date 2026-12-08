@@ -101,6 +101,19 @@ def summarize(shutdowns, span_days):
     }
 
 
+KIND_KO = {"power-cut": "블루스크린 없이 전원 차단", "unknown": "원인 미상(비정상 종료 기록만 남음)",
+           "bsod": "블루스크린 후 재시작", "power-button": "전원 버튼 강제 종료"}
+
+
+def describe_kinds(kinds) -> str:
+    """종료 종류별 횟수를 '블루스크린 없이 전원 차단 24회·전원 버튼 강제 종료 1회'처럼 적는다(많은 순)."""
+    if not isinstance(kinds, dict):
+        return ""
+    items = [(k, v) for k, v in kinds.items() if isinstance(v, (int, float)) and v > 0]
+    items.sort(key=lambda kv: -kv[1])
+    return "·".join(f"{KIND_KO.get(k, k)} {int(v)}회" for k, v in items)
+
+
 def to_json(shutdowns, limit=40):
     """최근 종료부터 limit개를 JSON 직렬화 가능한 dict로 바꾼다."""
     rows = []
