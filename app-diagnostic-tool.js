@@ -356,7 +356,26 @@ const parseHWiNFOCsv = (text) => {
       durationSeconds: validTimes.length > 1 ? Math.max(0, (validTimes[validTimes.length - 1] - validTimes[0]) / 1000) : 0,
       medianInterval,
       gapCount,
+      columnChange: null,
     };
+    // HWiNFO는 기록 도중 센서가 새로 잡히면(USB 장치 연결 등) 헤더는 그대로 두고 그 뒤 행에만 값을 덧붙인다.
+    // 헤더보다 열이 많거나 적은 행을 조용히 받아들이면 덧붙은 값은 이름 없이 빠지므로, 언제부터 몇 열로 바뀌었는지 기록한다.
+    {
+      const lenCounts = {};
+      rows.forEach((row) => { lenCounts[row.length] = (lenCounts[row.length] || 0) + 1; });
+      const firstIdx = rows.findIndex((row) => row.length !== headers.length);
+      if (firstIdx >= 0) {
+        const to = rows[firstIdx].length;
+        const t = timestamps[firstIdx];
+        quality.columnChange = {
+          from: headers.length, to, rowIndex: firstIdx,
+          changedRows: rows.filter((row) => row.length !== headers.length).length,
+          at: Number.isFinite(t) ? new Date(t).toISOString() : "",
+          atText: dateColIndex >= 0 && timeColIndex >= 0 ? `${String(rows[firstIdx][dateColIndex] || "").trim()} ${String(rows[firstIdx][timeColIndex] || "").trim().replace(/\.\d+$/, "")}`.trim() : "",
+          lengths: lenCounts,
+        };
+      }
+    }
     const percentile = (values, ratio) => {
       if (!values.length) return null;
       const sorted = [...values].sort((a, b) => a - b);
@@ -1692,6 +1711,11 @@ const analyzeHardwareLog = (rawValue, forcedFormat) => {
       if (hwinQuality?.droppedRows) {
         addDiagnosis("medium", "일부 로그 행을 읽지 못했습니다", `전체 ${hwinQuality.dataRows}개 데이터 행 중 ${hwinQuality.droppedRows}개가 열 수 부족으로 제외되었습니다. 원본 CSV를 다시 저장하거나 문제가 재현된 짧은 구간만 내보내 결과를 비교하세요.`);
       }
+      if (hwinQuality?.columnChange) {
+        const cc = hwinQuality.columnChange;
+        const more = cc.to > cc.from;
+        addDiagnosis("medium", "센서 구성이 기록 중에 바뀌었습니다", `${cc.atText ? `${cc.atText}부터 ` : ""}행의 열 수가 ${cc.from}개에서 ${cc.to}개로 바뀌었습니다(${cc.changedRows.toLocaleString()}개 행). ${more ? `새로 잡힌 센서 ${cc.to - cc.from}개는 헤더에 이름이 없어 분석에서 제외했습니다.` : "일부 센서 값이 빠진 행입니다."} 기존 센서 값은 그대로 분석했지만, 기록 중 장치가 연결·분리됐을 수 있으니 이 시각 전후의 결과는 주의해서 보세요. HWiNFO 기록을 새로 시작하면 헤더가 다시 만들어집니다.`);
+      }
       if (hwinQuality?.gapCount) {
         addDiagnosis("medium", "센서 기록에 시간 공백이 있습니다", `기록 간격이 평소보다 크게 벌어진 구간이 ${hwinQuality.gapCount}개 있습니다. 화면 꺼짐이나 재부팅 시각이 이 공백과 겹치면 로그만으로는 원인을 확정하기 어렵습니다.`);
       }
@@ -2971,7 +2995,7 @@ const extractEventViewerFields = (rawValue) => {
   };
 
 function renderImproveConsentHtml(key, subject) {
-  return `<label class="ai-improvement-consent" style="display:flex;gap:.5rem;align-items:flex-start;margin:.7rem 0;font-size:.85rem;line-height:1.55"><input type="checkbox" checked data-improve-consent="${key}" style="margin-top:.3rem;flex:none"><span><strong>개선 활용 안내:</strong> ${subject} 원하지 않으면 체크를 해제하세요. 해제해도 분석은 동일하게 이용할 수 있습니다. <a href="privacy.html#log-improvement">개인정보처리방침</a> <span class="muted" data-improve-status="${key}" role="status"></span></span></label>`;
+  return `<label class="ai-improvement-consent" style="display:flex;gap:.5rem;align-items:flex-start;margin:.7rem 0;font-size:.85rem;line-height:1.55"><input type="checkbox" data-improve-consent="${key}" style="margin-top:.3rem;flex:none"><span><strong>[선택] 개선 활용 동의:</strong> ${subject} 동의하지 않아도 분석은 똑같이 이용할 수 있습니다. <a href="privacy.html#log-improvement">개인정보처리방침</a> <span class="muted" data-improve-status="${key}" role="status"></span></span></label>`;
 }
 
 const typeLabelLookup = { symptom: "증상", code: "오류코드", event: "이벤트", log: "로그 분석", minidump: "미니덤프", ai: "AI 질문" };
@@ -3448,7 +3472,7 @@ if (diagnosticRoot) {
             </div>
             <p class="log-privacy-note">파일을 선택하거나 끌어다 놓으면 "분석" 버튼을 누르지 않아도 바로 분석 결과가 표시됩니다. HWiNFO CSV는 여러 개를 한 번에 선택하면 재부팅으로 나뉜 세션들을 함께 비교합니다.</p>
           </div>
-          ${renderImproveConsentHtml("log", "분석 결과 요약(로그 종류, 최고 온도, 주의 신호 제목)이 저장되어 사이트 진단 규칙 개선에 사용됩니다. 원본 로그 파일과 장치 이름·일련번호 등은 저장하지 않으며 90일 뒤 삭제됩니다.")}
+          ${renderImproveConsentHtml("log", "원본 로그 파일과 장치 이름·일련번호는 서버에 저장하지 않습니다. 체크하면 분석 결과 요약(로그 종류, 최고 온도, 주의 신호 제목)만 사이트 진단 규칙 개선용으로 저장하고, 이 요약은 90일 뒤 삭제합니다.")}
           <div class="result-box log-result" data-log-result>
             <p>로그를 넣으면 시스템 정보와 주의 신호가 표시됩니다.</p>
           </div>
@@ -3460,8 +3484,8 @@ if (diagnosticRoot) {
           <div><p class="eyebrow">Windows 이벤트 뷰어</p><h3>이벤트 ID와 발생 상황을 함께 해석하세요</h3></div>
           <p class="muted"><a href="event-viewer-guide.html">이벤트 확인·복사 방법</a></p>
         </div>
-        <p class="log-privacy-note"><strong>브라우저 내 처리</strong> 입력 내용은 기본적으로 서버로 전송되지 않으며(아래 ‘개선 활용 안내’가 켜져 있을 때의 개인정보를 제외한 요약만 예외), 사용자명, 컴퓨터 이름과 사용자 경로는 결과에서 자동으로 가립니다.</p>
-        ${renderImproveConsentHtml("event", "분석한 이벤트 로그는 개인정보를 제외한 요약(이벤트 ID·원본 이름·수준·로그 안에서의 상대 시각·정지 코드 등 숫자 값)으로 저장되어 사이트 진단 규칙 개선에 사용됩니다. 원본 파일, 이벤트 메시지, 컴퓨터·사용자 이름, 실제 날짜는 저장하지 않으며 90일 뒤 삭제됩니다.")}
+        <p class="log-privacy-note"><strong>브라우저 내 처리</strong> 입력 내용은 기본적으로 서버로 전송되지 않으며(아래 ‘개선 활용 동의’를 직접 체크했을 때의 개인정보를 제외한 요약만 예외), 사용자명, 컴퓨터 이름과 사용자 경로는 결과에서 자동으로 가립니다.</p>
+        ${renderImproveConsentHtml("event", "원본 파일, 이벤트 메시지, 컴퓨터·사용자 이름, 실제 날짜는 저장하지 않습니다. 체크하면 개인정보를 제외한 요약(이벤트 ID·원본 이름·수준·로그 안에서의 상대 시각·정지 코드 등 숫자 값)만 사이트 진단 규칙 개선용으로 저장하고, 이 요약은 90일 뒤 삭제합니다.")}
         <section class="event-input-guide" aria-labelledby="event-input-guide-title">
           <div class="event-input-guide-head"><strong id="event-input-guide-title">아래 방법 중 하나로 시작하세요</strong></div>
           <div class="event-input-guide-grid">
@@ -3611,13 +3635,20 @@ if (diagnosticRoot) {
             <label class="muted" style="display:inline-flex;align-items:center;gap:.4rem">HWiNFO 시각 보정(시간)
               <input class="code-input" type="number" min="-14" max="14" step="1" value="0" data-timeline-offset style="width:5rem" aria-label="HWiNFO 시각 보정(시간)">
             </label>
+            <details class="tl-offset-min" style="display:inline-block">
+              <summary class="muted" style="cursor:pointer">분 단위 보정</summary>
+              <label class="muted" style="display:inline-flex;align-items:center;gap:.4rem;margin-top:.3rem">분
+                <input class="code-input" type="number" min="-59" max="59" step="1" value="0" data-timeline-offset-min style="width:4.5rem" aria-label="HWiNFO 시각 보정(분)" aria-describedby="tl-offset-min-help">
+              </label>
+              <small class="muted" id="tl-offset-min-help" style="display:block">PC 시계가 몇 분 틀린 경우에만 씁니다. HWiNFO 시각에 더할 분(빼려면 음수).</small>
+            </details>
             <button type="button" class="btn secondary code-button" data-timeline-clear hidden>지우기</button>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.5rem">
             <input class="code-input" type="text" maxlength="60" placeholder="사용자/장소 (인쇄 보고서용, 선택)" data-timeline-customer style="flex:1 1 14rem" aria-label="사용자 또는 장소">
             <input class="code-input" type="text" maxlength="200" placeholder="메모 (선택)" data-timeline-memo style="flex:2 1 20rem" aria-label="메모">
           </div>
-          ${renderImproveConsentHtml("dump", "올린 덤프(.dmp)의 분석 결과 중 정지 코드·결함 모듈 이름·OS 빌드만 저장되어 사이트 진단 규칙 개선에 사용됩니다. 덤프 원본과 이벤트·HWiNFO 내용은 저장하지 않으며 90일 뒤 삭제됩니다.")}
+          ${renderImproveConsentHtml("dump", "덤프 원본과 이벤트·HWiNFO 내용은 서버에 저장하지 않습니다. 체크하면 정지 코드·결함 모듈 이름·OS 빌드만 사이트 진단 규칙 개선용으로 저장하고, 이 요약은 90일 뒤 삭제합니다.")}
           <div class="result-box" data-timeline-result aria-live="polite"></div>
           <div class="tl-verdict" data-timeline-verdict aria-live="polite"></div>
         </section>
@@ -6546,7 +6577,13 @@ if (diagnosticRoot) {
       if (!tlRoot) return;
       const dropZone = tlRoot.querySelector("[data-timeline-drop]");
       const fileInput = tlRoot.querySelector("[data-timeline-file]");
+      // DCOM 10016(권한 경고)처럼 거의 모든 PC에 반복해서 쌓이는 기록은 사건 원인 후보·요약에서 뺀다.
+      // 같은 원본이라도 오류 수준(서비스 비정상 종료 등)은 남긴다. 이벤트 묶음 분석의 quiet 그룹과 같은 기준.
+      const isRoutineGroup = (group) => (/DistributedCOM|^DCOM$/i.test(group.source) && String(group.id) === "10016")
+        || (group.level >= 3 && NOISY_EVENT_SOURCE_PATTERN.test(group.source))
+        || (group.level >= 3 && /DistributedCOM/i.test(group.source));
       const offsetInput = tlRoot.querySelector("[data-timeline-offset]");
+      const offsetMinInput = tlRoot.querySelector("[data-timeline-offset-min]");
       const resultBox = tlRoot.querySelector("[data-timeline-result]");
       const clearBtn = tlRoot.querySelector("[data-timeline-clear]");
       const TL_DMP_API = "https://ai.itsvc.co.kr/api/minidump/analyze";
@@ -7124,18 +7161,32 @@ if (diagnosticRoot) {
       const render = () => {
         if (!model) return;
         const offsetHours = Number(offsetInput.value || 0) || 0;
-        const analysis = analyze(model, offsetHours * 60 * MIN);
+        const offsetMinutes = Math.max(-59, Math.min(59, Math.trunc(Number(offsetMinInput?.value || 0) || 0)));
+        const offsetTotalMin = offsetHours * 60 + offsetMinutes;
+        const offsetLabel = (() => {
+          if (!offsetTotalMin) return "";
+          const abs = Math.abs(offsetTotalMin), h = Math.floor(abs / 60), m = abs % 60;
+          return `${offsetTotalMin > 0 ? "+" : "-"}${h ? `${h}시간` : ""}${h && m ? " " : ""}${m ? `${m}분` : ""}`;
+        })();
+        const analysis = analyze(model, offsetTotalMin * MIN);
         analysis.allEvents = model.events;
         analysis.dumps = model.dumps;
         lastAnalysis = analysis;
         const hints = [];
-        const offsetHint = renderOffsetHint(suggestOffsets(model, offsetHours * 60 * MIN));
+        const offsetHint = renderOffsetHint(suggestOffsets(model, offsetTotalMin * MIN));
         if (offsetHint) hints.push(offsetHint);
         const counts = `HWiNFO 로그 ${model.sessions.length}개 · 이벤트 ${model.events.length.toLocaleString()}건 · 덤프 ${model.dumps.length}개`;
         const notes = model.notes.slice();
         const html = [];
-        html.push(`<div class="log-source log-source--high"><strong>시간축 종합 리포트</strong><span>${esc(counts)}${offsetHours ? ` · HWiNFO 시각 ${offsetHours > 0 ? "+" : ""}${offsetHours}시간 보정` : ""}</span></div>`);
+        html.push(`<div class="log-source log-source--high"><strong>시간축 종합 리포트</strong><span>${esc(counts)}${offsetLabel ? ` · HWiNFO 시각 ${offsetLabel} 보정` : ""}</span></div>`);
         if (model.notes.length) html.push(`<div class="log-alert log-alert--low"><strong>읽지 못한 자료</strong><p>${model.notes.map(esc).join("<br>")}</p></div>`);
+        const colChanged = model.sessions.filter((s) => s.report.quality?.columnChange);
+        if (colChanged.length) {
+          html.push(`<div class="log-alert log-alert--medium"><strong>⚠ 센서 구성이 기록 중에 바뀐 로그가 있습니다</strong><p>${colChanged.map((s) => {
+            const cc = s.report.quality.columnChange;
+            return esc(`${s.name}: ${cc.atText ? `${cc.atText}부터 ` : ""}열 수 ${cc.from}개 → ${cc.to}개(${cc.changedRows.toLocaleString()}개 행)${cc.to > cc.from ? ` · 새 센서 ${cc.to - cc.from}개는 이름이 없어 제외` : ""}`);
+          }).join("<br>")}</p><p class="muted">기존 센서 값은 그대로 분석했습니다. 기록 중 장치가 연결·분리됐을 수 있으니 그 시각 전후 결과는 주의해서 보세요.</p></div>`);
+        }
         html.push(...hints);
         if (!analysis.incidents.length) {
           html.push(`<div class="log-alert log-alert--low"><strong>재부팅·블루스크린 사건을 찾지 못했습니다</strong><p>이벤트 기록에 Kernel-Power 41이 없고 덤프도 없습니다. 증상이 있었던 날의 시스템 이벤트 로그(.evtx)와 덤프(.dmp)를 함께 올려 보세요.</p></div>`);
@@ -7171,9 +7222,14 @@ if (diagnosticRoot) {
           html.push(renderChart(analysis, { from, to }, "전체 기간의 이벤트와 사건"));
         }
         // 오류·경고 이벤트 요약: 어떤 이벤트가 몇 건, 언제 몰렸는지, 사건 시각과 겹치는지
-        const topGroups = [...analysis.groups.values()].sort((a, b) => b.times.length - a.times.length).slice(0, 6);
-        if (topGroups.length) {
-          html.push(`<h4>오류·경고 이벤트 요약</h4><ul class="mini-list">${topGroups.map((group) => {
+        const allGroups = [...analysis.groups.values()].sort((a, b) => b.times.length - a.times.length);
+        const routine = allGroups.filter(isRoutineGroup);
+        const topGroups = allGroups.filter((group) => !isRoutineGroup(group)).slice(0, 6);
+        const routineNote = routine.length
+          ? `<details class="muted" style="margin:.4rem 0"><summary>반복되는 일반 Windows 이벤트 ${routine.reduce((sum, g) => sum + g.times.length, 0).toLocaleString()}건(${routine.length}종)은 직접 원인일 가능성이 낮아 우선순위에서 뺐습니다 — 목록 보기</summary><ul class="mini-list">${routine.map((g) => `<li>${esc(g.source)} ${esc(g.id)} · ${g.times.length.toLocaleString()}건</li>`).join("")}</ul></details>`
+          : "";
+        if (topGroups.length || routine.length) {
+          html.push(`<h4>오류·경고 이벤트 요약</h4>${routineNote}<ul class="mini-list">${topGroups.map((group) => {
             const first = group.times[0];
             const last = group.times[group.times.length - 1];
             const overlaps = analysis.incidents.map((incident, i) => ({ i, hit: group.times.some((t) => t >= incident.from - 10 * MIN && t <= incident.to + 10 * MIN) })).filter((o) => o.hit).map((o) => `사건 ${o.i + 1}`);
@@ -7256,7 +7312,7 @@ if (diagnosticRoot) {
             counts: { hwinfoLogs: analysis.sessions.length, events: analysis.allEvents.length, dumps: analysis.dumps.length },
             incidents,
             // 화면의 '오류·경고 이벤트 요약'과 같은 목록. 사건이 없어도 어떤 오류가 반복됐는지(예: disk 153) 종합진단·AI가 알 수 있게 담는다.
-            errorEvents: [...analysis.groups.values()].sort((a, b) => b.times.length - a.times.length).slice(0, 10)
+            errorEvents: [...analysis.groups.values()].filter((group) => !isRoutineGroup(group)).sort((a, b) => b.times.length - a.times.length).slice(0, 10)
               .map((group) => `${group.source} ${group.id} ${group.times.length}건${group.level <= 2 ? " (오류)" : group.level === 3 ? " (경고)" : ""}`),
             eventTemperature: analysis.correlations.filter((c) => c.n >= 3).slice(0, 6).map((c) => `${c.group.source} ${c.group.id} ${c.n}건 · ${c.label} ${c.atMean.toFixed(1)}${c.unit} (로그 평균 ${c.allMean.toFixed(1)}${c.unit})`),
           },
@@ -7496,10 +7552,11 @@ if (diagnosticRoot) {
       const folderInput = tlRoot.querySelector("[data-timeline-folder]");
       folderInput?.addEventListener("change", () => { run([...folderInput.files].filter((file) => !TL_FOLDER_SKIP.test(file.name)).slice(0, 400)); folderInput.value = ""; });
       offsetInput.addEventListener("change", render);
+      offsetMinInput?.addEventListener("change", render);
       clearBtn.addEventListener("click", () => { model = null; resultBox.innerHTML = ""; clearBtn.hidden = true; vState = { evtxFiles: [], dumps: [], evtxResult: null, verdict: null, po: {} }; if (verdictBox) verdictBox.innerHTML = ""; });
       tlRoot.addEventListener("click", async (event) => {
         const apply = event.target.closest("[data-timeline-apply-offset]");
-        if (apply) { offsetInput.value = apply.dataset.timelineApplyOffset; render(); return; }
+        if (apply) { offsetInput.value = apply.dataset.timelineApplyOffset; if (offsetMinInput) offsetMinInput.value = "0"; render(); return; }
         if (event.target.closest("[data-timeline-cart]")) {
           if (lastAnalysis) openBasketConfirm(cartItemFor(lastAnalysis), true);
           return;
