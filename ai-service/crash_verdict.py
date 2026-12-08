@@ -10,7 +10,13 @@ from collections import Counter, defaultdict
 from datetime import datetime, timedelta, timezone
 from typing import Optional
 
+import cpu_board
+import cpu_known_issues
 import crash_insights
+import hwinfo_logs
+import part_swaps
+import power_off_checks
+import service_advice
 
 # ── 가설 ────────────────────────────────────────────────────────────────
 HYPOTHESES = {
@@ -22,6 +28,7 @@ HYPOTHESES = {
     "storage": "저장장치(SSD/HDD)·케이블·컨트롤러",
     "memory": "메모리(RAM)·XMP/오버클럭 설정",
     "power": "전원공급장치(PSU)·전원 공급 불안정",
+    "power_ext": "외부 전원(콘센트·멀티탭·전원 케이블)·케이스 전원 버튼 배선",
     "thermal": "과열(CPU·그래픽 쿨링)로 인한 보호 종료·성능 제한",
     "cpu_hw": "CPU·메인보드 하드웨어 결함",
     "driver_generic": "특정 드라이버·소프트웨어 충돌",
@@ -147,6 +154,11 @@ STEPS = {
         "MemTest86로 메모리도 함께 검사한 뒤, 계속되면 A/S를 받으세요.",
         "가능하면 다른 파워로 먼저 바꿔 보고, 증상이 그대로면 다른 CPU 또는 다른 메인보드로 교차 테스트합니다(같은 CPU를 다른 PC에 꽂아 보는 방법도 있습니다).",
     ],
+    "power_ext": [
+        "멀티탭을 빼고 벽면 콘센트에 직접 꽂고, 파워의 AC 전원 케이블도 다른 것으로 바꿔 봅니다. 같은 콘센트·회로에 전열기·에어컨 같은 큰 부하가 함께 물려 있는지 확인합니다.",
+        "케이스 전원·리셋 버튼 배선(F_PANEL)을 메인보드에서 뽑고, 드라이버로 PWR 핀 두 개를 잠깐 맞대 켠 상태로 재현 여부를 봅니다(버튼 눌림·배선 쇼트 배제).",
+        "가능하면 다른 방·다른 회로의 콘센트나 UPS에 연결해 재현 여부를 확인합니다.",
+    ],
     "thermal": [
         "HWiNFO 등으로 CPU·GPU 온도를 기록하면서 평소 꺼지던 작업을 재현해, 꺼지기 직전 온도가 높은지 확인합니다.",
         "케이스 팬 흐름과 CPU 쿨러 장착·서멀 상태, 먼지를 점검합니다.",
@@ -179,6 +191,7 @@ GUIDES = {
     "storage": [["Disk 7 (불량 블록)", "event-disk-7.html"], ["Ntfs 55 (파일 시스템 손상)", "event-ntfs-55.html"]],
     "memory": [["메모리 검사 가이드", "memory-test-guide.html"]],
     "power": [["Kernel-Power 41", "event-kernel-power-41.html"]],
+    "power_ext": [["Kernel-Power 41", "event-kernel-power-41.html"]],
     "thermal": [["과열로 인한 종료 가이드", "hardware-overheat-shutdown.html"], ["Kernel-Power 41", "event-kernel-power-41.html"]],
     "cpu_hw": [["WHEA_UNCORRECTABLE_ERROR (0x124)", "error-code-0x00000124.html"], ["WHEA-Logger 18", "event-whea-logger-18.html"]],
     "driver_generic": [["블루스크린 증상 가이드", "diagnostic.html#diagnostic-symptom"]],
@@ -199,6 +212,8 @@ HEADLINES = {
     "storage": ("저장장치(SSD/HDD) 또는 그 연결에 문제가 있을 가능성이 큽니다.", "저장장치 관련 오류가 확인됩니다. 저장장치 상태를 먼저 점검하세요."),
     "memory": ("메모리(RAM) 또는 메모리 설정 문제가 유력합니다.", "메모리 관련 오류 패턴이 보입니다. 메모리 검사를 먼저 해 보세요."),
     "power": ("전원 공급 불안정으로 인한 예기치 않은 종료 가능성이 큽니다.", "예기치 않은 종료 기록이 있어 전원 공급 문제를 의심할 수 있습니다."),
+    "power_ext": ("파워 바깥쪽 전원(콘센트·멀티탭·전원 케이블)이나 케이스 전원 버튼 배선 문제가 유력합니다.",
+                  "파워 바깥쪽 전원(콘센트·멀티탭·전원 케이블)이나 케이스 전원 버튼 배선 문제를 의심할 수 있습니다."),
     "thermal": ("과열로 인한 보호 종료 가능성이 큽니다.", "열 관련 신호가 있어 과열로 인한 종료를 의심할 수 있습니다."),
     "cpu_hw": ("치명적 하드웨어 오류 기록이 있습니다. CPU·메모리·메인보드 하드웨어 점검이 필요합니다.",
                "하드웨어 오류 기록이 있습니다. CPU·메모리·메인보드를 점검하세요."),
@@ -451,10 +466,16 @@ def build(dumps: list, evtx: Optional[dict], hardware: Optional[dict] = None, sy
             n_cut = (ss0.get("kinds") or {}).get("power-cut", 0)
             cuts = [x for x in (evtx.get("shutdowns") or []) if x.get("kind") == "power-cut"]
             # 부팅 후 2분 안에 꺼진 '전원 차단'은 전원 문제보다 부팅 중 블루스크린(덤프 생성 전)일 가능성이 크다.
+            # 단, 전원이 끊기면 마지막 기록이 남지 않아 가동 시간이 실제보다 짧게 잡힌다(HWiNFO 기록과 대조해 확인).
+            # 그래서 덤프 생성 실패 기록(volmgr 162)이 함께 있을 때만 부팅 중 크래시로 다시 분류한다.
             early = [x for x in cuts if isinstance(x.get("uptimeMinutes"), (int, float)) and x["uptimeMinutes"] <= EARLY_BOOT_MIN]
+            vol = next((e0.get("count", 0) for e0 in (evtx.get("notable") or []) if e0.get("provider") == "volmgr" and e0.get("id") == 162), 0)
+            if early and not vol:
+                evidence.append(f"이벤트 로그: '전원 차단' 종료 중 {len(early)}회는 부팅 후 {EARLY_BOOT_MIN:g}분 안에 꺼진 것으로 계산됐습니다. "
+                                "다만 전원이 끊기면 마지막 기록이 남지 않아 실제 가동 시간은 이보다 길 수 있고, 덤프 생성 실패 기록(volmgr 162)도 없어 전원 차단으로 그대로 셌습니다.")
+                early = []
             if early:
                 n_cut -= len(early)
-                vol = next((e0.get("count", 0) for e0 in (evtx.get("notable") or []) if e0.get("provider") == "volmgr" and e0.get("id") == 162), 0)
                 evidence.append(f"이벤트 로그: '전원 차단'으로 분류된 종료 중 {len(early)}회는 부팅 후 {EARLY_BOOT_MIN:g}분 안에 꺼졌습니다. 전원 문제보다 부팅 중 블루스크린이 덤프를 남기기 전에 끝난 것일 수 있습니다"
                                 + (f"(덤프 생성 실패 기록 volmgr 162가 {vol}건 있습니다)." if vol else "."))
                 sc.add("memory", 0.6, "evtx", "부팅 직후(2분 이내)에 반복해서 꺼짐")
@@ -617,6 +638,44 @@ def build(dumps: list, evtx: Optional[dict], hardware: Optional[dict] = None, sy
     if evtx and not n:
         next_evidence.append("같은 증상 때 생성된 덤프(.dmp)를 함께 올리면 크래시 종류까지 엮어 판단합니다.")
 
+    # ── 부품 교체·검사 결과, HWiNFO 기록, CPU·보드 모델 ─────────────────
+    sym_d = symptoms if isinstance(symptoms, dict) else {}
+    po_ans = power_off_checks.normalize(sym_d.get("powerOff"))
+    po_steps: list = []
+    po_sig = power_off_checks.apply(sc, po_ans, evidence, po_steps)
+    swaps = part_swaps.normalize(sym_d.get("swaps"))
+    extra_limits = part_swaps.apply(sc, swaps, evtx, dumps, evidence, next_evidence)
+    hwinfo = hwinfo_logs.apply(sc, hwinfo_logs.normalize(sym_d.get("hwinfo")), evtx, evidence, extra_limits)
+    cpu_model, board_model = cpu_known_issues.models(hardware, symptoms)
+    known = cpu_known_issues.check(cpu_model, board_model) if (cpu_model or board_model) else None
+    for it in (known or {}).get("issues", []):
+        evidence.append(f"CPU 알려진 문제: {cpu_model} → {it['title']}")
+        if it["signal"] in ("cpu", "both") and sc.score.get("cpu_hw", 0) > 0:
+            sc.add("cpu_hw", 1.0, "known", f"제조사가 인정한 결함이 있는 CPU 모델({it['title']})")
+    for t in (known or {}).get("notes", []):
+        evidence.append("모델 확인: " + t)
+    if (((evtx or {}).get("shutdownSummary") or {}).get("kinds") or {}).get("power-cut") and not any("HWiNFO 기록이 끊긴 시각" in t for t in extra_limits):
+        extra_limits.append("블루스크린 없이 전원이 끊기면 직전 기록이 디스크에 남지 않습니다. 이벤트 로그의 종료 시각과 부팅 후 경과 시간은 추정값이며 실제보다 이를(짧을) 수 있습니다.")
+    swap_view = {
+        "swaps": [{"part": x["part"], "result": x["result"], "date": x["date"].isoformat() if x["date"] else None} for x in swaps],
+        "knownIssues": known, "hwinfoSummary": hwinfo,
+        "powerOffFollowup": power_off_checks.followup(evtx, symptoms, po_ans),
+    }
+    bios_warn = power_off_checks.bios_risk(evtx, symptoms, po_ans)
+
+    def _finish(v: dict) -> dict:
+        # BIOS 업데이트 안내는 꺼짐 근거가 있으면 안전하게 바꾼 뒤 설명 계층을 붙인다(요약 카드도 바뀐 단계를 쓰게).
+        if bios_warn:
+            power_off_checks.guard_bios(v, bios_warn)
+        out = crash_insights.derive(v, all_dumps, evtx, hardware, symptoms, sc, STEPS, HYPOTHESES)
+        if bios_warn:
+            for hh in out.get("hardwareHypotheses") or []:
+                hh["evidenceChecklist"] = [c for c in hh.get("evidenceChecklist") or [] if c.get("id") != "cpu_bios_new"]
+            card = out.get("summaryCard")
+            if isinstance(card, dict):
+                card["warnings"] = ["⚠ " + bios_warn] + list(card.get("warnings") or [])
+        return out
+
     # ── 순위·확신도 ──────────────────────────────────────────────────
     # 증상(사람의 말)만으로 점수를 받은 가설은 순위에서 제외한다. 증상은 근거가 있는 가설의 가중치만 조정한다.
     ranked = sorted(((h, v) for h, v in sc.score.items() if sc.sources[h] - {"symptom"}), key=lambda kv: -kv[1])
@@ -627,22 +686,23 @@ def build(dumps: list, evtx: Optional[dict], hardware: Optional[dict] = None, sy
          "덤프는 헤더(버그체크 코드·매개변수)와 드라이버 목록만 읽었고, 호출 스택 기반의 원인 드라이버 분석(WinDbg !analyze)은 하지 않았습니다."),
         "이벤트 로그에 포함된 기간 밖의 상황은 알 수 없습니다.",
         "점수는 규칙 기반 추정치이며 부품 고장 확률이 아닙니다. 교차 테스트로 확인하세요.",
-    ]
+    ] + extra_limits
 
     if not ranked or ranked[0][1] < 1.0:
-        return crash_insights.derive({
+        return _finish({
             "headline": "업로드한 자료만으로는 뚜렷한 원인 패턴이 확인되지 않았습니다.", "level": "info", "confidence": "낮음",
             "causes": [], "steps": ["같은 증상이 반복될 때 새로 생긴 덤프와 이벤트 로그를 함께 올려 비교하세요."] + (STEPS_CRITICAL_PROCESS if ef_dumps else []),
             "evidence": evidence, "limitations": limitations, "guides": [], "nextEvidence": next_evidence,
             "timeline": _sorted_timeline(timeline), "scores": [], "timeLinked": time_linked,
             "hardwareSummary": (hardware or {}).get("summary"),
-            "context": {"dumpCount": n, "cpuCount": cpu_count, "hasEvtx": bool(evtx), "hasHardware": bool(hardware), "hasSymptoms": bool(sym_types)},
-        }, all_dumps, evtx, hardware, symptoms, sc, STEPS, HYPOTHESES)
+            "context": {"dumpCount": n, "cpuCount": cpu_count, "hasEvtx": bool(evtx), "hasHardware": bool(hardware), "hasSymptoms": bool(sym_types), "hasSwaps": bool(swaps)},
+            **swap_view,
+        })
 
     top, top_score = ranked[0]
     share = top_score / total
     srcs = sc.sources[top]
-    cross = len(srcs & {"dump", "evtx", "time", "hw"}) >= 2
+    cross = len(srcs & {"dump", "evtx", "time", "hw", "swap"}) >= 2
     if cross and share >= 0.3 and time_linked:
         confidence = "높음"
     elif (cross and share >= 0.3) or (share >= 0.4 and top_score >= 4.0):
@@ -666,7 +726,8 @@ def build(dumps: list, evtx: Optional[dict], hardware: Optional[dict] = None, sy
     # 확정 표현은 '높음', 또는 두 출처가 맞물리고 시각도 겹칠 때만 쓴다.
     idx = 0 if (confidence == "높음" or (confidence == "중간" and cross and time_linked)) else 1
     headline = HEADLINES[top][idx]
-    ambiguous_power = top == "power" and any(h == "cpu_hw" and v / total >= 0.2 for h, v in ranked[1:3])
+    psu_tried = any(x["part"] == "psu" for x in swaps)
+    ambiguous_power = top == "power" and not psu_tried and any(h == "cpu_hw" and v / total >= 0.2 for h, v in ranked[1:3])
     if ambiguous_power:
         # 같은 증거(전원이 끊긴 종료)가 PSU와 CPU·메인보드 모두와 맞는다. 하나로 단정하지 않는다.
         headline = ("블루스크린 없이 전원이 끊기는 종료가 반복됩니다. 이 기록만으로는 전원공급장치와 CPU·메인보드를 구분할 수 없어, "
@@ -678,6 +739,20 @@ def build(dumps: list, evtx: Optional[dict], hardware: Optional[dict] = None, sy
         headline += " (로그 기록 시각이 크래시와 겹치지 않아 확정 수준은 아닙니다.)"
 
     steps = list(STEPS.get(top, []))
+    excluded = part_swaps.excluded(swaps)
+    cvb = cpu_board.assess(dumps, evtx, swaps, known, hwinfo, [h for h, _ in ranked[:3]], po_sig)
+    if excluded and top in ("cpu_hw", "power_ext"):
+        # 교체·검사로 다른 부품을 걸러 낸 뒤 남은 후보를 그대로 말한다. CPU·메인보드는 둘 중 어느 쪽인지 따로 가린다.
+        headline = (f"교체·검사로 확인한 부품({', '.join(excluded)})을 빼도 증상이 반복됩니다. 남은 후보는 CPU·메인보드와 "
+                    "파워 바깥쪽 전원(콘센트·멀티탭·케이스 전원 버튼 배선)입니다.")
+        if cvb:
+            headline += " " + cvb["text"].split(" 교차 테스트 전의")[0]
+        steps = (STEPS["power_ext"][:2] + cpu_board.TESTS) if top == "power_ext" else (cpu_board.TESTS[:3] + STEPS["power_ext"][:2] + cpu_board.TESTS[3:])
+    elif top == "cpu_hw" and cvb:
+        steps = steps + [t for t in cpu_board.TESTS if t not in steps]
+    if po_steps:
+        # 추가 문진 답에서 나온 맞춤 점검을 맨 앞에 둔다(가장 구체적인 단서).
+        steps = po_steps + [t for t in steps if t not in po_steps]
     seen = set(steps)
     if ambiguous_power:
         cross = STEPS["cpu_hw"][-1]   # 헤드라인이 교차 테스트를 안내하므로 그 단계를 반드시 목록에 넣는다
@@ -701,7 +776,7 @@ def build(dumps: list, evtx: Optional[dict], hardware: Optional[dict] = None, sy
             if g not in guides:
                 guides.append(g)
 
-    return crash_insights.derive({
+    return _finish({
         "headline": headline, "level": level, "confidence": confidence,
         "causes": causes, "steps": steps, "evidence": evidence,
         "limitations": limitations, "guides": guides[:4], "nextEvidence": next_evidence,
@@ -709,8 +784,11 @@ def build(dumps: list, evtx: Optional[dict], hardware: Optional[dict] = None, sy
         "scores": [{"key": h, "title": HYPOTHESES[h], "score": round(s, 1), "share": round(s / total * 100)} for h, s in ranked[:6]],
         "timeLinked": time_linked,
         "hardwareSummary": (hardware or {}).get("summary"),
-            "context": {"dumpCount": n, "cpuCount": cpu_count, "hasEvtx": bool(evtx), "hasHardware": bool(hardware), "hasSymptoms": bool(sym_types)},
-    }, all_dumps, evtx, hardware, symptoms, sc, STEPS, HYPOTHESES)
+        "cpuVsBoard": cvb, "swapChecklist": part_swaps.suggest(swaps, ranked),
+        "serviceAdvice": service_advice.advise(ranked, confidence, swaps, cvb, symptoms, evtx, hwinfo, dumps),
+            "context": {"dumpCount": n, "cpuCount": cpu_count, "hasEvtx": bool(evtx), "hasHardware": bool(hardware), "hasSymptoms": bool(sym_types), "hasSwaps": bool(swaps)},
+            **swap_view,
+    })
 
 
 def _sorted_timeline(items):

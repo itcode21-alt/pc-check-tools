@@ -49,7 +49,7 @@ CATEGORIES = {
         "visit": ("필요할 수 있음", "장치 상태가 나쁘면 교체와 데이터 복구 상담이 필요할 수 있습니다."),
     },
     "power": {
-        "title": "전원·발열", "hyps": ("power", "thermal"),
+        "title": "전원·발열", "hyps": ("power", "power_ext", "thermal"),
         "remote": ("일부 가능", "온도·이벤트 기록 확인은 원격으로 가능하지만, 파워 교차 테스트·청소는 직접 해야 합니다."),
         "visit": ("필요할 수 있음", "전원공급장치 교체 테스트와 쿨링 점검은 PC를 직접 열어야 합니다."),
     },
@@ -427,6 +427,10 @@ def summary_card(verdict: dict, cands: list, cta_info: dict, mismatches: list) -
         "visit": "같은 증상이 계속되면 PC를 직접 점검받는 방문 점검을 상담하세요.",
         "backup": "같은 증상이 계속되면 백업을 마친 뒤 저장장치 점검을 받으세요.",
     }[primary["type"]]
+    adv = verdict.get("serviceAdvice") or {}
+    if adv.get("ready") and adv.get("part"):
+        # 교체·검사 기록까지 모아 A/S 대상 부품을 정했으면, 요약 카드의 '계속 발생하면'을 그 안내로 바꾼다.
+        repeats = f"위 단계로도 같으면 의심 부품({adv['part']})을 A/S에 맡기세요. {adv.get('tips') or ''}".strip()
     return {
         "conclusion": verdict.get("headline"), "confidence": verdict.get("confidence"),
         "step1": todo[0], "step2": todo[1] if len(todo) > 1 else None, "ifRepeats": repeats,
@@ -437,7 +441,7 @@ def summary_card(verdict: dict, cands: list, cta_info: dict, mismatches: list) -
 
 # ── 7. 층 분리 출력: 충돌 위치 · 원인 후보 모듈 · 부품 가설 ─────────────────────────
 # 같은 정보를 한 덩어리로 보여 주면 "커널이 보고한 위치"가 원인처럼 읽힌다. 세 층을 따로 돌려준다.
-HARDWARE_HYPS = ("gpu_link", "gpu_hw", "cpu_slot", "pcie_device", "storage", "memory", "power", "thermal", "cpu_hw")
+HARDWARE_HYPS = ("gpu_link", "gpu_hw", "cpu_slot", "pcie_device", "storage", "memory", "power", "power_ext", "thermal", "cpu_hw")
 RANK_CODE_VERSION = "r1"
 _CONF_LETTER = {"높음": "h", "중간": "m", "낮음": "l"}
 
@@ -508,7 +512,7 @@ def evidence_checklist(h: str, dumps: list, evtx: Optional[dict], hardware: Opti
             {"item": "하드웨어 수집의 저장장치 건강 경고(SMART)", "status": ("확인됨" if hsig.get("diskFailing") else "기록 없음") if hardware else _CHECK_NODATA},
             human_item("sto_reseat"),
         ]
-    if h in ("power", "thermal"):
+    if h in ("power", "power_ext", "thermal"):
         ss = (evtx or {}).get("shutdownSummary") or {}
         return [
             {"item": "예기치 않은 종료(Kernel-Power 41) 기록", "status": (("확인됨" if ss.get("count") else "기록 없음") if evtx else _CHECK_NODATA)},

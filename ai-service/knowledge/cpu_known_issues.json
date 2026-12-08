@@ -1,0 +1,104 @@
+{
+  "_doc": "CPU·메인보드 모델별로 하드웨어 오류(크래시·블루스크린·손상)와 관련해 알려진 문제. cpu_known_issues.py가 읽는다. 제조사 공식 발표 또는 주요 매체 보도로 확인한 것만 넣고, status로 확인 수준을 구분한다(official: 제조사 인정, reported: 보도·원인 논란). cpuPattern·boardPattern은 파이썬 정규식(대소문자 무시)이며 둘 다 있으면 둘 다 맞아야 한다. signal: cpu(CPU 쪽 근거) | board(보드 쪽 근거) | both | weak(해당 여부 확인 필요, 점수 반영 안 함). verified는 출처를 마지막으로 확인한 날짜.",
+  "issues": [
+    {
+      "id": "intel-13-14-vmin",
+      "status": "official",
+      "signal": "cpu",
+      "verified": "2026-12-09",
+      "cpuPattern": "\\bi[579]-1[34]\\d{3}(K|KF|KS|F)?\\b(?![-\\w])",
+      "title": "Intel 13·14세대 데스크톱 CPU 불안정(Vmin Shift) 문제",
+      "symptoms": [
+        "게임·작업 중 크래시",
+        "블루스크린",
+        "셰이더 컴파일·압축 해제 중 오류"
+      ],
+      "summary": "Intel이 13·14세대 데스크톱 CPU 일부에서 높은 전압·온도에 오래 노출되면 클럭 회로가 열화돼 최소 동작 전압이 올라가고, 그 결과 크래시·불안정이 생긴다고 공식 인정했습니다.",
+      "fix": "메인보드 BIOS를 마이크로코드 0x12B 이상이 들어간 버전으로 올리세요. 이미 열화된 CPU는 업데이트로 되돌아오지 않으므로, 업데이트 뒤에도 불안정하면 Intel 보증(RMA)을 문의하세요. Intel은 이 세대 데스크톱 CPU 보증을 2년 연장했습니다(구매처·대상 모델은 Intel 안내 확인).",
+      "sources": [
+        {
+          "title": "Intel 커뮤니티 공식 발표(원인·마이크로코드 0x12B)",
+          "url": "https://community.intel.com/t5/Blogs/Tech-Innovation/Client/Intel-Core-13th-and-14th-Gen-Desktop-Instability-Root-Cause/post/1633446"
+        },
+        {
+          "title": "Intel 보증 연장 안내",
+          "url": "https://intel.com/content/www/us/en/support/articles/000099567.html"
+        },
+        {
+          "title": "The Register 보도(0x12B 배포)",
+          "url": "https://www.theregister.com/2024/09/26/intel_0x12b_raptor_lake/"
+        }
+      ]
+    },
+    {
+      "id": "intel-13-14-vmin-i3",
+      "status": "official",
+      "signal": "weak",
+      "verified": "2026-12-09",
+      "cpuPattern": "\\bi3-1[34]\\d{3}F?\\b(?![-\\w])",
+      "title": "Intel 13·14세대 데스크톱 CPU 불안정(Vmin Shift) 문제 — 해당 여부 확인 필요",
+      "symptoms": [],
+      "summary": "같은 세대의 i3 모델입니다. i3 일부는 이전 세대 설계를 써서 영향 대상이 아닐 수 있습니다. Intel 안내의 대상 모델 목록에서 확인하세요.",
+      "fix": "해당 여부와 관계없이 메인보드 BIOS를 최신(마이크로코드 0x12B 이상 포함)으로 올리는 것이 안전합니다.",
+      "sources": [
+        {
+          "title": "Intel 커뮤니티 공식 발표",
+          "url": "https://community.intel.com/t5/Blogs/Tech-Innovation/Client/Intel-Core-13th-and-14th-Gen-Desktop-Instability-Root-Cause/post/1633446"
+        }
+      ]
+    },
+    {
+      "id": "amd-ryzen-7000-soc",
+      "status": "official",
+      "signal": "both",
+      "verified": "2026-12-09",
+      "cpuPattern": "\\bRyzen\\s+[3579]\\s+7\\d{2}0(X3D|X|F)?\\b(?![-\\w])",
+      "title": "AMD Ryzen 7000 시리즈 SoC 전압 과다로 인한 CPU·소켓 손상 문제(2023년)",
+      "symptoms": [
+        "부팅 불가",
+        "CPU 아랫면·소켓 그을림·부풂"
+      ],
+      "summary": "EXPO(메모리 오버클럭) 사용 시 일부 메인보드가 SoC 전압을 너무 높게 걸어 CPU와 소켓이 손상된 사례가 보고됐고, AMD가 SoC 전압 상한을 두는 새 AGESA 펌웨어를 배포했습니다. X3D 모델에서 많이 보고됐습니다.",
+      "fix": "메인보드 BIOS를 2023년 5월 이후(SoC 전압 1.3V 제한 AGESA 포함) 버전으로 올리세요. CPU 아랫면·소켓에 그을림·부풂이 있으면 CPU와 메인보드를 모두 점검해야 합니다.",
+      "sources": [
+        {
+          "title": "AnandTech 보도(AMD 공식 입장)",
+          "url": "https://www.anandtech.com/show/18835"
+        },
+        {
+          "title": "Tom's Hardware 보도(원인: EXPO·SoC 전압)",
+          "url": "https://www.tomshardware.com/news/amd-ryzen-7000-burning-out-root-cause-identified-expo-and-soc-voltages-to-blame"
+        }
+      ]
+    },
+    {
+      "id": "asrock-am5-ryzen-9000",
+      "status": "reported",
+      "signal": "both",
+      "verified": "2026-12-09",
+      "cpuPattern": "\\bRyzen\\s+[579]\\s+9\\d{2}0(X3D|X|F)?\\b(?![-\\w])",
+      "boardPattern": "\\bASRock\\b.*\\b[ABX](6[05]0|8[057]0)E?\\b",
+      "title": "ASRock AM5 메인보드 + Ryzen 9000(특히 9800X3D) 부팅 불가·CPU 손상 보고(2025년~)",
+      "symptoms": [
+        "부팅 불가(POST 실패)",
+        "CPU·소켓 손상"
+      ],
+      "summary": "ASRock AM5 보드에서 Ryzen 9000 CPU가 부팅되지 않거나 손상됐다는 보고가 이어졌습니다. AMD는 ASRock AM5 보드의 POST 실패 보고를 일부 인정했고 ASRock은 BIOS를 배포했지만, 원인(BIOS·소켓 이물질·사용자 조립)은 논란이 있고 업데이트 뒤에도 보고가 나왔습니다.",
+      "fix": "ASRock 최신 BIOS로 올리고, CPU를 빼서 소켓 핀·CPU 패드의 그을림·이물질을 확인하세요. 손상 흔적이 있으면 CPU와 보드를 함께 점검하고 구매처·제조사 보증을 문의하세요.",
+      "sources": [
+        {
+          "title": "Tom's Hardware: ASRock BIOS 업데이트 보도",
+          "url": "https://www.tomshardware.com/pc-components/cpus/asrock-issues-bios-update-to-address-ryzen-9-9800x3d-failures-warns-of-misinformation-about-failures"
+        },
+        {
+          "title": "Tom's Hardware: AMD 입장 보도",
+          "url": "https://www.tomshardware.com/pc-components/cpus/amd-comments-on-burning-am5-socket-chipmaker-blames-motherboard-vendors-for-not-following-official-bios-guidelines"
+        },
+        {
+          "title": "PC Gamer: 업데이트 뒤에도 이어진 보고",
+          "url": "https://www.pcgamer.com/hardware/processors/reddit-reports-of-9800x3d-cpus-dying-in-asrock-motherboards-are-racking-up-fast-but-a-new-bios-update-seemingly-only-addresses-boot-problems"
+        }
+      ]
+    }
+  ]
+}

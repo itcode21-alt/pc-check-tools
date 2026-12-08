@@ -247,6 +247,26 @@
     .vd-timeline { list-style: none; padding-left: 0; }
     .vd-timeline li { padding-left: 0; }
     .symptom-box { margin-top: .9rem; border: 1px solid var(--border); border-radius: 10px; padding: .3rem 1rem; }
+    .swap-table { width: 100%; border-collapse: collapse; font-size: .88rem; margin: .4rem 0 .6rem; }
+    .swap-table th, .swap-table td { padding: .35rem .4rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+    .swap-table th { font-weight: 600; font-size: .8rem; color: var(--muted, #667); }
+    .swap-table select, .swap-table input { font: inherit; font-size: .85rem; max-width: 100%; }
+    .swap-table tr.swap-group td { font-weight: 700; padding-top: .7rem; border-bottom: none; }
+    .swap-models { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin: .4rem 0; font-size: .88rem; }
+    .swap-models input { font: inherit; font-size: .85rem; width: 15rem; max-width: 100%; }
+    .hwinfo-list { font-size: .85rem; line-height: 1.6; margin: .3rem 0; padding-left: 1.1rem; }
+    .vd-service { border: 2px solid var(--primary, #2563eb); border-radius: 10px; padding: .7rem .9rem; margin: .7rem 0; }
+    .vd-service.pending { border-color: var(--border); }
+    .vd-service-part { font-size: 1.05rem; font-weight: 700; margin: .1rem 0 .3rem; }
+    .vd-sub { border: 1px solid var(--border); border-radius: 10px; padding: .6rem .9rem; margin: .6rem 0; font-size: .9rem; }
+    .collected-banner { border: 2px solid var(--primary, #2563eb); border-radius: 10px; padding: .7rem .9rem; margin: 0 0 .7rem; font-size: .93rem; background: color-mix(in srgb, var(--primary, #2563eb) 7%, transparent); }
+    .dmp-dropzone.collected-pulse { outline: 3px solid var(--primary, #2563eb); outline-offset: 3px; }
+    .vd-bios-warn { border: 2px solid #dc2626; background: color-mix(in srgb, #dc2626 8%, transparent); border-radius: 10px; padding: .6rem .9rem; margin: .7rem 0; font-size: .92rem; font-weight: 600; }
+    .po-box { border: 2px dashed var(--primary, #2563eb); border-radius: 10px; padding: .7rem .9rem; margin: .7rem 0; font-size: .9rem; }
+    .po-q { display: grid; grid-template-columns: 1fr minmax(11rem, 16rem); gap: .3rem .8rem; align-items: center; padding: .35rem 0; border-bottom: 1px solid var(--border); }
+    .po-q select { font: inherit; font-size: .85rem; width: 100%; }
+    @media (max-width: 640px) { .po-q { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) { .swap-table td:nth-child(3), .swap-table th:nth-child(3) { display: none; } }
     .symptom-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: .35rem .9rem; margin: .4rem 0 .6rem; font-size: .86rem; }
     .symptom-grid label, .symptom-freq { display: flex; gap: .45rem; align-items: center; }
     .symptom-freq input { width: 5rem; }
@@ -460,12 +480,29 @@
         <p style="margin:.7rem 0 .2rem;font-size:.9rem"><strong>이벤트 로그(.evtx)</strong>는 이벤트 뷰어(<code style="font-size:.85rem">eventvwr.msc</code>) → Windows 로그 → <strong>시스템</strong>을 선택하고, 오른쪽 <em>모든 이벤트를 다른 이름으로 저장</em>으로 내보냅니다. 증상이 있었던 날의 로그가 좋습니다.</p>
       </div>
 
-      <!-- 수집 스크립트 -->
+      <!-- 수집 파일 -->
       <div class="card collector-card" id="collector">
-        <p class="eyebrow">로그 수집 스크립트</p>
+        <p class="eyebrow">로그 수집 파일 (더블클릭 한 번)</p>
         <p style="margin:.3rem 0 .6rem;font-size:.9rem">이벤트 로그를 손으로 내보내다 필터가 걸리거나 기간이 빠지는 실수를 막고, 덤프·하드웨어 정보까지 <strong>한 번에</strong> 모읍니다.
-          시스템 로그(필터 없음)·미니덤프·하드웨어 요약(그래픽 PCIe 링크 폭, 디스크 상태, 메모리, BIOS, 덤프·전원 설정)이 바탕화면 폴더 하나로 정리됩니다.</p>
+          시스템·응용 프로그램 로그(필터 없음)·미니덤프·하드웨어 요약(그래픽 PCIe 링크 폭, 디스크 상태, 메모리, BIOS, 덤프·전원 설정)이 <strong>바탕화면 폴더 하나</strong>로 정리됩니다.</p>
         <ol class="mini-list">
+          <li>아래 버튼으로 <strong>수집 파일</strong>(<code>itsvc-collect-logs.bat</code>)을 내려받습니다.</li>
+          <li>내려받은 파일을 <strong>더블클릭</strong>하고, 권한 확인 창이 뜨면 <strong>"예"</strong>를 누릅니다. 관리자 권한이 있어야 미니덤프와 디스크 상세까지 모입니다.</li>
+          <li>1~2분 뒤 <strong>바탕화면에 <code>itsvc-collect-날짜-시각</code> 폴더</strong>가 생기고, 그 폴더와 이 분석 페이지가 <strong>자동으로 열립니다</strong>.</li>
+          <li>열린 폴더를 아래 <strong>업로드 상자에 통째로 끌어다 놓으면</strong> 끝입니다(또는 <em>수집 결과 폴더 선택</em> 버튼으로 그 폴더를 고르세요). 파일을 하나씩 고를 필요가 없습니다.</li>
+        </ol>
+        <div class="button-row" style="margin-top:10px"><a class="btn primary" href="assets/itsvc-collect-logs.bat" download>수집 파일 내려받기</a></div>
+        <details style="margin:.5rem 0 0;font-size:.88rem">
+          <summary>내려받을 때 경고가 나오나요?</summary>
+          <p style="margin:.4rem 0 0">브라우저가 "이 파일은 위험할 수 있습니다"라고 알리면 <strong>유지</strong>를 선택하세요. 실행할 때 "게시자를 확인할 수 없습니다" 또는 "Windows의 PC 보호" 창이 뜨면 <strong>추가 정보 → 실행</strong>(또는 <strong>실행</strong>)을 누르면 됩니다. 인터넷에서 받은 실행 파일에는 항상 나오는 경고입니다. 걱정되면 아래에서 내용을 먼저 확인하거나, PowerShell로 직접 실행하세요.</p>
+        </details>
+        <details style="margin:.4rem 0 0;font-size:.88rem">
+          <summary>파일 내용을 먼저 확인하려면</summary>
+          <p style="margin:.4rem 0 0">수집 파일 앞부분 몇 줄은 관리자 권한으로 다시 실행하는 부분이고, 나머지는 <a href="assets/collect-pc-logs.ps1" target="_blank" rel="noopener">collect-pc-logs.ps1</a>과 글자 하나까지 같습니다(링크를 누르면 내용을 볼 수 있습니다). 메모장으로 열어 봐도 됩니다.</p>
+        </details>
+        <details style="margin:.4rem 0 0;font-size:.88rem">
+          <summary>PowerShell로 직접 실행하려면(예전 방법)</summary>
+          <ol class="mini-list" style="margin-top:.4rem">
           <li><a href="assets/collect-pc-logs.ps1" download><strong>collect-pc-logs.ps1 내려받기</strong></a> (텍스트 파일이라 <a href="assets/collect-pc-logs.ps1" target="_blank" rel="noopener">내용을 먼저 확인</a>할 수 있습니다)</li>
           <li>사용자 PC에서 <strong>관리자 권한 PowerShell</strong>을 엽니다(시작 버튼 오른쪽 클릭 → <em>Windows PowerShell(관리자)</em> 또는 <em>터미널(관리자)</em>). 관리자 창은 <code>C:\WINDOWS\system32</code>에서 시작하므로, <strong>먼저 다운로드 폴더로 이동한 뒤</strong> 실행합니다. 아래 두 줄을 차례로 붙여넣으세요.
             <pre class="collector-cmd"><code>cd "$env:USERPROFILE\Downloads"
@@ -480,9 +517,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\
               <p style="margin:.4rem 0 0">파일이 다른 폴더에 있다면 파일 탐색기에서 <code>collect-pc-logs.ps1</code>을 오른쪽 클릭 → <em>경로로 복사</em>를 한 뒤 아래처럼 붙여넣어도 됩니다.</p>
               <pre class="collector-cmd"><code>powershell -NoProfile -ExecutionPolicy Bypass -File "복사한 경로"</code></pre>
             </details></li>
-          <li>바탕화면에 생긴 <code>itsvc-collect-…</code> 폴더의 <code>System.evtx</code>·<code>Application.evtx</code>, <code>Minidump</code>의 .dmp 파일들, <code>hardware.json</code>을 아래에 한꺼번에 올립니다. 같은 이름의 <code>.zip</code> 압축 파일도 함께 만들어지지만 업로드에는 쓰지 않습니다. 압축을 풀지 말고 폴더 안의 개별 파일을 선택하세요(.zip은 보관용입니다).</li>
-        </ol>
-        <p class="privacy-note"><span>🔒</span><span>읽기 전용입니다. 인터넷으로 전송하지 않고 설정을 바꾸거나 파일을 지우지 않으며, 컴퓨터 이름·사용자 이름·시리얼·MAC 주소는 수집하지 않습니다. 관리자 권한이 아니면 미니덤프 복사와 디스크 SMART 상세가 빠질 수 있습니다.</span></p>
+          </ol>
+        </details>
+        <p class="privacy-note"><span>🔒</span><span>읽기 전용입니다. 인터넷으로 전송하지 않고 설정을 바꾸거나 파일을 지우지 않으며, 컴퓨터 이름·사용자 이름·시리얼·MAC 주소는 수집하지 않습니다. 관리자 권한이 아니면 미니덤프 복사와 디스크 SMART 상세가 빠질 수 있습니다. 결과 폴더의 파일은 이 페이지에 올릴 때만 분석 서버로 전송됩니다.</span></p>
       </div>
 
       <!-- 분석 서버 상태 -->
@@ -496,6 +533,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\
       <div class="card" id="upload-card">
         <div id="src-panel"></div>
         <input type="file" id="src-slot-input" hidden>
+        <div class="collected-banner" id="collected-banner" role="status" hidden></div>
         <div class="dmp-dropzone" id="dmp-dropzone" role="button" tabindex="0" aria-label="미니덤프 파일 업로드 영역">
           <div class="dmp-dropzone-icon">💾</div>
           <p class="dmp-dropzone-label">.dmp·.evtx·hardware.json 파일(또는 수집 결과 폴더)을 끌어다 놓거나 클릭해서 선택하세요</p>
@@ -541,6 +579,23 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\
           <p class="vd-note">문진은 로그·덤프에 근거가 있는 원인 후보의 가중치만 조정하며, 증상만으로 진단하지 않습니다.</p>
           <p class="vd-note">덤프나 로그가 없으면 증상만으로 시작할 수도 있습니다. 이 경우 진단이 아니라 직접 확인할 항목을 안내하는 참고용 결과만 나옵니다.</p>
           <div class="pc-actions"><button type="button" class="btn secondary" id="sym-only-btn">자료 없이 증상만으로 시작(참고용)</button></div>
+        </details>
+
+        <details class="dmp-details symptom-box swap-box" open>
+          <summary>부품 교체·정상 여부 테스트 기록 (선택) — 이미 해 본 교체·검사를 입력하면 원인 판단에 반영됩니다</summary>
+          <p class="vd-note">CPU·메인보드를 뺀 부품(파워·그래픽카드·메모리·SSD 등)은 규격만 맞으면 다른 PC 부품으로 바꿔 볼 수 있습니다. 해 본 것만 고르세요. 날짜를 넣으면 로그의 꺼진 시각과 대조합니다(한국 시간).</p>
+          <table class="swap-table" id="swap-table">
+            <thead><tr><th>항목</th><th>결과</th><th>한 날짜(선택)</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <div class="swap-models">
+            <label>CPU 모델 <input type="text" id="swap-cpu" maxlength="120" placeholder="예: Intel Core i5-12400F"></label>
+            <label>메인보드 모델 <input type="text" id="swap-board" maxlength="120" placeholder="예: ASUS PRIME H610M-CS D4"></label>
+          </div>
+          <p class="vd-note">CPU 모델은 제조사가 인정한 결함 목록과 대조하고, CPU·메인보드 중 어느 쪽이 더 의심스러운지 가리는 데 씁니다. hardware.json이나 HWiNFO 기록을 올리면 자동으로 채워집니다.</p>
+          <label class="symptom-freq">HWiNFO 센서 기록(.csv, 여러 개 가능) <input type="file" id="hwinfo-input" accept=".csv" multiple></label>
+          <ul class="hwinfo-list" id="hwinfo-list"></ul>
+          <p class="vd-note">HWiNFO 기록은 이 브라우저 안에서만 읽고, 꺼지기 직전 시각·부하·온도·전압 요약만 판단에 씁니다(원본 파일은 서버로 보내지 않습니다). 기록 도중 PC가 꺼지면 그 마지막 줄이 '꺼지기 직전 상태'가 됩니다.</p>
         </details>
 
         <div class="privacy-note" style="margin-top:.9rem">
@@ -1074,7 +1129,15 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\
         if ((lastVerdict.nextEvidence || []).length) lines.push('- 더 정확히 하려면', ...lastVerdict.nextEvidence.map((t) => `  · ${t}`));
         lines.push('');
       }
-      if (lastSymptoms) lines.push('◆ 증상 문진', `- ${(lastSymptoms.types || []).join(', ')}${lastSymptoms.perDay ? ` / 하루 ${lastSymptoms.perDay}회` : ''}`, '');
+      if (lastSymptoms && ((lastSymptoms.types || []).length || lastSymptoms.perDay)) lines.push('◆ 증상 문진', `- ${(lastSymptoms.types || []).join(', ')}${lastSymptoms.perDay ? ` / 하루 ${lastSymptoms.perDay}회` : ''}`, '');
+      if (lastSymptoms && (lastSymptoms.swaps || []).length) lines.push('◆ 부품 교체·테스트 기록', ...lastSymptoms.swaps.map((x) => `- ${SWAP_LABEL[x.part] || x.part}: ${SWAP_RESULT[x.result] || x.result}${x.date ? ` (${x.date.replace('T', ' ')})` : ''}`), '');
+      if (lastVerdict && lastVerdict.biosWarning) lines.push(`⚠ ${lastVerdict.biosWarning}`, '');
+      const poLines = powerOffLines(lastVerdict);
+      if (poLines.length) lines.push('◆ 전원 꺼짐 추가 문진', ...poLines.map((t) => `- ${t}`), '');
+      if (lastVerdict && lastVerdict.serviceAdvice && lastVerdict.serviceAdvice.text) {
+        const a = lastVerdict.serviceAdvice;
+        lines.push(a.ready ? '◆ A/S 의뢰 안내' : '◆ A/S 전에 먼저 확인', `- ${a.text}`, ...(a.tips ? [`- ${a.tips}`] : []), ...(a.handoff || []).map((t) => `  · ${t}`), ...(a.before || []).map((t) => `  · ${t}`), '');
+      }
       if (lastDisk && window.SsdHealthEngine) {
         const sumLines = window.SsdHealthEngine.buildSummary(lastDisk, new Date().toLocaleDateString('ko-KR')).split('\n');
         lines.push('◆ 저장장치 건강 판정 (브라우저 계산)', ...sumLines.slice(0, -1), '');
@@ -1317,6 +1380,63 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\
       return findings.filter((finding) => finding?.title && evtxPriorityLevel(finding.level) > 0)
         .sort((a, b) => evtxPriorityLevel(b.level) - evtxPriorityLevel(a.level));
     }
+    // A/S 안내·CPU/메인보드 구분·알려진 CPU 결함·남은 교체 체크리스트(화면용 HTML)
+    // 전원 꺼짐 추가 문진: 로그에서 꺼짐이 확인되면 서버가 질문을 보내고, 답하면 같은 파일로 다시 판단한다.
+    let powerOffAnswers = {};
+    function renderPowerOffFollowup(v) {
+      const f = v.powerOffFollowup;
+      if (!f || !(f.questions || []).length) return '';
+      const qs = f.questions.map((q) => {
+        const cur = powerOffAnswers[q.id] || (f.answers || {})[q.id] || '';
+        return `<div class="po-q"><span>${esc(q.q)}</span><select data-po="${esc(q.id)}" aria-label="${esc(q.q)}"><option value="">선택 안 함</option>`
+          + q.options.map(([val, label]) => `<option value="${esc(val)}"${cur === val ? ' selected' : ''}>${esc(label)}</option>`).join('') + '</select></div>';
+      }).join('');
+      const answered = Object.keys(f.answers || {}).length;
+      return `<div class="po-box"><p class="vd-eyebrow">전원 꺼짐 추가 문진${answered ? ` (답변 ${answered}개 반영됨)` : ''}</p><p class="vd-note">${esc(f.reason)}</p>${qs}`
+        + '<div class="pc-actions"><button type="button" class="btn primary" data-po-apply>답변 반영해 다시 판단</button></div></div>';
+    }
+    function powerOffLines(v) {
+      const f = v && v.powerOffFollowup;
+      if (!f) return [];
+      return (f.questions || []).filter((q) => (f.answers || {})[q.id]).map((q) => {
+        const o = q.options.find(([val]) => val === f.answers[q.id]);
+        return `${q.q} → ${o ? o[1] : f.answers[q.id]}`;
+      });
+    }
+    function renderPartBlocks(v) {
+      const out = [];
+      if (v.biosWarning) out.push(`<div class="vd-bios-warn" role="alert">⚠ ${esc(v.biosWarning)}</div>`);
+      const po = renderPowerOffFollowup(v);
+      if (po) out.push(po);
+      const a = v.serviceAdvice;
+      if (a && a.text) {
+        const list = (arr) => (arr || []).map((t) => `<li>${esc(t)}</li>`).join('');
+        out.push(`<div class="vd-service ${a.ready ? '' : 'pending'}"><p class="vd-eyebrow">${a.ready ? 'A/S 의뢰 안내' : 'A/S 전에 먼저 확인'}</p>`
+          + (a.ready && a.part ? `<p class="vd-service-part">의심 부품: ${esc(a.part)}</p>` : '')
+          + `<p>${esc(a.text)}</p>${a.tips ? `<p class="vd-note">${esc(a.tips)}</p>` : ''}`
+          + ((a.handoff || []).length ? `<h4>A/S 접수 때 전할 내용</h4><ul class="vd-list">${list(a.handoff)}</ul>` : '')
+          + ((a.before || []).length ? `<h4>먼저 해 볼 교체·검사</h4><ol class="vd-list">${list(a.before)}</ol>` : '') + '</div>');
+      }
+      const c = v.cpuVsBoard;
+      if (c) {
+        const r = (arr) => (arr || []).map((t) => `<li>${esc(t)}</li>`).join('') || '<li class="muted">해당 근거 없음</li>';
+        out.push(`<div class="vd-sub"><h4 style="margin-top:0">CPU와 메인보드 중 어느 쪽?</h4><p><strong>${esc(c.text)}</strong></p>`
+          + `<details class="dmp-details"><summary>근거 보기</summary><p>CPU 쪽 근거</p><ul class="vd-list">${r(c.reasons && c.reasons.cpu)}</ul><p>메인보드 쪽 근거</p><ul class="vd-list">${r(c.reasons && c.reasons.board)}</ul></details></div>`);
+      }
+      const k = v.knownIssues;
+      if (k && ((k.issues || []).length || (k.notes || []).length)) {
+        const issues = (k.issues || []).map((it) => `<li><strong>${esc(it.title)}</strong>${it.status === 'reported' ? ' <span class="muted">(보도·원인 논란)</span>' : ' <span class="muted">(제조사 인정)</span>'}<br>${esc(it.summary)}<br><em>조치:</em> ${esc(it.fix)}<br>`
+          + (it.sources || []).map((src) => { const h = /^https:\/\/[a-z0-9.-]+\/[^\s"'<>]*$/i.test(src.url || '') ? src.url : null; return h ? `<a href="${esc(h)}" target="_blank" rel="noopener noreferrer">${esc(src.title)}</a>` : ''; }).filter(Boolean).join(' · ') + '</li>').join('');
+        out.push(`<div class="vd-sub"><h4 style="margin-top:0">CPU·메인보드 모델의 알려진 문제</h4>${issues ? `<ul class="vd-list">${issues}</ul>` : ''}`
+          + ((k.notes || []).length ? `<ul class="vd-list">${(k.notes || []).map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : '') + '</div>');
+      }
+      const todo = (v.swapChecklist || []).filter((x) => !x.result);
+      if (todo.length) {
+        out.push(`<div class="vd-sub"><h4 style="margin-top:0">아직 안 해 본 교체·검사 (관련성 높은 순)</h4><ol class="vd-list">${todo.slice(0, 6).map((x) => `<li><strong>${esc(x.name)}</strong> — ${esc(x.how)}</li>`).join('')}</ol>`
+          + '<p class="vd-note">해 본 뒤 위의 "부품 교체·정상 여부 테스트 기록"에 결과를 입력하고 다시 분석하면 판단이 좁혀집니다.</p></div>');
+      }
+      return out.join('');
+    }
     function renderVerdict(v) {
       const box = document.getElementById('res-verdict');
       if (!v || !v.headline) {
@@ -1349,6 +1469,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\
           <p class="vd-eyebrow">종합 판단</p>
           <p class="vd-headline">${esc(v.headline)}</p>
           <span class="vd-conf">근거 일치도: ${esc(v.confidence)}</span>
+          ${renderPartBlocks(v)}
           ${causes ? `<h4>덤프·이벤트 기준 점검 우선순위</h4>${causes}` : '<p class="muted">우선 점검 대상을 정할 근거가 부족합니다.</p>'}
           ${steps ? `<h4>점검 순서 (쉬운 것부터)</h4><ol class="vd-list">${steps}</ol>` : ''}
           ${scores ? `<h4>원인 후보별 점수 비중</h4><div class="vd-scores">${scores}</div><p class="vd-note">점수는 신호를 규칙으로 합산한 추정치이며 고장 확률이 아닙니다.</p>` : ''}
@@ -1467,11 +1588,131 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\
     let lastDisk = null;
     let lastSymptoms = null;
 
+
+    // ── 부품 교체·정상 여부 테스트 기록 ──
+    const SWAP_ROWS = [
+      ['g', '부품 교체 (CPU·메인보드 외)'],
+      ['psu', '파워(전원공급장치)', 'swap'], ['gpu', '그래픽카드(다른 카드·내장 그래픽)', 'swap'], ['memory', '메모리(다른 램·한 개씩)', 'swap'],
+      ['storage', 'SSD/HDD(다른 디스크에 Windows 설치)', 'swap'], ['outlet', '콘센트·멀티탭·전원 케이블', 'swap'],
+      ['panel', '케이스 전원 버튼 배선 분리·케이스 밖 최소 구성', 'swap'], ['cooling', '쿨러·서멀 재도포·청소', 'swap'], ['os', 'Windows 재설치·초기화', 'swap'],
+      ['g', '정상 여부 테스트'],
+      ['memtest', '메모리 검사(MemTest86 등)', 'test'], ['disktest', '저장장치 상태(CrystalDiskInfo 등)', 'test'], ['cputest', 'CPU 진단(Intel Processor Diagnostic Tool·OCCT 등)', 'test'],
+      ['g', 'CPU·메인보드 교차 (가능한 경우)'],
+      ['cpu', '다른 CPU로 교체', 'swap'], ['board', '다른 메인보드로 교체', 'swap'],
+    ];
+    const SWAP_RESULT = { repeated: '바꿔도 반복', resolved: '바꾼 뒤 사라짐', ok: '정상(오류 없음)', error: '오류 발견' };
+    const SWAP_LABEL = Object.fromEntries(SWAP_ROWS.filter((r) => r[0] !== 'g').map((r) => [r[0], r[1]]));
+    (function buildSwapTable() {
+      const body = document.querySelector('#swap-table tbody');
+      if (!body) return;
+      body.innerHTML = SWAP_ROWS.map(([key, label, kind]) => {
+        if (key === 'g') return `<tr class="swap-group"><td colspan="3">${esc(label)}</td></tr>`;
+        const opts = kind === 'test' ? ['ok', 'error'] : ['repeated', 'resolved'];
+        return `<tr><td>${esc(label)}</td><td><select data-swap="${key}" aria-label="${esc(label)} 결과"><option value="">안 해봄</option>${opts.map((o) => `<option value="${o}">${SWAP_RESULT[o]}</option>`).join('')}</select></td>`
+          + `<td><input type="datetime-local" data-swap-date="${key}" aria-label="${esc(label)} 날짜"></td></tr>`;
+      }).join('');
+    })();
+    function getSwaps() {
+      return [...document.querySelectorAll('[data-swap]')].filter((el) => el.value).map((el) => {
+        const key = el.getAttribute('data-swap');
+        const d = document.querySelector(`[data-swap-date="${key}"]`);
+        return { part: key, result: el.value, date: d && d.value ? d.value : null };
+      });
+    }
+
+    // HWiNFO CSV: 브라우저 안에서 읽어 요약만 만든다.
+    let hwinfoLogs = [];
+    const HW_COLS = {
+      cpuW: [/^CPU (Package Power|패키지 전력 소비) \[W\]$/i],
+      cpuTemp: [/^(Core Max|코어 최대) \[°C\]$/i, /^CPU \[°C\]$/i],
+      gpuW: [/^(GPU Power|GPU 전력 소비) \[W\]$/i],
+      gpuTemp: [/^(GPU Temperature|GPU 온도) \[°C\]$/i],
+      v12: [/^\+12V \[V\]$/i], v5: [/^\+5V \[V\]$/i],
+      whea: [/^(Total Errors|총 오류) \[\]$/i],
+    };
+    const hwCell = (s) => (s || '').replace(/^"|"$/g, '').trim();
+    function hwTime(d, t) {
+      const m = /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(d || '');
+      const n = /^(\d{1,2}):(\d{1,2}):(\d{1,2})/.exec(t || '');
+      if (!m || !n) return null;
+      const p2 = (x) => String(x).padStart(2, '0');
+      return `${m[3]}-${p2(m[2])}-${p2(m[1])}T${p2(n[1])}:${p2(n[2])}:${p2(n[3])}`;
+    }
+    async function readHwinfoCsv(file) {
+      if (file.size > 200 * 1024 * 1024) throw new Error('파일이 너무 큽니다.');
+      const buf = await file.arrayBuffer();
+      let text = new TextDecoder('utf-8').decode(buf);
+      if (text.slice(0, 2000).includes('�')) text = new TextDecoder('euc-kr').decode(buf);
+      const lines = text.replace(/^﻿/, '').split(/\r?\n/).filter((l) => l.trim());
+      if (lines.length < 3) throw new Error('기록이 너무 짧습니다.');
+      const header = lines[0].split(',').map(hwCell);
+      if (!/^date$/i.test(header[0]) || !/^time$/i.test(header[1])) throw new Error('HWiNFO 센서 기록(CSV) 형식이 아닙니다.');
+      const col = {};
+      for (const [k, res] of Object.entries(HW_COLS)) {
+        for (const re of res) {
+          const idx = header.map((h, i) => (re.test(h) ? i : -1)).filter((i) => i >= 0);
+          if (idx.length) { col[k] = k === 'whea' ? idx[idx.length - 1] : idx[0]; break; }
+        }
+      }
+      const rows = lines.filter((l) => /^\d{1,2}\.\d{1,2}\.\d{4},/.test(l));
+      if (!rows.length) throw new Error('측정 기록 줄을 찾지 못했습니다.');
+      const num = (cells, k) => { if (col[k] == null) return null; const v = parseFloat(cells[col[k]]); return Number.isFinite(v) ? v : null; };
+      let min12 = null;
+      if (col.v12 != null) for (const r of rows) { const v = parseFloat(r.split(',')[col.v12]); if (v > 5 && (min12 === null || v < min12)) min12 = v; }
+      const first = rows[0].split(','), last = rows[rows.length - 1].split(',');
+      const groupLine = lines[lines.length - 1].startsWith(',') ? lines[lines.length - 1].split(',').map(hwCell) : null;
+      let cpuModel = '', boardModel = '', gpuModel = '';
+      if (groupLine) {
+        for (const g of groupLine) {
+          let m;
+          if (!cpuModel && (m = /^CPU \[#0\]: ([^:]+)$/.exec(g))) cpuModel = m[1].trim();
+          if (!boardModel && (m = /^(.+?) \((Nuvoton|ITE|Fintek|Winbond)\b/i.exec(g))) boardModel = m[1].trim();
+          if (!gpuModel && (m = /^d?GPU \[#0\]: ([^:]+)$/.exec(g))) gpuModel = m[1].trim();
+        }
+      }
+      return {
+        fileName: file.name, start: hwTime(first[0], first[1]), end: hwTime(last[0], last[1]), abrupt: !groupLine,
+        cpuModel, boardModel, gpuModel, min12, wheaErrors: num(last, 'whea'),
+        last: { cpuW: num(last, 'cpuW'), cpuTemp: num(last, 'cpuTemp'), gpuW: num(last, 'gpuW'), gpuTemp: num(last, 'gpuTemp'), v12: num(last, 'v12'), v5: num(last, 'v5') },
+      };
+    }
+    function renderHwinfoList() {
+      const ul = document.getElementById('hwinfo-list');
+      if (!ul) return;
+      const f1 = (v, u) => (v == null ? '' : `${Math.round(v * 10) / 10}${u}`);
+      ul.innerHTML = hwinfoLogs.map((h) => h.error
+        ? `<li>${esc(h.fileName)}: <span class="muted">${esc(h.error)}</span></li>`
+        : `<li><strong>${esc(h.fileName)}</strong>: ${esc((h.start || '').replace('T', ' ').slice(5, 16))} ~ ${esc((h.end || '').replace('T', ' ').slice(5, 19))} · `
+          + (h.abrupt ? `<strong>기록 중 꺼짐</strong>(직전 CPU ${esc(f1(h.last.cpuW, 'W'))} ${esc(f1(h.last.cpuTemp, '°C'))}${h.last.gpuW != null ? `, 그래픽 ${esc(f1(h.last.gpuW, 'W'))}` : ''}${h.last.v12 != null ? `, +12V ${esc(f1(h.last.v12, 'V'))}` : ''})` : '정상 종료')
+          + (h.cpuModel ? ` · ${esc(h.cpuModel)}` : '') + '</li>').join('');
+    }
+    const hwinfoInput = document.getElementById('hwinfo-input');
+    if (hwinfoInput) hwinfoInput.addEventListener('change', async () => {
+      const files = [...hwinfoInput.files].slice(0, 20);
+      hwinfoLogs = [];
+      for (const f of files) {
+        try { hwinfoLogs.push(await readHwinfoCsv(f)); }
+        catch (e) { hwinfoLogs.push({ fileName: f.name, error: e.message }); }
+      }
+      hwinfoLogs.sort((a, b) => String(a.end || '').localeCompare(String(b.end || '')));
+      const ok = hwinfoLogs.filter((h) => !h.error);
+      const cpuEl = document.getElementById('swap-cpu'), boardEl = document.getElementById('swap-board');
+      const cpu = ok.map((h) => h.cpuModel).find(Boolean), board = ok.map((h) => h.boardModel).find(Boolean);
+      if (cpu && !cpuEl.value) cpuEl.value = cpu;
+      if (board && !boardEl.value) boardEl.value = board;
+      renderHwinfoList();
+    });
+
     function getSymptoms() {
       const types = [...document.querySelectorAll('input[name="sym"]:checked')].map((i) => i.value);
       const per = parseFloat(document.getElementById('sym-perday').value);
-      if (!types.length && !(per > 0)) return null;
-      return { types, perDay: per > 0 ? per : null };
+      const swaps = getSwaps();
+      const cpuModel = (document.getElementById('swap-cpu').value || '').trim();
+      const boardModel = (document.getElementById('swap-board').value || '').trim();
+      const hwinfo = hwinfoLogs.filter((h) => !h.error && h.end).map(({ fileName, ...rest }) => rest);
+      const powerOff = { ...powerOffAnswers };
+      if (!types.length && !(per > 0) && !swaps.length && !cpuModel && !boardModel && !hwinfo.length && !Object.keys(powerOff).length) return null;
+      return { types, perDay: per > 0 ? per : null, swaps, cpuModel: cpuModel || null, boardModel: boardModel || null, hwinfo, powerOff };
     }
 
     async function readHardwareJson(file) {
@@ -1574,7 +1815,15 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\
         <p class="rp-meta">작성일 ${new Date().toLocaleDateString('ko-KR')}${cust ? ` · 사용자/장소: ${cust}` : ''}</p>
         ${X.head}${X.top}
         ${pcRows ? `<h2>대상 PC</h2><table class="rp-table">${pcRows}</table>` : ''}
-        ${sym ? `<h2>증상 문진</h2><p>${esc((sym.types || []).map((t) => SYM_LABEL[t]).filter(Boolean).join(', '))}${sym.perDay ? ` · 하루 약 ${esc(sym.perDay)}회` : ''}</p>` : ''}
+        ${sym && ((sym.types || []).length || sym.perDay) ? `<h2>증상 문진</h2><p>${esc((sym.types || []).map((t) => SYM_LABEL[t]).filter(Boolean).join(', '))}${sym.perDay ? ` · 하루 약 ${esc(sym.perDay)}회` : ''}</p>` : ''}
+        ${sym && (sym.swaps || []).length ? `<h2>부품 교체·정상 여부 테스트 기록</h2><table class="rp-table">${rows(sym.swaps, (x) => `<tr><th>${esc(SWAP_LABEL[x.part] || x.part)}</th><td>${esc(SWAP_RESULT[x.result] || x.result)}${x.date ? ` · ${esc(x.date.replace('T', ' '))}` : ''}</td></tr>`)}</table>` : ''}
+        ${v && v.biosWarning ? `<p class="rp-headline">⚠ ${esc(v.biosWarning)}</p>` : ''}
+        ${powerOffLines(v).length ? `<h2>전원 꺼짐 추가 문진</h2><ul>${rows(powerOffLines(v), (t) => `<li>${esc(t)}</li>`)}</ul>` : ''}
+        ${v && v.serviceAdvice && v.serviceAdvice.text ? `<h2>${v.serviceAdvice.ready ? 'A/S 의뢰 안내' : 'A/S 전에 먼저 확인'}</h2>${v.serviceAdvice.ready && v.serviceAdvice.part ? `<p class="rp-headline">의심 부품: ${esc(v.serviceAdvice.part)}</p>` : ''}<p>${esc(v.serviceAdvice.text)}</p>${v.serviceAdvice.tips ? `<p>${esc(v.serviceAdvice.tips)}</p>` : ''}
+          ${(v.serviceAdvice.handoff || []).length ? `<h3>A/S 접수 때 전할 내용</h3><ul>${rows(v.serviceAdvice.handoff, (t) => `<li>${esc(t)}</li>`)}</ul>` : ''}
+          ${(v.serviceAdvice.before || []).length ? `<h3>먼저 해 볼 교체·검사</h3><ol>${rows(v.serviceAdvice.before, (t) => `<li>${esc(t)}</li>`)}</ol>` : ''}` : ''}
+        ${v && v.cpuVsBoard ? `<h2>CPU와 메인보드 중 어느 쪽?</h2><p>${esc(v.cpuVsBoard.text)}</p>` : ''}
+        ${v && v.knownIssues && (v.knownIssues.issues || []).length ? `<h2>CPU·메인보드 모델의 알려진 문제</h2><ul>${rows(v.knownIssues.issues, (it) => `<li><strong>${esc(it.title)}</strong> — ${esc(it.fix)}</li>`)}</ul>` : ''}
         ${note ? `<h2>메모</h2><p>${note.replace(/\n/g, '<br>')}</p>` : ''}
         ${v && v.headline ? `<h2>종합 판단</h2><p class="rp-headline">${esc(v.headline)}</p><p>근거 일치도: <strong>${esc(v.confidence)}</strong></p>
           ${(v.causes || []).length ? `<h3>원인 후보(가능성 순)</h3><ol>${rows(v.causes, (c) => `<li>[${esc(c.likelihood)}] ${esc(c.title)}</li>`)}</ol>` : ''}
@@ -1746,6 +1995,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\
       const selected = [...(files || [])];
       if (!selected.length && !opts.symptomsOnly) return;
       const refining = !!opts.refine;
+      if (!refining) powerOffAnswers = {};   // 새 분석(다른 PC일 수 있음)에는 이전 추가 문진 답을 쓰지 않는다.
       if (!refining && window.ITSVC_Insights) { window.ITSVC_Insights.setStageHistory([]); window.ITSVC_Insights.resetChecks(); }
       clearAll();
       uploadCard.style.display = 'none';
@@ -2211,15 +2461,37 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\
       kept = kept.filter((f) => !/\.evtx$/i.test(f.name)).concat(evtxKept);
       analyze(kept, { refine: true });
     });
+    document.getElementById('res-verdict').addEventListener('click', (e) => {
+      if (!e.target.closest('[data-po-apply]')) return;
+      const next = {};
+      document.querySelectorAll('#res-verdict [data-po]').forEach((el) => { if (el.value) next[el.getAttribute('data-po')] = el.value; });
+      if (!Object.keys(next).length) { alert('답할 수 있는 질문을 하나 이상 골라 주세요.'); return; }
+      powerOffAnswers = next;
+      track('analyzer_poweroff_followup', { answered: Object.keys(next).length, pre_windows: next.preWindows || '' });
+      if (lastSelected.length) analyze(lastSelected, { refine: true });
+      else analyze([], { symptomsOnly: true, refine: true });
+    });
     document.getElementById('res-rule').addEventListener('click', (e) => {
       const a = e.target.closest('.cta-item a');
       if (a) track('analyzer_cta_click', { cta_type: (a.closest('.cta-item') || {}).dataset ? a.closest('.cta-item').dataset.cta : '' });
     });
     renderSrcPanel();
+    // 수집 파일(.bat)이 끝나면 '#collected=itsvc-collect-날짜-시각'으로 이 페이지를 연다. 폴더 이름만 받고(개인정보 없음) 끌어다 놓을 곳을 안내한다.
+    (function showCollectedHint() {
+      const m = /^#collected=(itsvc-collect-\d{8}-\d{4})$/.exec(location.hash || '');
+      const banner = document.getElementById('collected-banner');
+      if (!m || !banner) return;
+      banner.innerHTML = `<strong>수집이 끝났습니다.</strong> 바탕화면에 열린 <code>${esc(m[1])}</code> 폴더를 아래 상자에 <strong>통째로 끌어다 놓으세요</strong>. `
+        + '끌어다 놓기가 어려우면 <em>수집 결과 폴더 선택</em>을 눌러 그 폴더를 고르세요. 그다음 <strong>분석 시작</strong>을 누르면 됩니다.';
+      banner.hidden = false;
+      dropzone.classList.add('collected-pulse');
+      setTimeout(() => document.getElementById('upload-card').scrollIntoView({ behavior: 'smooth', block: 'start' }), 300);
+      track('analyzer_collected_open', {});
+    })();
     document.getElementById('sym-only-btn').addEventListener('click', () => {
       const sy = getSymptoms();
-      if (!sy || !sy.types.length) { setError('증상을 하나 이상 선택해 주세요.'); return; }
-      track('analyzer_symptoms_only', { count: sy.types.length });
+      if (!sy || (!sy.types.length && !(sy.swaps || []).length)) { setError('증상이나 부품 교체·테스트 결과를 하나 이상 입력해 주세요.'); return; }
+      track('analyzer_symptoms_only', { count: sy.types.length, swaps: (sy.swaps || []).length });
       analyze([], { symptomsOnly: true });
     });
     document.getElementById('dmp-clear-btn').addEventListener('click', () => { staged = []; stagedSkipped = 0; stagedSummary = null; renderStaged(); });

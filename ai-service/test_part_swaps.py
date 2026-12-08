@@ -1,0 +1,165 @@
+"""부품 교체·검사 결과, HWiNFO 기록, CPU 알려진 결함, CPU·보드 구분, A/S 안내 테스트."""
+from datetime import datetime, timedelta, timezone
+
+import cpu_board
+import cpu_known_issues as K
+import crash_verdict as V
+import hwinfo_logs
+import part_swaps as P
+
+KST = timezone(timedelta(hours=9))
+
+
+def _evtx_cuts(times_kst, up=30.0):
+    cuts = []
+    for t in times_kst:
+        u = t.replace(tzinfo=KST).astimezone(timezone.utc)
+        cuts.append({"time": u.isoformat(), "loggedAt": u.isoformat(), "kind": "power-cut", "code": None, "uptimeMinutes": up, "precursors": {}})
+    return {
+        "shutdownSummary": {"count": len(cuts), "kinds": {"power-cut": len(cuts)}, "spanDays": 2, "perDay": len(cuts) / 2, "withPrecursor": {}},
+        "shutdowns": cuts, "totalEvents": 800, "distinctProviders": 30,
+        "timeRange": {"start": cuts[0]["time"], "end": (datetime.fromisoformat(cuts[-1]["time"]) + timedelta(hours=1)).isoformat()},
+    }
+
+
+CUTS = [datetime(2026, 12, 7, h) for h in (10, 13, 15, 20, 23)] + [datetime(2026, 12, 8, h) for h in (9, 14, 16, 21)]
+
+
+def test_normalize_keeps_only_known_parts_and_results():
+    out = P.normalize([{"part": "psu", "result": "repeated", "date": "2026-12-07T22:00"}, {"part": "psu", "result": "bogus"},
+                       {"part": "memtest", "result": "ok"}, {"part": "toaster", "result": "repeated"}, "x"])
+    assert [(s["part"], s["result"]) for s in out] == [("psu", "repeated"), ("memtest", "ok")]
+    assert out[0]["date"].utcoffset() == timedelta(hours=9)     # 시간대 없는 날짜는 한국 시간
+    assert P.normalize("not a list") == []
+
+
+def test_josa_follows_final_consonant():
+    assert P.josa("콘센트·멀티탭·전원 케이블", "을", "를").endswith("케이블을")
+    assert P.josa("메모리(RAM)", "을", "를").endswith("를")
+    assert P.josa("메인보드", "이", "가").endswith("가")
+
+
+def test_swaps_and_memtest_point_to_board_and_recommend_service():
+    ev = _evtx_cuts(CUTS)
+    sy = {"types": ["power-off"], "cpuModel": "Intel Core i5-12400F", "boardModel": "ASUS PRIME H610M-CS D4",
+          "swaps": [{"part": "psu", "result": "repeated", "date": "2026-12-07T21:00"},
+                    {"part": "gpu", "result": "repeated", "date": "2026-12-08T20:00"},
+                    {"part": "memtest", "result": "ok"}]}
+    v = V.build([], ev, None, sy)
+    keys = [s["key"] for s in v["scores"]]
+    assert keys[0] == "cpu_hw" and keys.index("power_ext") < keys.index("power")
+    assert "남은 후보는 CPU·메인보드" in v["headline"]
+    assert v["cpuVsBoard"]["lean"] == "board"
+    adv = v["serviceAdvice"]
+    assert adv["ready"] and adv["part"] == "메인보드" and "A/S" in adv["text"]
+    assert any("파워(전원공급장치): 바꿔도 반복" in h for h in adv["handoff"])
+    assert "메인보드" in v["summaryCard"]["ifRepeats"] and "A/S" in v["summaryCard"]["ifRepeats"]
+    assert v["knownIssues"]["issues"] == [] and any("i5-12400F" in e for e in v["evidence"])
+    assert any(s["part"] == "panel" and s["result"] is None for s in v["swapChecklist"])
+    assert v["context"]["hasSwaps"] is True
+    assert any("추정값" in t for t in v["limitations"])
+
+
+def test_resolved_swap_names_the_old_part_for_service():
+    ev = _evtx_cuts(CUTS[:6])
+    sy = {"swaps": [{"part": "psu", "result": "resolved", "date": "2026-12-08T09:30"}]}
+    v = V.build([], ev, None, sy)
+    assert v["scores"][0]["key"] == "power"
+    assert v["serviceAdvice"]["ready"] and "원래 쓰던 파워" in v["serviceAdvice"]["text"]
+    assert any("재발이 없었습니다" in e for e in v["evidence"])
+
+
+def test_resolved_swap_contradicted_by_later_crashes_is_flagged():
+    ev = _evtx_cuts(CUTS)
+    v = V.build([], ev, None, {"swaps": [{"part": "psu", "result": "resolved", "date": "2026-12-07T12:00"}]})
+    assert any("다시 확인해 주세요" in e for e in v["evidence"])
+
+
+def test_without_swaps_service_is_not_recommended_on_weak_evidence():
+    ev = _evtx_cuts(CUTS[:2])
+    v = V.build([], ev, None, {"types": ["power-off"]})
+    adv = v.get("serviceAdvice")
+    assert adv is None or not adv["ready"]
+
+
+def test_known_issue_data_matches_desktop_models_only():
+    ids = lambda c, b="": [i["id"] for i in K.check(c, b)["issues"]]
+    assert ids("13th Gen Intel(R) Core(TM) i9-13900K") == ["intel-13-14-vmin"]
+    assert ids("Intel Core i5-14400F") == ["intel-13-14-vmin"]
+    assert ids("Intel Core i7-13700H") == []          # 모바일은 대상 아님
+    assert ids("Intel Core i5-12400F") == []
+    assert ids("AMD Ryzen 7 7800X3D 8-Core Processor") == ["amd-ryzen-7000-soc"]
+    assert ids("AMD Ryzen 7 7840HS") == []
+    assert ids("AMD Ryzen 7 9800X3D", "ASRock X870 Steel Legend WiFi") == ["asrock-am5-ryzen-9000"]
+    assert ids("AMD Ryzen 7 9800X3D", "ASUS TUF GAMING B850-PLUS") == []
+    for it in K.ISSUES:
+        assert it["sources"] and all(s["url"].startswith("https://") for s in it["sources"])
+        assert it["status"] in ("official", "reported") and it["signal"] in ("cpu", "board", "both", "weak")
+
+
+def test_known_issue_raises_cpu_side():
+    ev = _evtx_cuts(CUTS)
+    known = K.check("Intel Core i9-14900K")
+    r = cpu_board.assess([], ev, [], known, None, ["cpu_hw"])
+    assert r["lean"] in ("cpu", "unknown") and any("결함 모델" in x for x in r["reasons"]["cpu"])
+
+
+def test_cpu_test_error_points_to_cpu():
+    sw = P.normalize([{"part": "cputest", "result": "error"}])
+    r = cpu_board.assess([], _evtx_cuts(CUTS), sw, None, None, ["cpu_hw"])
+    assert r["lean"] == "cpu"
+
+
+def test_hwinfo_idle_cuts_lower_thermal_and_note_time_gap():
+    ev = _evtx_cuts(CUTS)
+    logs = [{"start": "2026-12-08T09:10:00", "end": (c + timedelta(minutes=40)).isoformat(), "abrupt": True,
+             "last": {"cpuW": 6, "cpuTemp": 22, "gpuW": 5, "gpuTemp": 26, "v12": 11.6, "v5": 5.4}, "min12": 10.75}
+            for c in CUTS[:3]]
+    logs.append({"end": "2026-12-07T21:48:00", "abrupt": False, "cpuModel": "Intel Core i5-12400F",
+                 "boardModel": "ASUS PRIME H610M-CS D4", "gpuModel": "NVIDIA GeForce RTX 3050 6GB", "last": {}})
+    v = V.build([], ev, None, {"types": ["power-off"], "hwinfo": logs})
+    s = v["hwinfoSummary"]
+    assert s["abrupt"] == 3 and s["idleCuts"] == 3 and s["models"]["cpu"] == "Intel Core i5-12400F"
+    text = " ".join(v["evidence"])
+    assert "부하·온도가 낮았습니다" in text and "11.4V" in text
+    assert any("최대 40분 늦습니다" in t for t in v["limitations"])
+    assert v["knownIssues"]["cpu"] == "Intel Core i5-12400F"      # HWiNFO 그룹 줄에서 읽은 모델 사용
+
+
+def test_hwinfo_normalize_rejects_bad_values():
+    out = hwinfo_logs.normalize([{"end": "nope"}, {"end": "2026-12-08T10:00:00", "last": {"cpuW": "6"}, "min12": True}, 3])
+    assert len(out) == 1 and out[0]["last"]["cpuW"] is None and out[0]["min12"] is None
+
+
+def test_early_power_cut_without_dump_failure_stays_a_power_cut():
+    ev = _evtx_cuts(CUTS[:4], up=0.5)
+    v = V.build([], ev)
+    text = " ".join(v["evidence"])
+    assert "실제 가동 시간은 이보다 길 수 있고" in text
+    assert "power" in [s["key"] for s in v["scores"]]
+
+
+def test_garbage_symptoms_do_not_crash():
+    for sy in ({"swaps": "x", "hwinfo": {"a": 1}, "cpuModel": 5}, {"swaps": [None, {"part": 1}]}, {}):
+        V.build([], _evtx_cuts(CUTS[:3]), {"summary": "x"}, sy)
+
+
+def _dump(code, t_kst, params=None, mca=None):
+    return {"stopCode": hex(code), "crashTime": t_kst.replace(tzinfo=KST).astimezone(timezone.utc).isoformat(), "uptimeMinutes": 60,
+            "stopParams": params or [], "mca": mca, "cpuCount": 12}
+
+
+def test_minidumps_with_swaps_point_to_cpu_and_list_dumps_for_service():
+    # 0x124 머신 체크(CPU 캐시 오류) 덤프 + 파워·메모리 교체해도 반복 → CPU 쪽, A/S 접수 내용에 덤프 요약 포함
+    dumps = [_dump(0x124, c, ["0x0", "0x0", "0xbe000000", "0x800400"], {"errorType": "Cache"}) for c in CUTS[3:7]]
+    ev = _evtx_cuts(CUTS)
+    sy = {"swaps": [{"part": "psu", "result": "repeated", "date": "2026-12-07T21:00"}, {"part": "memory", "result": "repeated"},
+                    {"part": "memtest", "result": "ok"}], "cpuModel": "Intel Core i7-14700K"}
+    v = V.build(dumps, ev, None, sy)
+    assert v["scores"][0]["key"] == "cpu_hw"
+    assert v["cpuVsBoard"]["lean"] == "cpu"
+    adv = v["serviceAdvice"]
+    assert adv["ready"] and adv["part"] == "CPU"
+    assert any(h.startswith("블루스크린 덤프 4개: 0x124 4개") for h in adv["handoff"])
+    assert any("교체 뒤 크래시" in e for e in v["evidence"])       # 덤프 시각도 교체 날짜와 대조
+    assert v["knownIssues"]["issues"][0]["id"] == "intel-13-14-vmin"

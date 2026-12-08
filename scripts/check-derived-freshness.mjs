@@ -58,6 +58,23 @@ if (staged && !stagedFiles.some((f) => KB_TRIGGERS.includes(f))) {
   }
 }
 
+// ── 로그 수집 .bat ─────────────────────────────────────────────────────────
+// assets/itsvc-collect-logs.bat은 collect-pc-logs.ps1 내용을 그대로 담아 만든다(scripts/build-collect-bat.mjs).
+// .ps1만 고치고 .bat을 다시 만들지 않으면 내려받는 파일이 예전 동작을 하게 된다.
+const BAT_TRIGGERS = ["assets/collect-pc-logs.ps1", "assets/itsvc-collect-logs.bat", "scripts/build-collect-bat.mjs"];
+if (staged && !stagedFiles.some((f) => BAT_TRIGGERS.includes(f))) {
+  console.log("✓ 로그 수집 .bat: 관련 변경 없음(건너뜀)");
+} else {
+  const fresh = join(tmp, "itsvc-collect-logs.bat");
+  execFileSync("node", ["scripts/build-collect-bat.mjs", "--out", fresh], { cwd: root, stdio: "ignore" });
+  if (readFileSync(fresh, "utf8") !== readFileSync(join(root, "assets/itsvc-collect-logs.bat"), "utf8")) {
+    failed = true;
+    console.error("❌ assets/itsvc-collect-logs.bat이 assets/collect-pc-logs.ps1과 어긋나 있습니다. node scripts/build-collect-bat.mjs 실행 후 함께 커밋하세요.");
+  } else {
+    console.log("✓ 로그 수집 .bat: collect-pc-logs.ps1과 일치");
+  }
+}
+
 // ── 사이트맵(경고만) ───────────────────────────────────────────────────────
 if (withSitemap) {
   const fresh = join(tmp, "sitemap.xml");
