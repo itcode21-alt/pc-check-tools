@@ -505,6 +505,7 @@
           <li>1~2분 뒤 <strong>바탕화면에 <code>itsvc-collect-날짜-시각</code> 폴더</strong>가 생기고, 그 폴더와 이 분석 페이지가 <strong>자동으로 열립니다</strong>.</li>
           <li>열린 폴더를 아래 <strong>업로드 상자에 통째로 끌어다 놓으면</strong> 끝입니다(또는 <em>수집 결과 폴더 선택</em> 버튼으로 그 폴더를 고르세요). 파일을 하나씩 고를 필요가 없습니다.</li>
         </ol>
+        <p class="vd-note" style="margin:.2rem 0 0"><strong>HWiNFO 센서 기록(.csv)이 있으면</strong> 그 파일을 수집 폴더에 복사해 넣고 폴더째 올리세요. 꺼지거나 멈춘 순간의 온도·전압·전력을 함께 봅니다.</p>
         <div class="button-row" style="margin-top:10px"><a class="btn primary" href="assets/itsvc-collect-logs.bat" download>수집 파일 내려받기</a></div>
         <details style="margin:.5rem 0 0;font-size:.88rem">
           <summary>내려받을 때 경고가 나오나요?</summary>
@@ -1759,10 +1760,13 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\
           + (h.cpuModel ? ` · ${esc(h.cpuModel)}` : '') + '</li>').join('');
     }
     const hwinfoInput = document.getElementById('hwinfo-input');
-    if (hwinfoInput) hwinfoInput.addEventListener('change', async () => {
-      const files = [...hwinfoInput.files].slice(0, 20);
-      hwinfoLogs = [];
+    // HWiNFO CSV 읽기. 기록 칸에서 고르면 바꾸고(replace), 수집 폴더에 함께 넣어 올리면 더한다.
+    async function addHwinfoFiles(fileList, replace) {
+      const files = [...fileList].slice(0, 20);
+      if (replace) hwinfoLogs = [];
+      const seen = new Set(hwinfoLogs.map((h) => h.fileName));
       for (const f of files) {
+        if (seen.has(f.name)) continue;
         try { hwinfoLogs.push(await readHwinfoCsv(f)); }
         catch (e) { hwinfoLogs.push({ fileName: f.name, error: e.message }); }
       }
@@ -1773,7 +1777,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\
       if (cpu && !cpuEl.value) cpuEl.value = cpu;
       if (board && !boardEl.value) boardEl.value = board;
       renderHwinfoList();
-    });
+    }
+    if (hwinfoInput) hwinfoInput.addEventListener('change', () => addHwinfoFiles(hwinfoInput.files, true));
 
     function getSymptoms() {
       const types = [...document.querySelectorAll('input[name="sym"]:checked')].map((i) => i.value);
@@ -2446,14 +2451,22 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\
       if (!incoming.length) return;
       if (!I) { analyze(incoming); return; }   // 모듈을 못 불러오면 예전처럼 바로 분석한다.
       precheckBox.innerHTML = '<p class="vd-note">파일을 검사하는 중…</p>';
+      // 수집 폴더에 같이 넣은 HWiNFO 센서 기록(.csv)은 '부품 교체·정상 여부 테스트 기록'의 HWiNFO 칸으로 보낸다.
+      const csvs = incoming.filter((f) => /\.csv$/i.test(f.name));
+      if (csvs.length) {
+        await addHwinfoFiles(csvs, false);
+        const box = document.querySelector('.swap-box');
+        if (box) box.open = true;
+      }
       const have = new Set(staged.map((i) => stageKey(i.file)));
       const supported = incoming.filter((f) => {
         const fromFolder = !!(f.webkitRelativePath || f._path);
+        if (/\.csv$/i.test(f.name)) return false;   // HWiNFO 기록은 위에서 따로 읽었다
         if (/\.(dmp|evtx)$/i.test(f.name)) return true;
         if (/\.json$/i.test(f.name)) return !fromFolder || /^hardware\.json$/i.test(f.name);
         return !fromFolder;   // 폴더 안의 무관한 파일은 조용히 거르고, 직접 고른 파일만 '지원하지 않음'으로 알린다.
       });
-      stagedSkipped += incoming.length - supported.length;
+      stagedSkipped += incoming.length - supported.length - csvs.length;
       for (const f of supported.slice(0, 300)) {
         if (have.has(stageKey(f))) continue;
         have.add(stageKey(f));

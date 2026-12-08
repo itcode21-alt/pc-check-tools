@@ -3567,18 +3567,46 @@ if (diagnosticRoot) {
           <div><p class="eyebrow">종합진단</p><h3>모아둔 증상·오류코드·이벤트·로그·미니덤프·AI 질문을 한 번에 분석합니다</h3></div>
         </div>
         <section class="timeline-report" data-timeline-report aria-labelledby="timeline-report-title" style="border:1px solid var(--line);border-radius:12px;padding:1rem;margin:0 0 1rem;background:var(--panel)">
+          <details class="tl-collector" open style="border:1px dashed var(--line);border-radius:10px;padding:.7rem .9rem;margin:0 0 .9rem;background:var(--bg-soft)">
+            <summary style="cursor:pointer;font-weight:700">로그 수집 파일 내려받기 (더블클릭 한 번으로 로그·덤프 모으기)</summary>
+            <p class="muted" style="margin:.4rem 0">이벤트 로그를 손으로 내보내다 필터가 걸리거나 기간이 빠지는 실수를 막고, 시스템·응용 프로그램 로그와 미니덤프를 <strong>바탕화면 폴더 하나</strong>로 모읍니다.</p>
+            <ol class="mini-list" style="margin:.2rem 0 .5rem">
+              <li>아래 버튼으로 <strong>수집 파일</strong>(<code>itsvc-collect-logs.bat</code>)을 내려받아 <strong>더블클릭</strong>하고, 권한 확인 창이 뜨면 <strong>"예"</strong>를 누릅니다.</li>
+              <li>1~2분 뒤 <strong>바탕화면에 <code>itsvc-collect-날짜-시각</code> 폴더</strong>가 생기고 자동으로 열립니다.</li>
+              <li><strong>HWiNFO 센서 기록(.csv)이 있으면 그 파일을 이 폴더에 복사해 넣으세요.</strong> 꺼지거나 블루스크린이 난 순간의 온도·전압·전력을 같은 시각으로 겹쳐 봅니다.</li>
+              <li>폴더를 아래 상자에 <strong>통째로 끌어다 놓거나</strong> <em>수집 폴더 선택</em>으로 고르면 됩니다.</li>
+            </ol>
+            <div style="display:flex;flex-wrap:wrap;gap:.5rem;align-items:center">
+              <a class="btn primary" href="assets/itsvc-collect-logs.bat" download>수집 파일 내려받기</a>
+            </div>
+            <details style="margin:.5rem 0 0;font-size:.88rem"><summary>HWiNFO 기록을 남기는 방법</summary>
+              <ol class="mini-list" style="margin:.3rem 0 0">
+                <li>HWiNFO를 <strong>센서 전용(Sensors-only)</strong>으로 실행합니다.</li>
+                <li>센서 창 아래쪽의 <strong>로깅 시작(디스크 모양 아이콘)</strong>을 누르고 저장할 .csv 파일 이름을 정합니다.</li>
+                <li>증상(꺼짐·블루스크린·멈춤)이 다시 날 때까지 켜 둡니다. PC가 꺼져도 그 직전까지의 기록이 남습니다.</li>
+                <li>재부팅 뒤 그 .csv 파일을 수집 폴더에 복사해 넣고 폴더째 올리세요.</li>
+              </ol>
+            </details>
+            <details style="margin:.5rem 0 0;font-size:.88rem"><summary>내려받을 때 경고가 나오나요?</summary>
+              <p style="margin:.3rem 0 0">브라우저가 위험할 수 있다고 알리면 <strong>유지</strong>를, 실행할 때 "Windows의 PC 보호" 창이 뜨면 <strong>추가 정보 → 실행</strong>을 누르세요. 인터넷에서 받은 실행 파일에는 항상 나오는 경고입니다. 수집 파일은 읽기 전용이며 인터넷으로 아무것도 보내지 않습니다. 내용은 <a href="assets/collect-pc-logs.ps1" target="_blank" rel="noopener">collect-pc-logs.ps1</a>과 같습니다.</p>
+            </details>
+          </details>
           <p class="eyebrow">시간축 종합 리포트</p>
           <h4 id="timeline-report-title" style="margin:.1rem 0 .4rem">HWiNFO·이벤트 로그·덤프를 한 번에 올려 같은 시각으로 겹쳐 보기</h4>
           <p class="muted">PC가 꺼지거나 블루스크린이 난 <strong>그 순간</strong>의 온도·전원 전압·오류 이벤트를 한 화면에 겹쳐 보여 줍니다. 종류가 달라도 한꺼번에 올리면 파일 형식을 알아서 구분합니다.
-            HWiNFO CSV(<code>.csv</code>), 이벤트 로그(<code>.evtx</code>·<code>.txt</code>·<code>.xml</code>), 덤프(<code>.dmp</code>). 덤프만 분석 서버로 보내고 나머지는 브라우저에서만 처리합니다.</p>
+            HWiNFO CSV(<code>.csv</code>), 이벤트 로그(<code>.evtx</code>·<code>.txt</code>·<code>.xml</code>), 덤프(<code>.dmp</code>). 시간축은 덤프만 분석 서버로 보내고(이벤트 로그는 아래 <strong>종합 판단 받기</strong>를 누를 때만 보냄) 나머지는 브라우저에서만 처리합니다.</p>
           <div class="log-drop" data-timeline-drop>
             <span class="log-drop-icon" aria-hidden="true">💾</span>
-            <span>파일을 끌어다 놓거나 선택하세요 <span class="muted">(여러 개, 종류 섞어서)</span></span>
+            <span>파일이나 <strong>수집 폴더</strong>를 끌어다 놓거나 선택하세요 <span class="muted">(여러 개, 종류 섞어서)</span></span>
           </div>
           <div class="log-actions" style="margin-top:.6rem;display:flex;flex-wrap:wrap;gap:.6rem;align-items:center">
             <label class="btn secondary log-file-button">
               <span class="log-file-icon" aria-hidden="true">💾</span> 파일 선택
               <input type="file" multiple accept=".csv,.txt,.log,.xml,.evtx,.dmp" data-timeline-file>
+            </label>
+            <label class="btn secondary log-file-button">
+              <span class="log-file-icon" aria-hidden="true">📁</span> 수집 폴더 선택
+              <input type="file" multiple webkitdirectory data-timeline-folder>
             </label>
             <label class="muted" style="display:inline-flex;align-items:center;gap:.4rem">HWiNFO 시각 보정(시간)
               <input class="code-input" type="number" min="-14" max="14" step="1" value="0" data-timeline-offset style="width:5rem" aria-label="HWiNFO 시각 보정(시간)">
@@ -3591,6 +3619,7 @@ if (diagnosticRoot) {
           </div>
           ${renderImproveConsentHtml("dump", "올린 덤프(.dmp)의 분석 결과 중 정지 코드·결함 모듈 이름·OS 빌드만 저장되어 사이트 진단 규칙 개선에 사용됩니다. 덤프 원본과 이벤트·HWiNFO 내용은 저장하지 않으며 90일 뒤 삭제됩니다.")}
           <div class="result-box" data-timeline-result aria-live="polite"></div>
+          <div class="tl-verdict" data-timeline-verdict aria-live="polite"></div>
         </section>
         <section class="combined-howto" aria-labelledby="combined-howto-title">
           <h4 id="combined-howto-title">종합진단 이용 방법</h4>
@@ -4874,6 +4903,7 @@ if (diagnosticRoot) {
     const basketTabBadge = diagnosticRoot.querySelector("[data-basket-tab-count]");
     const diagnosisSessionsKey = "pc_diagnosis_sessions";
     let checklistState = {};
+    let swapState = {};   // 부품 교체·정상 여부 확인 답: { psu: { result: "repeated", date: "2026-12-08T21:00" }, ... }
     let basketAnalysisText = "";
     let timeAnalysisScope = null;
     const readDiagnosisSessions = () => {
@@ -5078,8 +5108,8 @@ if (diagnosticRoot) {
       // 그 안에 우선순위까지 매긴 점검 순서가 따로 있어서, 각 카드의 점검
       // 항목을 그냥 모아 중복만 제거한 이 체크리스트는 같은 내용을 한 번 더
       // 나열할 뿐이다. 그럴 때는 체크리스트를 생략한다.
-      const hasEventBatchInsight = basketItems.some((item) => item.evidence?.kind === "event-viewer-batch" && item.evidence?.insight);
-      if (hasEventBatchInsight) return "";
+      // (예전에는 이벤트 일괄 분석이 담겨 있으면 체크리스트를 생략했지만, 점검 순서를 실제로
+      // 해 봤는지 체크하며 진행하려면 체크 칸이 필요해 항상 보여 준다. 중복 문장은 getChecklistItems가 걸러 낸다.)
       const items = getChecklistItems();
       if (!items.length) return "";
       const completed = items.filter((item) => checklistState[item.id]).length;
@@ -5101,6 +5131,234 @@ if (diagnosticRoot) {
         </section>
       `;
     };
+    // ── 부품 교체·정상 여부 확인 ──────────────────────────────────────────
+    // 점검 체크리스트 다음 단계: 이미 해 본 교체·검사를 질문으로 묻고, 답을 종합 분석(AI)과 아래 '좁힌 후보'에 반영한다.
+    // 답은 이 브라우저에만 있고(진단 결과 저장 때 함께 보관), 종합 분석을 누를 때 AI 질문에 요약으로 들어간다.
+    const SWAP_ITEMS = [
+      { key: "psu", name: "파워(전원공급장치)", kind: "swap", q: "파워를 교체했는데도 증상이 그대로인가요?", yes: "예, 교체해도 그대로", no: "아니요, 교체 후 사라짐", how: "용량이 충분한 다른 파워로 바꿔 같은 사용 패턴으로 지켜봅니다.", core: true },
+      { key: "gpu", name: "그래픽카드", kind: "swap", q: "그래픽카드를 교체해도(또는 빼고 내장 그래픽으로 써도) 증상이 똑같나요?", yes: "예, 교체해도 똑같음", no: "아니요, 교체 후 사라짐", how: "다른 그래픽카드로 바꾸거나, 내장 그래픽이 있으면 카드를 빼고 내장 그래픽으로 써 봅니다.", core: true },
+      { key: "memtest", name: "메모리 검사(MemTest86)", kind: "test", q: "MemTest86으로 검사했을 때 메모리에 이상이 없다고 나왔나요?", yes: "예, 이상 없음", no: "아니요, 오류가 나옴", how: "MemTest86으로 4패스 이상 검사합니다(가능하면 모듈을 하나씩).", core: true },
+      { key: "memory", name: "메모리(RAM)", kind: "swap", q: "메모리를 교체해도(또는 하나씩 꽂아도) 증상이 똑같나요?", yes: "예, 교체해도 똑같음", no: "아니요, 교체 후 사라짐", how: "다른 메모리로 바꾸거나 모듈을 하나만 꽂아 슬롯을 바꿔 가며 써 봅니다.", core: true },
+      { key: "outlet", name: "콘센트·멀티탭·전원 케이블", kind: "swap", q: "벽 콘센트에 직접 꽂고 전원 케이블을 바꿔도 증상이 똑같나요?", yes: "예, 바꿔도 똑같음", no: "아니요, 바꾼 뒤 사라짐", how: "멀티탭 없이 벽면 콘센트에 직접 꽂고 AC 전원 케이블도 바꿔 봅니다." },
+      { key: "panel", name: "케이스 전원 버튼 배선", kind: "swap", q: "케이스 전원 버튼 배선을 빼고(또는 케이스 밖 최소 구성으로) 켜도 증상이 똑같나요?", yes: "예, 그래도 똑같음", no: "아니요, 그 뒤로 사라짐", how: "케이스 전원·리셋 버튼 배선(F_PANEL)을 뽑고 PWR 핀을 드라이버로 잠깐 맞대 켜거나, 케이스 밖에서 최소 구성으로 켜 봅니다." },
+      { key: "disktest", name: "저장장치 상태 검사", kind: "test", q: "저장장치 상태 검사(CrystalDiskInfo 등)에서 이상이 없다고 나왔나요?", yes: "예, 이상 없음", no: "아니요, 주의·나쁨이 나옴", how: "CrystalDiskInfo나 제조사 도구로 저장장치 상태(SMART)를 확인합니다." },
+      { key: "storage", name: "SSD/HDD", kind: "swap", q: "다른 SSD에 Windows를 새로 설치해 써도 증상이 똑같나요?", yes: "예, 바꿔도 똑같음", no: "아니요, 바꾼 뒤 사라짐", how: "다른 SSD에 Windows를 새로 설치해 그 디스크로 부팅해 봅니다." },
+      { key: "cooling", name: "쿨러·서멀·청소", kind: "swap", q: "쿨러 재장착·서멀 재도포·청소 뒤에도 증상이 똑같나요?", yes: "예, 그래도 똑같음", no: "아니요, 그 뒤로 사라짐", how: "쿨러 재장착·서멀 재도포·먼지 청소 뒤 온도를 기록하며 써 봅니다." },
+      { key: "os", name: "Windows 재설치", kind: "swap", q: "Windows를 다시 설치(초기화)해도 증상이 똑같나요?", yes: "예, 재설치해도 똑같음", no: "아니요, 재설치 후 사라짐", how: "Windows를 초기화(재설치)하고 드라이버를 최소로 설치한 상태에서 지켜봅니다." },
+      { key: "cputest", name: "CPU 진단", kind: "test", q: "CPU 진단 도구로 검사했을 때 이상이 없다고 나왔나요?", yes: "예, 이상 없음", no: "아니요, 오류가 나옴", how: "Intel Processor Diagnostic Tool이나 OCCT CPU 테스트로 CPU만 검사합니다." },
+      { key: "cpu", name: "CPU", kind: "swap", q: "다른 CPU로 바꿔도 증상이 똑같나요?", yes: "예, 바꿔도 똑같음", no: "아니요, 바꾼 뒤 사라짐", how: "같은 소켓의 다른 CPU로 바꿔 봅니다. 어려우면 매장·A/S에서 교차 테스트를 맡기세요." },
+      { key: "board", name: "메인보드", kind: "swap", q: "다른 메인보드로 바꿔도 증상이 똑같나요?", yes: "예, 바꿔도 똑같음", no: "아니요, 바꾼 뒤 사라짐", how: "다른 메인보드에 CPU·메모리를 옮겨 봅니다. 어려우면 매장·A/S에서 교차 테스트를 맡기세요." },
+    ];
+    const SWAP_BY_KEY = Object.fromEntries(SWAP_ITEMS.map((item) => [item.key, item]));
+    // 교체·검사 항목이 확인하는 원인(가중치). 분석기 서버(ai-service/part_swaps.py CHECKLIST)와 같은 대응.
+    const SWAP_HYPS = {
+      psu: { power: 1, gpu: 0.3 }, outlet: { power: 0.8 }, panel: { power: 0.7, cpu: 0.2 },
+      gpu: { gpu: 1, power: 0.2 }, memtest: { memory: 1 }, memory: { memory: 1, cpu: 0.2 },
+      disktest: { storage: 1 }, storage: { storage: 0.9 }, cooling: { thermal: 1 }, os: { driver: 1 },
+      cputest: { cpu: 1 }, cpu: { cpu: 0.8 }, board: { cpu: 0.6, board: 1 },
+    };
+    // 담은 자료(제목·요약·원인·분석 데이터)에서 원인별 신호를 찾는다. 점검 절차(checks) 문장은 "전압 비교"처럼
+    // 모든 자료에 들어가는 안내라 빼고 본다. '메모리 덤프'는 덤프 파일 이름일 뿐이라 메모리 신호로 치지 않는다.
+    const SWAP_SIGNALS = {
+      power: { label: "전원 끊김·전압 기록", re: [/Kernel-Power/i, /"abruptNormalEnd":true|"hwinfoLogEndedAtIncident":true|기록이 (사건 시각에 )?끊김/, /예기치 않(게|은) 종료|비정상 종료|6008/, /전원이 (갑자기 )?꺼|전원 (차단|끊김|꺼짐)|갑자기 꺼/, /\+12V|전압 (처짐|강하|저하|낮)/] },
+      gpu: { label: "그래픽 드라이버·GPU 오류", re: [/nvlddmkm|amdkmdag|atikmdag|igdkmd|dxgkrnl/i, /TDR|0x0*11[67]\b|VIDEO_TDR|Display\b|4101/i, /그래픽|GPU/i] },
+      memory: { label: "메모리 관련 오류", re: [/MEMORY_MANAGEMENT|0x0*1A\b|PFN_LIST_CORRUPT|0x0*4E\b|PAGE_FAULT_IN_NONPAGED|0x0*50\b/i, /메모리 (오류|손상|불량)|RAM (오류|불량)/i, /WHEA[^"]{0,40}Memory/i] },
+      storage: { label: "저장장치 오류", re: [/\bNtfs\b|stornvme|storahci|\bdisk\b/i, /KERNEL_DATA_INPAGE|0x0*7A\b|0x0*EF\b|불량 섹터|SMART/i, /(ID|이벤트) ?(7|51|129|153|157)\b|\b(disk|Ntfs|stornvme|storahci|volmgr) (7|11|51|55|129|153|157|161)\b/i, /저장장치|SSD|HDD|디스크 오류/i] },
+      thermal: { label: "온도·과열 기록", re: [/과열|고온|thermal ?(fault|throttl)|스로틀/i, /"thermalFault":true|온도 (높|상승|한계|초과)/i] },
+      cpu: { label: "CPU 하드웨어 오류(WHEA·머신 체크)", re: [/Machine Check|0x0*124\b|WHEA_UNCORRECTABLE/i, /0x0*101\b|CLOCK_WATCHDOG/i, /Processor Core|프로세서 코어|Cache Hierarchy|CPU (캐시|내부 오류)/i, /WHEA-Logger/i] },
+      board: { label: "PCIe·메인보드 관련 기록", re: [/PCI Express|PCIe|Root Port/i, /칩셋|메인보드/] },
+      driver: { label: "드라이버·소프트웨어 기록", re: [/드라이버 (오류|충돌)|driver (error|crash)/i] },
+    };
+    const swapSignalText = (item) => {
+      let evidence = "";
+      // 센서 측정값 목록(HWiNFO의 'GPU 온도 65°C' 같은 열 이름·값)은 고장 신호가 아니라서 뺀다. 진단·경고·이벤트·사건 판정만 본다.
+      const SKIP = new Set(["metrics", "fields", "highlights", "quality", "eventTemperature", "counts", "note", "sampleCount", "occurrences", "rangeText", "levelText"]);
+      try { evidence = JSON.stringify(item.evidence || {}, (key, value) => (SKIP.has(key) ? undefined : value)).slice(0, 40000); } catch { evidence = ""; }
+      return [item.title, item.summary, ...(item.causes || []), evidence].join(" ").replace(/메모리 덤프/g, "덤프");
+    };
+    // 원인별 점수: 자료 하나가 같은 원인 신호를 여러 개 가지면 더 강하게(최대 3), 자료 여러 개가 같은 원인을 가리키면 합산.
+    const basketSignalScores = () => {
+      const score = {};
+      basketItems.forEach((item) => {
+        const text = swapSignalText(item);
+        Object.entries(SWAP_SIGNALS).forEach(([hyp, def]) => {
+          const hits = def.re.filter((re) => re.test(text)).length;
+          if (hits) score[hyp] = (score[hyp] || 0) + Math.min(3, hits);
+        });
+      });
+      return score;
+    };
+    // 로그 분석과 관련 높은 순으로 정렬하고, 항목마다 가장 크게 기여한 신호를 이유로 붙인다.
+    const rankSwapItems = () => {
+      const score = basketSignalScores();
+      const ranked = SWAP_ITEMS.map((item, index) => {
+        const parts = Object.entries(SWAP_HYPS[item.key] || {}).map(([hyp, w]) => ({ hyp, v: (score[hyp] || 0) * w }));
+        const rel = parts.reduce((sum, x) => sum + x.v, 0);
+        const top = parts.filter((x) => x.v > 0).sort((a, b) => b.v - a.v)[0];
+        return { ...item, rel, index, reason: top ? SWAP_SIGNALS[top.hyp].label : "" };
+      }).sort((a, b) => b.rel - a.rel || a.index - b.index);
+      return { ranked, hasSignal: Object.keys(score).length > 0, score };
+    };
+    const swapAnswerLabel = (item, result) => (result === "repeated" || result === "ok" ? item.yes : item.no);
+    const getSwapAnswers = () => SWAP_ITEMS.filter((item) => swapState[item.key]?.result).map((item) => ({ ...item, result: swapState[item.key].result, date: swapState[item.key].date || "" }));
+    const basketMentionsPowerOff = () => /Kernel-Power|전원이 (갑자기 )?꺼|꺼짐|예기치 않(게|은) 종료/.test(JSON.stringify(basketItems.map((item) => [item.title, item.summary, item.causes])));
+    // 답만으로 규칙에 따라 후보를 좁힌다(AI와 별개). 근거가 부족하면 단정하지 않는다.
+    const narrowBySwaps = () => {
+      const answers = getSwapAnswers();
+      if (!answers.length) return null;
+      const by = Object.fromEntries(answers.map((a) => [a.key, a.result]));
+      const lines = [];
+      let service = "";
+      const resolved = answers.filter((a) => a.kind === "swap" && a.result === "resolved");
+      const failed = answers.filter((a) => a.kind === "test" && a.result === "error");
+      const excluded = answers.filter((a) => a.result === "repeated" || a.result === "ok");
+      if (excluded.length) lines.push(`교체·검사로 확인한 부품: ${excluded.map((a) => a.name + (a.result === "ok" ? " 정상" : " 교체해도 반복")).join(", ")}`);
+      if (by.memtest === "ok" && !by.memory) lines.push("MemTest86 정상은 간헐적인 메모리 오류까지 배제하지는 못합니다. 가능하면 메모리도 바꿔 보거나 하나씩 꽂아 확인하세요.");
+      if (resolved.length) {
+        const r = resolved[resolved.length - 1];
+        if (["outlet", "panel", "cooling", "os"].includes(r.key)) service = `${r.name}을(를) 바꾼 뒤 증상이 사라졌습니다. 부품 고장보다 그쪽 문제였을 가능성이 큽니다. 며칠 더 지켜보세요.`;
+        else service = `${r.name}을(를) 바꾼 뒤 증상이 사라졌으므로, 원래 쓰던 ${r.name}을(를) A/S(교환·수리)에 맡기세요.`;
+      } else if (failed.length) {
+        const f = failed[0];
+        const target = { memtest: "메모리(오류가 난 모듈)", disktest: "SSD/HDD(먼저 데이터 백업)", cputest: "CPU" }[f.key];
+        service = `${f.name}에서 오류가 나왔습니다. 의심 부품: ${target}. A/S를 맡기세요.`;
+      } else if (by.cpu === "repeated" && by.board !== "repeated") {
+        service = "CPU를 바꿔도 반복되므로 메인보드가 더 의심됩니다. 메인보드 A/S를 맡기세요.";
+      } else if (by.board === "repeated" && by.cpu !== "repeated") {
+        service = "메인보드를 바꿔도 반복되므로 CPU가 더 의심됩니다. CPU A/S를 맡기세요.";
+      } else {
+        const memOut = by.memory === "repeated" || by.memtest === "ok";
+        if (by.psu === "repeated" && by.gpu === "repeated" && memOut) {
+          const ext = ["outlet", "panel"].filter((k) => !by[k]).map((k) => SWAP_BY_KEY[k].name);
+          lines.push(`남은 후보는 CPU·메인보드${ext.length ? `와 ${ext.join("·")}` : ""}입니다.`);
+          service = (ext.length ? `A/S 전에 ${ext.join("·")}부터 확인하세요(돈이 들지 않습니다). 그래도 같으면 ` : "")
+            + "CPU·메인보드 중 하나가 의심됩니다. 둘을 함께 가져가 교차 테스트를 할 수 있는 A/S 센터나 매장에 맡기세요.";
+        } else {
+          const left = SWAP_ITEMS.filter((item) => item.core && !by[item.key] && !(item.key === "memory" && by.memtest)).map((item) => item.name);
+          if (left.length) lines.push(`아직 확인하지 않은 주요 부품: ${left.join(", ")}. 해 볼 수 있는 것부터 확인하면 후보가 더 좁혀집니다.`);
+        }
+      }
+      if (basketMentionsPowerOff() || by.psu || by.outlet || by.panel) lines.push("PC가 저절로 꺼지는 증상에서는 BIOS 업데이트를 하지 마세요. 업데이트 중 꺼지면 메인보드가 부팅되지 않을 수 있습니다. 설정 문제가 의심되면 CMOS 초기화만 하세요.");
+      return { lines, service };
+    };
+    const renderSwapNarrow = () => {
+      const r = narrowBySwaps();
+      if (!r) return '<p class="muted">해 본 교체·검사에 답하면 여기에 좁혀진 후보와 A/S 안내가 나옵니다.</p>';
+      return `<div class="swap-narrow">${r.service ? `<p class="swap-narrow-service"><strong>${escapeEventText(r.service)}</strong></p>` : ""}`
+        + `<ul class="mini-list">${r.lines.map((line) => `<li>${escapeEventText(line)}</li>`).join("")}</ul></div>`;
+    };
+    const renderSwapRow = (item, ns = "b") => {
+      const cur = swapState[item.key] || {};
+      const [yes, no] = item.kind === "test" ? ["ok", "error"] : ["repeated", "resolved"];
+      const opt = (value, label) => `<label class="swap-opt${(cur.result || "") === value ? " is-on" : ""}"><input type="radio" name="swap-${ns}-${item.key}" data-swap-key="${item.key}" value="${value}"${(cur.result || "") === value ? " checked" : ""}><span>${escapeEventText(label)}</span></label>`;
+      return `<li class="swap-row${cur.result ? " is-answered" : ""}">
+        <strong>${escapeEventText(item.q)}</strong>${item.reason ? `<span class="swap-reason">로그 관련: ${escapeEventText(item.reason)}</span>` : ""}<small>방법: ${escapeEventText(item.how)}</small>
+        <div class="swap-opts" role="radiogroup" aria-label="${escapeEventText(item.q)}">${opt(yes, item.yes)}${opt(no, item.no)}${opt("", "아직 안 해 봄")}
+          <label class="swap-date">한 날짜(선택) <input type="datetime-local" data-swap-date="${item.key}" value="${escapeEventText(cur.date || "")}"></label></div>
+      </li>`;
+    };
+    // 부품별 확인 항목: 담은 로그가 가리키는 부품(원인)별로 카드를 만들고, 카드마다 근거가 된 기록과
+    // 그 부품의 교체·검사 질문을 함께 보여 준다. 카드 순서는 로그 신호가 강한 순서.
+    const PART_GROUPS = [
+      { id: "power", title: "파워·전원(콘센트·멀티탭·전원 버튼 포함)", hyps: ["power"], items: ["psu", "outlet", "panel"] },
+      { id: "gpu", title: "그래픽카드", hyps: ["gpu"], items: ["gpu"] },
+      { id: "memory", title: "메모리(RAM)", hyps: ["memory"], items: ["memtest", "memory"] },
+      { id: "storage", title: "저장장치(SSD/HDD)", hyps: ["storage"], items: ["disktest", "storage"] },
+      { id: "cpu", title: "CPU·메인보드", hyps: ["cpu", "board"], items: ["cputest", "cpu", "board"] },
+      { id: "thermal", title: "냉각(쿨러·서멀·먼지)", hyps: ["thermal"], items: ["cooling"] },
+      { id: "driver", title: "Windows·드라이버", hyps: ["driver"], items: ["os"] },
+    ];
+    // 카드에 보여 줄 근거 문장: 담은 자료의 제목·요약·원인·오류 이벤트 요약·사건 판정·진단 제목 중 그 원인 신호에 맞는 것.
+    const evidenceLinesFor = (hyps) => {
+      const lines = [];
+      basketItems.forEach((item) => {
+        const ev = item.evidence || {};
+        const pool = [item.title, item.summary, ...(item.causes || []), ...(ev.errorEvents || []),
+          ...(ev.incidents || []).map((x) => `${x.label || ""} ${x.judgement || ""}`),
+          ...(ev.diagnoses || []).map((x) => x && (x.title || x)),
+          ...(ev.sessions || []).flatMap((x) => [...(x.alerts || []), ...(x.diagnoses || []).map((d) => d && (d.title || d))]),
+        ].filter((x) => typeof x === "string" && x.trim()).map((x) => x.replace(/메모리 덤프/g, "덤프"));
+        pool.forEach((line) => {
+          if (hyps.some((hyp) => SWAP_SIGNALS[hyp].re.some((re) => re.test(line))) && !lines.includes(line)) lines.push(line);
+        });
+      });
+      return lines;
+    };
+    const renderSwapCheck = () => {
+      const { score, hasSignal } = rankSwapItems();
+      const groups = PART_GROUPS.map((group, index) => {
+        const rel = group.hyps.reduce((sum, hyp) => sum + (score[hyp] || 0), 0);
+        return { ...group, rel, index, lines: rel ? evidenceLinesFor(group.hyps) : [] };
+      }).sort((a, b) => b.rel - a.rel || a.index - b.index);
+      const answered = getSwapAnswers().length;
+      const card = (group, rank) => {
+        const items = group.items.map((key) => SWAP_BY_KEY[key]);
+        const done = items.filter((item) => swapState[item.key]?.result).length;
+        // 로그 신호가 있는 부품, 이미 답한 부품, 흔히 먼저 해 보는 파워·그래픽카드·메모리(MemTest86)는 펼쳐 둔다.
+        const open = group.rel > 0 || done > 0 || ["power", "gpu", "memory"].includes(group.id);
+        const level = !group.rel ? "로그 근거 없음" : group.rel >= 4 ? "로그 근거 강함" : group.rel >= 2 ? "로그 근거 있음" : "로그 근거 약함";
+        const evidence = group.rel
+          ? `<p class="part-ev-title">이 부품을 가리킨 기록</p><ul class="mini-list part-ev">${(group.lines.length ? group.lines.slice(0, 4) : ["담은 자료의 분석 데이터(이벤트·진단 세부값)"]).map((line) => `<li>${escapeEventText(line.length > 160 ? `${line.slice(0, 160)}…` : line)}</li>`).join("")}</ul>`
+          : '<p class="muted part-ev-none">담은 로그에서 이 부품을 직접 가리키는 기록은 없습니다. 교체·검사를 해 봤다면 결과를 답해 후보에서 빼세요.</p>';
+        return `<details class="part-card${group.rel ? " has-signal" : ""}" ${open ? "open" : ""}>
+          <summary><span class="part-rank">${rank + 1}</span><strong>${escapeEventText(group.title)}</strong>
+            <span class="part-level ${group.rel ? "on" : ""}">${level}</span><span class="part-done">확인 ${done}/${items.length}</span></summary>
+          <div class="part-body">${evidence}<p class="part-ev-title">직접 확인</p><ol class="swap-list">${items.map((item) => renderSwapRow({ ...item, reason: "" })).join("")}</ol></div>
+        </details>`;
+      };
+      const orderNote = hasSignal
+        ? "담은 로그·덤프 분석 내용이 가리키는 부품부터 보여 줍니다. 카드마다 그 부품을 가리킨 기록과, 직접 해 볼 교체·검사 질문이 있습니다."
+        : "담은 자료에서 특정 부품을 가리키는 기록을 찾지 못해, 흔히 먼저 확인하는 파워·그래픽카드·메모리를 펼쳐 두었습니다.";
+      return `
+        <section class="diagnosis-checklist swap-check" data-swap-check aria-labelledby="swap-check-title">
+          <div class="diagnosis-checklist-head">
+            <div><p class="eyebrow">다음 단계 · 부품 교체·정상 여부 확인</p><h4 id="swap-check-title">부품별 확인 항목 ${hasSignal ? "(로그 분석과 관련 높은 순)" : ""}</h4></div>
+            <span>${answered}개 답함</span>
+          </div>
+          <p class="muted">CPU·메인보드를 뺀 부품(파워·그래픽카드·메모리·SSD 등)은 규격만 맞으면 다른 부품으로 바꿔 볼 수 있습니다. 해 본 것만 답하고 <strong>답 반영해 다시 종합 분석</strong>을 누르면 판단에 반영됩니다.</p>
+          <p class="muted swap-order-note">${escapeEventText(orderNote)}</p>
+          <div class="part-cards">${groups.map(card).join("")}</div>
+          <h5>교체·검사 결과로 좁힌 후보</h5>
+          <div data-swap-narrow>${renderSwapNarrow()}</div>
+          <div class="result-card-actions"><button type="button" class="btn primary code-button" data-swap-reanalyze>답 반영해 다시 종합 분석</button></div>
+        </section>
+      `;
+    };
+    if (!document.getElementById("swap-check-style")) {
+      const style = document.createElement("style");
+      style.id = "swap-check-style";
+      style.textContent = `
+        .swap-check .part-cards { display: grid; gap: 10px; margin-top: 10px; }
+        .swap-check .part-card { border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+        .swap-check .part-card.has-signal { border-color: color-mix(in srgb, var(--accent-link) 45%, var(--line)); }
+        .swap-check .part-card > summary { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 12px; cursor: pointer; }
+        .swap-check .part-rank { display: inline-grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--bg-soft); font-size: .8rem; font-weight: 700; }
+        .swap-check .part-level { font-size: .76rem; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--text-secondary); }
+        .swap-check .part-level.on { color: var(--accent-link); border-color: var(--accent-link); font-weight: 700; }
+        .swap-check .part-done { margin-left: auto; font-size: .8rem; color: var(--text-secondary); }
+        .swap-check .part-body { padding: 0 12px 12px; }
+        .swap-check .part-ev-title { margin: 6px 0 4px; font-size: .84rem; font-weight: 700; }
+        .swap-check .part-ev li { font-size: .86rem; }
+        .swap-check .swap-list { margin: 10px 0 0; padding-left: 1.2rem; display: grid; gap: 10px; }
+        .swap-check .swap-row { padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+        .swap-check .swap-row.is-answered { border-color: color-mix(in srgb, #16a34a 45%, var(--line)); }
+        .swap-check .swap-row > strong { display: block; font-size: .93rem; }
+        .swap-check .swap-reason { display: inline-block; margin: 3px 0 0; padding: 1px 8px; border-radius: 999px; font-size: .76rem; font-weight: 700; color: var(--accent-link); background: color-mix(in srgb, var(--accent-link) 10%, transparent); }
+        .swap-check .swap-row > small { display: block; color: var(--text-secondary); margin: 2px 0 6px; }
+        .swap-check .swap-opts { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+        .swap-check .swap-opt { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px; cursor: pointer; font-size: .86rem; }
+        .swap-check .swap-opt input { position: absolute; opacity: 0; pointer-events: none; }
+        .swap-check .swap-opt.is-on { border-color: var(--accent-link); background: color-mix(in srgb, var(--accent-link) 12%, transparent); font-weight: 700; }
+        .swap-check .swap-opt:focus-within { outline: 2px solid var(--accent-link); outline-offset: 1px; }
+        .swap-check .swap-date { font-size: .8rem; color: var(--text-secondary); display: inline-flex; gap: 4px; align-items: center; }
+        .swap-check .swap-date input { font: inherit; font-size: .82rem; }
+        .swap-check .swap-more { margin-top: 10px; }
+        .swap-check .swap-more summary { cursor: pointer; font-size: .9rem; }
+        .swap-check h5 { margin: 14px 0 6px; }
+        .swap-check .swap-narrow-service { margin: 0 0 6px; padding: 8px 10px; border-radius: 8px; background: color-mix(in srgb, var(--accent-link) 8%, transparent); }
+      `;
+      document.head.appendChild(style);
+    }
     const focusCombined = () => {
       window.location.hash = "diagnostic-combined";
       activateDiagnosticMode("combined");
@@ -5180,6 +5438,7 @@ if (diagnosticRoot) {
         ${renderTimeAnalysis()}
         <div class="basket-analysis-result" data-basket-analysis-result></div>
         ${renderChecklist()}
+        ${renderSwapCheck()}
       `;
     };
     const getCurrentSession = () => ({
@@ -5189,6 +5448,7 @@ if (diagnosticRoot) {
       updatedAt: new Date().toISOString(),
       basket: basketItems,
       checklist: checklistState,
+      swaps: swapState,
       analysisText: basketAnalysisText,
       timeScope: timeAnalysisScope,
     });
@@ -5222,6 +5482,7 @@ if (diagnosticRoot) {
       if (!session) return;
       basketItems = session.basket;
       checklistState = session.checklist || {};
+      swapState = session.swaps && typeof session.swaps === "object" ? session.swaps : {};
       basketAnalysisText = session.analysisText || "";
       timeAnalysisScope = session.timeScope || null;
       writeBasket(basketItems);
@@ -5233,6 +5494,7 @@ if (diagnosticRoot) {
     const resetDiagnosisSession = () => {
       basketItems = [];
       checklistState = {};
+      swapState = {};
       basketAnalysisText = "";
       timeAnalysisScope = null;
       writeBasket(basketItems);
@@ -5319,6 +5581,13 @@ if (diagnosticRoot) {
         });
         return `[선택한 ${typeLabelLookup[type]}]\n${lines.join("\n")}`;
       }).filter(Boolean);
+      const swapAnswers = getSwapAnswers();
+      const swapSection = swapAnswers.length ? [
+        "[사용자가 직접 해 본 부품 교체·정상 여부 확인]",
+        ...swapAnswers.map((a) => `- ${a.q} → ${swapAnswerLabel(a, a.result)}${a.date ? ` (${a.date.replace("T", " ")})` : ""}`),
+        "위 교체·검사 결과를 반드시 반영하세요. 교체해도 증상이 그대로인 부품과 검사에서 이상이 없던 부품은 원인 후보에서 낮추고(MemTest86 정상은 간헐 오류까지 배제하지는 못함), 교체 후 사라진 부품이 있으면 그 원래 부품을 원인으로 보세요. 남은 후보 중 A/S를 맡길 부품을 '의심 부품'으로 한 줄로 제시하세요. PC가 저절로 꺼지는 증상이면 BIOS 업데이트는 권하지 말고 CMOS 초기화만 안내하세요.",
+        "",
+      ] : [];
       return [
         "다음은 사용자가 진단 과정에서 모은 정보입니다. 전부 같은 PC에서 발생한 문제일 가능성이 높습니다.",
         "각 항목의 '이미 확인된 점검 절차'는 사이트가 이미 검증한 점검 방법이니 새로 지어내지 말고, 이를 바탕으로 어떤 원인일 때 어떤 순서로 확인하면 되는지 우선순위를 정리하세요.",
@@ -5326,6 +5595,7 @@ if (diagnosticRoot) {
         "이들을 종합하여 '점검 우선순위' 제목 아래 1순위부터 번호를 붙여 후보를 제시하세요. 각 후보마다 근거 자료와 권장 점검을 표시하고, 시각이나 장치가 일치하는지 확인할 수 없으면 그 한계를 명시하세요. 유효한 근거가 부족하면 해당 순위를 만들지 마세요.",
         ...(items.some((item) => item.evidence?.kind === "timeline-report") ? ["'시간축 종합 리포트'는 HWiNFO·이벤트 로그·덤프를 같은 시각으로 겹쳐 사건 직전 온도·전압을 확인한 결과입니다. 사건별 판정(고온/전압 처짐/이상 없음)과 HWiNFO 기록이 사건 시각에 끊겼는지를 가장 강한 근거로 삼고, 근거가 없는 부분은 추측하지 말고 부족하다고 말해 주세요."] : []),
         "",
+        ...swapSection,
         ...sections,
       ].join("\n");
     };
@@ -5366,7 +5636,9 @@ if (diagnosticRoot) {
       const resultBox = basketRoot.querySelector("[data-basket-analysis-result]");
       const analysisItems = getAnalysisItems();
       if (!resultBox || !analysisItems.length) return;
-      const priorityHtml = renderCombinedPriorities(analysisItems);
+      const narrowed = narrowBySwaps();
+      const priorityHtml = renderCombinedPriorities(analysisItems)
+        + (narrowed ? `<section aria-label="교체·검사 결과로 좁힌 후보"><h4>교체·검사 결과로 좁힌 후보</h4>${renderSwapNarrow()}</section>` : "");
       resultBox.innerHTML = `${priorityHtml}<p class="muted">담은 항목을 종합해 분석하는 중입니다… (최대 1분 정도 걸릴 수 있습니다)</p>`;
       try {
         const controller = new AbortController();
@@ -5400,6 +5672,32 @@ if (diagnosticRoot) {
         const completed = items.filter((entry) => checklistState[entry.id]).length;
         const progress = basketRoot.querySelector(".diagnosis-checklist-head > span");
         if (progress) progress.textContent = `${completed}/${items.length} 완료`;
+        return;
+      }
+      const swapInput = event.target.closest("[data-swap-key],[data-swap-date]");
+      if (swapInput) {
+        const key = swapInput.dataset.swapKey || swapInput.dataset.swapDate;
+        const cur = { ...(swapState[key] || {}) };
+        if (swapInput.dataset.swapKey) cur.result = swapInput.value; else cur.date = swapInput.value;
+        if (cur.result) swapState[key] = cur; else delete swapState[key];
+        // 같은 질문이 진단 카트와 종합 판단 두 곳에 있을 수 있어 둘 다 맞춘다.
+        diagnosticRoot.querySelectorAll(`[data-swap-key="${key}"]`).forEach((radio) => {
+          radio.checked = (radio.value || "") === (cur.result || "");
+          radio.closest(".swap-opt")?.classList.toggle("is-on", radio.checked);
+          radio.closest(".swap-row")?.classList.toggle("is-answered", !!cur.result);
+        });
+        diagnosticRoot.querySelectorAll(`[data-swap-date="${key}"]`).forEach((input) => { if (input !== swapInput) input.value = cur.date || ""; });
+        const section = basketRoot.querySelector("[data-swap-check]");
+        if (section && swapInput.dataset.swapKey) {
+          // 선택 표시·답 개수·좁힌 후보만 새로 그린다(열어 둔 '더 보기'와 스크롤 위치 유지).
+          const card = section.querySelector(`[data-swap-key="${key}"]`)?.closest(".part-card");
+          const done = card?.querySelector(".part-done");
+          if (done) done.textContent = `확인 ${card.querySelectorAll(".swap-row.is-answered").length}/${card.querySelectorAll(".swap-row").length}`;
+          const count = section.querySelector(".diagnosis-checklist-head > span");
+          if (count) count.textContent = `${getSwapAnswers().length}개 답함`;
+          const narrow = section.querySelector("[data-swap-narrow]");
+          if (narrow) narrow.innerHTML = renderSwapNarrow();
+        }
         return;
       }
       const sessionSelect = event.target.closest("[data-session-load]");
@@ -5509,6 +5807,12 @@ if (diagnosticRoot) {
       }
       if (event.target.closest("[data-basket-analyze]")) {
         runCombinedAnalysis();
+        return;
+      }
+      if (event.target.closest("[data-swap-reanalyze]")) {
+        if (!getSwapAnswers().length) { setSessionStatus("해 본 교체·검사에 하나 이상 답해 주세요."); window.alert("해 본 교체·검사에 하나 이상 답해 주세요."); return; }
+        runCombinedAnalysis();
+        basketRoot.querySelector("[data-basket-analysis-result]")?.scrollIntoView({ behavior: "smooth", block: "start" });
         return;
       }
       if (event.target.closest("[data-confirm-ok]")) {
@@ -6840,6 +7144,9 @@ if (diagnosticRoot) {
             note: "HWiNFO(온도·전압·전력)·이벤트 로그·덤프를 같은 시각으로 대조한 사건별 결과. 사건 직전 2분 값은 HWiNFO 원본 행 기준.",
             counts: { hwinfoLogs: analysis.sessions.length, events: analysis.allEvents.length, dumps: analysis.dumps.length },
             incidents,
+            // 화면의 '오류·경고 이벤트 요약'과 같은 목록. 사건이 없어도 어떤 오류가 반복됐는지(예: disk 153) 종합진단·AI가 알 수 있게 담는다.
+            errorEvents: [...analysis.groups.values()].sort((a, b) => b.times.length - a.times.length).slice(0, 10)
+              .map((group) => `${group.source} ${group.id} ${group.times.length}건${group.level <= 2 ? " (오류)" : group.level === 3 ? " (경고)" : ""}`),
             eventTemperature: analysis.correlations.filter((c) => c.n >= 3).slice(0, 6).map((c) => `${c.group.source} ${c.group.id} ${c.n}건 · ${c.label} ${c.atMean.toFixed(1)}${c.unit} (로그 평균 ${c.allMean.toFixed(1)}${c.unit})`),
           },
         };
@@ -6890,6 +7197,143 @@ if (diagnosticRoot) {
         }, 300);
       };
 
+      // ── 종합 판단(미니덤프 분석기와 같은 서버 판정) ────────────────────────────────
+      // 덤프 분석 결과(이미 서버에서 받음)와 이벤트 로그(.evtx, 버튼을 누를 때만 서버로 보냄)로
+      // /api/crash/verdict를 불러 종합 판단·BIOS 경고·전원 꺼짐 추가 문진·부품 교체·정상 여부 확인·A/S 안내를 보여 준다.
+      const verdictBox = tlRoot.querySelector("[data-timeline-verdict]");
+      let vState = { evtxFiles: [], dumps: [], evtxResult: null, verdict: null, po: {} };
+      const apiBase = AI_SERVICE_BASE_URL;
+      const postJson = async (path, body) => {
+        const res = await fetch(`${apiBase}${path}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+        if (!res.ok) { const b = await res.json().catch(() => ({})); throw new Error(typeof b.detail === "string" ? b.detail : b.detail?.message || `분석 서버 오류 (HTTP ${res.status})`); }
+        return res.json();
+      };
+      const verdictSymptoms = () => ({
+        types: Object.keys(vState.po).length ? ["power-off"] : [],
+        swaps: getSwapAnswers().map((a) => ({ part: a.key, result: a.result, date: a.date || null })),
+        powerOff: { ...vState.po },
+      });
+      const renderVerdictIntro = () => {
+        if (!verdictBox) return;
+        const ev = vState.evtxFiles.length, dm = vState.dumps.length;
+        if (!ev && !dm) { verdictBox.innerHTML = ""; return; }
+        verdictBox.innerHTML = `<section class="tl-verdict-card">
+          <p class="eyebrow">종합 판단 · 부품별 확인 항목</p>
+          <h4>어느 부품이 의심되는지 판단받기</h4>
+          <p class="muted">이벤트 로그${ev ? `(${ev}개)` : ""}${dm ? `${ev ? "와 " : ""}덤프 분석 결과(${dm}개)` : ""}를 분석 서버의 종합 판단에 넣어 <strong>의심 부품·A/S 안내, 전원 꺼짐 추가 문진, 부품 교체·정상 여부 확인 질문</strong>을 보여 줍니다.
+            ${ev ? "이때 이벤트 로그 파일(.evtx)이 분석 서버로 전송되고, 분석이 끝나면 바로 삭제됩니다(저장하지 않음)." : ""}</p>
+          <div class="result-card-actions"><button type="button" class="btn primary code-button" data-tl-verdict-run>종합 판단 받기</button></div>
+        </section>`;
+      };
+      const runVerdict = async (reuse) => {
+        if (!verdictBox) return;
+        verdictBox.querySelector("[data-tl-verdict-status]")?.remove();
+        const status = document.createElement("p");
+        status.className = "muted"; status.dataset.tlVerdictStatus = "";
+        status.textContent = reuse ? "답을 반영해 다시 판단하는 중입니다…" : "이벤트 로그를 분석 서버에서 읽고 종합 판단하는 중입니다… (큰 로그는 1분 정도 걸릴 수 있습니다)";
+        verdictBox.prepend(status);
+        try {
+          if (!reuse || !vState.evtxResult) {
+            vState.evtxResult = null;
+            // 시스템 로그가 꺼짐·하드웨어 오류를 담으므로 System을 우선 보낸다(최대 1개).
+            const file = vState.evtxFiles.find((f) => /system/i.test(f.name)) || vState.evtxFiles[0];
+            if (file) {
+              const form = new FormData();
+              form.append("file", file, file.name);
+              const res = await fetch(`${apiBase}/api/evtx/analyze`, { method: "POST", body: form });
+              if (!res.ok) { const b = await res.json().catch(() => ({})); throw new Error(typeof b.detail === "string" ? b.detail : b.detail?.message || `이벤트 로그 분석 실패 (HTTP ${res.status})`); }
+              vState.evtxResult = await res.json();
+            }
+          }
+          vState.verdict = await postJson("/api/crash/verdict", { dumps: vState.dumps, evtx: vState.evtxResult, hardware: null, symptoms: verdictSymptoms() });
+          renderVerdict();
+        } catch (error) {
+          status.textContent = `종합 판단을 받지 못했습니다: ${(error && error.message) || "분석 서버에 연결할 수 없습니다."}`;
+        }
+      };
+      const VERDICT_CORE = ["psu", "gpu", "memtest"];
+      const renderVerdict = () => {
+        const v = vState.verdict;
+        if (!verdictBox || !v) return;
+        const li = (arr) => (arr || []).map((t) => `<li>${esc(t)}</li>`).join("");
+        const out = [];
+        out.push(`<p class="eyebrow">종합 판단</p><h4 class="tl-v-headline">${esc(v.headline || "")}</h4><p class="muted">근거 일치도: ${esc(v.confidence || "")}</p>`);
+        if (v.biosWarning) out.push(`<div class="tl-v-warn" role="alert">⚠ ${esc(v.biosWarning)}</div>`);
+        const f = v.powerOffFollowup;
+        if (f && (f.questions || []).length) {
+          const answered = Object.keys(f.answers || {}).length;
+          out.push(`<div class="tl-v-box"><p class="tl-v-title">전원 꺼짐 추가 문진${answered ? ` (답변 ${answered}개 반영됨)` : ""}</p><p class="muted">${esc(f.reason || "")}</p>`
+            + f.questions.map((q) => {
+              const cur = vState.po[q.id] || (f.answers || {})[q.id] || "";
+              return `<div class="tl-po-q"><span>${esc(q.q)}</span><select data-tl-po="${esc(q.id)}" aria-label="${esc(q.q)}"><option value="">선택 안 함</option>${(q.options || []).map(([val, label]) => `<option value="${esc(val)}"${cur === val ? " selected" : ""}>${esc(label)}</option>`).join("")}</select></div>`;
+            }).join("")
+            + `<div class="result-card-actions"><button type="button" class="btn primary code-button" data-tl-po-apply>답변 반영해 다시 판단</button></div></div>`);
+        }
+        const a = v.serviceAdvice;
+        if (a && a.text) {
+          out.push(`<div class="tl-v-box ${a.ready ? "tl-v-ready" : ""}"><p class="tl-v-title">${a.ready ? "A/S 의뢰 안내" : "A/S 전에 먼저 확인"}</p>${a.ready && a.part ? `<p><strong>의심 부품: ${esc(a.part)}</strong></p>` : ""}<p>${esc(a.text)}</p>${a.tips ? `<p class="muted">${esc(a.tips)}</p>` : ""}`
+            + ((a.handoff || []).length ? `<p class="tl-v-sub">A/S 접수 때 전할 내용</p><ul class="mini-list">${li(a.handoff)}</ul>` : "") + "</div>");
+        }
+        // 부품 교체·정상 여부 확인: 서버가 로그 분석 점수로 정한 관련성 순서. 파워·그래픽카드·MemTest86은 항상 묻는다.
+        const list = (v.swapChecklist || []).slice();
+        const did = list.filter((x) => x.result).map((x) => x.part);
+        let todo = list.filter((x) => !x.result).map((x) => x.part);
+        VERDICT_CORE.forEach((k) => { if (!list.some((x) => x.part === k)) todo.push(k); });
+        if (v.cpuVsBoard) ["cpu", "board"].forEach((k) => { if (!list.some((x) => x.part === k)) todo.push(k); });
+        todo = todo.filter((k) => SWAP_BY_KEY[k]);
+        const main = todo.filter((k, i) => i < 6 || VERDICT_CORE.includes(k) || k === "cpu" || k === "board");
+        const more = todo.filter((k) => !main.includes(k));
+        const row = (k) => renderSwapRow(SWAP_BY_KEY[k], "v");
+        out.push(`<div class="tl-v-box swap-check"><p class="tl-v-title">부품 교체·정상 여부 확인 (관련성 높은 순)</p>
+          <p class="muted">CPU·메인보드를 뺀 부품은 규격만 맞으면 다른 부품으로 바꿔 볼 수 있습니다. 해 본 것만 답하고(날짜는 선택) <strong>결과 반영해 다시 판단</strong>을 누르면, 파일을 다시 올리지 않고 의심 부품과 A/S 안내를 다시 계산합니다.</p>
+          <ol class="swap-list">${did.filter((k) => SWAP_BY_KEY[k]).concat(main).map(row).join("")}</ol>
+          ${more.length ? `<details class="swap-more"><summary>다른 교체·검사 ${more.length}개 더 보기</summary><ol class="swap-list">${more.map(row).join("")}</ol></details>` : ""}
+          <div class="result-card-actions"><button type="button" class="btn primary code-button" data-tl-swap-apply>결과 반영해 다시 판단</button></div></div>`);
+        const c = v.cpuVsBoard;
+        if (c && c.text) out.push(`<div class="tl-v-box"><p class="tl-v-title">CPU와 메인보드 중 어느 쪽?</p><p>${esc(c.text)}</p></div>`);
+        const k = v.knownIssues;
+        if (k && (k.issues || []).length) out.push(`<div class="tl-v-box"><p class="tl-v-title">CPU·메인보드 모델의 알려진 문제</p><ul class="mini-list">${k.issues.map((it) => `<li><strong>${esc(it.title)}</strong> ${esc(it.summary || "")}</li>`).join("")}</ul></div>`);
+        if ((v.steps || []).length) out.push(`<p class="tl-v-sub">점검 순서 (쉬운 것부터)</p><ol class="mini-list">${li(v.steps)}</ol>`);
+        const scores = (v.scores || []).slice(0, 5);
+        if (scores.length) out.push(`<p class="tl-v-sub">원인 후보별 점수 비중</p><ul class="mini-list">${scores.map((x) => `<li>${esc(x.title)} ${esc(x.share)}%</li>`).join("")}</ul><p class="muted">점수는 신호를 규칙으로 합산한 추정치이며 고장 확률이 아닙니다.</p>`);
+        if ((v.evidence || []).length) out.push(`<details><summary>판단 근거</summary><ul class="mini-list">${li(v.evidence)}</ul></details>`);
+        if ((v.limitations || []).length) out.push(`<details><summary>이 판단의 한계</summary><ul class="mini-list">${li(v.limitations)}</ul></details>`);
+        verdictBox.innerHTML = `<section class="tl-verdict-card">${out.join("")}</section>`;
+      };
+      if (verdictBox) {
+        verdictBox.addEventListener("click", (e) => {
+          if (e.target.closest("[data-tl-verdict-run]")) { runVerdict(false); return; }
+          if (e.target.closest("[data-tl-po-apply]")) {
+            const next = {};
+            verdictBox.querySelectorAll("[data-tl-po]").forEach((el) => { if (el.value) next[el.dataset.tlPo] = el.value; });
+            if (!Object.keys(next).length) { window.alert("답할 수 있는 질문을 하나 이상 골라 주세요."); return; }
+            vState.po = next;
+            runVerdict(true);
+            return;
+          }
+          if (e.target.closest("[data-tl-swap-apply]")) {
+            if (!getSwapAnswers().length) { window.alert("해 본 교체·검사의 결과를 하나 이상 골라 주세요."); return; }
+            runVerdict(true);
+          }
+        });
+      }
+      if (!document.getElementById("tl-verdict-style")) {
+        const style = document.createElement("style");
+        style.id = "tl-verdict-style";
+        style.textContent = `
+          .tl-verdict-card { margin-top: 14px; padding: 14px 16px; border: 2px solid var(--accent-link); border-radius: 12px; background: var(--panel); }
+          .tl-verdict-card h4 { margin: .2rem 0 .3rem; }
+          .tl-v-warn { margin: 10px 0; padding: 10px 12px; border-radius: 10px; border: 1px solid #dc2626; background: color-mix(in srgb, #dc2626 8%, transparent); font-weight: 600; }
+          .tl-v-box { margin: 10px 0; padding: 10px 12px; border: 1px dashed var(--accent-link); border-radius: 10px; }
+          .tl-v-box.tl-v-ready { border-style: solid; background: color-mix(in srgb, var(--accent-link) 6%, transparent); }
+          .tl-v-title { margin: 0 0 6px; font-weight: 700; }
+          .tl-v-sub { margin: 12px 0 4px; font-weight: 700; }
+          .tl-po-q { display: grid; grid-template-columns: 1fr minmax(11rem, 16rem); gap: 4px 12px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: .9rem; }
+          .tl-po-q select { font: inherit; font-size: .86rem; width: 100%; }
+          @media (max-width: 640px) { .tl-po-q { grid-template-columns: 1fr; } }
+        `;
+        document.head.appendChild(style);
+      }
       const run = async (fileList) => {
         const files = Array.from(fileList || []);
         if (!files.length) return;
@@ -6898,6 +7342,8 @@ if (diagnosticRoot) {
         model = await readFiles(files, (index, total, name) => {
           resultBox.innerHTML = `<p class="muted">🔍 파일을 읽는 중입니다… (${index}/${total}: ${esc(name)})${name.toLowerCase().endsWith(".dmp") ? " — 덤프는 분석 서버로 보내 몇 초 걸릴 수 있습니다" : ""}</p>`;
         });
+        vState = { evtxFiles: files.filter((f) => /\.evtx$/i.test(f.name || "")), dumps: model.dumps.map((d) => ({ ...d.data, fileName: d.name, modules: undefined })), evtxResult: null, verdict: null, po: {} };
+        renderVerdictIntro();
         if (!model.sessions.length && !model.events.length && !model.dumps.length) {
           resultBox.innerHTML = `<div class="log-alert log-alert--medium"><strong>시간축에 올릴 자료가 없습니다</strong><p>${model.notes.map(esc).join("<br>") || "HWiNFO CSV, 이벤트 로그(.evtx·텍스트·XML), 덤프(.dmp)를 올려 주세요."}</p></div>`;
           return;
@@ -6906,10 +7352,36 @@ if (diagnosticRoot) {
       };
       dropZone.addEventListener("dragover", (e) => { e.preventDefault(); dropZone.classList.add("dragover"); });
       dropZone.addEventListener("dragleave", () => dropZone.classList.remove("dragover"));
-      dropZone.addEventListener("drop", (e) => { e.preventDefault(); dropZone.classList.remove("dragover"); run(e.dataTransfer.files); });
+      // 수집 폴더를 통째로 올리면 안쪽 파일까지 펼치고(최대 400개·4단계), README·바로가기·hardware.json처럼
+      // 시간축에 올릴 수 없는 파일은 조용히 거른다(직접 고른 파일은 그대로 두어 '지원하지 않는 형식'으로 알린다).
+      const TL_FOLDER_SKIP = /(^readme\.txt$|\.url$|\.json$|\.ini$|\.lnk$)/i;
+      const collectDropped = async (dt) => {
+        const fallback = [...(dt.files || [])];
+        const entries = dt.items ? [...dt.items].map((item) => (item.webkitGetAsEntry ? item.webkitGetAsEntry() : null)) : [];
+        if (!entries.length || entries.some((entry) => !entry) || !entries.some((entry) => entry.isDirectory)) return fallback;
+        const out = [];
+        const walk = async (entry, depth) => {
+          if (out.length >= 400) return;
+          if (entry.isFile) {
+            await new Promise((resolve) => entry.file((file) => { if (!TL_FOLDER_SKIP.test(file.name)) out.push(file); resolve(); }, () => resolve()));
+          } else if (entry.isDirectory && depth < 4) {
+            const reader = entry.createReader();
+            for (;;) {
+              const batch = await new Promise((resolve) => reader.readEntries(resolve, () => resolve([])));
+              if (!batch.length) break;
+              for (const child of batch) await walk(child, depth + 1);
+            }
+          }
+        };
+        for (const entry of entries) await walk(entry, 0);
+        return out;
+      };
+      dropZone.addEventListener("drop", async (e) => { e.preventDefault(); dropZone.classList.remove("dragover"); run(await collectDropped(e.dataTransfer)); });
       fileInput.addEventListener("change", () => { run(fileInput.files); fileInput.value = ""; });
+      const folderInput = tlRoot.querySelector("[data-timeline-folder]");
+      folderInput?.addEventListener("change", () => { run([...folderInput.files].filter((file) => !TL_FOLDER_SKIP.test(file.name)).slice(0, 400)); folderInput.value = ""; });
       offsetInput.addEventListener("change", render);
-      clearBtn.addEventListener("click", () => { model = null; resultBox.innerHTML = ""; clearBtn.hidden = true; });
+      clearBtn.addEventListener("click", () => { model = null; resultBox.innerHTML = ""; clearBtn.hidden = true; vState = { evtxFiles: [], dumps: [], evtxResult: null, verdict: null, po: {} }; if (verdictBox) verdictBox.innerHTML = ""; });
       tlRoot.addEventListener("click", async (event) => {
         const apply = event.target.closest("[data-timeline-apply-offset]");
         if (apply) { offsetInput.value = apply.dataset.timelineApplyOffset; render(); return; }

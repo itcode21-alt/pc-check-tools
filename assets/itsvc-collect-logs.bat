@@ -187,7 +187,8 @@ itsvc.co.kr 수집 결과 ($stamp)
 - Minidump\      : 블루스크린 덤프 $dumpCount 개
 - hardware.json  : 하드웨어 요약(컴퓨터 이름·사용자 이름·시리얼·MAC 미포함)
 올리는 방법: https://itsvc.co.kr/minidump-analyzer.html 을 열고 이 폴더를 통째로 끌어다 놓거나 '수집 결과 폴더 선택'으로 고르세요.
-(함께 들어 있는 '분석 페이지 열기' 바로가기를 더블클릭해도 됩니다. HWiNFO 센서 기록(.csv)이 있으면 분석 화면의 '부품 교체·정상 여부 테스트 기록'에 따로 올리세요.)
+(함께 들어 있는 '분석 페이지 열기' 바로가기를 더블클릭해도 됩니다.)
+HWiNFO 센서 기록(.csv)이 있으면 이 폴더에 복사해 넣고 폴더째 올리세요. 꺼지거나 멈춘 순간의 온도·전압·전력을 함께 봅니다.
 "@ | Set-Content -Path (Join-Path $OutDir 'README.txt') -Encoding UTF8
 
 # 분석 페이지 바로가기(.url). 업로드 화면은 이 파일을 분석 대상이 아니라 조용히 건너뛴다.
@@ -205,6 +206,7 @@ if ($notes.Count) { Write-Host "참고 사항 $($notes.Count)건은 hardware.jso
 Write-Host ''
 Write-Host '다음 단계: 열린 분석 페이지에 이 폴더를 통째로 끌어다 놓으세요.' -ForegroundColor Cyan
 Write-Host '          (페이지가 안 열리면 폴더 안의 "분석 페이지 열기"를 더블클릭하세요.)'
+Write-Host '          HWiNFO 센서 기록(.csv)이 있으면 이 폴더에 넣고 같이 올리세요.'
 if (-not $NoOpen) {
     try { Start-Process explorer.exe $OutDir } catch {}
     try { Start-Process $page } catch {}
