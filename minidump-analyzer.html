@@ -259,6 +259,20 @@
     .vd-service.pending { border-color: var(--border); }
     .vd-service-part { font-size: 1.05rem; font-weight: 700; margin: .1rem 0 .3rem; }
     .vd-sub { border: 1px solid var(--border); border-radius: 10px; padding: .6rem .9rem; margin: .6rem 0; font-size: .9rem; }
+    .swap-step-list { margin: .4rem 0 .2rem; padding-left: 1.3rem; }
+    .swap-more { list-style: none; padding: .5rem 0 0; }
+    .swap-more summary { cursor: pointer; font-size: .88rem; }
+    .swap-step { display: grid; grid-template-columns: 1fr; gap: .35rem; padding: .55rem .2rem; border-bottom: 1px solid var(--border); }
+    .swap-step .ck-opt { display: inline-flex; gap: .3rem; align-items: center; border: 1px solid var(--border); border-radius: 999px; padding: .2rem .65rem; cursor: pointer; font-size: .86rem; }
+    .swap-step .ck-opt.on { border-color: var(--primary, #2563eb); background: color-mix(in srgb, var(--primary, #2563eb) 10%, transparent); font-weight: 600; }
+    .swap-date { font-size: .8rem; color: var(--muted, #667); display: inline-flex; gap: .3rem; align-items: center; }
+    .swap-step.done { background: color-mix(in srgb, #16a34a 6%, transparent); }
+    .swap-done { font-size: .8rem; color: #15803d; font-weight: 600; }
+    .swap-inline { display: flex; gap: .4rem; flex-wrap: wrap; }
+    .swap-inline select, .swap-inline input { font: inherit; font-size: .85rem; }
+    .step-ck-list { list-style: decimal; }
+    .step-ck label { display: inline-flex; gap: .4rem; align-items: flex-start; cursor: pointer; }
+    .step-ck.done span { text-decoration: line-through; color: var(--muted, #667); }
     .collected-banner { border: 2px solid var(--primary, #2563eb); border-radius: 10px; padding: .7rem .9rem; margin: 0 0 .7rem; font-size: .93rem; background: color-mix(in srgb, var(--primary, #2563eb) 7%, transparent); }
     .dmp-dropzone.collected-pulse { outline: 3px solid var(--primary, #2563eb); outline-offset: 3px; }
     .vd-bios-warn { border: 2px solid #dc2626; background: color-mix(in srgb, #dc2626 8%, transparent); border-radius: 10px; padding: .6rem .9rem; margin: .7rem 0; font-size: .92rem; font-weight: 600; }
@@ -1124,7 +1138,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\
       if (lastVerdict && lastVerdict.headline) {
         lines.push('◆ 종합 판단', `- ${lastVerdict.headline} (근거 일치도: ${lastVerdict.confidence})`);
         (lastVerdict.causes || []).forEach((c) => lines.push(`  · [${c.likelihood}] ${c.title}`));
-        if ((lastVerdict.steps || []).length) lines.push('- 점검 순서', ...lastVerdict.steps.map((t, i) => `  ${i + 1}. ${t}`));
+        if ((lastVerdict.steps || []).length) lines.push('- 점검 순서', ...lastVerdict.steps.map((t, i) => `  ${i + 1}. ${stepsDone.has(t) ? '[해 봄] ' : ''}${t}`));
         if ((lastVerdict.evidence || []).length) lines.push('- 근거', ...lastVerdict.evidence.map((t) => `  · ${t}`));
         if ((lastVerdict.nextEvidence || []).length) lines.push('- 더 정확히 하려면', ...lastVerdict.nextEvidence.map((t) => `  · ${t}`));
         lines.push('');
@@ -1403,6 +1417,65 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\
         return `${q.q} → ${o ? o[1] : f.answers[q.id]}`;
       });
     }
+    // 결과 화면의 '부품 교체·정상 여부 확인': 서버가 관련성 순으로 준 항목마다 결과를 바로 고르게 한다.
+    // 입력값은 업로드 화면의 기록 표(#swap-table)와 같은 칸을 쓰므로, 다시 판단할 때 getSwaps()가 그대로 읽는다.
+    const SWAP_HOW_EXTRA = {
+      cpu: '다른 CPU(같은 소켓)를 꽂아 같은 사용 패턴으로 지켜봅니다. 어려우면 매장·A/S에서 교차 테스트를 맡기세요.',
+      board: '다른 메인보드에 CPU·메모리를 옮겨 지켜봅니다. 어려우면 매장·A/S에서 교차 테스트를 맡기세요.',
+    };
+    // 결과 화면에서는 "바꿔도 똑같나요?"처럼 질문으로 묻는다. 답 값은 기록 표와 같다(repeated/resolved, ok/error).
+    const SWAP_Q = {
+      psu: ['파워를 교체했는데도 증상이 그대로인가요?', '예, 교체해도 그대로', '아니요, 교체 후 사라짐'],
+      gpu: ['그래픽카드를 교체해도(또는 빼고 내장 그래픽으로 써도) 증상이 똑같나요?', '예, 교체해도 똑같음', '아니요, 교체 후 사라짐'],
+      memory: ['메모리를 교체해도(또는 하나씩 꽂아도) 증상이 똑같나요?', '예, 교체해도 똑같음', '아니요, 교체 후 사라짐'],
+      memtest: ['MemTest86으로 검사했을 때 메모리에 이상이 없다고 나왔나요?', '예, 이상 없음', '아니요, 오류가 나옴'],
+      disktest: ['저장장치 상태 검사(CrystalDiskInfo 등)에서 이상이 없다고 나왔나요?', '예, 이상 없음', '아니요, 주의·나쁨이 나옴'],
+      cputest: ['CPU 진단 도구로 검사했을 때 이상이 없다고 나왔나요?', '예, 이상 없음', '아니요, 오류가 나옴'],
+      storage: ['다른 SSD에 Windows를 새로 설치해 써도 증상이 똑같나요?', '예, 바꿔도 똑같음', '아니요, 바꾼 뒤 사라짐'],
+      outlet: ['벽 콘센트에 직접 꽂고 전원 케이블을 바꿔도 증상이 똑같나요?', '예, 바꿔도 똑같음', '아니요, 바꾼 뒤 사라짐'],
+      panel: ['케이스 전원 버튼 배선을 빼고(또는 케이스 밖 최소 구성으로) 켜도 증상이 똑같나요?', '예, 그래도 똑같음', '아니요, 그 뒤로 사라짐'],
+      cooling: ['쿨러 재장착·서멀 재도포·청소 뒤에도 증상이 똑같나요?', '예, 그래도 똑같음', '아니요, 그 뒤로 사라짐'],
+      os: ['Windows를 다시 설치(초기화)해도 증상이 똑같나요?', '예, 재설치해도 똑같음', '아니요, 재설치 후 사라짐'],
+      cpu: ['다른 CPU로 바꿔도 증상이 똑같나요?', '예, 바꿔도 똑같음', '아니요, 바꾼 뒤 사라짐'],
+      board: ['다른 메인보드로 바꿔도 증상이 똑같나요?', '예, 바꿔도 똑같음', '아니요, 바꾼 뒤 사라짐'],
+    };
+    const SWAP_TESTS = new Set(['memtest', 'disktest', 'cputest']);
+    const SWAP_CORE = ['psu', 'gpu', 'memtest'];
+    const SWAP_CORE_HOW = {
+      psu: '용량이 충분한 다른 파워로 바꿔 같은 사용 패턴으로 지켜봅니다.',
+      gpu: '다른 그래픽카드로 바꾸거나, 내장 그래픽이 있으면 카드를 빼고 내장 그래픽으로 써 봅니다.',
+      memtest: 'MemTest86으로 4패스 이상 검사합니다(가능하면 모듈을 하나씩).',
+    };
+    function swapControlHtml(part) {
+      const src = document.querySelector(`#swap-table [data-swap="${part}"]`);
+      const q = SWAP_Q[part];
+      if (!src || !q) return '';
+      const d = document.querySelector(`#swap-table [data-swap-date="${part}"]`);
+      const [yes, no] = SWAP_TESTS.has(part) ? ['ok', 'error'] : ['repeated', 'resolved'];
+      const opt = (val, label) => `<label class="ck-opt${src.value === val ? ' on' : ''}"><input type="radio" name="swr-${esc(part)}" data-swap-r="${esc(part)}" value="${val}"${src.value === val ? ' checked' : ''}><span>${esc(label)}</span></label>`;
+      return `<div class="swap-inline" role="radiogroup" aria-label="${esc(q[0])}">${opt(yes, q[1])}${opt(no, q[2])}${opt('', '아직 안 해 봄')}`
+        + `<label class="swap-date">한 날짜(선택) <input type="datetime-local" data-swap-rd="${esc(part)}" value="${esc(d ? d.value : '')}"></label></div>`;
+    }
+    function renderSwapSteps(v) {
+      const items = (v.swapChecklist || []).slice();
+      if (!items.length) return '';
+      const did = items.filter((x) => x.result);
+      let todo = items.filter((x) => !x.result);
+      // 가장 흔히 해 보는 파워·그래픽카드 교체와 메모리 검사는 관련 점수가 낮아도 항상 묻는다.
+      SWAP_CORE.forEach((k) => { if (!items.some((x) => x.part === k)) todo.push({ part: k, name: SWAP_LABEL[k], how: SWAP_CORE_HOW[k], result: null }); });
+      // CPU·메인보드가 후보로 남으면 교차 확인 칸도 보여 준다.
+      if (v.cpuVsBoard) ['cpu', 'board'].forEach((k) => { if (!items.some((x) => x.part === k)) todo.push({ part: k, name: SWAP_LABEL[k], how: SWAP_HOW_EXTRA[k], result: null }); });
+      todo = todo.filter((x) => SWAP_Q[x.part]);
+      const main = todo.filter((x, i) => i < 6 || SWAP_CORE.includes(x.part) || ['cpu', 'board'].includes(x.part)), more = todo.filter((x) => !main.includes(x));
+      const row = (x) => `<li class="swap-step${x.result ? ' done' : ''}"><div><strong>${esc(SWAP_Q[x.part][0])}</strong>${x.result ? ' <span class="swap-done">판단에 반영됨</span>' : ''}<br><span class="muted">방법: ${esc(x.how)}</span></div>${swapControlHtml(x.part)}</li>`;
+      const li = did.filter((x) => SWAP_Q[x.part]).concat(main).map(row).join('')
+        + (more.length ? `<li class="swap-more"><details><summary>다른 교체·검사 ${more.length}개 더 보기</summary><ol class="swap-step-list">${more.map(row).join('')}</ol></details></li>` : '');
+      return `<div class="po-box swap-steps"><p class="vd-eyebrow">부품 교체·정상 여부 확인 (관련성 높은 순)</p>`
+        + '<p class="vd-note">CPU·메인보드를 뺀 부품은 규격만 맞으면 다른 부품으로 바꿔 볼 수 있습니다. 해 본 것만 답하고(날짜는 선택) <strong>결과 반영해 다시 판단</strong>을 누르면, 올린 파일을 다시 올리지 않고 의심 부품과 A/S 안내를 다시 계산합니다.</p>'
+        + `<ol class="swap-step-list">${li}</ol><div class="pc-actions"><button type="button" class="btn primary" data-swap-apply>결과 반영해 다시 판단</button></div></div>`;
+    }
+    // '점검 순서' 체크(해 본 것 표시). 이 브라우저 안에서만 쓰고, 텍스트 요약·리포트에 표시한다.
+    let stepsDone = new Set();
     function renderPartBlocks(v) {
       const out = [];
       if (v.biosWarning) out.push(`<div class="vd-bios-warn" role="alert">⚠ ${esc(v.biosWarning)}</div>`);
@@ -1415,8 +1488,11 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\
           + (a.ready && a.part ? `<p class="vd-service-part">의심 부품: ${esc(a.part)}</p>` : '')
           + `<p>${esc(a.text)}</p>${a.tips ? `<p class="vd-note">${esc(a.tips)}</p>` : ''}`
           + ((a.handoff || []).length ? `<h4>A/S 접수 때 전할 내용</h4><ul class="vd-list">${list(a.handoff)}</ul>` : '')
-          + ((a.before || []).length ? `<h4>먼저 해 볼 교체·검사</h4><ol class="vd-list">${list(a.before)}</ol>` : '') + '</div>');
+          + (!a.ready && (v.swapChecklist || []).length ? '<p class="vd-note">바로 아래 <strong>부품 교체·정상 여부 확인</strong>에서 해 본 것의 결과를 고르고 다시 판단하세요.</p>'
+            : (a.before || []).length ? `<h4>먼저 해 볼 교체·검사</h4><ol class="vd-list">${list(a.before)}</ol>` : '') + '</div>');
       }
+      const sw = renderSwapSteps(v);
+      if (sw) out.push(sw);
       const c = v.cpuVsBoard;
       if (c) {
         const r = (arr) => (arr || []).map((t) => `<li>${esc(t)}</li>`).join('') || '<li class="muted">해당 근거 없음</li>';
@@ -1429,11 +1505,6 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\
           + (it.sources || []).map((src) => { const h = /^https:\/\/[a-z0-9.-]+\/[^\s"'<>]*$/i.test(src.url || '') ? src.url : null; return h ? `<a href="${esc(h)}" target="_blank" rel="noopener noreferrer">${esc(src.title)}</a>` : ''; }).filter(Boolean).join(' · ') + '</li>').join('');
         out.push(`<div class="vd-sub"><h4 style="margin-top:0">CPU·메인보드 모델의 알려진 문제</h4>${issues ? `<ul class="vd-list">${issues}</ul>` : ''}`
           + ((k.notes || []).length ? `<ul class="vd-list">${(k.notes || []).map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : '') + '</div>');
-      }
-      const todo = (v.swapChecklist || []).filter((x) => !x.result);
-      if (todo.length) {
-        out.push(`<div class="vd-sub"><h4 style="margin-top:0">아직 안 해 본 교체·검사 (관련성 높은 순)</h4><ol class="vd-list">${todo.slice(0, 6).map((x) => `<li><strong>${esc(x.name)}</strong> — ${esc(x.how)}</li>`).join('')}</ol>`
-          + '<p class="vd-note">해 본 뒤 위의 "부품 교체·정상 여부 테스트 기록"에 결과를 입력하고 다시 분석하면 판단이 좁혀집니다.</p></div>');
       }
       return out.join('');
     }
@@ -1452,7 +1523,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\
             <ul class="vd-cause-reasons">${(c.reasons || []).map((r) => `<li>${esc(r)}</li>`).join('')}</ul>
           </div>
         </div>`).join('');
-      const steps = (v.steps || []).map((t) => `<li>${esc(t)}</li>`).join('');
+      const steps = (v.steps || []).map((t) => `<li class="step-ck${stepsDone.has(t) ? ' done' : ''}"><label><input type="checkbox" data-step-done="${esc(t)}"${stepsDone.has(t) ? ' checked' : ''}> <span>${esc(t)}</span></label></li>`).join('');
+      const stepsDoneN = (v.steps || []).filter((t) => stepsDone.has(t)).length;
       const evidence = (v.evidence || []).map((t) => `<li>${esc(t)}</li>`).join('');
       const limits = (v.limitations || []).map((t) => `<li>${esc(t)}</li>`).join('');
       const scores = (v.scores || []).slice(0, 5).map((x) => `
@@ -1471,7 +1543,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\
           <span class="vd-conf">근거 일치도: ${esc(v.confidence)}</span>
           ${renderPartBlocks(v)}
           ${causes ? `<h4>덤프·이벤트 기준 점검 우선순위</h4>${causes}` : '<p class="muted">우선 점검 대상을 정할 근거가 부족합니다.</p>'}
-          ${steps ? `<h4>점검 순서 (쉬운 것부터)</h4><ol class="vd-list">${steps}</ol>` : ''}
+          ${steps ? `<h4>권장 점검 체크리스트 (쉬운 것부터) <small class="muted" data-steps-count>${stepsDoneN}/${(v.steps || []).length} 완료</small></h4><ol class="vd-list step-ck-list">${steps}</ol><p class="vd-note">해 본 항목에 체크하세요. 부품을 바꾸거나 검사한 결과는 위 <strong>부품 교체·정상 여부 확인</strong>에 입력하면 판단에 반영됩니다.</p>` : ''}
           ${scores ? `<h4>원인 후보별 점수 비중</h4><div class="vd-scores">${scores}</div><p class="vd-note">점수는 신호를 규칙으로 합산한 추정치이며 고장 확률이 아닙니다.</p>` : ''}
           ${evidence ? `<h4>판단 근거</h4><ul class="vd-list">${evidence}</ul>` : ''}
           ${timeline ? `<h4>발생 시각 정리</h4><ul class="vd-list vd-timeline">${timeline}</ul>` : ''}
@@ -1827,7 +1899,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\
         ${note ? `<h2>메모</h2><p>${note.replace(/\n/g, '<br>')}</p>` : ''}
         ${v && v.headline ? `<h2>종합 판단</h2><p class="rp-headline">${esc(v.headline)}</p><p>근거 일치도: <strong>${esc(v.confidence)}</strong></p>
           ${(v.causes || []).length ? `<h3>원인 후보(가능성 순)</h3><ol>${rows(v.causes, (c) => `<li>[${esc(c.likelihood)}] ${esc(c.title)}</li>`)}</ol>` : ''}
-          ${(v.steps || []).length ? `<h3>권장 점검·조치 순서</h3><ol>${rows(v.steps, (t) => `<li>${esc(t)}</li>`)}</ol>` : ''}
+          ${(v.steps || []).length ? `<h3>권장 점검·조치 순서</h3><ol>${rows(v.steps, (t) => `<li>${stepsDone.has(t) ? '[해 봄] ' : ''}${esc(t)}</li>`)}</ol>` : ''}
           ${(v.evidence || []).length ? `<h3>판단 근거</h3><ul>${rows(v.evidence, (t) => `<li>${esc(t)}</li>`)}</ul>` : ''}
           ${(v.nextEvidence || []).length ? `<h3>더 정확히 하려면</h3><ul>${rows(v.nextEvidence, (t) => `<li>${esc(t)}</li>`)}</ul>` : ''}` : ''}
         ${diskFind.length ? `<h2>저장장치 건강 판정</h2><ul>${rows(diskFind, (f) => `<li><strong>${esc(f.title)}</strong> — ${esc(f.detail)}</li>`)}</ul>` : ''}
@@ -1995,7 +2067,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\
       const selected = [...(files || [])];
       if (!selected.length && !opts.symptomsOnly) return;
       const refining = !!opts.refine;
-      if (!refining) powerOffAnswers = {};   // 새 분석(다른 PC일 수 있음)에는 이전 추가 문진 답을 쓰지 않는다.
+      if (!refining) { powerOffAnswers = {}; stepsDone = new Set(); }   // 새 분석(다른 PC일 수 있음)에는 이전 추가 문진 답을 쓰지 않는다.
       if (!refining && window.ITSVC_Insights) { window.ITSVC_Insights.setStageHistory([]); window.ITSVC_Insights.resetChecks(); }
       clearAll();
       uploadCard.style.display = 'none';
@@ -2461,7 +2533,33 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\
       kept = kept.filter((f) => !/\.evtx$/i.test(f.name)).concat(evtxKept);
       analyze(kept, { refine: true });
     });
+    document.getElementById('res-verdict').addEventListener('change', (e) => {
+      const el = e.target;
+      if (el.matches('[data-step-done]')) {
+        const t = el.getAttribute('data-step-done');
+        if (el.checked) stepsDone.add(t); else stepsDone.delete(t);
+        el.closest('li').classList.toggle('done', el.checked);
+        const cnt = document.querySelector('#res-verdict [data-steps-count]');
+        const all = document.querySelectorAll('#res-verdict [data-step-done]');
+        if (cnt) cnt.textContent = `${[...all].filter((x) => x.checked).length}/${all.length} 완료`;
+        return;
+      }
+      // 결과 화면에서 고른 교체·검사 결과를 업로드 화면 기록 표에 그대로 옮긴다(한 곳에서만 읽도록).
+      const part = el.getAttribute('data-swap-r') || el.getAttribute('data-swap-rd');
+      if (!part) return;
+      const target = document.querySelector(el.hasAttribute('data-swap-r') ? `#swap-table [data-swap="${part}"]` : `#swap-table [data-swap-date="${part}"]`);
+      if (target) target.value = el.value;
+      if (el.type === 'radio') el.closest('.swap-inline').querySelectorAll('.ck-opt').forEach((o) => o.classList.toggle('on', o.contains(el)));
+    });
     document.getElementById('res-verdict').addEventListener('click', (e) => {
+      if (e.target.closest('[data-swap-apply]')) {
+        const swaps = getSwaps();
+        if (!swaps.length) { alert('해 본 교체·검사의 결과를 하나 이상 골라 주세요.'); return; }
+        track('analyzer_swap_refine', { count: swaps.length });
+        if (lastSelected.length) analyze(lastSelected, { refine: true });
+        else analyze([], { symptomsOnly: true, refine: true });
+        return;
+      }
       if (!e.target.closest('[data-po-apply]')) return;
       const next = {};
       document.querySelectorAll('#res-verdict [data-po]').forEach((el) => { if (el.value) next[el.getAttribute('data-po')] = el.value; });

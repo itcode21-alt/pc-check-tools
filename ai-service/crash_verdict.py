@@ -680,6 +680,8 @@ def build(dumps: list, evtx: Optional[dict], hardware: Optional[dict] = None, sy
     # 증상(사람의 말)만으로 점수를 받은 가설은 순위에서 제외한다. 증상은 근거가 있는 가설의 가중치만 조정한다.
     ranked = sorted(((h, v) for h, v in sc.score.items() if sc.sources[h] - {"symptom"}), key=lambda kv: -kv[1])
     total = sum(v for _, v in ranked) or 1.0
+    # 교체·검사 체크리스트는 '해 볼 것' 안내라 진단이 아니므로, 근거 있는 후보가 없으면 증상 점수로라도 순서를 정해 보여 준다.
+    swap_checklist = part_swaps.suggest(swaps, ranked or sorted(sc.score.items(), key=lambda kv: -kv[1]))
     limitations = [
         ("덤프는 헤더(버그체크 코드·매개변수)·드라이버 목록과 호출 스택(모듈 이미지로 복원하거나 스택에 남은 값을 훑은 결과)을 읽었습니다. WinDbg !analyze의 전체 규칙을 쓴 것은 아니라 원인 드라이버 판정은 후보 수준입니다."
          if stack_dumps else
@@ -696,6 +698,7 @@ def build(dumps: list, evtx: Optional[dict], hardware: Optional[dict] = None, sy
             "timeline": _sorted_timeline(timeline), "scores": [], "timeLinked": time_linked,
             "hardwareSummary": (hardware or {}).get("summary"),
             "context": {"dumpCount": n, "cpuCount": cpu_count, "hasEvtx": bool(evtx), "hasHardware": bool(hardware), "hasSymptoms": bool(sym_types), "hasSwaps": bool(swaps)},
+            "swapChecklist": swap_checklist,
             **swap_view,
         })
 
@@ -784,7 +787,7 @@ def build(dumps: list, evtx: Optional[dict], hardware: Optional[dict] = None, sy
         "scores": [{"key": h, "title": HYPOTHESES[h], "score": round(s, 1), "share": round(s / total * 100)} for h, s in ranked[:6]],
         "timeLinked": time_linked,
         "hardwareSummary": (hardware or {}).get("summary"),
-        "cpuVsBoard": cvb, "swapChecklist": part_swaps.suggest(swaps, ranked),
+        "cpuVsBoard": cvb, "swapChecklist": swap_checklist,
         "serviceAdvice": service_advice.advise(ranked, confidence, swaps, cvb, symptoms, evtx, hwinfo, dumps),
             "context": {"dumpCount": n, "cpuCount": cpu_count, "hasEvtx": bool(evtx), "hasHardware": bool(hardware), "hasSymptoms": bool(sym_types), "hasSwaps": bool(swaps)},
             **swap_view,

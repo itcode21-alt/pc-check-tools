@@ -163,3 +163,12 @@ def test_minidumps_with_swaps_point_to_cpu_and_list_dumps_for_service():
     assert any(h.startswith("블루스크린 덤프 4개: 0x124 4개") for h in adv["handoff"])
     assert any("교체 뒤 크래시" in e for e in v["evidence"])       # 덤프 시각도 교체 날짜와 대조
     assert v["knownIssues"]["issues"][0]["id"] == "intel-13-14-vmin"
+
+
+def test_checklist_shown_even_without_log_evidence():
+    # 증상만 고른 경우에도 '해 볼 교체·검사' 질문이 나와야 결과 화면에서 바로 답할 수 있다.
+    v = V.build([], None, None, {"types": ["power-off"]})
+    parts = [x["part"] for x in v["swapChecklist"]]
+    assert "psu" in parts and "outlet" in parts
+    v = V.build([], None, None, {"types": ["power-off"], "swaps": [{"part": "gpu", "result": "repeated"}]})
+    assert any(x["part"] == "gpu" and x["result"] == "repeated" for x in v["swapChecklist"])
