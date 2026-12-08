@@ -5137,6 +5137,7 @@ if (diagnosticRoot) {
     // 답은 이 브라우저에만 있고(진단 결과 저장 때 함께 보관), 종합 분석을 누를 때 AI 질문에 요약으로 들어간다.
     const SWAP_ITEMS = [
       { key: "psu", name: "파워(전원공급장치)", kind: "swap", q: "파워를 교체했는데도 증상이 그대로인가요?", yes: "예, 교체해도 그대로", no: "아니요, 교체 후 사라짐", how: "용량이 충분한 다른 파워로 바꿔 같은 사용 패턴으로 지켜봅니다.", core: true },
+      { key: "gputest", name: "그래픽카드 부하 테스트", kind: "test", q: "그래픽카드를 바꾸기 전에 부하 테스트(OCCT·3DMark 등)를 돌렸을 때 이상 없이 통과했나요?", yes: "예, 이상 없이 통과", no: "아니요, 화면 깨짐·멈춤·오류가 나옴", how: "OCCT의 3D 적응형·VRAM 테스트나 3DMark 스트레스 테스트를 20~30분 돌려 화면 깨짐·멈춤·드라이버 재시작·VRAM 오류가 나는지 봅니다. 테스트 중 PC가 통째로 꺼지면 그래픽카드보다 파워 쪽일 수 있습니다.", core: true },
       { key: "gpu", name: "그래픽카드", kind: "swap", q: "그래픽카드를 교체해도(또는 빼고 내장 그래픽으로 써도) 증상이 똑같나요?", yes: "예, 교체해도 똑같음", no: "아니요, 교체 후 사라짐", how: "다른 그래픽카드로 바꾸거나, 내장 그래픽이 있으면 카드를 빼고 내장 그래픽으로 써 봅니다.", core: true },
       { key: "memtest", name: "메모리 검사(MemTest86)", kind: "test", q: "MemTest86으로 검사했을 때 메모리에 이상이 없다고 나왔나요?", yes: "예, 이상 없음", no: "아니요, 오류가 나옴", how: "MemTest86으로 4패스 이상 검사합니다(가능하면 모듈을 하나씩).", core: true },
       { key: "memory", name: "메모리(RAM)", kind: "swap", q: "메모리를 교체해도(또는 하나씩 꽂아도) 증상이 똑같나요?", yes: "예, 교체해도 똑같음", no: "아니요, 교체 후 사라짐", how: "다른 메모리로 바꾸거나 모듈을 하나만 꽂아 슬롯을 바꿔 가며 써 봅니다.", core: true },
@@ -5144,7 +5145,9 @@ if (diagnosticRoot) {
       { key: "panel", name: "케이스 전원 버튼 배선", kind: "swap", q: "케이스 전원 버튼 배선을 빼고(또는 케이스 밖 최소 구성으로) 켜도 증상이 똑같나요?", yes: "예, 그래도 똑같음", no: "아니요, 그 뒤로 사라짐", how: "케이스 전원·리셋 버튼 배선(F_PANEL)을 뽑고 PWR 핀을 드라이버로 잠깐 맞대 켜거나, 케이스 밖에서 최소 구성으로 켜 봅니다." },
       { key: "disktest", name: "저장장치 상태 검사", kind: "test", q: "저장장치 상태 검사(CrystalDiskInfo 등)에서 이상이 없다고 나왔나요?", yes: "예, 이상 없음", no: "아니요, 주의·나쁨이 나옴", how: "CrystalDiskInfo나 제조사 도구로 저장장치 상태(SMART)를 확인합니다." },
       { key: "storage", name: "SSD/HDD", kind: "swap", q: "다른 SSD에 Windows를 새로 설치해 써도 증상이 똑같나요?", yes: "예, 바꿔도 똑같음", no: "아니요, 바꾼 뒤 사라짐", how: "다른 SSD에 Windows를 새로 설치해 그 디스크로 부팅해 봅니다." },
+      { key: "temptest", name: "부하 중 온도 확인", kind: "test", q: "HWiNFO로 기록하며 부하를 걸었을 때 온도가 정상 범위였나요?", yes: "예, 정상 범위", no: "아니요, 과열됨", how: "HWiNFO로 센서를 기록하면서 OCCT·Cinebench 같은 부하를 10~20분 걸어 CPU 95℃·그래픽카드 핫스팟 100℃를 넘는지 봅니다. 기록(.csv)은 수집 폴더에 넣어 함께 올리면 분석에 쓰입니다." },
       { key: "cooling", name: "쿨러·서멀·청소", kind: "swap", q: "쿨러 재장착·서멀 재도포·청소 뒤에도 증상이 똑같나요?", yes: "예, 그래도 똑같음", no: "아니요, 그 뒤로 사라짐", how: "쿨러 재장착·서멀 재도포·먼지 청소 뒤 온도를 기록하며 써 봅니다." },
+      { key: "systest", name: "Windows 시스템 파일 검사", kind: "test", q: "시스템 파일 검사(DISM·sfc /scannow)에서 손상이 없다고 나왔나요?", yes: "예, 손상 없음", no: "아니요, 손상이 발견됨", how: "관리자 명령 프롬프트에서 DISM /Online /Cleanup-Image /RestoreHealth를 실행한 뒤 sfc /scannow를 실행합니다." },
       { key: "os", name: "Windows 재설치", kind: "swap", q: "Windows를 다시 설치(초기화)해도 증상이 똑같나요?", yes: "예, 재설치해도 똑같음", no: "아니요, 재설치 후 사라짐", how: "Windows를 초기화(재설치)하고 드라이버를 최소로 설치한 상태에서 지켜봅니다." },
       { key: "cputest", name: "CPU 진단", kind: "test", q: "CPU 진단 도구로 검사했을 때 이상이 없다고 나왔나요?", yes: "예, 이상 없음", no: "아니요, 오류가 나옴", how: "Intel Processor Diagnostic Tool이나 OCCT CPU 테스트로 CPU만 검사합니다." },
       { key: "cpu", name: "CPU", kind: "swap", q: "다른 CPU로 바꿔도 증상이 똑같나요?", yes: "예, 바꿔도 똑같음", no: "아니요, 바꾼 뒤 사라짐", how: "같은 소켓의 다른 CPU로 바꿔 봅니다. 어려우면 매장·A/S에서 교차 테스트를 맡기세요." },
@@ -5154,7 +5157,7 @@ if (diagnosticRoot) {
     // 교체·검사 항목이 확인하는 원인(가중치). 분석기 서버(ai-service/part_swaps.py CHECKLIST)와 같은 대응.
     const SWAP_HYPS = {
       psu: { power: 1, gpu: 0.3 }, outlet: { power: 0.8 }, panel: { power: 0.7, cpu: 0.2 },
-      gpu: { gpu: 1, power: 0.2 }, memtest: { memory: 1 }, memory: { memory: 1, cpu: 0.2 },
+      gputest: { gpu: 1, power: 0.2 }, gpu: { gpu: 1, power: 0.2 }, temptest: { thermal: 1 }, systest: { driver: 1 }, memtest: { memory: 1 }, memory: { memory: 1, cpu: 0.2 },
       disktest: { storage: 1 }, storage: { storage: 0.9 }, cooling: { thermal: 1 }, os: { driver: 1 },
       cputest: { cpu: 1 }, cpu: { cpu: 0.8 }, board: { cpu: 0.6, board: 1 },
     };
@@ -5215,27 +5218,32 @@ if (diagnosticRoot) {
       const excluded = answers.filter((a) => a.result === "repeated" || a.result === "ok");
       if (excluded.length) lines.push(`교체·검사로 확인한 부품: ${excluded.map((a) => a.name + (a.result === "ok" ? " 정상" : " 교체해도 반복")).join(", ")}`);
       if (by.memtest === "ok" && !by.memory) lines.push("MemTest86 정상은 간헐적인 메모리 오류까지 배제하지는 못합니다. 가능하면 메모리도 바꿔 보거나 하나씩 꽂아 확인하세요.");
+      if (by.gputest === "ok" && !by.gpu) lines.push("그래픽카드 부하 테스트 통과는 간헐적인 그래픽카드 불량까지 배제하지는 못합니다. 증상이 계속되면 다른 카드나 내장 그래픽으로도 확인하세요.");
       if (resolved.length) {
         const r = resolved[resolved.length - 1];
         if (["outlet", "panel", "cooling", "os"].includes(r.key)) service = `${r.name}을(를) 바꾼 뒤 증상이 사라졌습니다. 부품 고장보다 그쪽 문제였을 가능성이 큽니다. 며칠 더 지켜보세요.`;
         else service = `${r.name}을(를) 바꾼 뒤 증상이 사라졌으므로, 원래 쓰던 ${r.name}을(를) A/S(교환·수리)에 맡기세요.`;
       } else if (failed.length) {
         const f = failed[0];
-        const target = { memtest: "메모리(오류가 난 모듈)", disktest: "SSD/HDD(먼저 데이터 백업)", cputest: "CPU" }[f.key];
-        service = `${f.name}에서 오류가 나왔습니다. 의심 부품: ${target}. A/S를 맡기세요.`;
+        const target = { memtest: "메모리(오류가 난 모듈)", disktest: "SSD/HDD(먼저 데이터 백업)", cputest: "CPU", gputest: "그래픽카드" }[f.key];
+        if (f.key === "temptest") service = "부하 중 과열이 확인됐습니다. 쿨러 재장착·서멀 재도포·먼지 청소부터 하고 온도를 다시 기록해 보세요.";
+        else if (f.key === "systest") service = "시스템 파일 손상이 발견됐습니다. DISM·sfc로 복구한 뒤 며칠 지켜보고, 반복되면 Windows 재설치를 고려하세요.";
+        else service = `${f.name}에서 오류가 나왔습니다. 의심 부품: ${target}. A/S를 맡기세요.`;
+        if (f.key === "gputest") lines.push("테스트 중 PC가 통째로 꺼졌다면 그래픽카드보다 파워 용량 부족·불량일 수 있습니다. 파워도 함께 확인하세요.");
       } else if (by.cpu === "repeated" && by.board !== "repeated") {
         service = "CPU를 바꿔도 반복되므로 메인보드가 더 의심됩니다. 메인보드 A/S를 맡기세요.";
       } else if (by.board === "repeated" && by.cpu !== "repeated") {
         service = "메인보드를 바꿔도 반복되므로 CPU가 더 의심됩니다. CPU A/S를 맡기세요.";
       } else {
         const memOut = by.memory === "repeated" || by.memtest === "ok";
-        if (by.psu === "repeated" && by.gpu === "repeated" && memOut) {
+        const gpuOut = by.gpu === "repeated" || by.gputest === "ok";
+        if (by.psu === "repeated" && gpuOut && memOut) {
           const ext = ["outlet", "panel"].filter((k) => !by[k]).map((k) => SWAP_BY_KEY[k].name);
           lines.push(`남은 후보는 CPU·메인보드${ext.length ? `와 ${ext.join("·")}` : ""}입니다.`);
           service = (ext.length ? `A/S 전에 ${ext.join("·")}부터 확인하세요(돈이 들지 않습니다). 그래도 같으면 ` : "")
             + "CPU·메인보드 중 하나가 의심됩니다. 둘을 함께 가져가 교차 테스트를 할 수 있는 A/S 센터나 매장에 맡기세요.";
         } else {
-          const left = SWAP_ITEMS.filter((item) => item.core && !by[item.key] && !(item.key === "memory" && by.memtest)).map((item) => item.name);
+          const left = SWAP_ITEMS.filter((item) => item.core && !by[item.key] && !(item.key === "memory" && by.memtest) && !(item.key === "gpu" && by.gputest) && !(item.key === "gputest" && by.gpu)).map((item) => item.name);
           if (left.length) lines.push(`아직 확인하지 않은 주요 부품: ${left.join(", ")}. 해 볼 수 있는 것부터 확인하면 후보가 더 좁혀집니다.`);
         }
       }
@@ -5262,12 +5270,12 @@ if (diagnosticRoot) {
     // 그 부품의 교체·검사 질문을 함께 보여 준다. 카드 순서는 로그 신호가 강한 순서.
     const PART_GROUPS = [
       { id: "power", title: "파워·전원(콘센트·멀티탭·전원 버튼 포함)", hyps: ["power"], items: ["psu", "outlet", "panel"] },
-      { id: "gpu", title: "그래픽카드", hyps: ["gpu"], items: ["gpu"] },
+      { id: "gpu", title: "그래픽카드", hyps: ["gpu"], items: ["gputest", "gpu"] },
       { id: "memory", title: "메모리(RAM)", hyps: ["memory"], items: ["memtest", "memory"] },
       { id: "storage", title: "저장장치(SSD/HDD)", hyps: ["storage"], items: ["disktest", "storage"] },
       { id: "cpu", title: "CPU·메인보드", hyps: ["cpu", "board"], items: ["cputest", "cpu", "board"] },
-      { id: "thermal", title: "냉각(쿨러·서멀·먼지)", hyps: ["thermal"], items: ["cooling"] },
-      { id: "driver", title: "Windows·드라이버", hyps: ["driver"], items: ["os"] },
+      { id: "thermal", title: "냉각(쿨러·서멀·먼지)", hyps: ["thermal"], items: ["temptest", "cooling"] },
+      { id: "driver", title: "Windows·드라이버", hyps: ["driver"], items: ["systest", "os"] },
     ];
     // 카드에 보여 줄 근거 문장: 담은 자료의 제목·요약·원인·오류 이벤트 요약·사건 판정·진단 제목 중 그 원인 신호에 맞는 것.
     const evidenceLinesFor = (hyps) => {
@@ -5321,7 +5329,7 @@ if (diagnosticRoot) {
             <div><p class="eyebrow">부품 교체·정상 여부 확인</p><h4 id="swap-check-title">부품별 확인 항목 ${hasSignal ? "(로그 분석과 관련 높은 순)" : ""}</h4></div>
             <span>${answered}개 답함</span>
           </div>
-          <p class="muted">CPU·메인보드를 뺀 부품(파워·그래픽카드·메모리·SSD 등)은 규격만 맞으면 다른 부품으로 바꿔 볼 수 있습니다. 해 본 것만 답하세요. 답은 아래 <strong>최종 결과</strong>에 반영됩니다.</p>
+          <p class="muted"><strong>파워를 뺀 부품은 바꾸기 전에 소프트웨어 검사부터</strong> 해 보세요(그래픽카드 부하 테스트·MemTest86·저장장치 상태·CPU 진단·부하 중 온도·시스템 파일 검사). 그래도 애매하면 CPU·메인보드를 뺀 부품은 규격만 맞으면 다른 부품으로 바꿔 볼 수 있습니다. 해 본 것만 답하세요. 답은 아래 <strong>최종 결과</strong>에 반영됩니다.</p>
           <p class="muted swap-order-note">${escapeEventText(orderNote)}</p>
           <div class="part-cards">${shown.map(card).join("")}</div>
           ${hidden.length ? `<details class="swap-more"><summary>로그 근거 없는 부품 ${hidden.length}개 (이미 교체·검사했다면 여기서 답하세요)</summary><div class="part-cards">${hidden.map((group, i) => card(group, shown.length + i)).join("")}</div></details>` : ""}
@@ -7354,7 +7362,7 @@ if (diagnosticRoot) {
           status.textContent = `종합 판단을 받지 못했습니다: ${(error && error.message) || "분석 서버에 연결할 수 없습니다."}`;
         }
       };
-      const VERDICT_CORE = ["psu", "gpu", "memtest"];
+      const VERDICT_CORE = ["psu", "gputest", "gpu", "memtest"];
       const renderVerdict = () => {
         const v = vState.verdict;
         if (!verdictBox || !v) return;
@@ -7377,7 +7385,7 @@ if (diagnosticRoot) {
           out.push(`<div class="tl-v-box ${a.ready ? "tl-v-ready" : ""}"><p class="tl-v-title">${a.ready ? "A/S 의뢰 안내" : "A/S 전에 먼저 확인"}</p>${a.ready && a.part ? `<p><strong>의심 부품: ${esc(a.part)}</strong></p>` : ""}<p>${esc(a.text)}</p>${a.tips ? `<p class="muted">${esc(a.tips)}</p>` : ""}`
             + ((a.handoff || []).length ? `<p class="tl-v-sub">A/S 접수 때 전할 내용</p><ul class="mini-list">${li(a.handoff)}</ul>` : "") + "</div>");
         }
-        // 부품 교체·정상 여부 확인: 서버가 로그 분석 점수로 정한 관련성 순서. 파워·그래픽카드·MemTest86은 항상 묻는다.
+        // 부품 교체·정상 여부 확인: 서버가 로그 분석 점수로 정한 관련성 순서. 같은 부품은 소프트웨어 검사(부하 테스트 등)가 교체보다 앞에 온다.
         const list = (v.swapChecklist || []).slice();
         const did = list.filter((x) => x.result).map((x) => x.part);
         let todo = list.filter((x) => !x.result).map((x) => x.part);
@@ -7388,11 +7396,11 @@ if (diagnosticRoot) {
         // 근거 있는 항목이 하나도 없을 때만 파워·그래픽카드·MemTest86을 펼친다.
         const evidenced = new Set(list.map((x) => x.part).concat(v.cpuVsBoard ? ["cpu", "board"] : []));
         const anyEvidence = list.some((x) => !x.result) || !!v.cpuVsBoard;
-        const main = todo.filter((k) => (evidenced.has(k) && todo.indexOf(k) < 7) || (!anyEvidence && VERDICT_CORE.includes(k)));
+        const main = todo.filter((k) => (evidenced.has(k) && todo.indexOf(k) < 9) || (!anyEvidence && VERDICT_CORE.includes(k)));
         const more = todo.filter((k) => !main.includes(k));
         const row = (k) => renderSwapRow(SWAP_BY_KEY[k], "v");
         out.push(`<div class="tl-v-box swap-check"><p class="tl-v-title">부품 교체·정상 여부 확인 (관련성 높은 순)</p>
-          <p class="muted">CPU·메인보드를 뺀 부품은 규격만 맞으면 다른 부품으로 바꿔 볼 수 있습니다. 해 본 것만 답하고(날짜는 선택) <strong>결과 반영해 다시 판단</strong>을 누르면, 파일을 다시 올리지 않고 의심 부품과 A/S 안내를 다시 계산합니다.</p>
+          <p class="muted">파워를 뺀 부품은 바꾸기 전에 소프트웨어 검사(부하 테스트·MemTest86 등)부터 해 보세요. CPU·메인보드를 뺀 부품은 규격만 맞으면 다른 부품으로 바꿔 볼 수 있습니다. 해 본 것만 답하고(날짜는 선택) <strong>결과 반영해 다시 판단</strong>을 누르면, 파일을 다시 올리지 않고 의심 부품과 A/S 안내를 다시 계산합니다.</p>
           <ol class="swap-list">${did.filter((k) => SWAP_BY_KEY[k]).concat(main).map(row).join("")}</ol>
           ${more.length ? `<details class="swap-more"><summary>로그 근거 없는 교체·검사 ${more.length}개 (이미 해 봤다면 여기서 답하세요)</summary><ol class="swap-list">${more.map(row).join("")}</ol></details>` : ""}
           <div class="result-card-actions"><button type="button" class="btn primary code-button" data-tl-swap-apply>결과 반영해 다시 판단</button></div></div>`);

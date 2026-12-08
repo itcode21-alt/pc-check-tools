@@ -6,7 +6,8 @@
 
 입력(symptoms["swaps"]): [{"part": "psu", "result": "repeated" | "resolved" | "ok" | "error", "date": "2026-12-07T22:00"}]
   - 교체(psu·gpu·memory·storage·outlet·panel·cooling·os·board·cpu): repeated(교체 뒤에도 반복) / resolved(교체 뒤 사라짐)
-  - 검사(memtest·cputest·disktest): ok(오류 없음) / error(오류 발견)
+  - 검사(memtest·cputest·disktest·gputest·temptest·systest): ok(오류 없음) / error(오류 발견)
+    부품을 바꾸지 않고 소프트웨어로 먼저 해 볼 수 있는 검사다(파워는 소프트웨어로 확인할 방법이 없어 교체로만 묻는다).
 CPU·메인보드를 뺀 부품(파워·그래픽카드·메모리·저장장치 등)은 규격만 맞으면 다른 PC 부품으로 바꿔 볼 수 있어 현장에서 먼저 교체해 본다.
 CPU·메인보드는 둘 중 어느 쪽인지 cpu_board 모듈이 따로 가린다.
   - date는 선택. 시간대가 없으면 한국 시간으로 본다.
@@ -37,6 +38,15 @@ TESTS = {
     "memtest": ("메모리 검사(MemTest86 등)", "memory", 0.45),   # 검사 통과는 교체만큼 강한 배제가 아니다(간헐 오류·패스 부족)
     "cputest": ("CPU 진단 도구(Intel Processor Diagnostic Tool·OCCT 등)", "cpu_hw", 1.0),
     "disktest": ("저장장치 상태 검사(CrystalDiskInfo·제조사 도구)", "storage", 0.6),
+    "gputest": ("그래픽카드 부하 테스트(OCCT·3DMark 등)", "gpu_hw", 0.6),      # 간헐 불량은 부하 테스트를 통과하기도 한다
+    "temptest": ("부하 중 온도 확인(HWiNFO 기록)", "thermal", 0.4),
+    "systest": ("Windows 시스템 파일 검사(sfc·DISM)", "driver_generic", 0.7),
+}
+# 검사에서 오류가 났을 때 덧붙일 주의(다른 원인과 헷갈리기 쉬운 경우)
+TEST_ERROR_NOTE = {
+    "gputest": " 단, 테스트 중 PC가 통째로 꺼졌다면 그래픽카드보다 파워 용량 부족·불량일 수 있으니 파워도 함께 확인하세요.",
+    "temptest": " 쿨러 재장착·서멀 재도포·먼지 청소를 먼저 하세요.",
+    "systest": " 손상이 복구됐다면 며칠 지켜보고, 반복되면 Windows 재설치를 고려하세요.",
 }
 RESOLVED_BOOST = 4.0
 ERROR_BOOST = 4.0
@@ -83,9 +93,9 @@ def _dt(v) -> Optional[datetime]:
 
 
 def normalize(raw) -> list:
-    """입력을 검사해 알려진 항목만 남긴다(최대 12개, 같은 부품은 마지막 것)."""
+    """입력을 검사해 알려진 항목만 남긴다(최대 20개, 같은 부품은 마지막 것)."""
     out = {}
-    for s in (raw or [])[:12] if isinstance(raw, list) else []:
+    for s in (raw or [])[:20] if isinstance(raw, list) else []:
         if not isinstance(s, dict):
             continue
         part, result = s.get("part"), s.get("result")
@@ -140,7 +150,7 @@ def apply(sc, swaps: list, evtx: Optional[dict], dumps: list, evidence: list, ne
                                 if ok_factor < 1.0 else f"부품 테스트: {name} 결과 오류 없음 → CPU·메인보드 구분에 반영했습니다(CPU 완전 배제는 아님).")
             else:
                 sc.add(hyp, ERROR_BOOST, "swap", f"{name}에서 오류가 발견됨{when_txt}")
-                evidence.append(f"부품 테스트: {name}에서 오류가 발견됐습니다 → 이 부품을 우선 원인으로 봅니다.")
+                evidence.append(f"부품 테스트: {name}에서 오류가 발견됐습니다 → 이 부품을 우선 원인으로 봅니다." + TEST_ERROR_NOTE.get(part, ""))
             continue
 
         factors, target = PARTS[part][1], PARTS[part][2]
@@ -216,12 +226,16 @@ CHECKLIST = [
     ("psu", ("power", "power_ext"), "용량이 충분한 다른 파워로 바꿔 같은 사용 패턴으로 지켜봅니다."),
     ("outlet", ("power", "power_ext"), "멀티탭 없이 벽면 콘센트에 직접 꽂고 AC 전원 케이블도 바꿔 봅니다."),
     ("panel", ("power_ext", "power", "cpu_hw"), "케이스 전원·리셋 버튼 배선(F_PANEL)을 뽑고 PWR 핀을 드라이버로 잠깐 맞대 켜거나, 케이스 밖에서 최소 구성으로 켜 봅니다."),
+    # 같은 부품은 소프트웨어 검사를 교체보다 앞에 둔다(관련 점수가 같으면 이 순서가 유지된다).
+    ("gputest", ("gpu_hw", "gpu_link", "gpu_driver", "power"), "교체 전에 OCCT의 3D 적응형·VRAM 테스트나 3DMark 스트레스 테스트를 20~30분 돌려 화면 깨짐·멈춤·드라이버 재시작·VRAM 오류가 나는지 봅니다. 테스트 중 PC가 통째로 꺼지면 파워 쪽일 수 있습니다."),
     ("gpu", ("gpu_hw", "gpu_link", "gpu_driver", "power"), "다른 그래픽카드로 바꾸거나, 내장 그래픽이 있으면 카드를 빼고 내장 그래픽으로 써 봅니다."),
     ("memtest", ("memory",), "MemTest86으로 4패스 이상 검사합니다(가능하면 모듈을 하나씩)."),
     ("memory", ("memory", "cpu_hw"), "다른 메모리로 바꾸거나 모듈을 하나만 꽂아 슬롯을 바꿔 가며 써 봅니다."),
     ("disktest", ("storage", "pcie_device"), "CrystalDiskInfo나 제조사 도구로 저장장치 상태(SMART)를 확인합니다."),
     ("storage", ("storage", "pcie_device"), "다른 SSD에 Windows를 새로 설치해 그 디스크로 부팅해 봅니다."),
+    ("temptest", ("thermal",), "HWiNFO로 센서를 기록하면서 OCCT·Cinebench 같은 부하를 10~20분 걸어 CPU 95℃·그래픽카드 핫스팟 100℃를 넘는지 봅니다."),
     ("cooling", ("thermal",), "쿨러 재장착·서멀 재도포·먼지 청소 뒤 온도를 기록하며 써 봅니다."),
+    ("systest", ("driver_generic", "gpu_driver"), "관리자 명령 프롬프트에서 DISM /Online /Cleanup-Image /RestoreHealth 뒤 sfc /scannow를 실행해 손상된 시스템 파일이 있는지 봅니다."),
     ("os", ("driver_generic", "gpu_driver"), "Windows를 초기화(재설치)하고 드라이버를 최소로 설치한 상태에서 지켜봅니다."),
     ("cputest", ("cpu_hw",), "CPU 진단 도구(Intel Processor Diagnostic Tool, AMD는 OCCT CPU 테스트 등)로 CPU만 검사합니다."),
 ]

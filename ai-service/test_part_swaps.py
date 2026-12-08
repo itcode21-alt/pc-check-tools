@@ -172,3 +172,27 @@ def test_checklist_shown_even_without_log_evidence():
     assert "psu" in parts and "outlet" in parts
     v = V.build([], None, None, {"types": ["power-off"], "swaps": [{"part": "gpu", "result": "repeated"}]})
     assert any(x["part"] == "gpu" and x["result"] == "repeated" for x in v["swapChecklist"])
+
+
+def test_software_tests_come_before_swaps_and_shift_scores():
+    # 파워를 뺀 부품은 바꾸기 전에 소프트웨어로 먼저 검사해 보게 한다: 같은 부품이면 검사가 교체보다 앞에 온다.
+    v = V.build([], None, None, {"types": ["power-off"]})
+    parts = [x["part"] for x in v["swapChecklist"]]
+    if "gpu" in parts:
+        assert "gputest" in parts and parts.index("gputest") < parts.index("gpu")
+    sw = P.normalize([{"part": "gputest", "result": "error"}, {"part": "temptest", "result": "ok"}, {"part": "systest", "result": "ok"}])
+    assert {s["part"] for s in sw} == {"gputest", "temptest", "systest"}
+
+    class S:
+        def __init__(self):
+            self.score = {"gpu_hw": 1.0, "thermal": 1.0, "power": 1.0}
+            self.reasons = {k: [] for k in self.score}
+
+        def add(self, h, v, kind, reason):
+            self.score[h] = self.score.get(h, 0) + v
+            self.reasons.setdefault(h, []).append(reason)
+
+    sc, ev = S(), []
+    P.apply(sc, sw, None, [], ev, [])
+    assert sc.score["gpu_hw"] > 1.0 and sc.score["thermal"] < 1.0
+    assert any("파워" in e for e in ev if "그래픽카드 부하 테스트" in e)   # 테스트 중 꺼짐은 파워일 수 있다는 주의
