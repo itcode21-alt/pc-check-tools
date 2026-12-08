@@ -3466,7 +3466,7 @@ if (diagnosticRoot) {
                 <input type="file" accept=".txt,.log,.csv,text/plain,text/csv" data-log-file disabled multiple>
               </label>
             </div>
-            <div class="log-drop" data-log-drop>
+            <div class="log-drop" data-log-drop role="button" tabindex="0" aria-label="로그 파일 선택 또는 끌어다 놓기(.txt · .log · .csv)">
               <span class="log-drop-icon" aria-hidden="true">💾</span>
               <span>파일을 끌어다 놓아도 됩니다 <span class="muted">(.txt · .log · .csv)</span></span>
             </div>
@@ -3538,7 +3538,7 @@ if (diagnosticRoot) {
               <input type="file" accept=".txt,.log,.xml,.evtx,text/plain,text/xml,application/xml" data-event-file multiple>
             </label>
           </div>
-          <div class="log-drop" data-event-drop>
+          <div class="log-drop" data-event-drop role="button" tabindex="0" aria-label="이벤트 로그 파일 선택 또는 끌어다 놓기(.txt · .log · .xml · .evtx, 여러 개 가능)">
             <span class="log-drop-icon" aria-hidden="true">💾</span>
             <span>파일을 끌어다 놓아도 됩니다 <span class="muted">(.txt · .log · .xml · .evtx · 여러 개 동시 선택 가능)</span></span>
           </div>
@@ -3618,15 +3618,15 @@ if (diagnosticRoot) {
           <p class="eyebrow">시간축 종합 리포트</p>
           <h4 id="timeline-report-title" style="margin:.1rem 0 .4rem">HWiNFO·이벤트 로그·덤프를 한 번에 올려 같은 시각으로 겹쳐 보기</h4>
           <p class="muted">PC가 꺼지거나 블루스크린이 난 <strong>그 순간</strong>의 온도·전원 전압·오류 이벤트를 한 화면에 겹쳐 보여 줍니다. 종류가 달라도 한꺼번에 올리면 파일 형식을 알아서 구분합니다.
-            HWiNFO CSV(<code>.csv</code>), 이벤트 로그(<code>.evtx</code>·<code>.txt</code>·<code>.xml</code>), 덤프(<code>.dmp</code>). 시간축은 덤프만 분석 서버로 보내고(이벤트 로그는 아래 <strong>종합 판단 받기</strong>를 누를 때만 보냄) 나머지는 브라우저에서만 처리합니다.</p>
-          <div class="log-drop" data-timeline-drop>
+            <span id="tl-formats-help">지원 형식: HWiNFO CSV(<code>.csv</code>), 이벤트 로그(<code>.evtx</code>·<code>.txt</code>·<code>.xml</code>), 덤프(<code>.dmp</code>). 파일당 최대 64MB(<code>.txt</code>·<code>.xml</code>은 40MB).</span> 시간축은 덤프만 분석 서버로 보내고(이벤트 로그는 아래 <strong>종합 판단 받기</strong>를 누를 때만 보냄) 나머지는 브라우저에서만 처리합니다.</p>
+          <div class="log-drop" data-timeline-drop role="button" tabindex="0" aria-label="파일 선택 또는 끌어다 놓기(여러 개, 종류 섞어서)" aria-describedby="tl-formats-help">
             <span class="log-drop-icon" aria-hidden="true">💾</span>
             <span>파일이나 <strong>수집 폴더</strong>를 끌어다 놓거나 선택하세요 <span class="muted">(여러 개, 종류 섞어서)</span></span>
           </div>
           <div class="log-actions" style="margin-top:.6rem;display:flex;flex-wrap:wrap;gap:.6rem;align-items:center">
             <label class="btn secondary log-file-button">
               <span class="log-file-icon" aria-hidden="true">💾</span> 파일 선택
-              <input type="file" multiple accept=".csv,.txt,.log,.xml,.evtx,.dmp" data-timeline-file>
+              <input type="file" multiple accept=".csv,.txt,.log,.xml,.evtx,.dmp" data-timeline-file aria-describedby="tl-formats-help">
             </label>
             <label class="btn secondary log-file-button">
               <span class="log-file-icon" aria-hidden="true">📁</span> 수집 폴더 선택
@@ -3649,7 +3649,8 @@ if (diagnosticRoot) {
             <input class="code-input" type="text" maxlength="200" placeholder="메모 (선택)" data-timeline-memo style="flex:2 1 20rem" aria-label="메모">
           </div>
           ${renderImproveConsentHtml("dump", "덤프 원본과 이벤트·HWiNFO 내용은 서버에 저장하지 않습니다. 체크하면 정지 코드·결함 모듈 이름·OS 빌드만 사이트 진단 규칙 개선용으로 저장하고, 이 요약은 90일 뒤 삭제합니다.")}
-          <div class="result-box" data-timeline-result aria-live="polite"></div>
+          <p class="sr-only" role="status" data-timeline-status></p>
+          <div class="result-box" data-timeline-result></div>
           <div class="tl-verdict" data-timeline-verdict aria-live="polite"></div>
         </section>
         <section class="combined-howto" aria-labelledby="combined-howto-title">
@@ -4937,6 +4938,10 @@ if (diagnosticRoot) {
     let swapState = {};   // 부품 교체·정상 여부 확인 답: { psu: { result: "repeated", date: "2026-12-08T21:00" }, ... }
     let basketAnalysisText = "";
     let finalAnalysisText = "";   // 체크를 마치고 받은 최종 종합 결과(AI 부분)
+    // 맥미니의 AI는 한 번에 한 질문만 처리한다. 종합 분석이 끝나기 전에 최종 결과를 요청하면 줄을 서서 기다리다
+    // 서버 제한 시간(110초)을 넘겨 빈 답이 왔다. 종합 분석·최종 분석이 도는 동안에는 최종 결과 버튼을 잠근다.
+    let combinedPending = false;
+    let finalPending = false;
     let timeAnalysisScope = null;
     const readDiagnosisSessions = () => {
       try {
@@ -5410,8 +5415,14 @@ if (diagnosticRoot) {
         <p class="muted">위 종합 분석을 보고 권장 점검을 해 본 뒤 체크하고, 부품을 바꿔 보거나 검사한 결과를 답하세요. 모두 마치면 <strong>체크 완료 · 최종 결과 보기</strong>를 누르세요. 체크한 내용과 답을 모아 최종 종합 결과를 알려 드립니다.</p>
         ${renderChecklist()}
         ${renderSwapCheck()}
-        <div class="result-card-actions check-step-actions"><button type="button" class="btn primary code-button" data-final-run>체크 완료 · 최종 결과 보기</button></div>
+        <div class="result-card-actions check-step-actions"><button type="button" class="btn primary code-button" data-final-run${combinedPending || finalPending ? " disabled" : ""}>체크 완료 · 최종 결과 보기</button><span class="muted" data-final-run-note role="status">${combinedPending ? "위 AI 종합 분석이 끝나면 누를 수 있습니다." : ""}</span></div>
       </section>`;
+    const setFinalRunState = () => {
+      const btn = basketRoot.querySelector("[data-final-run]");
+      const note = basketRoot.querySelector("[data-final-run-note]");
+      if (btn) btn.disabled = combinedPending || finalPending;
+      if (note) note.textContent = combinedPending ? "위 AI 종합 분석이 끝나면 누를 수 있습니다." : finalPending ? "최종 결과를 만드는 중입니다…" : "";
+    };
     const showCheckStep = () => {
       const host = basketRoot.querySelector("[data-check-step]");
       if (host) host.innerHTML = renderCheckStep();
@@ -5460,25 +5471,92 @@ if (diagnosticRoot) {
         "이것은 사용자가 점검을 마친 뒤 요청한 최종 결과입니다. 맨 앞에 '최종 결론' 제목으로 가장 의심되는 부품(또는 원인)과 A/S를 맡길지 여부를 한두 문장으로 쓰고, 이어서 근거와 아직 남은 확인 사항을 짧게 정리하세요. 해 본 점검과 교체·검사 결과로 배제된 원인은 다시 권하지 마세요.",
         "",
       ].join("\n");
-      try {
+      // 앞선 AI 종합 분석이 있으면 그 결과와 체크·교체 답만 보낸다(원자료를 다시 보내면 길고 느려 시간 초과가 잦았다).
+      const priorAnalysis = basketAnalysisText && !basketAnalysisText.startsWith("[AI 분석 누락]") ? basketAnalysisText.slice(0, 6000) : "";
+      const question = priorAnalysis
+        ? [
+          checkSection,
+          ...buildSwapSection(),
+          "[담은 자료 목록]",
+          ...analysisItems.slice(0, 20).map((item) => `- [${typeLabelLookup[item.type] || item.type}] ${item.title}${item.summary ? `: ${String(item.summary).slice(0, 160)}` : ""}`),
+          "",
+          "[앞선 AI 종합 분석 — 위 자료 원본을 분석한 결과]",
+          priorAnalysis,
+        ].join("\n")
+        : `${checkSection}\n${buildBasketPrompt(analysisItems)}`;
+      const ask = async () => {
         const controller = new AbortController();
         const timeout = setTimeout(() => controller.abort(), AI_ASK_TIMEOUT_MS);
-        const res = await fetch(`${AI_SERVICE_BASE_URL}/api/ask`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ question: `${checkSection}\n${buildBasketPrompt(analysisItems)}` }),
-          signal: controller.signal,
-        });
-        clearTimeout(timeout);
-        if (!res.ok) throw new Error(`status ${res.status}`);
-        const data = await res.json();
-        finalAnalysisText = data.answer || "";
-        box.innerHTML = `<section class="final-result">${head}${rule}${data.answer ? `<div class="final-block"><p class="final-title">AI 최종 분석 <span class="muted">(참고용)</span></p>${renderMarkdownLite(data.answer)}${renderAiSources(data.sources)}</div>` : renderAiMissingNotice("AI가 최종 분석을 만들지 못했습니다. 위 규칙 기반 결과를 참고하세요.")}</section>`;
+        try {
+          const res = await fetch(`${AI_SERVICE_BASE_URL}/api/ask`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ question }),
+            signal: controller.signal,
+          });
+          if (!res.ok) throw new Error(`status ${res.status}`);
+          return await res.json();
+        } finally {
+          clearTimeout(timeout);
+        }
+      };
+      finalPending = true;
+      setFinalRunState();
+      let data = null;
+      let reached = false;
+      try {
+        try {
+          data = await ask();
+          reached = true;
+        } catch (error) {
+          if (error && error.name === "AbortError") throw error;
+        }
+        // 빈 답(서버 쪽 시간 초과·AI가 다른 질문 처리 중)이나 일시 오류면 한 번만 다시 시도한다.
+        if (!data || !data.answer) {
+          const waitNote = box.querySelector(".final-result > p.muted:last-child");
+          if (waitNote) waitNote.textContent = "AI 응답이 늦어 한 번 더 시도하는 중입니다… (최대 2분)";
+          try {
+            data = await ask();
+            reached = true;
+          } catch (error) {
+            if (!reached) throw error;
+          }
+        }
+        finalAnalysisText = (data && data.answer) || "";
+        box.innerHTML = `<section class="final-result">${head}${rule}${data && data.answer ? `<div class="final-block"><p class="final-title">AI 최종 분석 <span class="muted">(참고용)</span></p>${renderMarkdownLite(data.answer)}${renderAiSources(data.sources)}</div>` : renderAiMissingNotice("AI가 두 번 시도했지만 최종 분석을 만들지 못했습니다(AI 서버가 바쁘거나 응답이 너무 늦음). 위 규칙 기반 결과를 참고하고, 잠시 뒤 다시 눌러 보세요.")}</section>`;
       } catch {
         finalAnalysisText = "";
         box.innerHTML = `<section class="final-result">${head}${rule}${renderAiMissingNotice("AI 서비스에 연결할 수 없었습니다. 위 규칙 기반 결과를 참고하세요.")}</section>`;
+      } finally {
+        finalPending = false;
+        setFinalRunState();
       }
     };
+    // 접근성: 파일 선택 단추 안의 실제 입력란은 style.css에서 display:none이라 Tab으로 갈 수 없었다.
+    // 화면에서만 숨기고(포커스는 받음) 단추에 포커스 테두리를 그린다. 끌어다 놓는 영역은 Enter·Space·클릭으로 파일 선택을 연다.
+    if (!document.getElementById("a11y-upload-style")) {
+      const style = document.createElement("style");
+      style.id = "a11y-upload-style";
+      style.textContent = `
+        .log-file-button { position: relative; }
+        .log-file-button input[type="file"] { display: block !important; position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; opacity: 0; }
+        .log-file-button:focus-within { outline: 3px solid var(--accent-link); outline-offset: 2px; }
+        .log-drop[role="button"] { cursor: pointer; }
+        .log-drop[role="button"]:focus-visible { outline: 3px solid var(--accent-link); outline-offset: 2px; }
+      `;
+      document.head.appendChild(style);
+    }
+    [["[data-log-drop]", "[data-log-file]"], ["[data-event-drop]", "[data-event-file]"], ["[data-timeline-drop]", "[data-timeline-file]"]].forEach(([dropSel, inputSel]) => {
+      const drop = diagnosticRoot.querySelector(dropSel);
+      const input = diagnosticRoot.querySelector(inputSel);
+      if (!drop || !input) return;
+      // 단추(label)를 누른 것과 똑같이 동작시킨다. 로그 분석은 종류를 먼저 고르게 하는 label 처리기가 있다.
+      const open = () => (input.closest("label") || input).click();
+      drop.addEventListener("click", (event) => { if (!event.target.closest("a, button, input, label")) open(); });
+      drop.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") { event.preventDefault(); open(); }
+      });
+    });
     if (!document.getElementById("check-step-style")) {
       const style = document.createElement("style");
       style.id = "check-step-style";
@@ -5701,6 +5779,15 @@ if (diagnosticRoot) {
       // event-viewer / event-viewer-batch 등: 필드 구조는 그대로 두고 빈 값만 제거.
       return compactForPrompt(evidence);
     };
+    const buildSwapSection = () => {
+      const swapAnswers = getSwapAnswers();
+      return swapAnswers.length ? [
+        "[사용자가 직접 해 본 부품 교체·정상 여부 확인]",
+        ...swapAnswers.map((a) => `- ${a.q} → ${swapAnswerLabel(a, a.result)}${a.date ? ` (${a.date.replace("T", " ")})` : ""}`),
+        "위 교체·검사 결과를 반드시 반영하세요. 교체해도 증상이 그대로인 부품과 검사에서 이상이 없던 부품은 원인 후보에서 낮추고(MemTest86 정상은 간헐 오류까지 배제하지는 못함), 교체 후 사라진 부품이 있으면 그 원래 부품을 원인으로 보세요. 남은 후보 중 A/S를 맡길 부품을 '의심 부품'으로 한 줄로 제시하세요. PC가 저절로 꺼지는 증상이면 BIOS 업데이트는 권하지 말고 CMOS 초기화만 안내하세요.",
+        "",
+      ] : [];
+    };
     const buildBasketPrompt = (items) => {
       // 로그 분석(특히 HWiNFO)의 causes는 이제 report.diagnoses까지 포함해서
       // 단순 임계치 경고보다 훨씬 근거가 촘촘하다 — 다른 유형(symptom/code/event)의
@@ -5722,13 +5809,7 @@ if (diagnosticRoot) {
         });
         return `[선택한 ${typeLabelLookup[type]}]\n${lines.join("\n")}`;
       }).filter(Boolean);
-      const swapAnswers = getSwapAnswers();
-      const swapSection = swapAnswers.length ? [
-        "[사용자가 직접 해 본 부품 교체·정상 여부 확인]",
-        ...swapAnswers.map((a) => `- ${a.q} → ${swapAnswerLabel(a, a.result)}${a.date ? ` (${a.date.replace("T", " ")})` : ""}`),
-        "위 교체·검사 결과를 반드시 반영하세요. 교체해도 증상이 그대로인 부품과 검사에서 이상이 없던 부품은 원인 후보에서 낮추고(MemTest86 정상은 간헐 오류까지 배제하지는 못함), 교체 후 사라진 부품이 있으면 그 원래 부품을 원인으로 보세요. 남은 후보 중 A/S를 맡길 부품을 '의심 부품'으로 한 줄로 제시하세요. PC가 저절로 꺼지는 증상이면 BIOS 업데이트는 권하지 말고 CMOS 초기화만 안내하세요.",
-        "",
-      ] : [];
+      const swapSection = buildSwapSection();
       return [
         "다음은 사용자가 진단 과정에서 모은 정보입니다. 전부 같은 PC에서 발생한 문제일 가능성이 높습니다.",
         "각 항목의 '이미 확인된 점검 절차'는 사이트가 이미 검증한 점검 방법이니 새로 지어내지 말고, 이를 바탕으로 어떤 원인일 때 어떤 순서로 확인하면 되는지 우선순위를 정리하세요.",
@@ -5779,6 +5860,8 @@ if (diagnosticRoot) {
       if (!resultBox || !analysisItems.length) return;
       const priorityHtml = renderCombinedPriorities(analysisItems);
       // 종합 분석 다음 단계(2단계: 점검하고 체크하기). AI 답과 별도 칸이라 기다리는 동안에도 체크할 수 있다.
+      // 다만 최종 결과 버튼은 종합 분석이 끝날 때까지 잠근다(AI가 한 번에 한 질문만 처리).
+      combinedPending = true;
       showCheckStep();
       const finalBox = basketRoot.querySelector("[data-final-result]");
       if (finalBox) finalBox.innerHTML = "";
@@ -5804,6 +5887,9 @@ if (diagnosticRoot) {
       } catch {
         basketAnalysisText = "[AI 분석 누락] AI 서비스에 연결할 수 없어 사이트 자체 오류 데이터베이스 기준으로 원인·점검 항목을 안내했습니다.";
         resultBox.innerHTML = priorityHtml + buildBasketFallback(analysisItems, "AI 서비스에 연결할 수 없었습니다.");
+      } finally {
+        combinedPending = false;
+        setFinalRunState();
       }
     };
     renderBasket();
@@ -5952,6 +6038,7 @@ if (diagnosticRoot) {
         return;
       }
       if (event.target.closest("[data-final-run]")) {
+        if (combinedPending || finalPending) return;
         const checked = getChecklistItems().filter((item) => checklistState[item.id]).length;
         if (!checked && !getSwapAnswers().length && !window.confirm("체크한 점검과 답한 교체·검사가 없습니다. 이대로 최종 결과를 볼까요?")) return;
         runFinalResult();
@@ -6601,6 +6688,9 @@ if (diagnosticRoot) {
       const offsetInput = tlRoot.querySelector("[data-timeline-offset]");
       const offsetMinInput = tlRoot.querySelector("[data-timeline-offset-min]");
       const resultBox = tlRoot.querySelector("[data-timeline-result]");
+      const statusBox = tlRoot.querySelector("[data-timeline-status]");
+      // 화면 읽기 프로그램에는 리포트 전체가 아니라 진행·완료·오류만 짧게 알린다(결과 상자는 aria-live 아님).
+      const announce = (text) => { if (statusBox) { statusBox.textContent = ""; setTimeout(() => { statusBox.textContent = text; }, 50); } };
       const clearBtn = tlRoot.querySelector("[data-timeline-clear]");
       const TL_DMP_API = "https://ai.itsvc.co.kr/api/minidump/analyze";
       const esc = (value) => escapeEventText(value);
@@ -7577,6 +7667,8 @@ if (diagnosticRoot) {
         const files = Array.from(fileList || []);
         if (!files.length) return;
         resultBox.innerHTML = `<p class="muted">🔍 ${files.length}개 파일을 읽는 중입니다… (EVTX가 크면 몇 초 걸립니다)</p>`;
+        resultBox.setAttribute("aria-busy", "true");
+        announce(`파일 ${files.length}개를 읽는 중입니다.`);
         await new Promise((resolve) => setTimeout(resolve, 30));
         model = await readFiles(files, (index, total, name) => {
           resultBox.innerHTML = `<p class="muted">🔍 파일을 읽는 중입니다… (${index}/${total}: ${esc(name)})${name.toLowerCase().endsWith(".dmp") ? " — 덤프는 분석 서버로 보내 몇 초 걸릴 수 있습니다" : ""}</p>`;
@@ -7585,9 +7677,16 @@ if (diagnosticRoot) {
         renderVerdictIntro();
         if (!model.sessions.length && !model.events.length && !model.dumps.length) {
           resultBox.innerHTML = `<div class="log-alert log-alert--medium"><strong>시간축에 올릴 자료가 없습니다</strong><p>${model.notes.map(esc).join("<br>") || "HWiNFO CSV, 이벤트 로그(.evtx·텍스트·XML), 덤프(.dmp)를 올려 주세요."}</p></div>${renderReceipts(model.receipts)}`;
+          resultBox.removeAttribute("aria-busy");
+          announce(`시간축에 올릴 자료가 없습니다. 파일 ${files.length}개를 모두 읽지 못했습니다.`);
           return;
         }
         render();
+        resultBox.removeAttribute("aria-busy");
+        const rc = model.receipts || [];
+        const n = (st) => rc.filter((r) => r.status === st).length;
+        const parts = [["ok", "성공"], ["partial", "부분 성공"], ["fail", "실패"], ["skip", "건너뜀"]].filter(([st]) => n(st)).map(([st, label]) => `${label} ${n(st)}개`);
+        announce(`분석을 마쳤습니다. 파일 ${rc.length}개 중 ${parts.join(", ")}. 결과는 아래 시간축 종합 리포트에 있습니다.`);
       };
       dropZone.addEventListener("dragover", (e) => { e.preventDefault(); dropZone.classList.add("dragover"); });
       dropZone.addEventListener("dragleave", () => dropZone.classList.remove("dragover"));
