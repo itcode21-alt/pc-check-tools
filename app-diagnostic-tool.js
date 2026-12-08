@@ -5690,23 +5690,40 @@ if (diagnosticRoot) {
       const next = basketRoot.querySelector("[data-basket-analyze]");
       next?.focus({ preventScroll: true });
     };
+    // '이 결과로 종합진단 계속하기'는 담고 나서 '종합 분석하기'를 한 번 더 누르게 하지 않고 바로 종합 분석을 시작한다.
+    // 이미 다른 자료가 담겨 있으면 그 자료까지 함께 분석되므로 그때만 한 번 묻는다.
+    const startCombinedNow = () => {
+      focusCombined();
+      if (!combinedPending && !finalPending && basketItems.length) runCombinedAnalysis();
+    };
     const openBasketConfirm = (item, continueToCombined = false) => {
+      if (continueToCombined && item.type === "log" && String(item.key).startsWith("timeline:")) {
+        // 시간축 리포트를 다시 담으면(시각 보정 뒤 등) 예전 리포트를 바꿔 넣는다(같은 사건이 두 번 분석되지 않게).
+        const others = basketItems.filter((existing) => !String(existing.key).startsWith("timeline:") || existing.key === item.key);
+        if (others.length !== basketItems.length) { basketItems = others; writeBasket(basketItems); renderBasket(); }
+      }
       if (basketItems.some((existing) => existing.key === item.key) && continueToCombined) {
-        focusCombined();
+        if (basketAnalysisText) focusCombined(); else startCombinedNow();
         return;
       }
+      const add = () => {
+        if (!basketItems.some((existing) => existing.key === item.key)) {
+          basketItems = [...basketItems, item];
+          writeBasket(basketItems);
+          renderBasket();
+        }
+      };
+      if (continueToCombined && !basketItems.length) { add(); startCombinedNow(); return; }
       openConfirmDialog({
         title: continueToCombined ? "이 결과로 종합진단 계속하기" : "진단 카트에 담기",
         item: `[${typeLabelLookup[item.type] || item.type}] ${item.title}`,
-        message: continueToCombined ? "이 결과를 담고 종합진단으로 이동합니다. 다른 자료를 추가한 뒤 분석할 수 있습니다." : "이 결과를 담으면 종합진단에서 다른 자료와 함께 분석할 수 있습니다.",
-        okLabel: continueToCombined ? "담고 이동" : "담기",
+        message: continueToCombined
+          ? `이미 담긴 항목 ${basketItems.length}개와 함께 바로 종합 분석합니다. 다른 PC나 다른 증상의 자료라면 취소하고 카트에서 먼저 빼 주세요.`
+          : "이 결과를 담으면 종합진단에서 다른 자료와 함께 분석할 수 있습니다.",
+        okLabel: continueToCombined ? "담고 분석" : "담기",
         onConfirm: () => {
-          if (!basketItems.some((existing) => existing.key === item.key)) {
-            basketItems = [...basketItems, item];
-            writeBasket(basketItems);
-            renderBasket();
-          }
-          if (continueToCombined) focusCombined();
+          add();
+          if (continueToCombined) startCombinedNow();
         },
       });
     };
@@ -6008,6 +6025,13 @@ if (diagnosticRoot) {
       }
     };
     renderBasket();
+    // 덤프 분석기에서 '이 결과로 종합진단 계속하기'로 넘어온 경우: 담긴 자료로 바로 종합 분석을 시작한다.
+    try {
+      if (sessionStorage.getItem("pc_diagnosis_autorun") === "1") {
+        sessionStorage.removeItem("pc_diagnosis_autorun");
+        if (basketItems.length) setTimeout(startCombinedNow, 0);
+      }
+    } catch { /* 저장소를 못 쓰면 예전처럼 '종합 분석하기'를 누르면 된다 */ }
     diagnosticRoot.addEventListener("change", (event) => {
       const checklist = event.target.closest("[data-checklist-id]");
       if (checklist) {
@@ -7682,7 +7706,8 @@ self.onmessage = async (event) => {
         const verdicts = [...new Set(withHw.map((i) => i.verdict))];
         const advice = verdicts.map((v) => VERDICT[v][2]);
         return {
-          key: `timeline:${Date.now()}`,
+          // 같은 리포트(같은 파일·같은 보정)는 같은 키 → 다시 눌러도 종합 분석을 또 돌리지 않는다. 내용이 바뀌면 새 키.
+          key: `timeline:${(() => { const t = resultBox.dataset.reportText || String(Date.now()); let h = 2166136261; for (let i = 0; i < t.length; i += 1) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); })()}`,
           type: "log",
           title: `시간축 종합 리포트 · 사건 ${analysis.incidents.length}건`,
           summary: `HWiNFO ${analysis.sessions.length}개·이벤트 ${analysis.allEvents.length.toLocaleString()}건·덤프 ${analysis.dumps.length}개를 같은 시각으로 겹쳐 본 결과입니다. 사건 ${analysis.incidents.length}건 중 ${withHw.length}건은 HWiNFO 기록으로 사건 직전 상태를 확인했습니다.`,
