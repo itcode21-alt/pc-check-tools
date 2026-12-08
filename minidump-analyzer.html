@@ -1015,6 +1015,17 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\
         items.push(dump);
       }
       if (lastEvtx) items.push(buildEvtxBasketItem(lastEvtx));
+      if (lastVerdict && lastVerdict.biosWarning) {
+        // 저절로 꺼지는 PC: BIOS 업데이트 중 꺼지면 보드가 부팅되지 않을 수 있어 종합진단 쪽 점검에서도 빼고 CMOS 초기화로 안내한다.
+        items.forEach((item) => {
+          item.checks = (item.checks || []).map((c) => /BIOS/.test(c) && /최신|업데이트/.test(c)
+            ? c.replace(/BIOS·\s*/, '').replace(/BIOS\s*(최신화|업데이트)[,·]?\s*/, '') + ' (저절로 꺼지는 PC라 BIOS 업데이트는 하지 말고, 설정 문제는 CMOS 초기화로 확인)'
+            : c);
+        });
+      }
+      // 여기서 답한 부품 교체·검사 결과를 함께 넘겨, 종합진단 2단계에서 같은 질문을 다시 묻지 않게 한다.
+      const swaps = getSwaps();
+      if (items.length && swaps.length) items[0].evidence = { ...(items[0].evidence || {}), swaps };
       openConfirmDialog({
         title: '이 결과로 종합진단 계속하기',
         item: items.map((item) => item.title).join(' · '),
@@ -1022,7 +1033,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\
         onConfirm: () => {
           const basket = readBasket();
           items.forEach((item) => {
-            if (!basket.some((existing) => existing.key === item.key)) basket.push(item);
+            const i = basket.findIndex((existing) => existing.key === item.key);
+            if (i < 0) basket.push(item);
+            else if (item.evidence && item.evidence.swaps) basket[i] = { ...basket[i], evidence: { ...(basket[i].evidence || {}), swaps: item.evidence.swaps } };
           });
           if (!writeBasket(basket)) {
             document.getElementById('dmp-basket-status').textContent = '분석 결과를 브라우저에 저장하지 못했습니다.';

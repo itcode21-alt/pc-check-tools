@@ -3247,6 +3247,38 @@ const renderBoardSection = () => {
     `;
   };
 
+  // 시간축 파싱 보조 함수. 화면(시간축 리포트)과 Web Worker(대용량 파싱) 양쪽에서 쓰므로 DOM에 기대지 않는 바깥쪽에 둔다.
+  const hasExplicitZone = (raw) => /(?:Z|[+-]\d{2}:?\d{2})\s*$/i.test(String(raw || "").trim());
+  const levelOf = (raw) => {
+    const value = String(raw || "").toLowerCase().trim();
+    if (/^[1-4]$/.test(value)) return Number(value);
+    if (/critical|위험|치명|심각/.test(value)) return 1;
+    if (/error|오류/.test(value)) return 2;
+    if (/warning|경고/.test(value)) return 3;
+    if (/information|정보|info/.test(value)) return 4;
+    return 4;
+  };
+  const quickXmlEvent = (xml, fallbackTime) => {
+    const id = (xml.match(/<EventID[^>]*>(\d+)<\/EventID>/i) || [])[1];
+    if (!id) return null;
+    const timeAttr = (xml.match(/<TimeCreated[^>]*SystemTime=["']([^"']+)["']/i) || [])[1];
+    const hasFallback = fallbackTime instanceof Date && !Number.isNaN(fallbackTime.getTime());
+    const t = hasFallback ? fallbackTime.getTime() : (timeAttr ? Date.parse(timeAttr.replace(" ", "T")) : NaN);
+    if (Number.isNaN(t)) return null;
+    return {
+      t,
+      // EVTX 레코드 시각은 FILETIME(UTC)이다. 텍스트·XML은 SystemTime에 Z/오프셋이 있을 때만 UTC 명시로 본다.
+      utc: hasFallback ? true : hasExplicitZone(timeAttr),
+      id,
+      source: (xml.match(/<Provider[^>]*Name=["']([^"']+)["']/i) || [])[1] || "",
+      level: levelOf((xml.match(/<Level>(\d+)<\/Level>/i) || [])[1]),
+      bugcheck: (xml.match(/<Data Name=["']BugcheckCode["']>([^<]+)<\/Data>/i) || [])[1] || "",
+    };
+  };
+  // Web Worker 안에서 불러오면(document 없음) DOM 코드는 건너뛰고 무거운 파서만 돌려준다(시간축 대용량 파싱용).
+  if (typeof document === "undefined") {
+    return { parseEvtxArrayBuffer, analyzeHardwareLog, quickXmlEvent, setHardwareLogMeta: (meta) => { currentHardwareLogMeta = meta; } };
+  }
 const diagnosticRoot = document.querySelector("[data-diagnostic-root]");
 
 if (diagnosticRoot) {
@@ -4720,6 +4752,52 @@ if (diagnosticRoot) {
     // 항목을 여러 개 담을수록(로그·이벤트 전체담기 등) 더 오래 걸릴 수 있어
     // 120초로 여유를 더 두었다.
     const AI_ASK_TIMEOUT_MS = 120000;
+    // AI 진행 상태바. AI 서버는 중간 진행률을 알려 주지 않으므로 경과 시간으로 채우는 '예상 진행'이며,
+    // 답이 오기 전에는 95%를 넘지 않는다. 실제 진행률처럼 보이지 않게 화면에 그렇다고 적는다.
+    const aiProgressHtml = (label) => `<div class="ai-progress" data-ai-progress><p class="ai-progress-label"><span data-ai-progress-text>${escapeEventText(label)}</span> <span class="muted" data-ai-progress-time>0초 경과</span></p>`
+      + `<progress max="100" value="0" aria-label="AI 분석 예상 진행"></progress>`
+      + `<small class="muted">경과 시간으로 채우는 예상 진행입니다. 보통 20~60초, 길면 2분까지 걸립니다.</small></div>`;
+    const startAiProgress = (root, expectedSec = 35) => {
+      let started = Date.now();
+      let slowNoted = false;
+      const tick = () => {
+        const box = root?.querySelector("[data-ai-progress]");
+        if (!box) { clearInterval(timer); return; }
+        const sec = (Date.now() - started) / 1000;
+        const bar = box.querySelector("progress");
+        if (bar) bar.value = Math.min(95, 95 * (1 - Math.exp(-sec / expectedSec)));
+        const time = box.querySelector("[data-ai-progress-time]");
+        if (time) time.textContent = `${Math.round(sec)}초 경과`;
+        if (!slowNoted && sec > 75) {
+          slowNoted = true;
+          const text = box.querySelector("[data-ai-progress-text]");
+          if (text) text.textContent += " (평소보다 오래 걸리고 있습니다. 다른 분석이 먼저 처리되는 중일 수 있습니다)";
+        }
+      };
+      const timer = setInterval(tick, 500);
+      tick();
+      return {
+        stop: () => clearInterval(timer),
+        restart: (label) => {
+          started = Date.now();
+          slowNoted = false;
+          const text = root?.querySelector("[data-ai-progress-text]");
+          if (text && label) text.textContent = label;
+          tick();
+        },
+      };
+    };
+    if (!document.getElementById("ai-progress-style")) {
+      const style = document.createElement("style");
+      style.id = "ai-progress-style";
+      style.textContent = `
+        .ai-progress, .tl-progress { margin: 10px 0; }
+        .ai-progress p, .tl-progress p { margin: 0 0 6px; }
+        .ai-progress progress, .tl-progress progress { width: 100%; height: 12px; accent-color: var(--accent-link); }
+        .ai-progress small { display: block; margin-top: 4px; }
+      `;
+      document.head.appendChild(style);
+    }
     // ───── 개선 활용 동의 수집 + 엄지 피드백 ─────
     // 체크박스를 직접 켠 경우에만 익명화 요약을 보낸다. 원본 로그·이벤트 메시지·이름·실제 날짜는 보내지 않는다.
     const COMBO_RULES_VERSION = "combo-20261102";
@@ -5240,7 +5318,7 @@ if (diagnosticRoot) {
       return { ranked, hasSignal: Object.keys(score).length > 0, score };
     };
     const swapAnswerLabel = (item, result) => (result === "repeated" || result === "ok" ? item.yes : item.no);
-    const getSwapAnswers = () => SWAP_ITEMS.filter((item) => swapState[item.key]?.result).map((item) => ({ ...item, result: swapState[item.key].result, date: swapState[item.key].date || "" }));
+    const getSwapAnswers = () => (importAnalyzerSwaps(), SWAP_ITEMS).filter((item) => swapState[item.key]?.result).map((item) => ({ ...item, result: swapState[item.key].result, date: swapState[item.key].date || "" }));
     const basketMentionsPowerOff = () => /Kernel-Power|전원이 (갑자기 )?꺼|꺼짐|예기치 않(게|은) 종료/.test(JSON.stringify(basketItems.map((item) => [item.title, item.summary, item.causes])));
     // 답만으로 규칙에 따라 후보를 좁힌다(AI와 별개). 근거가 부족하면 단정하지 않는다.
     const narrowBySwaps = () => {
@@ -5329,7 +5407,29 @@ if (diagnosticRoot) {
       });
       return lines;
     };
+    // 덤프 분석기에서 이미 답한 교체·검사 결과(담은 자료의 evidence.swaps)를 가져와 같은 질문을 두 번 묻지 않는다.
+    // 담은 자료 하나당 한 번만 가져오므로, 여기서 답을 지우거나 바꾸면 그 값이 유지된다.
+    const importedSwapItems = new Set();
+    const importAnalyzerSwaps = () => {
+      let count = 0;
+      basketItems.forEach((item) => {
+        const list = item?.evidence?.swaps;
+        if (!Array.isArray(list) || !list.length || importedSwapItems.has(item.key)) return;
+        importedSwapItems.add(item.key);
+        list.forEach((x) => {
+          const it = x && SWAP_BY_KEY[x.part];
+          if (!it || swapState[x.part]?.result) return;
+          const allowed = it.kind === "test" ? ["ok", "error"] : ["repeated", "resolved"];
+          if (!allowed.includes(x.result)) return;
+          swapState[x.part] = { result: x.result, date: typeof x.date === "string" ? x.date : "", from: "analyzer" };
+          count += 1;
+        });
+      });
+      return count;
+    };
     const renderSwapCheck = () => {
+      importAnalyzerSwaps();
+      const fromAnalyzer = Object.values(swapState).filter((x) => x?.result && x.from === "analyzer").length;
       const { score, hasSignal } = rankSwapItems();
       const groups = PART_GROUPS.map((group, index) => {
         const rel = group.hyps.reduce((sum, hyp) => sum + (score[hyp] || 0), 0);
@@ -5366,6 +5466,7 @@ if (diagnosticRoot) {
             <span>${answered}개 답함</span>
           </div>
           <p class="muted"><strong>파워를 뺀 부품은 바꾸기 전에 소프트웨어 검사부터</strong> 해 보세요(그래픽카드 부하 테스트·MemTest86·저장장치 상태·CPU 진단·부하 중 온도·시스템 파일 검사). 그래도 애매하면 CPU·메인보드를 뺀 부품은 규격만 맞으면 다른 부품으로 바꿔 볼 수 있습니다. 해 본 것만 답하세요. 답은 아래 <strong>최종 결과</strong>에 반영됩니다.</p>
+          ${fromAnalyzer ? `<p class="swap-imported-note" role="note">덤프 분석기에서 답한 ${fromAnalyzer}개를 그대로 가져왔습니다. 다시 답할 필요 없이, 바뀐 것만 고치거나 새로 해 본 것만 더 답하세요.</p>` : ""}
           <p class="muted swap-order-note">${escapeEventText(orderNote)}</p>
           <div class="part-cards">${shown.map(card).join("")}</div>
           ${hidden.length ? `<details class="swap-more"><summary>로그 근거 없는 부품 ${hidden.length}개 (이미 교체·검사했다면 여기서 답하세요)</summary><div class="part-cards">${hidden.map((group, i) => card(group, shown.length + i)).join("")}</div></details>` : ""}
@@ -5391,6 +5492,7 @@ if (diagnosticRoot) {
         .swap-check .swap-row { padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
         .swap-check .swap-row.is-answered { border-color: color-mix(in srgb, #16a34a 45%, var(--line)); }
         .swap-check .swap-row > strong { display: block; font-size: .93rem; }
+        .swap-check .swap-imported-note { margin: 6px 0; padding: 6px 10px; border-radius: 8px; font-size: .88rem; background: color-mix(in srgb, #16a34a 10%, transparent); border: 1px solid color-mix(in srgb, #16a34a 35%, var(--line)); }
         .swap-check .swap-reason { display: inline-block; margin: 3px 0 0; padding: 1px 8px; border-radius: 999px; font-size: .76rem; font-weight: 700; color: var(--accent-link); background: color-mix(in srgb, var(--accent-link) 10%, transparent); }
         .swap-check .swap-row > small { display: block; color: var(--text-secondary); margin: 2px 0 6px; }
         .swap-check .swap-opts { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
@@ -5461,7 +5563,8 @@ if (diagnosticRoot) {
       const doneItems = items.filter((item) => checklistState[item.id]);
       const rule = renderFinalRuleSummary();
       const head = '<p class="eyebrow">3단계</p><h4>최종 종합 결과</h4>';
-      box.innerHTML = `<section class="final-result">${head}${rule}<p class="muted">체크한 점검과 답을 반영해 AI가 최종 결론을 정리하는 중입니다… (최대 1분 정도 걸릴 수 있습니다)</p></section>`;
+      box.innerHTML = `<section class="final-result">${head}${rule}${aiProgressHtml("체크한 점검과 답을 반영해 AI가 최종 결론을 정리하는 중입니다…")}</section>`;
+      const progress = startAiProgress(box, 25);
       box.scrollIntoView({ behavior: "smooth", block: "start" });
       const checkSection = [
         "[사용자가 직접 해 본 권장 점검]",
@@ -5513,8 +5616,7 @@ if (diagnosticRoot) {
         }
         // 빈 답(서버 쪽 시간 초과·AI가 다른 질문 처리 중)이나 일시 오류면 한 번만 다시 시도한다.
         if (!data || !data.answer) {
-          const waitNote = box.querySelector(".final-result > p.muted:last-child");
-          if (waitNote) waitNote.textContent = "AI 응답이 늦어 한 번 더 시도하는 중입니다… (최대 2분)";
+          progress.restart("AI 응답이 비어 와서 한 번 더 시도하는 중입니다…");
           try {
             data = await ask();
             reached = true;
@@ -5528,6 +5630,7 @@ if (diagnosticRoot) {
         finalAnalysisText = "";
         box.innerHTML = `<section class="final-result">${head}${rule}${renderAiMissingNotice("AI 서비스에 연결할 수 없었습니다. 위 규칙 기반 결과를 참고하세요.")}</section>`;
       } finally {
+        progress.stop();
         finalPending = false;
         setFinalRunState();
       }
@@ -5697,6 +5800,7 @@ if (diagnosticRoot) {
       basketItems = session.basket;
       checklistState = session.checklist || {};
       swapState = session.swaps && typeof session.swaps === "object" ? session.swaps : {};
+      basketItems.forEach((item) => importedSwapItems.add(item.key)); // 저장된 답을 그대로 쓴다
       basketAnalysisText = session.analysisText || "";
       timeAnalysisScope = session.timeScope || null;
       writeBasket(basketItems);
@@ -5713,6 +5817,7 @@ if (diagnosticRoot) {
       basketItems = [];
       checklistState = {};
       swapState = {};
+      importedSwapItems.clear();
       basketAnalysisText = "";
       finalAnalysisText = "";
       timeAnalysisScope = null;
@@ -5866,7 +5971,8 @@ if (diagnosticRoot) {
       const finalBox = basketRoot.querySelector("[data-final-result]");
       if (finalBox) finalBox.innerHTML = "";
       finalAnalysisText = "";
-      resultBox.innerHTML = `${priorityHtml}<p class="muted">담은 항목을 종합해 분석하는 중입니다… (최대 1분 정도 걸릴 수 있습니다)</p>`;
+      resultBox.innerHTML = `${priorityHtml}${aiProgressHtml("AI가 담은 항목을 종합해 분석하는 중입니다…")}`;
+      const progress = startAiProgress(resultBox, 35);
       try {
         const controller = new AbortController();
         const timeout = setTimeout(() => controller.abort(), AI_ASK_TIMEOUT_MS);
@@ -5888,6 +5994,7 @@ if (diagnosticRoot) {
         basketAnalysisText = "[AI 분석 누락] AI 서비스에 연결할 수 없어 사이트 자체 오류 데이터베이스 기준으로 원인·점검 항목을 안내했습니다.";
         resultBox.innerHTML = priorityHtml + buildBasketFallback(analysisItems, "AI 서비스에 연결할 수 없었습니다.");
       } finally {
+        progress.stop();
         combinedPending = false;
         setFinalRunState();
       }
@@ -5909,6 +6016,7 @@ if (diagnosticRoot) {
         const key = swapInput.dataset.swapKey || swapInput.dataset.swapDate;
         const cur = { ...(swapState[key] || {}) };
         if (swapInput.dataset.swapKey) cur.result = swapInput.value; else cur.date = swapInput.value;
+        delete cur.from; // 여기서 고친 답은 덤프 분석기에서 가져온 답이 아니다
         if (cur.result) swapState[key] = cur; else delete swapState[key];
         // 같은 질문이 진단 카트와 종합 판단 두 곳에 있을 수 있어 둘 다 맞춘다.
         diagnosticRoot.querySelectorAll(`[data-swap-key="${key}"]`).forEach((radio) => {
@@ -6692,6 +6800,101 @@ if (diagnosticRoot) {
       // 화면 읽기 프로그램에는 리포트 전체가 아니라 진행·완료·오류만 짧게 알린다(결과 상자는 aria-live 아님).
       const announce = (text) => { if (statusBox) { statusBox.textContent = ""; setTimeout(() => { statusBox.textContent = text; }, 50); } };
       const clearBtn = tlRoot.querySelector("[data-timeline-clear]");
+      // ── Web Worker: EVTX 이진 파싱과 HWiNFO CSV 분석을 화면 스레드 밖에서 돌린다 ──
+      // 같은 app-diagnostic-tool.js를 Worker 안에서 불러오면 document가 없어 파서만 돌려준다(파일 맨 앞쪽 참고).
+      // 별도 파일 없이 Blob으로 만든다. Worker를 만들 수 없거나 실패하면 runInWorker가 null을 돌려주고, 호출한 쪽이 예전처럼 직접 처리한다.
+      const diagScriptSrc = document.querySelector('script[src*="app-diagnostic-tool.js"]')?.src || "";
+      let parseWorker = null;
+      let parseWorkerUrl = "";
+      let workerBroken = !diagScriptSrc || typeof Worker === "undefined" || typeof Blob === "undefined";
+      let workerSeq = 0;
+      const workerJobs = new Map();
+      let cancelRequested = false;
+      let dumpAbort = null;
+      const workerBoot = (src) => `self.window = self;
+let api = null, bootError = "";
+try { importScripts(${JSON.stringify(src)}); api = self.__initDiagnosticTool({ data: {}, escapeEventText: (v) => String(v == null ? "" : v) }); } catch (e) { bootError = String((e && e.message) || e); }
+self.onmessage = async (event) => {
+  const { id, op, file, text, meta } = event.data || {};
+  if (!api || !api.parseEvtxArrayBuffer) { self.postMessage({ id, error: bootError || "parser unavailable", broken: true }); return; }
+  try {
+    if (op === "evtx") {
+      const parsed = api.parseEvtxArrayBuffer(await file.arrayBuffer());
+      const total = parsed.records.length;
+      const events = [];
+      parsed.records.forEach((record, index) => {
+        const ev = api.quickXmlEvent(record.xml, record.timeCreated);
+        if (ev) { ev.rec = record.recordNumber; events.push(ev); }
+        if (index % 1000 === 0) self.postMessage({ id, progress: { done: index, total } });
+      });
+      self.postMessage({ id, result: { events, records: total, errors: (parsed.errors || []).length } });
+    } else if (op === "hwinfo") {
+      api.setHardwareLogMeta(meta || null);
+      let report;
+      try { report = api.analyzeHardwareLog(text, "hwinfo"); } finally { api.setHardwareLogMeta(null); }
+      self.postMessage({ id, result: report });
+    } else {
+      self.postMessage({ id, error: "unknown op" });
+    }
+  } catch (e) { self.postMessage({ id, error: String((e && e.message) || e) }); }
+};`;
+      const stopWorker = () => {
+        if (parseWorker) { try { parseWorker.terminate(); } catch { /* 이미 종료됨 */ } }
+        if (parseWorkerUrl) URL.revokeObjectURL(parseWorkerUrl);
+        parseWorker = null;
+        parseWorkerUrl = "";
+      };
+      const getWorker = () => {
+        if (workerBroken) return null;
+        if (parseWorker) return parseWorker;
+        try {
+          parseWorkerUrl = URL.createObjectURL(new Blob([workerBoot(diagScriptSrc)], { type: "text/javascript" }));
+          parseWorker = new Worker(parseWorkerUrl);
+          parseWorker.onmessage = (event) => {
+            const msg = event.data || {};
+            const job = workerJobs.get(msg.id);
+            if (!job) return;
+            if (msg.progress) { job.onProgress?.(msg.progress); return; }
+            workerJobs.delete(msg.id);
+            if (msg.broken) { workerBroken = true; stopWorker(); }
+            if (msg.error) job.reject(new Error(msg.error)); else job.resolve(msg.result);
+          };
+          parseWorker.onerror = (event) => {
+            event.preventDefault?.();
+            workerBroken = true;
+            workerJobs.forEach((job) => job.reject(new Error("worker error")));
+            workerJobs.clear();
+            stopWorker();
+          };
+        } catch {
+          workerBroken = true;
+          stopWorker();
+          return null;
+        }
+        return parseWorker;
+      };
+      // Worker 결과를 돌려준다. Worker를 못 쓰거나 Worker 안에서 실패하면 null(호출한 쪽이 직접 처리). 취소면 예외.
+      const runInWorker = async (op, payload, onProgress) => {
+        const worker = getWorker();
+        if (!worker) return null;
+        try {
+          return await new Promise((resolve, reject) => {
+            const id = ++workerSeq;
+            workerJobs.set(id, { resolve, reject, onProgress });
+            worker.postMessage({ id, op, ...payload });
+          });
+        } catch (error) {
+          if (error?.cancelled || cancelRequested) throw Object.assign(new Error("취소"), { cancelled: true });
+          return null;
+        }
+      };
+      const cancelReading = () => {
+        cancelRequested = true;
+        stopWorker();
+        workerJobs.forEach((job) => job.reject(Object.assign(new Error("취소"), { cancelled: true })));
+        workerJobs.clear();
+        dumpAbort?.abort();
+      };
       const TL_DMP_API = "https://ai.itsvc.co.kr/api/minidump/analyze";
       const esc = (value) => escapeEventText(value);
       const MIN = 60000;
@@ -6703,32 +6906,6 @@ if (diagnosticRoot) {
       let lastAnalysis = null;
 
       // ── 파일 읽기 ──────────────────────────────────────────────────────────
-      const levelOf = (raw) => {
-        const value = String(raw || "").toLowerCase().trim();
-        if (/^[1-4]$/.test(value)) return Number(value);
-        if (/critical|위험|치명|심각/.test(value)) return 1;
-        if (/error|오류/.test(value)) return 2;
-        if (/warning|경고/.test(value)) return 3;
-        if (/information|정보|info/.test(value)) return 4;
-        return 4;
-      };
-      const quickXmlEvent = (xml, fallbackTime) => {
-        const id = (xml.match(/<EventID[^>]*>(\d+)<\/EventID>/i) || [])[1];
-        if (!id) return null;
-        const timeAttr = (xml.match(/<TimeCreated[^>]*SystemTime=["']([^"']+)["']/i) || [])[1];
-        const hasFallback = fallbackTime instanceof Date && !Number.isNaN(fallbackTime.getTime());
-        const t = hasFallback ? fallbackTime.getTime() : (timeAttr ? Date.parse(timeAttr.replace(" ", "T")) : NaN);
-        if (Number.isNaN(t)) return null;
-        return {
-          t,
-          // EVTX 레코드 시각은 FILETIME(UTC)이다. 텍스트·XML은 SystemTime에 Z/오프셋이 있을 때만 UTC 명시로 본다.
-          utc: hasFallback ? true : hasExplicitZone(timeAttr),
-          id,
-          source: (xml.match(/<Provider[^>]*Name=["']([^"']+)["']/i) || [])[1] || "",
-          level: levelOf((xml.match(/<Level>(\d+)<\/Level>/i) || [])[1]),
-          bugcheck: (xml.match(/<Data Name=["']BugcheckCode["']>([^<]+)<\/Data>/i) || [])[1] || "",
-        };
-      };
       const quickTextEvent = (block) => {
         if (/<Event[\s>]/i.test(block)) return quickXmlEvent(block, null);
         const fields = extractEventViewerFields(block);
@@ -6742,7 +6919,7 @@ if (diagnosticRoot) {
       // 여러 개면(특히 EVTX와 함께) 화면이 멈춘 것처럼 보였다(실사용 화면에서
       // 발견). onProgress로 지금 몇 번째 파일을 처리 중인지 알려 호출한 쪽에서
       // 진행 상황을 보여줄 수 있게 한다.
-      const readFiles = async (fileList, onProgress) => {
+      const readFiles = async (fileList, onProgress, onDetail) => {
         const files = Array.from(fileList || []).filter(Boolean);
         const next = { sessions: [], events: [], dumps: [], notes: [], receipts: [], sizes: { hwinfo: 0, events: 0, dumps: 0 } };
         // 파일별 처리 영수증: 무엇을 어디서(브라우저·서버) 얼마나 읽었고 무엇을 뺐는지 리포트 위에 표로 보여 준다.
@@ -6753,6 +6930,7 @@ if (diagnosticRoot) {
           const eventsBefore = next.events.length;
           const receipt = { name, kind: "", status: "fail", scope: "", excluded: [], startMs: NaN, endMs: NaN, where: BROWSER };
           const fail = (why, status = "fail") => { receipt.status = status; receipt.excluded.push(why); next.notes.push(`${name}: ${why}`); };
+          if (cancelRequested) { receipt.kind = ext ? ext.toUpperCase() : "파일"; receipt.where = "읽지 않음"; fail("분석을 취소함", "skip"); next.receipts[fileIndex] = receipt; continue; }
           onProgress?.(fileIndex + 1, files.length, name);
           try {
             if (ext === "dmp") {
@@ -6762,7 +6940,8 @@ if (diagnosticRoot) {
               const form = new FormData();
               form.append("file", file, name);
               form.append("save_for_improvement", improveConsented("dump") ? "true" : "false");
-              const res = await fetch(TL_DMP_API, { method: "POST", body: form });
+              dumpAbort = new AbortController();
+              const res = await fetch(TL_DMP_API, { method: "POST", body: form, signal: dumpAbort.signal }).finally(() => { dumpAbort = null; });
               if (!res.ok) {
                 const body = await res.json().catch(() => ({}));
                 const detail = body.detail;
@@ -6781,16 +6960,23 @@ if (diagnosticRoot) {
               receipt.kind = "이벤트 로그(.evtx)";
               receipt.where = "브라우저(종합 판단 받기를 누를 때만 서버로 전송)";
               if (file.size > 64 * 1024 * 1024) { fail("64MB를 넘어 건너뜀", "skip"); continue; }
-              const parsed = parseEvtxArrayBuffer(await file.arrayBuffer());
-              let added = 0;
-              parsed.records.forEach((record) => {
-                const event = quickXmlEvent(record.xml, record.timeCreated);
-                if (event) { event.rec = record.recordNumber; next.events.push(event); added += 1; }
-              });
+              // 큰 EVTX는 화면이 멈추지 않도록 Web Worker에서 해석한다. Worker를 못 쓰면 예전처럼 여기서 처리한다.
+              let parsedEvtx = await runInWorker("evtx", { file }, (p) => onDetail?.(`이벤트 해석 중 ${p.done.toLocaleString()} / ${p.total.toLocaleString()}건`, p.total ? p.done / p.total : 0));
+              if (!parsedEvtx) {
+                const parsed = parseEvtxArrayBuffer(await file.arrayBuffer());
+                const events = [];
+                parsed.records.forEach((record) => {
+                  const event = quickXmlEvent(record.xml, record.timeCreated);
+                  if (event) { event.rec = record.recordNumber; events.push(event); }
+                });
+                parsedEvtx = { events, records: parsed.records.length, errors: parsed.errors?.length || 0 };
+              }
+              const added = parsedEvtx.events.length;
+              parsedEvtx.events.forEach((event) => next.events.push(event));
               if (!added) fail("이벤트를 읽지 못함");
               else {
                 receipt.status = "ok";
-                const unread = parsed.records.length - added + (parsed.errors?.length || 0);
+                const unread = parsedEvtx.records - added + parsedEvtx.errors;
                 if (unread > 0) { receipt.status = "partial"; receipt.excluded.push(`인식하지 못한 기록 ${unread.toLocaleString()}건`); }
               }
               next.sizes.events += added;
@@ -6800,9 +6986,14 @@ if (diagnosticRoot) {
               if (file.size > maxMiB * 1024 * 1024) { fail(`${maxMiB} MiB를 넘어 건너뜀. 오류 전후 구간을 별도 파일로 기록해 분석하세요.`, "skip"); continue; }
               const text = await decodeHardwareFile(file);
               if (isHwinfoText(text)) {
-                currentHardwareLogMeta = { name, size: file.size, type: file.type };
-                const report = analyzeHardwareLog(text, "hwinfo");
-                currentHardwareLogMeta = null;
+                onDetail?.("센서 기록 분석 중", 0.3);
+                const meta = { name, size: file.size, type: file.type };
+                let report = await runInWorker("hwinfo", { text, meta });
+                if (!report) {
+                  currentHardwareLogMeta = meta;
+                  report = analyzeHardwareLog(text, "hwinfo");
+                  currentHardwareLogMeta = null;
+                }
                 receipt.kind = "HWiNFO 센서 로그";
                 if (!report.timeline) { fail("시간 열을 읽지 못해 시간축에 올릴 수 없음"); continue; }
                 next.sessions.push({ name, report });
@@ -6835,7 +7026,8 @@ if (diagnosticRoot) {
               fail("지원하지 않는 형식", "skip");
             }
           } catch (error) {
-            fail(`읽지 못함(${(error && error.message) || "오류"})`);
+            if (cancelRequested || error?.cancelled) { cancelRequested = true; fail("분석을 취소함", "skip"); }
+            else fail(`읽지 못함(${(error && error.message) || "오류"})`);
           } finally {
             next.receipts[fileIndex] = receipt;
           }
@@ -6875,7 +7067,6 @@ if (diagnosticRoot) {
       const timelineLogLimitMiB = (extension) => /^(?:csv|log)$/i.test(extension) ? 64 : 40;
       const NEAR_MS = 90000; // 사건 직전에 끝난 로그를 "사건을 덮는 로그"로 채택하는 허용 간격(기존 값)
       const STALE_MS = 24 * 60 * MIN; // 이보다 오래 전에 끝난 로그는 "구간 밖"으로 본다
-      const hasExplicitZone = (raw) => /(?:Z|[+-]\d{2}:?\d{2})\s*$/i.test(String(raw || "").trim());
       const HEAT_KEYS = ["cpuTemp", "gpuTemp", "gpuHotspot", "vrmTemp", "diskTemp", "hddTemp", "chipsetTemp"];
       const RAIL_KEYS = ["psuMain12v", "psuMain5v", "gpu12vInput", "gpu8pinInput"];
       const bucketRange = (tl, from, to) => {
@@ -7666,13 +7857,34 @@ if (diagnosticRoot) {
       const run = async (fileList) => {
         const files = Array.from(fileList || []);
         if (!files.length) return;
-        resultBox.innerHTML = `<p class="muted">🔍 ${files.length}개 파일을 읽는 중입니다… (EVTX가 크면 몇 초 걸립니다)</p>`;
+        cancelRequested = false;
+        // 진행 표시는 한 번만 그리고 글자·막대 값만 바꾼다(취소 단추의 키보드 포커스가 사라지지 않도록).
+        resultBox.innerHTML = `<div class="tl-progress" data-tl-progress><p><span data-tl-progress-text>🔍 ${files.length}개 파일을 읽는 중입니다…</span> <span class="muted" data-tl-progress-detail></span></p>`
+          + `<progress max="${files.length}" value="0" aria-label="파일 읽기 진행" data-tl-progress-bar></progress>`
+          + `<p><button type="button" class="btn secondary code-button" data-timeline-cancel>분석 취소</button> <span class="muted">큰 이벤트 로그·센서 기록은 화면이 멈추지 않도록 따로 처리합니다.</span></p></div>`;
         resultBox.setAttribute("aria-busy", "true");
         announce(`파일 ${files.length}개를 읽는 중입니다.`);
+        const progressText = resultBox.querySelector("[data-tl-progress-text]");
+        const progressDetail = resultBox.querySelector("[data-tl-progress-detail]");
+        const progressBar = resultBox.querySelector("[data-tl-progress-bar]");
+        let fileNo = 0;
         await new Promise((resolve) => setTimeout(resolve, 30));
         model = await readFiles(files, (index, total, name) => {
-          resultBox.innerHTML = `<p class="muted">🔍 파일을 읽는 중입니다… (${index}/${total}: ${esc(name)})${name.toLowerCase().endsWith(".dmp") ? " — 덤프는 분석 서버로 보내 몇 초 걸릴 수 있습니다" : ""}</p>`;
+          fileNo = index;
+          if (progressText) progressText.textContent = `🔍 파일을 읽는 중입니다… (${index}/${total}: ${name})${name.toLowerCase().endsWith(".dmp") ? " — 덤프는 분석 서버로 보내 몇 초 걸릴 수 있습니다" : ""}`;
+          if (progressDetail) progressDetail.textContent = "";
+          if (progressBar) progressBar.value = index - 1;
+        }, (detail, fraction) => {
+          if (progressDetail) progressDetail.textContent = detail;
+          if (progressBar && fileNo) progressBar.value = fileNo - 1 + Math.max(0, Math.min(1, fraction || 0));
         });
+        if (cancelRequested) {
+          resultBox.removeAttribute("aria-busy");
+          resultBox.innerHTML = `<div class="log-alert log-alert--low"><strong>분석을 취소했습니다</strong><p>파일을 다시 올리면 처음부터 분석합니다.</p></div>${renderReceipts(model.receipts)}`;
+          announce("분석을 취소했습니다.");
+          model = null;
+          return;
+        }
         vState = { evtxFiles: files.filter((f) => /\.evtx$/i.test(f.name || "")), dumps: model.dumps.map((d) => ({ ...d.data, fileName: d.name, modules: undefined })), evtxResult: null, verdict: null, po: {} };
         renderVerdictIntro();
         if (!model.sessions.length && !model.events.length && !model.dumps.length) {
@@ -7722,6 +7934,7 @@ if (diagnosticRoot) {
       offsetMinInput?.addEventListener("change", render);
       clearBtn.addEventListener("click", () => { model = null; resultBox.innerHTML = ""; clearBtn.hidden = true; vState = { evtxFiles: [], dumps: [], evtxResult: null, verdict: null, po: {} }; if (verdictBox) verdictBox.innerHTML = ""; });
       tlRoot.addEventListener("click", async (event) => {
+        if (event.target.closest("[data-timeline-cancel]")) { cancelReading(); return; }
         const apply = event.target.closest("[data-timeline-apply-offset]");
         if (apply) { offsetInput.value = apply.dataset.timelineApplyOffset; if (offsetMinInput) offsetMinInput.value = "0"; render(); return; }
         if (event.target.closest("[data-timeline-cart]")) {
@@ -7799,6 +8012,7 @@ if (boardRoot) {
 //   diag_result : 그 패널의 결과 영역에 실제 결과가 처음 표시됐을 때(진행 중 문구·"AI 분석 누락" 안내는 제외)
 // 입력한 글자·붙여넣은 로그·파일 이름·결과 문장은 보내지 않고 패널 종류(mode)만 보낸다.
 (() => {
+  if (typeof document === "undefined") return; // Web Worker 안에서 파서만 불러올 때는 건너뛴다
   const root = document.querySelector("[data-diagnostic-root]");
   if (!root) return;
   const track = (name, params) => {

@@ -196,3 +196,36 @@ def test_software_tests_come_before_swaps_and_shift_scores():
     P.apply(sc, sw, None, [], ev, [])
     assert sc.score["gpu_hw"] > 1.0 and sc.score["thermal"] < 1.0
     assert any("파워" in e for e in ev if "그래픽카드 부하 테스트" in e)   # 테스트 중 꺼짐은 파워일 수 있다는 주의
+
+
+def test_answered_swaps_are_not_repeated_in_steps_or_remaining_candidates():
+    # 콘센트·전원 버튼 배선까지 바꿔도 반복되면 '남은 후보'에 다시 넣지 않고, 이미 해 본 점검은 점검 순서에서 뺀다.
+    ev = _evtx_cuts(CUTS)
+    done = ["psu", "gpu", "memory", "outlet", "panel", "cooling"]
+    sy = {"types": ["power-off"], "swaps": [{"part": p, "result": "repeated"} for p in done]
+          + [{"part": "gputest", "result": "ok"}, {"part": "memtest", "result": "ok"}]}
+    v = V.build([], ev, None, sy)
+    assert "남은 후보는 CPU·메인보드입니다" in v["headline"]
+    assert "파워 바깥쪽 전원(" not in v["headline"]
+    steps = " ".join(v["steps"])
+    assert "F_PANEL" not in steps and "벽면 콘센트에 직접" not in steps and "케이스 밖(박스 위)" not in steps
+    assert any("CPU 진단 도구" in t for t in v["steps"])        # 아직 안 한 검사는 남긴다
+    assert all(s["share"] >= 1 for s in v["scores"])
+
+
+def test_only_outlet_tested_keeps_panel_as_remaining_candidate():
+    ev = _evtx_cuts(CUTS)
+    sy = {"types": ["power-off"], "swaps": [{"part": "psu", "result": "repeated"}, {"part": "gpu", "result": "repeated"},
+                                            {"part": "outlet", "result": "repeated"}, {"part": "memtest", "result": "ok"}]}
+    v = V.build([], ev, None, sy)
+    if "남은 후보는" in v["headline"]:
+        assert "파워 바깥쪽 전원(케이스 전원 버튼 배선)" in v["headline"]
+    assert "벽면 콘센트에 직접" not in " ".join(v["steps"])
+
+
+def test_drop_answered_steps_needs_both_parts_for_cross_test():
+    cross = "같은 소켓의 다른 메인보드에 CPU를 옮기거나, 다른 CPU를 이 보드에 꽂아 교차 테스트합니다."
+    assert V.drop_answered_steps([cross, "x"], [{"part": "cpu", "result": "repeated"}]) == [cross, "x"]
+    assert V.drop_answered_steps([cross, "x"], [{"part": "cpu", "result": "repeated"}, {"part": "board", "result": "repeated"}]) == ["x"]
+    assert V.drop_answered_steps(["[함께 확인 · 외부 전원] 멀티탭을 빼고 벽면 콘센트에 직접 꽂고"], [{"part": "outlet", "result": "repeated"}]) == \
+        ["[함께 확인 · 외부 전원] 멀티탭을 빼고 벽면 콘센트에 직접 꽂고"]     # 전부 빠지면 원래 목록 유지

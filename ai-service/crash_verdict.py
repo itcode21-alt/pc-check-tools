@@ -6,6 +6,7 @@
 않으며, 판단 근거·한계·"더 정확히 하려면 필요한 자료"를 함께 돌려준다.
 """
 import math
+import re
 from collections import Counter, defaultdict
 from datetime import datetime, timedelta, timezone
 from typing import Optional
@@ -171,6 +172,33 @@ STEPS = {
     ],
 }
 STEPS["gpu_hw"] = STEPS["gpu_link"]
+
+# 부품 교체·검사 질문에 이미 답한 항목과 같은 일을 시키는 점검 단계(답이 있으면 점검 순서에서 뺀다).
+# 키가 '+'로 묶이면 모두 답했을 때만 뺀다(교차 테스트는 CPU·메인보드를 둘 다 바꿔 봐야 끝난다).
+DONE_STEP_PATTERNS = {
+    "outlet": r"벽면 콘센트에 직접|전원 케이블·멀티탭·벽면 콘센트를 바꿔",
+    "panel": r"F_PANEL|케이스 밖\(박스 위\)에 최소 구성",
+    "psu": r"^가능하면 다른 파워로 교차 테스트",
+    "memtest": r"^MemTest86으로 메모리를 여러 패스",
+    "memory": r"^램을 한 개씩 꽂아",
+    "cputest": r"CPU 진단 도구\(Intel Processor Diagnostic Tool",
+    "disktest": r"^CrystalDiskInfo로 SSD/HDD 상태",
+    "temptest": r"^HWiNFO 등으로 CPU·GPU 온도를 기록",
+    "cooling": r"케이스 팬 흐름과 CPU 쿨러 장착·서멀",
+    "gpu": r"다른 그래픽카드로, 또는 이 그래픽카드를 다른 PC",
+    "cpu+board": r"다른 메인보드에 CPU를 옮기거나, 다른 CPU를 이 보드에",
+}
+
+
+def drop_answered_steps(steps: list, swaps: list) -> list:
+    """이미 답한 교체·검사와 같은 점검 단계를 뺀다. 다 빠지면 원래 목록을 그대로 둔다."""
+    answered = {x.get("part") for x in swaps or [] if x.get("result")}
+    pats = [re.compile(p) for k, p in DONE_STEP_PATTERNS.items() if all(part in answered for part in k.split("+"))]
+    if not pats:
+        return steps
+    body = lambda t: re.sub(r"^\[[^\]]*\]\s*", "", t)
+    kept = [t for t in steps if not any(p.search(body(t)) for p in pats)]
+    return kept or steps
 STEPS["cpu_slot"] = STEPS["gpu_link"]
 
 # 핵심 프로세스 종료(0xEF) 덤프에서 프로세스 이름을 확인했을 때 덧붙이는 점검 단계(원인 순위와 별개의 공통 점검)
@@ -746,8 +774,10 @@ def build(dumps: list, evtx: Optional[dict], hardware: Optional[dict] = None, sy
     cvb = cpu_board.assess(dumps, evtx, swaps, known, hwinfo, [h for h, _ in ranked[:3]], po_sig)
     if excluded and top in ("cpu_hw", "power_ext"):
         # 교체·검사로 다른 부품을 걸러 낸 뒤 남은 후보를 그대로 말한다. CPU·메인보드는 둘 중 어느 쪽인지 따로 가린다.
-        headline = (f"교체·검사로 확인한 부품({', '.join(excluded)})을 빼도 증상이 반복됩니다. 남은 후보는 CPU·메인보드와 "
-                    "파워 바깥쪽 전원(콘센트·멀티탭·케이스 전원 버튼 배선)입니다.")
+        repeated = {x["part"] for x in swaps if x.get("result") == "repeated"}
+        ext_left = [name for key, name in (("outlet", "콘센트·멀티탭·전원 케이블"), ("panel", "케이스 전원 버튼 배선")) if key not in repeated]
+        remaining = "CPU·메인보드" + (f"와 파워 바깥쪽 전원({'·'.join(ext_left)})" if ext_left else "")
+        headline = f"교체·검사로 확인한 부품({', '.join(excluded)})을 빼도 증상이 반복됩니다. 남은 후보는 {remaining}입니다."
         if cvb:
             headline += " " + cvb["text"].split(" 교차 테스트 전의")[0]
         steps = (STEPS["power_ext"][:2] + cpu_board.TESTS) if top == "power_ext" else (cpu_board.TESTS[:3] + STEPS["power_ext"][:2] + cpu_board.TESTS[3:])
@@ -773,6 +803,7 @@ def build(dumps: list, evtx: Optional[dict], hardware: Optional[dict] = None, sy
             if extra not in seen:
                 steps.append(f"[함께 확인 · {HYPOTHESES[hyp]}] {extra}")
                 seen.add(extra)
+    steps = drop_answered_steps(steps, swaps)
     guides = []
     for hyp, _ in ranked[:3]:
         for g in GUIDES.get(hyp, []):
@@ -784,7 +815,7 @@ def build(dumps: list, evtx: Optional[dict], hardware: Optional[dict] = None, sy
         "causes": causes, "steps": steps, "evidence": evidence,
         "limitations": limitations, "guides": guides[:4], "nextEvidence": next_evidence,
         "timeline": _sorted_timeline(timeline),
-        "scores": [{"key": h, "title": HYPOTHESES[h], "score": round(s, 1), "share": round(s / total * 100)} for h, s in ranked[:6]],
+        "scores": [{"key": h, "title": HYPOTHESES[h], "score": round(s, 1), "share": round(s / total * 100)} for h, s in ranked[:6] if round(s / total * 100) >= 1],
         "timeLinked": time_linked,
         "hardwareSummary": (hardware or {}).get("summary"),
         "cpuVsBoard": cvb, "swapChecklist": swap_checklist,
