@@ -6582,6 +6582,22 @@ if (diagnosticRoot) {
       const isRoutineGroup = (group) => (/DistributedCOM|^DCOM$/i.test(group.source) && String(group.id) === "10016")
         || (group.level >= 3 && NOISY_EVENT_SOURCE_PATTERN.test(group.source))
         || (group.level >= 3 && /DistributedCOM/i.test(group.source));
+      // 파일별 처리 영수증. 상태는 색만이 아니라 기호·글자로도 구분한다.
+      const RECEIPT_STATUS = { ok: ["✓", "성공", "#15803d"], partial: ["⚠", "부분 성공", "#b45309"], fail: ["✖", "실패", "#b91c1c"], skip: ["⏭", "건너뜀", "#6b7280"] };
+      const renderReceipts = (receipts) => {
+        if (!receipts || !receipts.length) return "";
+        const count = (st) => receipts.filter((r) => r.status === st).length;
+        const summary = ["ok", "partial", "fail", "skip"].filter((st) => count(st)).map((st) => `${RECEIPT_STATUS[st][1]} ${count(st)}`).join(" · ");
+        const range = (r) => (Number.isFinite(r.startMs) ? (r.endMs && r.endMs !== r.startMs ? `${fmtFull(r.startMs)} ~ ${fmtFull(r.endMs)}` : fmtFull(r.startMs)) : "—");
+        const rows = receipts.map((r) => {
+          const [icon, label, color] = RECEIPT_STATUS[r.status] || RECEIPT_STATUS.fail;
+          return `<tr><td>${esc(r.name)}<br><small class="muted">${esc(r.kind || "")}</small></td><td style="white-space:nowrap;color:${color};font-weight:600"><span aria-hidden="true">${icon}</span> ${label}</td><td>${esc(r.scope || "—")}</td><td>${r.excluded.length ? r.excluded.map(esc).join("<br>") : "—"}</td><td>${esc(range(r))}</td><td>${esc(r.where)}</td></tr>`;
+        }).join("");
+        const anyProblem = receipts.some((r) => r.status !== "ok");
+        return `<details class="tl-receipts"${receipts.length <= 8 || anyProblem ? " open" : ""}><summary><strong>파일별 처리 결과</strong> (${receipts.length}개 · ${esc(summary)})</summary>`
+          + `<div style="overflow-x:auto"><table class="event-batch-table" style="width:100%;font-size:.84rem"><thead><tr><th scope="col">파일</th><th scope="col">상태</th><th scope="col">분석 범위</th><th scope="col">제외·참고</th><th scope="col">기간</th><th scope="col">처리 위치</th></tr></thead><tbody>${rows}</tbody></table></div>`
+          + `<p class="muted" style="margin:.3rem 0 0">덤프(.dmp)만 분석 서버로 보내고 원본은 저장하지 않습니다. 이벤트 로그는 아래 ‘종합 판단 받기’를 누를 때만 서버로 보냅니다. 기간은 이 PC의 시각 그대로이며 시각 보정 전 값입니다.</p></details>`;
+      };
       const offsetInput = tlRoot.querySelector("[data-timeline-offset]");
       const offsetMinInput = tlRoot.querySelector("[data-timeline-offset-min]");
       const resultBox = tlRoot.querySelector("[data-timeline-result]");
@@ -6638,15 +6654,21 @@ if (diagnosticRoot) {
       // 진행 상황을 보여줄 수 있게 한다.
       const readFiles = async (fileList, onProgress) => {
         const files = Array.from(fileList || []).filter(Boolean);
-        const next = { sessions: [], events: [], dumps: [], notes: [], sizes: { hwinfo: 0, events: 0, dumps: 0 } };
+        const next = { sessions: [], events: [], dumps: [], notes: [], receipts: [], sizes: { hwinfo: 0, events: 0, dumps: 0 } };
+        // 파일별 처리 영수증: 무엇을 어디서(브라우저·서버) 얼마나 읽었고 무엇을 뺐는지 리포트 위에 표로 보여 준다.
+        const BROWSER = "브라우저(전송 안 함)";
         for (const [fileIndex, file] of files.entries()) {
           const name = file.name || "파일";
           const ext = name.split(".").pop().toLowerCase();
           const eventsBefore = next.events.length;
+          const receipt = { name, kind: "", status: "fail", scope: "", excluded: [], startMs: NaN, endMs: NaN, where: BROWSER };
+          const fail = (why, status = "fail") => { receipt.status = status; receipt.excluded.push(why); next.notes.push(`${name}: ${why}`); };
           onProgress?.(fileIndex + 1, files.length, name);
           try {
             if (ext === "dmp") {
-              if (file.size > 64 * 1024 * 1024) { next.notes.push(`${name}: 64MB를 넘어 건너뜀`); continue; }
+              receipt.kind = "덤프(.dmp)";
+              if (file.size > 64 * 1024 * 1024) { receipt.where = "전송 안 함"; fail("64MB를 넘어 건너뜀", "skip"); continue; }
+              receipt.where = "분석 서버로 전송(원본 저장 안 함)";
               const form = new FormData();
               form.append("file", file, name);
               form.append("save_for_improvement", improveConsented("dump") ? "true" : "false");
@@ -6654,34 +6676,57 @@ if (diagnosticRoot) {
               if (!res.ok) {
                 const body = await res.json().catch(() => ({}));
                 const detail = body.detail;
-                next.notes.push(`${name}: ${typeof detail === "string" ? detail : detail?.message || `분석 서버 오류 (HTTP ${res.status})`}`);
+                fail(typeof detail === "string" ? detail : detail?.message || `분석 서버 오류 (HTTP ${res.status})`);
                 continue;
               }
               const data = await res.json();
               const t = data.crashTime ? Date.parse(data.crashTime) : NaN;
-              if (Number.isNaN(t)) { next.notes.push(`${name}: 발생 시각을 읽지 못해 시간축에 올릴 수 없음`); continue; }
+              if (Number.isNaN(t)) { receipt.scope = "분석됨"; fail("발생 시각을 읽지 못해 시간축에 올릴 수 없음", "partial"); continue; }
               next.dumps.push({ name, t, data, utc: hasExplicitZone(data.crashTime) });
+              receipt.status = "ok";
+              receipt.scope = `정지 코드 ${data.stopCode || "?"}${data.faultingModule ? ` · ${data.faultingModule}` : ""}`;
+              receipt.startMs = t; receipt.endMs = t;
               next.sizes.dumps += 1;
             } else if (ext === "evtx") {
-              if (file.size > 64 * 1024 * 1024) { next.notes.push(`${name}: 64MB를 넘어 건너뜀`); continue; }
+              receipt.kind = "이벤트 로그(.evtx)";
+              receipt.where = "브라우저(종합 판단 받기를 누를 때만 서버로 전송)";
+              if (file.size > 64 * 1024 * 1024) { fail("64MB를 넘어 건너뜀", "skip"); continue; }
               const parsed = parseEvtxArrayBuffer(await file.arrayBuffer());
               let added = 0;
               parsed.records.forEach((record) => {
                 const event = quickXmlEvent(record.xml, record.timeCreated);
                 if (event) { event.rec = record.recordNumber; next.events.push(event); added += 1; }
               });
-              if (!added) next.notes.push(`${name}: 이벤트를 읽지 못함`);
+              if (!added) fail("이벤트를 읽지 못함");
+              else {
+                receipt.status = "ok";
+                const unread = parsed.records.length - added + (parsed.errors?.length || 0);
+                if (unread > 0) { receipt.status = "partial"; receipt.excluded.push(`인식하지 못한 기록 ${unread.toLocaleString()}건`); }
+              }
               next.sizes.events += added;
             } else if (["csv", "txt", "log", "xml"].includes(ext)) {
               const maxMiB = timelineLogLimitMiB(ext);
-              if (file.size > maxMiB * 1024 * 1024) { next.notes.push(`${name}: ${maxMiB} MiB를 넘어 건너뜀. 오류 전후 구간을 별도 파일로 기록해 분석하세요.`); continue; }
+              receipt.kind = ext === "csv" ? "CSV" : "텍스트 로그";
+              if (file.size > maxMiB * 1024 * 1024) { fail(`${maxMiB} MiB를 넘어 건너뜀. 오류 전후 구간을 별도 파일로 기록해 분석하세요.`, "skip"); continue; }
               const text = await decodeHardwareFile(file);
               if (isHwinfoText(text)) {
                 currentHardwareLogMeta = { name, size: file.size, type: file.type };
                 const report = analyzeHardwareLog(text, "hwinfo");
                 currentHardwareLogMeta = null;
-                if (!report.timeline) { next.notes.push(`${name}: 시간 열을 읽지 못해 시간축에 올릴 수 없음`); continue; }
+                receipt.kind = "HWiNFO 센서 로그";
+                if (!report.timeline) { fail("시간 열을 읽지 못해 시간축에 올릴 수 없음"); continue; }
                 next.sessions.push({ name, report });
+                const q = report.quality || {};
+                receipt.status = "ok";
+                receipt.scope = `${(q.acceptedRows || 0).toLocaleString()}/${(q.dataRows || 0).toLocaleString()}행`;
+                if (q.droppedRows) { receipt.status = "partial"; receipt.excluded.push(`열 수가 모자란 행 ${q.droppedRows.toLocaleString()}개`); }
+                if (q.columnChange) {
+                  receipt.status = "partial";
+                  const cc = q.columnChange;
+                  receipt.excluded.push(`${cc.atText ? `${cc.atText}부터 ` : ""}열 구조 변경(${cc.from}→${cc.to}열)${cc.to > cc.from ? `, 새 센서 ${cc.to - cc.from}개 제외` : ""}`);
+                }
+                if (q.gapCount) receipt.excluded.push(`기록 공백 ${q.gapCount}곳(제외 아님, 참고)`);
+                receipt.startMs = report.timeline.startMs; receipt.endMs = report.timeline.endMs;
                 next.sizes.hwinfo += 1;
               } else {
                 let added = 0;
@@ -6689,25 +6734,48 @@ if (diagnosticRoot) {
                   const event = quickTextEvent(block);
                   if (event) { next.events.push(event); added += 1; }
                 });
-                if (!added) next.notes.push(`${name}: HWiNFO 로그도 이벤트 기록도 아님(시간·ID를 읽지 못함)`);
+                receipt.kind = "이벤트 텍스트";
+                if (!added) fail("HWiNFO 로그도 이벤트 기록도 아님(시간·ID를 읽지 못함)");
+                else receipt.status = "ok";
                 next.sizes.events += added;
               }
             } else {
-              next.notes.push(`${name}: 지원하지 않는 형식`);
+              receipt.kind = ext ? `.${ext}` : "알 수 없음";
+              receipt.where = "읽지 않음";
+              fail("지원하지 않는 형식", "skip");
             }
           } catch (error) {
-            next.notes.push(`${name}: 읽지 못함(${(error && error.message) || "오류"})`);
+            fail(`읽지 못함(${(error && error.message) || "오류"})`);
+          } finally {
+            next.receipts[fileIndex] = receipt;
           }
           for (let i = eventsBefore; i < next.events.length; i += 1) { next.events[i].file = fileIndex; next.events[i].fileName = name; }
         }
         // 같은 이벤트가 서로 다른 두 파일에 겹쳐 있을 때만 한 번으로 센다. 한 파일 안에서는 같은 시각·같은 ID의
         // 서로 다른 기록이 실제로 있으므로(예: 1초 안에 여러 번) 합치지 않는다.
         const firstFile = new Map();
+        const dupByFile = {};
         next.events = next.events.filter((event) => {
           const key = `${event.t}|${event.source}|${event.id}|${event.rec ?? ""}`;
           if (!firstFile.has(key)) firstFile.set(key, event.file);
-          return firstFile.get(key) === event.file;
+          const keep = firstFile.get(key) === event.file;
+          if (!keep) dupByFile[event.file] = (dupByFile[event.file] || 0) + 1;
+          return keep;
         }).sort((a, b) => a.t - b.t);
+        // 이벤트 파일의 분석 범위·기간은 겹친 기록을 뺀 뒤에 센다.
+        const perFile = {};
+        next.events.forEach((event) => {
+          const f = perFile[event.file] || (perFile[event.file] = { n: 0, min: Infinity, max: -Infinity });
+          f.n += 1; if (event.t < f.min) f.min = event.t; if (event.t > f.max) f.max = event.t;
+        });
+        next.receipts.forEach((receipt, index) => {
+          if (!receipt || !/이벤트/.test(receipt.kind) || receipt.status === "fail" || receipt.status === "skip") return;
+          const f = perFile[index] || { n: 0 };
+          receipt.scope = `이벤트 ${f.n.toLocaleString()}건`;
+          if (f.n) { receipt.startMs = f.min; receipt.endMs = f.max; }
+          if (dupByFile[index]) receipt.excluded.push(`다른 파일과 겹친 기록 ${dupByFile[index].toLocaleString()}건(한 번만 셈)`);
+        });
+        next.receipts = next.receipts.filter(Boolean);
         next.dumps.sort((a, b) => a.t - b.t);
         return next;
       };
@@ -7179,7 +7247,7 @@ if (diagnosticRoot) {
         const notes = model.notes.slice();
         const html = [];
         html.push(`<div class="log-source log-source--high"><strong>시간축 종합 리포트</strong><span>${esc(counts)}${offsetLabel ? ` · HWiNFO 시각 ${offsetLabel} 보정` : ""}</span></div>`);
-        if (model.notes.length) html.push(`<div class="log-alert log-alert--low"><strong>읽지 못한 자료</strong><p>${model.notes.map(esc).join("<br>")}</p></div>`);
+        html.push(renderReceipts(model.receipts));
         const colChanged = model.sessions.filter((s) => s.report.quality?.columnChange);
         if (colChanged.length) {
           html.push(`<div class="log-alert log-alert--medium"><strong>⚠ 센서 구성이 기록 중에 바뀐 로그가 있습니다</strong><p>${colChanged.map((s) => {
@@ -7516,7 +7584,7 @@ if (diagnosticRoot) {
         vState = { evtxFiles: files.filter((f) => /\.evtx$/i.test(f.name || "")), dumps: model.dumps.map((d) => ({ ...d.data, fileName: d.name, modules: undefined })), evtxResult: null, verdict: null, po: {} };
         renderVerdictIntro();
         if (!model.sessions.length && !model.events.length && !model.dumps.length) {
-          resultBox.innerHTML = `<div class="log-alert log-alert--medium"><strong>시간축에 올릴 자료가 없습니다</strong><p>${model.notes.map(esc).join("<br>") || "HWiNFO CSV, 이벤트 로그(.evtx·텍스트·XML), 덤프(.dmp)를 올려 주세요."}</p></div>`;
+          resultBox.innerHTML = `<div class="log-alert log-alert--medium"><strong>시간축에 올릴 자료가 없습니다</strong><p>${model.notes.map(esc).join("<br>") || "HWiNFO CSV, 이벤트 로그(.evtx·텍스트·XML), 덤프(.dmp)를 올려 주세요."}</p></div>${renderReceipts(model.receipts)}`;
           return;
         }
         render();
