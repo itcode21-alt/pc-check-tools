@@ -3650,7 +3650,7 @@ if (diagnosticRoot) {
           <p class="eyebrow">시간축 종합 리포트</p>
           <h4 id="timeline-report-title" style="margin:.1rem 0 .4rem">HWiNFO·이벤트 로그·덤프를 한 번에 올려 같은 시각으로 겹쳐 보기</h4>
           <p class="muted">PC가 꺼지거나 블루스크린이 난 <strong>그 순간</strong>의 온도·전원 전압·오류 이벤트를 한 화면에 겹쳐 보여 줍니다. 종류가 달라도 한꺼번에 올리면 파일 형식을 알아서 구분합니다.
-            <span id="tl-formats-help">지원 형식: HWiNFO CSV(<code>.csv</code>), 이벤트 로그(<code>.evtx</code>·<code>.txt</code>·<code>.xml</code>), 덤프(<code>.dmp</code>). 파일당 최대 64MB(<code>.txt</code>·<code>.xml</code>은 40MB).</span> 시간축은 덤프만 분석 서버로 보내고(이벤트 로그는 아래 <strong>종합 판단 받기</strong>를 누를 때만 보냄) 나머지는 브라우저에서만 처리합니다.</p>
+            <span id="tl-formats-help">지원 형식: HWiNFO CSV(<code>.csv</code>), 이벤트 로그(<code>.evtx</code>·<code>.txt</code>·<code>.xml</code>), 덤프(<code>.dmp</code>). 파일당 최대 64MB(<code>.txt</code>·<code>.xml</code>은 40MB).</span> 시간축은 덤프만 분석 서버로 보내고(이벤트 로그는 결과 아래 <strong>다음 단계: 종합 분석·점검</strong>으로 넘어갈 때만 판정용으로 보내고 바로 삭제) 나머지는 브라우저에서만 처리합니다.</p>
           <div class="log-drop" data-timeline-drop role="button" tabindex="0" aria-label="파일 선택 또는 끌어다 놓기(여러 개, 종류 섞어서)" aria-describedby="tl-formats-help">
             <span class="log-drop-icon" aria-hidden="true">💾</span>
             <span>파일이나 <strong>수집 폴더</strong>를 끌어다 놓거나 선택하세요 <span class="muted">(여러 개, 종류 섞어서)</span></span>
@@ -3686,7 +3686,6 @@ if (diagnosticRoot) {
           </details>
           <p class="sr-only" role="status" data-timeline-status></p>
           <div class="result-box" data-timeline-result></div>
-          <div class="tl-verdict" id="tl-verdict-anchor" data-timeline-verdict aria-live="polite"></div>
         </section>
         <div class="combined-cart-head" style="margin:1.6rem 0 .4rem;padding-top:1rem;border-top:2px solid var(--line)">
           <p class="eyebrow">진단 카트</p>
@@ -5028,6 +5027,10 @@ if (diagnosticRoot) {
     // 서버 제한 시간(110초)을 넘겨 빈 답이 왔다. 종합 분석·최종 분석이 도는 동안에는 최종 결과 버튼을 잠근다.
     let combinedPending = false;
     let finalPending = false;
+    // 시간축 리포트(아래 IIFE)가 채우는 분석 서버 규칙 판정 연결: 올린 이벤트 로그·덤프로 /api/crash/verdict를 부른다.
+    // 카트의 1단계(판정 표시)·2단계(전원 꺼짐 추가 질문)·3단계(A/S 안내)가 이것을 쓴다.
+    let tlVerdictBridge = null;
+    const verdictFlow = () => !!(tlVerdictBridge && tlVerdictBridge.available() && basketItems.some((item) => String(item.key).startsWith("timeline:")));
     let timeAnalysisScope = null;
     const readDiagnosisSessions = () => {
       try {
@@ -5524,6 +5527,7 @@ if (diagnosticRoot) {
         <h4>점검하고 체크하기</h4>
         <p class="muted">위 종합 분석을 보고 권장 점검을 해 본 뒤 체크하고, 부품을 바꿔 보거나 검사한 결과를 답하세요. 모두 마치면 <strong>체크 완료 · 최종 결과 보기</strong>를 누르세요. 체크한 내용과 답을 모아 최종 종합 결과를 알려 드립니다.</p>
         ${renderChecklist()}
+        ${renderPowerOffQuestions()}
         ${renderSwapCheck()}
         <div class="result-card-actions check-step-actions"><button type="button" class="btn primary code-button" data-final-run${combinedPending || finalPending ? " disabled" : ""}>체크 완료 · 최종 결과 보기</button><span class="muted" data-final-run-note role="status">${combinedPending ? "위 AI 종합 분석이 끝나면 누를 수 있습니다." : ""}</span></div>
       </section>`;
@@ -5538,7 +5542,7 @@ if (diagnosticRoot) {
       if (host) host.innerHTML = renderCheckStep();
     };
     // 최종 결과 중 규칙으로 만드는 부분: 체크한 점검, 교체·검사 답, 남은 의심 부품, A/S 안내.
-    const renderFinalRuleSummary = () => {
+    const renderFinalRuleSummary = (verdict = null) => {
       const items = getChecklistItems();
       const doneItems = items.filter((item) => checklistState[item.id]);
       const openItems = items.filter((item) => !checklistState[item.id]);
@@ -5551,13 +5555,21 @@ if (diagnosticRoot) {
         .filter((group) => group.rel > 0 && !cleared(group)).sort((a, b) => b.rel - a.rel);
       const li = (arr) => arr.map((t) => `<li>${escapeEventText(t)}</li>`).join("");
       const parts = [];
-      parts.push(`<div class="final-block"><p class="final-title">결론</p>${narrowed?.service
+      if (verdict) {
+        // 분석 서버 판정(로그 + 교체·검사 답 + 전원 꺼짐 답)을 결론으로 쓴다. 화면 자체 계산과 결론이 둘로 갈리지 않게 한다.
+        const a = verdict.serviceAdvice;
+        parts.push(`<div class="final-block"><p class="final-title">결론 <span class="muted">(분석 서버 판정 · 근거 일치도 ${escapeEventText(verdict.confidence || "")})</span></p><p class="final-service"><strong>${escapeEventText(verdict.headline || "")}</strong></p></div>`);
+        if (verdict.biosWarning) parts.push(`<div class="tl-v-warn" role="alert">⚠ ${escapeEventText(verdict.biosWarning)}</div>`);
+        if (a?.text) parts.push(`<div class="final-block tl-v-box ${a.ready ? "tl-v-ready" : ""}"><p class="final-title">${a.ready ? "A/S 의뢰 안내" : "A/S 전에 먼저 확인"}</p>${a.ready && a.part ? `<p><strong>의심 부품: ${escapeEventText(a.part)}</strong></p>` : ""}<p>${escapeEventText(a.text)}</p>${a.tips ? `<p>${escapeEventText(a.tips)}</p>` : ""}${(a.handoff || []).length ? `<p class="tl-v-sub">A/S 접수 때 전할 내용</p><ul class="mini-list">${li(a.handoff)}</ul>` : ""}${(a.before || []).length ? `<ul class="mini-list">${li(a.before)}</ul>` : ""}</div>`);
+        if (verdict.cpuVsBoard?.text) parts.push(`<div class="final-block"><p class="final-title">CPU와 메인보드 중 어느 쪽?</p><p>${escapeEventText(verdict.cpuVsBoard.text)}</p></div>`);
+        if ((verdict.steps || []).length) parts.push(`<div class="final-block"><p class="final-title">남은 점검 순서</p><ol class="mini-list">${li(verdict.steps)}</ol></div>`);
+      } else parts.push(`<div class="final-block"><p class="final-title">결론</p>${narrowed?.service
         ? `<p class="final-service"><strong>${escapeEventText(narrowed.service)}</strong></p>`
         : suspects.length
           ? `<p class="final-service"><strong>로그 근거로 남은 의심 부품: ${escapeEventText(suspects.slice(0, 3).map((g) => g.title).join(", "))}.</strong> 이 부품의 교체·검사 결과를 답하면 더 좁혀집니다.</p>`
           : '<p class="final-service">교체·검사 답과 로그 근거만으로는 의심 부품을 정하지 못했습니다. 아래 AI 최종 분석과 남은 점검을 확인하세요.</p>'}</div>`);
-      if (narrowed?.lines?.length) parts.push(`<div class="final-block"><p class="final-title">교체·검사로 좁힌 내용</p><ul class="mini-list">${li(narrowed.lines)}</ul></div>`);
-      if (suspects.length && narrowed?.service) parts.push(`<div class="final-block"><p class="final-title">로그 근거로 남은 의심 부품</p><ul class="mini-list">${li(suspects.slice(0, 4).map((g) => g.title))}</ul></div>`);
+      if (!verdict && narrowed?.lines?.length) parts.push(`<div class="final-block"><p class="final-title">교체·검사로 좁힌 내용</p><ul class="mini-list">${li(narrowed.lines)}</ul></div>`);
+      if (!verdict && suspects.length && narrowed?.service) parts.push(`<div class="final-block"><p class="final-title">로그 근거로 남은 의심 부품</p><ul class="mini-list">${li(suspects.slice(0, 4).map((g) => g.title))}</ul></div>`);
       parts.push(`<div class="final-block"><p class="final-title">권장 점검 ${doneItems.length}/${items.length} 완료</p>${doneItems.length ? `<ul class="mini-list">${li(doneItems.map((item) => `✓ ${item.text}`))}</ul>` : '<p class="muted">체크한 점검이 없습니다.</p>'}`
         + (openItems.length ? `<p class="muted">아직 체크하지 않은 점검 ${openItems.length}개: ${escapeEventText(openItems.slice(0, 5).map((item) => item.text).join(" · "))}${openItems.length > 5 ? " 외" : ""}</p>` : "") + "</div>");
       parts.push(`<div class="final-block"><p class="final-title">부품 교체·정상 여부 답 ${answers.length}개</p>${answers.length ? `<ul class="mini-list">${li(answers.map((a) => `${a.q} → ${swapAnswerLabel(a, a.result)}${a.date ? ` (${a.date.replace("T", " ")})` : ""}`))}</ul>` : '<p class="muted">답한 항목이 없습니다. 해 본 교체·검사가 있으면 위에서 답하면 결론이 좁혀집니다.</p>'}</div>`);
@@ -5569,8 +5581,24 @@ if (diagnosticRoot) {
       if (!box || !analysisItems.length) return;
       const items = getChecklistItems();
       const doneItems = items.filter((item) => checklistState[item.id]);
-      const rule = renderFinalRuleSummary();
       const head = '<p class="eyebrow">3단계</p><h4>최종 종합 결과</h4>';
+      // 분석 서버 판정에 교체·검사 답과 전원 꺼짐 답을 넣어 다시 받는다(이벤트 로그는 1단계에서 읽은 결과를 다시 씀).
+      let verdict = null;
+      if (verdictFlow()) {
+        finalPending = true;
+        setFinalRunState();
+        box.innerHTML = `<section class="final-result">${head}<p class="muted">답을 분석 서버 판정에 반영하는 중입니다…</p></section>`;
+        try { verdict = await tlVerdictBridge.run(true); } catch { verdict = null; }
+      }
+      const rule = renderFinalRuleSummary(verdict);
+      const verdictSection = verdict ? [
+        "[분석 서버 규칙 판정 — 로그와 위 답을 반영한 결과. 최종 결론은 이 판정과 어긋나지 않게 쓰세요]",
+        `- 판정: ${verdict.headline || ""}`,
+        ...(verdict.serviceAdvice?.text ? [`- A/S 안내: ${verdict.serviceAdvice.text}`] : []),
+        ...(verdict.cpuVsBoard?.text ? [`- CPU·메인보드: ${verdict.cpuVsBoard.text}`] : []),
+        ...(verdict.biosWarning ? [`- 주의: ${verdict.biosWarning}`] : []),
+        "",
+      ] : [];
       box.innerHTML = `<section class="final-result">${head}${rule}${aiProgressHtml("체크한 점검과 답을 반영해 AI가 최종 결론을 정리하는 중입니다…")}</section>`;
       const progress = startAiProgress(box, 25);
       box.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -5587,6 +5615,7 @@ if (diagnosticRoot) {
       const question = priorAnalysis
         ? [
           checkSection,
+          ...verdictSection,
           ...buildSwapSection(),
           "[담은 자료 목록]",
           ...analysisItems.slice(0, 20).map((item) => `- [${typeLabelLookup[item.type] || item.type}] ${item.title}${item.summary ? `: ${String(item.summary).slice(0, 160)}` : ""}`),
@@ -5594,7 +5623,7 @@ if (diagnosticRoot) {
           "[앞선 AI 종합 분석 — 위 자료 원본을 분석한 결과]",
           priorAnalysis,
         ].join("\n")
-        : `${checkSection}\n${buildBasketPrompt(analysisItems)}`;
+        : `${checkSection}\n${verdictSection.join("\n")}${buildBasketPrompt(analysisItems)}`;
       const ask = async () => {
         const controller = new AbortController();
         const timeout = setTimeout(() => controller.abort(), AI_ASK_TIMEOUT_MS);
@@ -5772,12 +5801,13 @@ if (diagnosticRoot) {
         ${renderSessionTools()}
         <div class="basket-head">
           <span class="basket-count">담은 항목 ${basketItems.length}개</span>
-          <button type="button" class="btn primary code-button" data-basket-analyze>종합 분석하기</button>
+          <button type="button" class="btn ${basketAnalysisText ? "secondary" : "primary"} code-button" data-basket-analyze>${basketAnalysisText ? "자료를 바꿨다면 다시 분석" : "1단계 종합 분석 시작"}</button>
         </div>
         <div class="basket-chip-list">${chips}</div>
         ${details ? `<section aria-label="자료별 분석 근거">${details}</section>` : ""}
         ${renderTimeAnalysis()}
         <div class="basket-analysis-result" data-basket-analysis-result></div>
+        <div data-verdict-step></div>
         <div data-check-step></div>
         <div class="basket-final-result" data-final-result></div>
       `;
@@ -5984,6 +6014,44 @@ if (diagnosticRoot) {
         ${checks.length ? `<p><strong>점검·조치 항목(사이트 데이터 기준)</strong></p><ol>${checks.map((value) => `<li>${escapeEventText(value)}</li>`).join("")}</ol>` : ""}
       `;
     };
+    // ── 분석 서버 규칙 판정(1단계 아래) ────────────────────────────────────────
+    const verdictLi = (arr) => (arr || []).map((t) => `<li>${escapeEventText(t)}</li>`).join("");
+    const renderVerdictStep = (v) => {
+      const out = [`<p class="eyebrow">1단계 · 로그 규칙 판정 <span class="muted">(분석 서버)</span></p><h4 class="tl-v-headline" style="margin:.1rem 0 .3rem">${escapeEventText(v.headline || "")}</h4><p class="muted">근거 일치도: ${escapeEventText(v.confidence || "")} · 부품 교체·검사 답은 3단계 최종 결과에서 반영합니다.</p>`];
+      if (v.biosWarning) out.push(`<div class="tl-v-warn" role="alert">⚠ ${escapeEventText(v.biosWarning)}</div>`);
+      if (v.cpuVsBoard?.text) out.push(`<div class="tl-v-box"><p class="tl-v-title">CPU와 메인보드 중 어느 쪽?</p><p>${escapeEventText(v.cpuVsBoard.text)}</p></div>`);
+      const scores = (v.scores || []).slice(0, 5);
+      if (scores.length) out.push(`<p class="tl-v-sub">원인 후보별 점수 비중</p><ul class="mini-list">${scores.map((x) => `<li>${escapeEventText(x.title)} ${escapeEventText(x.share)}%</li>`).join("")}</ul><p class="muted">점수는 신호를 규칙으로 합산한 추정치이며 고장 확률이 아닙니다.</p>`);
+      if ((v.steps || []).length) out.push(`<details><summary>점검 순서 (쉬운 것부터) ${v.steps.length}개</summary><ol class="mini-list">${verdictLi(v.steps)}</ol></details>`);
+      if ((v.evidence || []).length) out.push(`<details><summary>판단 근거</summary><ul class="mini-list">${verdictLi(v.evidence)}</ul></details>`);
+      if ((v.limitations || []).length) out.push(`<details><summary>이 판단의 한계</summary><ul class="mini-list">${verdictLi(v.limitations)}</ul></details>`);
+      return `<section class="tl-verdict-card">${out.join("")}</section>`;
+    };
+    const runVerdictStep = () => {
+      const host = basketRoot.querySelector("[data-verdict-step]");
+      if (!host) return;
+      if (!verdictFlow()) { host.innerHTML = ""; return; }
+      host.innerHTML = '<section class="tl-verdict-card"><p class="eyebrow">1단계 · 로그 규칙 판정</p><p class="muted">분석 서버가 이벤트 로그·덤프로 의심 부품을 판정하는 중입니다… (큰 로그는 1분 정도 걸릴 수 있습니다)</p></section>';
+      tlVerdictBridge.run(false).then((v) => {
+        host.innerHTML = renderVerdictStep(v);
+        if (v.powerOffFollowup?.questions?.length) showCheckStep(); // 2단계에 전원 꺼짐 추가 질문을 넣는다
+      }).catch((error) => {
+        host.innerHTML = `<section class="tl-verdict-card"><p class="eyebrow">1단계 · 로그 규칙 판정</p><p class="muted">분석 서버 판정을 받지 못했습니다: ${escapeEventText((error && error.message) || "연결 실패")}. AI 종합 분석과 아래 점검은 그대로 진행할 수 있습니다.</p></section>`;
+      });
+    };
+    // 2단계: 분석 서버가 저절로 꺼진 종료를 찾으면 묻는 추가 질문(답은 3단계 판정에 반영).
+    const renderPowerOffQuestions = () => {
+      if (!verdictFlow()) return "";
+      const f = tlVerdictBridge.verdict?.powerOffFollowup;
+      if (!f || !(f.questions || []).length) return "";
+      const po = tlVerdictBridge.po || {};
+      const answered = f.questions.filter((q) => po[q.id]).length;
+      return `<section class="diagnosis-checklist po-check" aria-labelledby="po-check-title">
+          <div class="diagnosis-checklist-head"><div><p class="eyebrow">전원 꺼짐 추가 질문</p><h4 id="po-check-title">꺼질 때 상황</h4></div><span data-po-count>${answered}/${f.questions.length} 답함</span></div>
+          <p class="muted">${escapeEventText(f.reason || "")} 답은 3단계 최종 결과의 판정에 반영됩니다.</p>
+          ${f.questions.map((q) => `<div class="tl-po-q"><span>${escapeEventText(q.q)}</span><select data-po-key="${escapeEventText(q.id)}" aria-label="${escapeEventText(q.q)}"><option value="">선택 안 함</option>${(q.options || []).map(([val, label]) => `<option value="${escapeEventText(val)}"${po[q.id] === val ? " selected" : ""}>${escapeEventText(label)}</option>`).join("")}</select></div>`).join("")}
+        </section>`;
+    };
     const runCombinedAnalysis = async () => {
       const resultBox = basketRoot.querySelector("[data-basket-analysis-result]");
       const analysisItems = getAnalysisItems();
@@ -5996,8 +6064,10 @@ if (diagnosticRoot) {
       const finalBox = basketRoot.querySelector("[data-final-result]");
       if (finalBox) finalBox.innerHTML = "";
       finalAnalysisText = "";
-      resultBox.innerHTML = `${priorityHtml}${aiProgressHtml("AI가 담은 항목을 종합해 분석하는 중입니다…")}`;
+      const stepHead = '<p class="eyebrow">1단계</p><h4 style="margin:.1rem 0 .5rem">종합 분석</h4>';
+      resultBox.innerHTML = `${stepHead}${priorityHtml}${aiProgressHtml("AI가 담은 항목을 종합해 분석하는 중입니다…")}`;
       const progress = startAiProgress(resultBox, 35);
+      runVerdictStep();
       try {
         const controller = new AbortController();
         const timeout = setTimeout(() => controller.abort(), AI_ASK_TIMEOUT_MS);
@@ -6014,14 +6084,16 @@ if (diagnosticRoot) {
           ? renderMarkdownLite(data.answer)
           : buildBasketFallback(analysisItems, "AI가 종합 분석 결과를 만들지 못했습니다.");
         basketAnalysisText = data.answer || "[AI 분석 누락] AI가 종합 분석 결과를 만들지 못해 사이트 자체 오류 데이터베이스 기준으로 원인·점검 항목을 안내했습니다.";
-        resultBox.innerHTML = `${priorityHtml}${answerHtml}${renderAiSources(data.sources)}`;
+        resultBox.innerHTML = `${stepHead}${priorityHtml}${answerHtml}${renderAiSources(data.sources)}`;
       } catch {
         basketAnalysisText = "[AI 분석 누락] AI 서비스에 연결할 수 없어 사이트 자체 오류 데이터베이스 기준으로 원인·점검 항목을 안내했습니다.";
-        resultBox.innerHTML = priorityHtml + buildBasketFallback(analysisItems, "AI 서비스에 연결할 수 없었습니다.");
+        resultBox.innerHTML = stepHead + priorityHtml + buildBasketFallback(analysisItems, "AI 서비스에 연결할 수 없었습니다.");
       } finally {
         progress.stop();
         combinedPending = false;
         setFinalRunState();
+        const againBtn = basketRoot.querySelector("[data-basket-analyze]");
+        if (againBtn) { againBtn.textContent = "자료를 바꿨다면 다시 분석"; againBtn.classList.replace("primary", "secondary"); }
       }
     };
     renderBasket();
@@ -6033,6 +6105,14 @@ if (diagnosticRoot) {
       }
     } catch { /* 저장소를 못 쓰면 예전처럼 '종합 분석하기'를 누르면 된다 */ }
     diagnosticRoot.addEventListener("change", (event) => {
+      const poSelect = event.target.closest("[data-po-key]");
+      if (poSelect) {
+        tlVerdictBridge?.setPo(poSelect.dataset.poKey, poSelect.value);
+        const f = tlVerdictBridge?.verdict?.powerOffFollowup;
+        const count = basketRoot.querySelector("[data-po-count]");
+        if (f && count) count.textContent = `${f.questions.filter((q) => tlVerdictBridge.po[q.id]).length}/${f.questions.length} 답함`;
+        return;
+      }
       const checklist = event.target.closest("[data-checklist-id]");
       if (checklist) {
         checklistState[checklist.dataset.checklistId] = checklist.checked;
@@ -6823,7 +6903,7 @@ if (diagnosticRoot) {
         const anyProblem = receipts.some((r) => r.status !== "ok");
         return `<details class="tl-receipts"${anyProblem ? " open" : ""}><summary><strong>파일별 처리 결과</strong> (${receipts.length}개 · ${esc(summary)})</summary>`
           + `<div style="overflow-x:auto"><table class="event-batch-table" style="width:100%;font-size:.84rem"><thead><tr><th scope="col">파일</th><th scope="col">상태</th><th scope="col">분석 범위</th><th scope="col">제외·참고</th><th scope="col">기간</th><th scope="col">처리 위치</th></tr></thead><tbody>${rows}</tbody></table></div>`
-          + `<p class="muted" style="margin:.3rem 0 0">덤프(.dmp)만 분석 서버로 보내고 원본은 저장하지 않습니다. 이벤트 로그는 아래 ‘종합 판단 받기’를 누를 때만 서버로 보냅니다. 기간은 이 PC의 시각 그대로이며 시각 보정 전 값입니다.</p></details>`;
+          + `<p class="muted" style="margin:.3rem 0 0">덤프(.dmp)만 분석 서버로 보내고 원본은 저장하지 않습니다. 이벤트 로그는 ‘다음 단계: 종합 분석·점검’으로 넘어갈 때만 서버로 보냅니다. 기간은 이 PC의 시각 그대로이며 시각 보정 전 값입니다.</p></details>`;
       };
       const offsetInput = tlRoot.querySelector("[data-timeline-offset]");
       const offsetMinInput = tlRoot.querySelector("[data-timeline-offset-min]");
@@ -6990,7 +7070,7 @@ self.onmessage = async (event) => {
               next.sizes.dumps += 1;
             } else if (ext === "evtx") {
               receipt.kind = "이벤트 로그(.evtx)";
-              receipt.where = "브라우저(종합 판단 받기를 누를 때만 서버로 전송)";
+              receipt.where = "브라우저(다음 단계로 넘어갈 때만 서버로 전송)";
               if (file.size > 64 * 1024 * 1024) { fail("64MB를 넘어 건너뜀", "skip"); continue; }
               // 큰 EVTX는 화면이 멈추지 않도록 Web Worker에서 해석한다. Worker를 못 쓰면 예전처럼 여기서 처리한다.
               let parsedEvtx = await runInWorker("evtx", { file }, (p) => onDetail?.(`이벤트 해석 중 ${p.done.toLocaleString()} / ${p.total.toLocaleString()}건`, p.total ? p.done / p.total : 0));
@@ -7600,8 +7680,8 @@ self.onmessage = async (event) => {
           const focus = ranked.filter((x) => x.rank === 0).slice(0, 3).map((x) => `사건 ${x.no}`);
           if (focus.length) summaryLines.push(`먼저 볼 사건: ${focus.join(", ")} (센서 기록과 겹친 사건부터 아래에 펼쳐 두었습니다)`);
           else if (analysis.incidents.length > 1) summaryLines.push(`센서 기록과 겹친 사건이 없어, 덤프가 있는 사건과 최근 사건부터 아래에 보여 드립니다.`);
-          const verdictLink = vState.evtxFiles.length || vState.dumps.length
-            ? `<p style="margin:.4rem 0 0"><a href="#tl-verdict-anchor" data-tl-link>의심 부품·A/S 안내(종합 판단) 받기로 이동 ↓</a></p>` : "";
+          const sends = vState.evtxFiles.length ? "요약과 이벤트 로그(.evtx)를 분석 서버로 보내 판정하고 바로 삭제합니다" : "요약을 AI 분석 서버로 보냅니다(저장하지 않음)";
+          const verdictLink = `<p style="margin:.6rem 0 0"><button type="button" class="btn primary code-button" data-timeline-cart>다음 단계: 종합 분석·점검 →</button> <span class="muted" style="font-size:.84rem">1단계 종합 분석 → 2단계 점검·체크 → 3단계 최종 결과 순서로 이어집니다. ${esc(sends)}.</span></p>`;
           html.splice(summaryAt, 0, `<div class="log-alert log-alert--high"><strong>한눈에 보기</strong><p>${summaryLines.map(esc).join("<br>")}</p>${verdictLink}</div>`);
         }
         // 그림: HWiNFO 구간(있으면) 또는 사건 주변
@@ -7678,7 +7758,7 @@ self.onmessage = async (event) => {
           }).join("")}</ul>`);
         }
         html.push(`<p class="muted" style="font-size:.84rem">한계: HWiNFO는 보통 1~2초 간격 기록이라 그보다 짧은 순간 이상은 보이지 않습니다. 재부팅 사건의 정확한 시각은 이벤트 로그가 알려 주지 못해 "마지막 기록~재부팅 사이"로 표시했습니다. 이 리포트는 근거를 겹쳐 보여 주는 도구이며 부품 고장을 확정하지 않습니다.</p>`);
-        html.push(`<div class="result-card-actions" style="display:flex;flex-wrap:wrap;gap:.5rem"><button type="button" class="btn primary code-button" data-timeline-cart>이 결과로 종합진단 계속하기</button><button type="button" class="btn secondary code-button" data-timeline-print>인쇄·PDF 저장</button><button type="button" class="btn secondary code-button" data-timeline-copy>리포트 텍스트 복사</button></div><p class="muted" data-timeline-copy-status aria-live="polite"></p>`);
+        html.push(`<div class="result-card-actions" style="display:flex;flex-wrap:wrap;gap:.5rem"><button type="button" class="btn primary code-button" data-timeline-cart>다음 단계: 종합 분석·점검 →</button><button type="button" class="btn secondary code-button" data-timeline-print>인쇄·PDF 저장</button><button type="button" class="btn secondary code-button" data-timeline-copy>리포트 텍스트 복사</button></div><p class="muted" data-timeline-copy-status aria-live="polite"></p>`);
         resultBox.innerHTML = html.join("\n");
         resultBox.dataset.reportText = buildText(analysis, notes);
         clearBtn.hidden = false;
@@ -7777,7 +7857,6 @@ self.onmessage = async (event) => {
       // ── 종합 판단(미니덤프 분석기와 같은 서버 판정) ────────────────────────────────
       // 덤프 분석 결과(이미 서버에서 받음)와 이벤트 로그(.evtx, 버튼을 누를 때만 서버로 보냄)로
       // /api/crash/verdict를 불러 종합 판단·BIOS 경고·전원 꺼짐 추가 문진·부품 교체·정상 여부 확인·A/S 안내를 보여 준다.
-      const verdictBox = tlRoot.querySelector("[data-timeline-verdict]");
       let vState = { evtxFiles: [], dumps: [], evtxResult: null, verdict: null, po: {} };
       const apiBase = AI_SERVICE_BASE_URL;
       const postJson = async (path, body) => {
@@ -7790,114 +7869,30 @@ self.onmessage = async (event) => {
         swaps: getSwapAnswers().map((a) => ({ part: a.key, result: a.result, date: a.date || null })),
         powerOff: { ...vState.po },
       });
-      const renderVerdictIntro = () => {
-        if (!verdictBox) return;
-        const ev = vState.evtxFiles.length, dm = vState.dumps.length;
-        if (!ev && !dm) { verdictBox.innerHTML = ""; return; }
-        verdictBox.innerHTML = `<section class="tl-verdict-card">
-          <p class="eyebrow">종합 판단 · 부품별 확인 항목</p>
-          <h4>어느 부품이 의심되는지 판단받기</h4>
-          <p class="muted">이벤트 로그${ev ? `(${ev}개)` : ""}${dm ? `${ev ? "와 " : ""}덤프 분석 결과(${dm}개)` : ""}를 분석 서버의 종합 판단에 넣어 <strong>의심 부품·A/S 안내, 전원 꺼짐 추가 문진, 부품 교체·정상 여부 확인 질문</strong>을 보여 줍니다.
-            ${ev ? "이때 이벤트 로그 파일(.evtx)이 분석 서버로 전송되고, 분석이 끝나면 바로 삭제됩니다(저장하지 않음)." : ""}</p>
-          <div class="result-card-actions"><button type="button" class="btn primary code-button" data-tl-verdict-run>종합 판단 받기</button></div>
-        </section>`;
-      };
-      const runVerdict = async (reuse) => {
-        if (!verdictBox) return;
-        verdictBox.querySelector("[data-tl-verdict-status]")?.remove();
-        const status = document.createElement("p");
-        status.className = "muted"; status.dataset.tlVerdictStatus = "";
-        status.textContent = reuse ? "답을 반영해 다시 판단하는 중입니다…" : "이벤트 로그를 분석 서버에서 읽고 종합 판단하는 중입니다… (큰 로그는 1분 정도 걸릴 수 있습니다)";
-        verdictBox.prepend(status);
-        try {
-          if (!reuse || !vState.evtxResult) {
-            vState.evtxResult = null;
-            // 시스템 로그가 꺼짐·하드웨어 오류를 담으므로 System을 우선 보낸다(최대 1개).
-            const file = vState.evtxFiles.find((f) => /system/i.test(f.name)) || vState.evtxFiles[0];
-            if (file) {
-              const form = new FormData();
-              form.append("file", file, file.name);
-              const res = await fetch(`${apiBase}/api/evtx/analyze`, { method: "POST", body: form });
-              if (!res.ok) { const b = await res.json().catch(() => ({})); throw new Error(typeof b.detail === "string" ? b.detail : b.detail?.message || `이벤트 로그 분석 실패 (HTTP ${res.status})`); }
-              vState.evtxResult = await res.json();
-            }
+      // 분석 서버 규칙 판정(카트의 1~3단계에서 씀). 이벤트 로그(.evtx)는 1단계에서 한 번만 보내고, 3단계에서는 읽은 결과를 다시 쓴다.
+      const fetchVerdict = async (reuse) => {
+        if (!reuse || !vState.evtxResult) {
+          vState.evtxResult = null;
+          // 시스템 로그가 꺼짐·하드웨어 오류를 담으므로 System을 우선 보낸다(최대 1개).
+          const file = vState.evtxFiles.find((f) => /system/i.test(f.name)) || vState.evtxFiles[0];
+          if (file) {
+            const form = new FormData();
+            form.append("file", file, file.name);
+            const res = await fetch(`${apiBase}/api/evtx/analyze`, { method: "POST", body: form });
+            if (!res.ok) { const b = await res.json().catch(() => ({})); throw new Error(typeof b.detail === "string" ? b.detail : b.detail?.message || `이벤트 로그 분석 실패 (HTTP ${res.status})`); }
+            vState.evtxResult = await res.json();
           }
-          vState.verdict = await postJson("/api/crash/verdict", { dumps: vState.dumps, evtx: vState.evtxResult, hardware: null, symptoms: verdictSymptoms() });
-          renderVerdict();
-        } catch (error) {
-          status.textContent = `종합 판단을 받지 못했습니다: ${(error && error.message) || "분석 서버에 연결할 수 없습니다."}`;
         }
+        vState.verdict = await postJson("/api/crash/verdict", { dumps: vState.dumps, evtx: vState.evtxResult, hardware: null, symptoms: verdictSymptoms() });
+        return vState.verdict;
       };
-      const VERDICT_CORE = ["psu", "gputest", "gpu", "memtest"];
-      const renderVerdict = () => {
-        const v = vState.verdict;
-        if (!verdictBox || !v) return;
-        const li = (arr) => (arr || []).map((t) => `<li>${esc(t)}</li>`).join("");
-        const out = [];
-        out.push(`<p class="eyebrow">종합 판단</p><h4 class="tl-v-headline">${esc(v.headline || "")}</h4><p class="muted">근거 일치도: ${esc(v.confidence || "")}</p>`);
-        if (v.biosWarning) out.push(`<div class="tl-v-warn" role="alert">⚠ ${esc(v.biosWarning)}</div>`);
-        const f = v.powerOffFollowup;
-        if (f && (f.questions || []).length) {
-          const answered = Object.keys(f.answers || {}).length;
-          out.push(`<div class="tl-v-box"><p class="tl-v-title">전원 꺼짐 추가 문진${answered ? ` (답변 ${answered}개 반영됨)` : ""}</p><p class="muted">${esc(f.reason || "")}</p>`
-            + f.questions.map((q) => {
-              const cur = vState.po[q.id] || (f.answers || {})[q.id] || "";
-              return `<div class="tl-po-q"><span>${esc(q.q)}</span><select data-tl-po="${esc(q.id)}" aria-label="${esc(q.q)}"><option value="">선택 안 함</option>${(q.options || []).map(([val, label]) => `<option value="${esc(val)}"${cur === val ? " selected" : ""}>${esc(label)}</option>`).join("")}</select></div>`;
-            }).join("")
-            + `<div class="result-card-actions"><button type="button" class="btn primary code-button" data-tl-po-apply>답변 반영해 다시 판단</button></div></div>`);
-        }
-        const a = v.serviceAdvice;
-        if (a && a.text) {
-          out.push(`<div class="tl-v-box ${a.ready ? "tl-v-ready" : ""}"><p class="tl-v-title">${a.ready ? "A/S 의뢰 안내" : "A/S 전에 먼저 확인"}</p>${a.ready && a.part ? `<p><strong>의심 부품: ${esc(a.part)}</strong></p>` : ""}<p>${esc(a.text)}</p>${a.tips ? `<p class="muted">${esc(a.tips)}</p>` : ""}`
-            + ((a.handoff || []).length ? `<p class="tl-v-sub">A/S 접수 때 전할 내용</p><ul class="mini-list">${li(a.handoff)}</ul>` : "") + "</div>");
-        }
-        // 부품 교체·정상 여부 확인: 서버가 로그 분석 점수로 정한 관련성 순서. 같은 부품은 소프트웨어 검사(부하 테스트 등)가 교체보다 앞에 온다.
-        const list = (v.swapChecklist || []).slice();
-        const did = list.filter((x) => x.result).map((x) => x.part);
-        let todo = list.filter((x) => !x.result).map((x) => x.part);
-        VERDICT_CORE.forEach((k) => { if (!list.some((x) => x.part === k)) todo.push(k); });
-        if (v.cpuVsBoard) ["cpu", "board"].forEach((k) => { if (!list.some((x) => x.part === k)) todo.push(k); });
-        todo = todo.filter((k) => SWAP_BY_KEY[k]);
-        // 서버가 로그 근거로 관련 있다고 준 항목(+CPU·보드 후보면 교차 확인)만 기본으로 보이고, 근거 없이 덧붙인 기본 항목은 접는다.
-        // 근거 있는 항목이 하나도 없을 때만 파워·그래픽카드·MemTest86을 펼친다.
-        const evidenced = new Set(list.map((x) => x.part).concat(v.cpuVsBoard ? ["cpu", "board"] : []));
-        const anyEvidence = list.some((x) => !x.result) || !!v.cpuVsBoard;
-        const main = todo.filter((k) => (evidenced.has(k) && todo.indexOf(k) < 9) || (!anyEvidence && VERDICT_CORE.includes(k)));
-        const more = todo.filter((k) => !main.includes(k));
-        const row = (k) => renderSwapRow(SWAP_BY_KEY[k], "v");
-        out.push(`<div class="tl-v-box swap-check"><p class="tl-v-title">부품 교체·정상 여부 확인 (관련성 높은 순)</p>
-          <p class="muted">파워를 뺀 부품은 바꾸기 전에 소프트웨어 검사(부하 테스트·MemTest86 등)부터 해 보세요. CPU·메인보드를 뺀 부품은 규격만 맞으면 다른 부품으로 바꿔 볼 수 있습니다. 해 본 것만 답하고(날짜는 선택) <strong>결과 반영해 다시 판단</strong>을 누르면, 파일을 다시 올리지 않고 의심 부품과 A/S 안내를 다시 계산합니다.</p>
-          <ol class="swap-list">${did.filter((k) => SWAP_BY_KEY[k]).concat(main).map(row).join("")}</ol>
-          ${more.length ? `<details class="swap-more"><summary>로그 근거 없는 교체·검사 ${more.length}개 (이미 해 봤다면 여기서 답하세요)</summary><ol class="swap-list">${more.map(row).join("")}</ol></details>` : ""}
-          <div class="result-card-actions"><button type="button" class="btn primary code-button" data-tl-swap-apply>결과 반영해 다시 판단</button></div></div>`);
-        const c = v.cpuVsBoard;
-        if (c && c.text) out.push(`<div class="tl-v-box"><p class="tl-v-title">CPU와 메인보드 중 어느 쪽?</p><p>${esc(c.text)}</p></div>`);
-        const k = v.knownIssues;
-        if (k && (k.issues || []).length) out.push(`<div class="tl-v-box"><p class="tl-v-title">CPU·메인보드 모델의 알려진 문제</p><ul class="mini-list">${k.issues.map((it) => `<li><strong>${esc(it.title)}</strong> ${esc(it.summary || "")}</li>`).join("")}</ul></div>`);
-        if ((v.steps || []).length) out.push(`<p class="tl-v-sub">점검 순서 (쉬운 것부터)</p><ol class="mini-list">${li(v.steps)}</ol>`);
-        const scores = (v.scores || []).slice(0, 5);
-        if (scores.length) out.push(`<p class="tl-v-sub">원인 후보별 점수 비중</p><ul class="mini-list">${scores.map((x) => `<li>${esc(x.title)} ${esc(x.share)}%</li>`).join("")}</ul><p class="muted">점수는 신호를 규칙으로 합산한 추정치이며 고장 확률이 아닙니다.</p>`);
-        if ((v.evidence || []).length) out.push(`<details><summary>판단 근거</summary><ul class="mini-list">${li(v.evidence)}</ul></details>`);
-        if ((v.limitations || []).length) out.push(`<details><summary>이 판단의 한계</summary><ul class="mini-list">${li(v.limitations)}</ul></details>`);
-        verdictBox.innerHTML = `<section class="tl-verdict-card">${out.join("")}</section>`;
+      tlVerdictBridge = {
+        available: () => vState.evtxFiles.length > 0 || vState.dumps.length > 0,
+        run: fetchVerdict,
+        get verdict() { return vState.verdict; },
+        get po() { return vState.po; },
+        setPo: (key, value) => { if (value) vState.po[key] = value; else delete vState.po[key]; },
       };
-      if (verdictBox) {
-        verdictBox.addEventListener("click", (e) => {
-          if (e.target.closest("[data-tl-verdict-run]")) { runVerdict(false); return; }
-          if (e.target.closest("[data-tl-po-apply]")) {
-            const next = {};
-            verdictBox.querySelectorAll("[data-tl-po]").forEach((el) => { if (el.value) next[el.dataset.tlPo] = el.value; });
-            if (!Object.keys(next).length) { window.alert("답할 수 있는 질문을 하나 이상 골라 주세요."); return; }
-            vState.po = next;
-            runVerdict(true);
-            return;
-          }
-          if (e.target.closest("[data-tl-swap-apply]")) {
-            if (!getSwapAnswers().length) { window.alert("해 본 교체·검사의 결과를 하나 이상 골라 주세요."); return; }
-            runVerdict(true);
-          }
-        });
-      }
       if (!document.getElementById("tl-verdict-style")) {
         const style = document.createElement("style");
         style.id = "tl-verdict-style";
@@ -7947,7 +7942,6 @@ self.onmessage = async (event) => {
           return;
         }
         vState = { evtxFiles: files.filter((f) => /\.evtx$/i.test(f.name || "")), dumps: model.dumps.map((d) => ({ ...d.data, fileName: d.name, modules: undefined })), evtxResult: null, verdict: null, po: {} };
-        renderVerdictIntro();
         if (!model.sessions.length && !model.events.length && !model.dumps.length) {
           resultBox.innerHTML = `<div class="log-alert log-alert--medium"><strong>시간축에 올릴 자료가 없습니다</strong><p>${model.notes.map(esc).join("<br>") || "HWiNFO CSV, 이벤트 로그(.evtx·텍스트·XML), 덤프(.dmp)를 올려 주세요."}</p></div>${renderReceipts(model.receipts)}`;
           resultBox.removeAttribute("aria-busy");
@@ -7993,7 +7987,7 @@ self.onmessage = async (event) => {
       folderInput?.addEventListener("change", () => { run([...folderInput.files].filter((file) => !TL_FOLDER_SKIP.test(file.name)).slice(0, 400)); folderInput.value = ""; });
       offsetInput.addEventListener("change", render);
       offsetMinInput?.addEventListener("change", render);
-      clearBtn.addEventListener("click", () => { model = null; resultBox.innerHTML = ""; clearBtn.hidden = true; vState = { evtxFiles: [], dumps: [], evtxResult: null, verdict: null, po: {} }; if (verdictBox) verdictBox.innerHTML = ""; });
+      clearBtn.addEventListener("click", () => { model = null; resultBox.innerHTML = ""; clearBtn.hidden = true; vState = { evtxFiles: [], dumps: [], evtxResult: null, verdict: null, po: {} }; });
       tlRoot.addEventListener("click", async (event) => {
         if (event.target.closest("[data-timeline-cancel]")) { cancelReading(); return; }
         // 리포트 안 이동 링크: 주소(해시)를 바꾸지 않고, 접힌 곳 안에 있으면 펼친 뒤 그 위치로 스크롤한다.
