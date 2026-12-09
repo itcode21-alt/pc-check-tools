@@ -1,6 +1,6 @@
 # 구글 서치콘솔 색인 요청 목록
 
-마지막 갱신: 2026-12-09(5건 접수, 대기 없음). 상태 기록은 `docs/WORKLOG.md`의 "색인 요청" 항목과 함께 본다.
+마지막 갱신: 2026-12-10(6건 접수, `game-diablo4`에서 할당량 초과, 3건 대기). 상태 기록은 `docs/WORKLOG.md`의 "색인 요청" 항목과 함께 본다.
 
 ## 진행 방법
 1. 서치콘솔(sc-domain:itsvc.co.kr) 상단 검색창에 아래 URL을 넣어 URL 검사를 한다.
@@ -25,6 +25,13 @@
 함정: 요청 직후 결과 창을 닫고 3초 기다린 뒤 검색창에 다음 URL을 넣어야 검사 대상이 바뀐다(바로 넣으면 이전 URL이 그대로 남음). 신규 미등록 페이지는 없었다.
 
 ## 접수 기록(최신 위)
+**12/10 진행(맥북, 6건 접수, `game-diablo4`에서 "일일 할당량 초과"로 중단)**: 12/9 이후 본문이 바뀐 페이지를 확인해 접수: `game-steam`(크롤링 12/4, e84·e87 재작성)·`game-battlenet`(12/4, 문서 링크 교체)·`windows-disk-usage-100`(10/16, 공식 출처 추가)·`network-specific-website-not-loading`(11/12, 공식 출처 추가)·`game-fconline`(11/23, 카드 7개 넥슨 문서 기준)·`game-poe2`(12/4, 출시 문구). 건너뜀: `hardware-gamepad-controller-not-detected`("발견됨" 미색인 — 내부 링크 효과 비교를 위해 요청 안 함, 출처만 추가한 수정). 대기(첫 번째부터, 12/10 변경분):
+```
+https://itsvc.co.kr/game-diablo4.html
+https://itsvc.co.kr/game-overwatch2.html
+https://itsvc.co.kr/error-code-battlenet-error.html
+```
+확인 기준: 마지막 크롤링이 수정보다 앞설 때만 요청(`game-overwatch2`·`error-code-battlenet-error`는 크롤링 날짜를 다음에 확인).
 **12/9 진행(맥북, 5건 접수, 할당량 초과 없음) — 대기 없음**: `game-roblox`(크롤링 11/28, 12/7 오류 262)·`windows-update-tracker`(크롤링 12/7, 12/9 KB5135566 카드)·`news`(크롤링 12/7, 같은 변경)·`minidump-analyzer`(크롤링 12/6, 12/9 종합진단 연계 472줄)·`privacy`(크롤링 12/4, 12/9 개선 활용 동의 기본 해제). 크롬 확장 선택: 같은 이름 "MacBook Air"가 두 개일 때 deviceId `abb2…`(서치콘솔 접근 가능한 쪽)를 고른다.
 **12/7 진행(맥북)**: 1차 `hardware-pawnio-driver-guide` 접수 후 할당량 초과. 2차(같은 날 다시 시도) `hardware-game-lag-fps-drop`(크롤링 11/16)·`windows-network-drive-error`(크롤링됨-미색인, 크롤링 10/4, 본문 5,745자)·`game-overwatch2`(크롤링 12/5, 12/7 BN-564 추가) 접수, `game-roblox`(크롤링 11/28, 12/7 오류 262 추가)에서 "할당량 초과"로 중단. 함정: 크롬 확장이 "Browser 2"에 붙으면 이 속성에 접근 불가이니 서치콘솔 로그인된 "MacBook Air"를 선택한다.
 - 크롤링됨-미색인 16개 점검: 이미 요청한 6개(`windows-11-26h2-update-guide`·`windbg-dump-analysis-guide`·`windows-dxgi-device-removed-error`·`windows-bitlocker-recovery-key`·pawnio·game-lag), 12/5 크롤링 2개(`error-code-0x00000164`·`error-code-device-manager-code-28`, 이후 본문 변경 없음), 영문 3개(재비교 때 판단), 본문이 얇은 3개(`hardware-sound-not-working` 1,683자·`windows-phone-link-not-working` 1,795자·`windows-explorer-freeze` 2,351자 — 요청보다 본문 보강이 먼저), `upgrade-compatibility-test`(파일 없음, 7/23 크롤링 — 삭제된 옛 주소)는 요청하지 않았다.
