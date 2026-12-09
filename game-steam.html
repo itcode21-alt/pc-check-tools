@@ -242,18 +242,18 @@
       <div class="link-list"><a href="https://help.steampowered.com/en/faqs/view/7EFD-3CAE-64D3-1C31" target="_blank" rel="noopener noreferrer">Steam Support: Steam Guard Mobile Authenticator</a></div>
       </section>
       <section class="game-err-card" data-group="login">
-      <header class="game-err-head"><h3 id="steam-login-e84-e87">Steam 로그인 시 'Error Code: e84·e87'과 함께 로그인에 실패하는 문제</h3><div class="game-err-badges"><span class="game-err-chip">계정/로그인</span><span class="game-err-chip game-err-chip--ref">공식 정의 없음 · 제3자 보고 기준</span></div></header>
-      <p>Steam 로그인 중 "로그인하는 동안 문제가 발생했습니다. 나중에 다시 시도해 주세요" 같은 메시지와 함께 e84 또는 e87이 표시되는 경우입니다. Valve 공식 지원 문서에서 이 코드를 정의한 페이지는 확인되지 않았고, 제3자 글과 Steam 커뮤니티 글의 보고를 바탕으로 한 일반 점검만 안내합니다. 공식 정의가 확인되면 이 항목을 고칩니다.</p>
+      <header class="game-err-head"><h3 id="steam-login-e84-e87">Steam 로그인 시 'Error Code: e84·e87'과 함께 로그인에 실패하는 문제</h3><div class="game-err-badges"><span class="game-err-chip">계정/로그인</span><span class="game-err-chip game-err-chip--ref">참고 자료 있음</span></div></header>
+      <p>Steam 로그인 중 "로그인하는 동안 문제가 발생했습니다. 나중에 다시 시도해 주세요" 같은 메시지와 함께 e84 또는 e87이 표시되는 경우입니다. Valve의 Steamworks 문서는 결과 코드 84를 "일시적인 요청 한도 초과, 나중에 다시 시도", 87을 "로그인 시도가 실패했고, 공격 가능성에 대비해 응답을 제한함"으로 정의합니다. 화면의 e84·e87이 이 번호와 같다는 것은 번호 일치에 따른 해석이며 Valve가 로그인 화면 기준으로 직접 밝힌 것은 아닙니다. 일반 사용자용 공식 지원 문서는 확인되지 않았습니다.</p>
       <h4>가능한 원인</h4>
       <ul class="mini-list">
-          <li>Steam 로그인 서버나 PC의 인터넷 연결에 일시적인 문제가 있는 경우 (제3자 글 보고, 공식 확인 전)</li><li>PC의 날짜·시간이 어긋난 경우 (제3자 글 보고, 공식 확인 전)</li><li>클라이언트의 임시 로그인 정보가 꼬인 경우 (문서 외 일반 해석)</li>
+          <li>짧은 시간에 로그인 요청이 많아 일시적으로 요청 한도를 넘은 경우 (Steamworks 결과 코드 84 정의)</li><li>로그인 실패가 이어져 Steam이 공격 가능성에 대비해 로그인 응답을 제한한 경우 (Steamworks 결과 코드 87 정의)</li><li>같은 네트워크 주소(공유기·공용 망)에서 로그인 시도가 몰린 경우 (제3자 글 보고, 공식 확인 전)</li><li>PC의 날짜·시간이 어긋난 경우 (Steam 커뮤니티 이용자 보고, 공식 확인 전)</li>
       </ul>
       <h4>점검 순서</h4>
       <ol class="mini-list">
-          <li><strong>1단계 - Steam 완전 종료 후 다시 실행 (문서 외 일반 점검):</strong><br>① 작업 표시줄 트레이의 Steam 아이콘을 우클릭해 종료하고, 작업 관리자에 steam 프로세스가 남아 있지 않은지 확인한 뒤 다시 실행합니다.</li><li><strong>2단계 - PC 시간 동기화 (제3자 글 안내):</strong><br>① 설정 → 시간 및 언어 → 날짜 및 시간에서 '시간 자동 설정'을 켜고 '지금 동기화'를 누릅니다.</li><li><strong>3단계 - QR 코드로 로그인 (문서 외 일반 점검):</strong><br>① 비밀번호 입력 대신 Steam 모바일 앱의 QR 로그인으로 시도해 비밀번호 로그인 쪽 문제인지 구분합니다.</li><li><strong>4단계 - 시간을 두고 재시도하고 문의 (문서 외 일반 점검):</strong><br>① 몇 분에서 몇 시간 뒤 다시 시도하고, 계속되면 Steam 지원(help.steampowered.com)에 e84 또는 e87 코드를 함께 알립니다.</li>
+          <li><strong>1단계 - 재시도를 멈추고 기다리기 (Steamworks 정의 기준):</strong><br>① 두 코드 모두 "나중에 다시 시도" 성격의 제한이므로 로그인 버튼을 연달아 누르지 않습니다.<br>② 제한이 풀리는 시간은 Valve가 공개하지 않았습니다. 제3자 글은 1시간에서 하루 정도를 말하지만 확인된 수치는 아닙니다.</li><li><strong>2단계 - Steam 완전 종료 후 다시 실행 (문서 외 일반 점검):</strong><br>① 작업 표시줄 트레이의 Steam 아이콘을 우클릭해 종료하고, 작업 관리자에 steam 프로세스가 남아 있지 않은지 확인한 뒤 다시 실행합니다.</li><li><strong>3단계 - PC 시간 동기화 (Steam 커뮤니티 이용자 보고):</strong><br>① 설정 → 시간 및 언어 → 날짜 및 시간에서 '시간 자동 설정'을 켜고 '지금 동기화'를 누릅니다.</li><li><strong>4단계 - 로그인 방법·네트워크 바꿔 보기 (문서 외 일반 점검):</strong><br>① 비밀번호 대신 Steam 모바일 앱의 QR 로그인으로 시도해 비밀번호 로그인 쪽 문제인지 구분합니다.<br>② 같은 네트워크에서 요청이 몰린 것이 의심되면 스마트폰 핫스팟 같은 다른 네트워크로 한 번만 시도합니다.</li><li><strong>5단계 - 오래 지속되면 문의 (문서 외 일반 점검):</strong><br>① 한참 기다려도 같으면 Steam 지원(help.steampowered.com)에 e84 또는 e87 코드와 발생 시각을 함께 알립니다.</li>
       </ol>
       <h4>참고 자료</h4>
-      <div class="link-list"><a href="https://steamcommunity.com/discussions/forum/1/3392923906944531423" target="_blank" rel="noopener noreferrer">제3자·커뮤니티 자료: Steam 커뮤니티 도움말 포럼에 올라온 'Error …</a></div>
+      <div class="link-list"><a href="https://partner.steamgames.com/doc/api/steam_api" target="_blank" rel="noopener noreferrer">Steamworks 문서: EResult 결과 코드 정의(84·87) — 개발자용 문서</a><a href="https://steamcommunity.com/discussions/forum/1/3392923906944531423" target="_blank" rel="noopener noreferrer">제3자·커뮤니티 자료: Steam 커뮤니티 도움말 포럼에 올라온 'Error Code: e84' 로그인 실패 보고 글(공식 답변 아님)</a></div>
       </section>
       <h3>자주 묻는 질문</h3>
       <ul class="mini-list">
@@ -276,7 +276,7 @@
     <p class="footer-links"><a href="about.html">소개</a> · <a href="editorial-policy.html">작성 기준</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="terms.html">이용약관</a> · <a href="games-diagnostic.html">게임</a> · <a href="nas-diagnostic.html">NAS</a> · <a href="community-cases.html">해결 사례</a> · <a href="remote-support.html">원격지원</a> · <a href="contact.html">문의</a> · <a href="https://blog.naver.com/itcode21" target="_blank" rel="noopener">블로그</a></p>
   </footer>
   <script defer src="site.js?v=nav-lang-20261129a"></script>
-  <script defer src="search-index.js?v=e8-idx-1210d"></script><script defer src="ui-init.js?v=init-cmd-20261120d"></script><script defer src="search-core.js"></script>
+  <script defer src="search-index.js?v=e8-idx-1210e"></script><script defer src="ui-init.js?v=init-cmd-20261120d"></script><script defer src="search-core.js"></script>
   <script defer src="search.js"></script>
   <script defer src="repair-cta.js?v=cta-tool-20261210a"></script>
   <script defer src="game-status.js?v=gstatus-20261117dx"></script>
