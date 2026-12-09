@@ -1460,7 +1460,16 @@
     ],
     "disk-usage-100": [
       { label: "Microsoft: Windows PC 성능 개선", href: "https://support.microsoft.com/windows/tips-to-improve-pc-performance-in-windows-b3b3ef5b-5953-fb6a-2528-4bbed82fba96" },
-      { label: "Microsoft: Windows 드라이브 공간 확보", href: "https://support.microsoft.com/en-us/windows/free-up-drive-space-in-windows-85529ccb-c365-490d-b548-831022bc9b32" }
+      { label: "Microsoft: Windows 드라이브 공간 확보", href: "https://support.microsoft.com/en-us/windows/free-up-drive-space-in-windows-85529ccb-c365-490d-b548-831022bc9b32" },
+      { label: "Microsoft Learn: 디스크 응답 시간(지연) 기준과 프로세스별 I/O 확인(Windows Server 문서)", href: "https://learn.microsoft.com/en-us/troubleshoot/windows-server/performance/troubleshoot-performance-problems-in-windows" }
+    ],
+    "gamepad-controller-not-detected": [
+      { label: "Xbox 지원: Xbox 컨트롤러를 PC에 연결하는 방법(USB·무선 어댑터·블루투스, Xbox 컨트롤러 기준)", href: "https://support.xbox.com/en-US/help/hardware-network/controller/connect-xbox-wireless-controller-to-pc" },
+      { label: "Xbox 지원: Xbox 컨트롤러가 연결되지 않거나 켜지지 않을 때(Xbox 컨트롤러 기준)", href: "https://support.xbox.com/en-US/help/hardware-network/controller/wireless-controller-solution" }
+    ],
+    "specific-website-not-loading": [
+      { label: "Microsoft Learn: DNS 클라이언트 문제 해결(nslookup·ipconfig /flushdns, Windows Server 문서)", href: "https://learn.microsoft.com/en-us/windows-server/networking/dns/troubleshoot/troubleshoot-dns-client" },
+      { label: "Microsoft Learn: ipconfig 명령 설명", href: "https://learn.microsoft.com/ko-kr/windows-server/administration/windows-commands/ipconfig" }
     ],
     "bluetooth-not-found": [
       { label: "Microsoft: Windows Bluetooth 문제 해결", href: "https://support.microsoft.com/en-us/windows/fix-bluetooth-problems-in-windows-723e092f-03fa-858b-5c80-131ec3fba75c" },
