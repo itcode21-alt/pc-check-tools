@@ -22,6 +22,7 @@ https://itsvc.co.kr/game-overwatch2.html
 
 ## 요청 기록 (최근)
 - 2026-12-07: 19순위 2개(`game-roblox`·`game-overwatch2`)를 대기 목록에 추가(제출 전).
+- 2026-12-06: 18순위 5개를 모두 제출 완료(이력은 `docs/naver-request-submitted.md`). 19순위 2개는 대기.
 - 2026-12-06: 17순위 게임 허브 19개와 후순위 오류 코드 12개를 모두 제출 완료(이력은 `docs/naver-request-submitted.md`).
 - 2026-12-06: 16순위 11개를 모두 제출 완료(이력은 `docs/naver-request-submitted.md`).
 - 2026-11-29: 14순위 4개·15순위 15개를 모두 제출 완료후순위 `error-codes-index`까지 모두 제출(총 220개, 이력은 `docs/naver-request-submitted.md`).

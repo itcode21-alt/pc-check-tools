@@ -1,6 +1,6 @@
 # 구글 서치콘솔 색인 요청 목록
 
-마지막 갱신: 2026-12-06(10건 접수, 대기 목록 완료). 상태 기록은 `docs/WORKLOG.md`의 "색인 요청" 항목과 함께 본다.
+마지막 갱신: 2026-12-09(5건 접수, 대기 없음). 상태 기록은 `docs/WORKLOG.md`의 "색인 요청" 항목과 함께 본다.
 
 ## 진행 방법
 1. 서치콘솔(sc-domain:itsvc.co.kr) 상단 검색창에 아래 URL을 넣어 URL 검사를 한다.
@@ -25,6 +25,9 @@
 함정: 요청 직후 결과 창을 닫고 3초 기다린 뒤 검색창에 다음 URL을 넣어야 검사 대상이 바뀐다(바로 넣으면 이전 URL이 그대로 남음). 신규 미등록 페이지는 없었다.
 
 ## 접수 기록(최신 위)
+**12/9 진행(맥북, 5건 접수, 할당량 초과 없음) — 대기 없음**: `game-roblox`(크롤링 11/28, 12/7 오류 262)·`windows-update-tracker`(크롤링 12/7, 12/9 KB5135566 카드)·`news`(크롤링 12/7, 같은 변경)·`minidump-analyzer`(크롤링 12/6, 12/9 종합진단 연계 472줄)·`privacy`(크롤링 12/4, 12/9 개선 활용 동의 기본 해제). 크롬 확장 선택: 같은 이름 "MacBook Air"가 두 개일 때 deviceId `abb2…`(서치콘솔 접근 가능한 쪽)를 고른다.
+**12/7 진행(맥북)**: 1차 `hardware-pawnio-driver-guide` 접수 후 할당량 초과. 2차(같은 날 다시 시도) `hardware-game-lag-fps-drop`(크롤링 11/16)·`windows-network-drive-error`(크롤링됨-미색인, 크롤링 10/4, 본문 5,745자)·`game-overwatch2`(크롤링 12/5, 12/7 BN-564 추가) 접수, `game-roblox`(크롤링 11/28, 12/7 오류 262 추가)에서 "할당량 초과"로 중단. 함정: 크롬 확장이 "Browser 2"에 붙으면 이 속성에 접근 불가이니 서치콘솔 로그인된 "MacBook Air"를 선택한다.
+- 크롤링됨-미색인 16개 점검: 이미 요청한 6개(`windows-11-26h2-update-guide`·`windbg-dump-analysis-guide`·`windows-dxgi-device-removed-error`·`windows-bitlocker-recovery-key`·pawnio·game-lag), 12/5 크롤링 2개(`error-code-0x00000164`·`error-code-device-manager-code-28`, 이후 본문 변경 없음), 영문 3개(재비교 때 판단), 본문이 얇은 3개(`hardware-sound-not-working` 1,683자·`windows-phone-link-not-working` 1,795자·`windows-explorer-freeze` 2,351자 — 요청보다 본문 보강이 먼저), `upgrade-compatibility-test`(파일 없음, 7/23 크롤링 — 삭제된 옛 주소)는 요청하지 않았다.
 **▶▶ 11/29 진행 결과(가장 먼저 볼 것) — 10건 접수, 할당량 초과 없음, 목록 완료**: `game-lol`·`game-blackdesert`·`games-diagnostic`·`nas-quickconnect-slow`·`event-dhcp-client-1001`·`guides`, 한국어 `pc-network-check`(마지막 크롤링 11/21 < 수정 11/24), 영문 `en/event-display-4101`(크롤링 11/6)·`en/event-whea-logger-18`(미등록)·`en/`(영문 홈, 미등록 "발견됨 - 현재 색인이 생성되지 않음")까지 접수. 요청 불필요(크롤링이 수정보다 뒤): `community-cases`(11/25), `pc-slow-check`·`pc-boot-check`·`pc-display-check`(11/27), `pc-storage-check`(11/29), `pc-input-check`(11/26), `en/event-whea-logger-19`(11/25). 남은 대기 목록 없음. 주의: URL 검사 직후 DOM에 이전 검사 결과가 남아 있어 헤더 URL과 상태를 함께 확인할 것(`en/event-whea-logger-18` 첫 읽기에서 한국어 페이지 결과가 섞임).
 
 **▶▶ 11/28 진행 결과(가장 먼저 볼 것) — 11건 접수, `game-lol`에서 "할당량 초과"로 중단**: 접수된 것(순서): `windbg-dump-analysis-guide`·`windows-11-26h2-update-guide`(둘 다 미등록 신규), `game-minecraft`, `game-roblox`, `game-steam`, `remote-support`(**미등록**이었음), `game-common`, `minidump-analyzer`, `game-lineageclassic`, `game-battlenet`, `game-valorant`. 크롤링이 수정보다 뒤라 요청 불필요: `game-poe2`·`game-specialforce`(11/24 크롤링). **다음 시도의 순서(먼저 URL 검사로 마지막 크롤링 확인)**: `game-lol`(마지막 크롤링 11/18, 11/26 수정 — 요청 필요, 할당량 초과로 미접수) → `error-code-vanguard-error`(크롤링 11/16, 11/26 수정) → `game-blackdesert`(크롤링 11/24 20:20, 11/26 16:10 수정) → 아직 크롤링 날짜를 보지 않은 11/26~27 수정 페이지 `games-diagnostic`(11/26 16:21)·`nas-quickconnect-slow`(11/27)·`index`(11/26 08:19)·`event-dhcp-client-1001`(11/26 15:05) → `guides`·`community-cases`·한국어 `pc-*-check` 6개 → 3단계 영문 4개. 계정 함정: Chrome 확장이 두 브라우저로 연결되면 세션이 접근 권한 없는 쪽("Browser 2")을 쓸 수 있어 "이 속성에 액세스할 수 없습니다"가 뜬다 — `list_connected_browsers`로 확인해 권한 있는 쪽(Browser 1)을 `select_browser`로 고른다. `minidump-analyzer`는 11/27 수정 후 요청 완료.
