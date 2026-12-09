@@ -428,7 +428,8 @@
 
   const classifyInternal = (path) => {
     const file = path.replace(/^\//, "").replace(/\.html$/, "");
-    if (file === "diagnostic") return "tool_click";
+    // 진단·점검 도구 전체를 tool_click으로 센다(자가진단 7종·SSD·분석기·해상도 점검 포함, 2026-12-10).
+    if (/^(diagnostic|minidump-analyzer|event-log-analyzer|ssd-health-check|display-resolution-check|pc-[a-z]+-check)$/.test(file)) return "tool_click";
     if (/^(error-code|event)-/.test(file)) return "next_page_click:error_code";
     if (/^game-/.test(file)) return "next_page_click:game";
     if (/^(hardware|windows|network|nas|laptop)-/.test(file)) return "next_page_click:symptom";
@@ -439,12 +440,14 @@
   document.addEventListener("click", (event) => {
     const link = event.target && event.target.closest ? event.target.closest("a[href]") : null;
     if (!link || !link.closest("main")) return;
-    if (link.closest(".repair-cta")) return;
+    // 수리 안내 상자의 문의 링크는 repair_cta가 따로 세므로 제외하되, 상자 안의 도구 링크만 tool_click으로 센다.
+    const inCta = !!link.closest(".repair-cta");
     let url;
     try { url = new URL(link.getAttribute("href"), location.href); } catch (error) { return; }
     if (url.protocol !== "http:" && url.protocol !== "https:") return;
 
     if (url.hostname !== location.hostname) {
+      if (inCta) return;
       if (/(^|\.)kakao\.com$/.test(url.hostname)) return;
       if (/(^|\.)coupang\.com$/.test(url.hostname) || /(^|\.)link\.coupang\.com$/.test(url.hostname)) {
         sendEvent("affiliate_click", { link_domain: url.hostname });
@@ -456,8 +459,11 @@
     if (url.pathname === location.pathname) return;
     const kind = classifyInternal(url.pathname);
     if (!kind) return;
+    if (inCta && kind !== "tool_click") return;
     const [name, target] = kind.split(":");
-    sendEvent(name, target ? { target_type: target, target_path: url.pathname } : { target_path: url.pathname });
+    // place: 링크가 놓인 자리(cta=하단 수리 상자, summary=첫 화면 요약, body=본문)
+    const place = inCta ? "cta" : (link.closest(".guide-summary") ? "summary" : "body");
+    sendEvent(name, target ? { target_type: target, target_path: url.pathname } : { target_path: url.pathname, place });
   }, true);
 
   const init = () => {
