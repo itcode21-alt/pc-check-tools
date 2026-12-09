@@ -345,7 +345,21 @@ https://itsvc.co.kr/minidump-analyzer.html
 https://itsvc.co.kr/error-code-0x0000013a.html
 ```
 
+## 19순위: 12/7 본문 변경 (2개, 2026-12-09 제출 완료)
+```
+https://itsvc.co.kr/game-roblox.html
+https://itsvc.co.kr/game-overwatch2.html
+```
+
+## 20순위: 12/9 본문 변경 (3개, 2026-12-09 제출 완료)
+```
+https://itsvc.co.kr/windows-update-tracker.html
+https://itsvc.co.kr/news.html
+https://itsvc.co.kr/minidump-analyzer.html
+```
+
 ## 요청 기록
+- 2026-12-09: 19순위 2개(`game-roblox`·`game-overwatch2`)·20순위 3개(`windows-update-tracker`·`news`·`minidump-analyzer`)를 모두 제출 완료(총 272개).
 - 2026-12-06: 18순위 5개(`windows-update-tracker`·`news`·`windows-update-network-broken`·`minidump-analyzer`·`error-code-0x0000013a`)를 모두 제출 완료(총 267개).
 - 2026-12-06: 17순위 31개(게임 허브 19·오류 코드·도구 12)를 모두 제출 완료(총 262개).
 - 2026-12-06: 16순위 11개(본문 6 + 후순위 5)를 `error-code-0x0000001e`까지 모두 제출 완료(총 231개).
