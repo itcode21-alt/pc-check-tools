@@ -1660,7 +1660,7 @@ window.SITE_DATA = {
       relatedSymptom: "windows-game-connection-error.html",
       aliases: ["battlenet-error", "배틀넷오류", "blzbntbna"],
       communityCases: [{"title":"DNS 변경으로 배틀넷 연결 오류 해결","summary":"배틀넷 클라이언트에서 연결 오류가 반복됐던 사례에서, DNS 서버를 구글 DNS(8.8.8.8)로 변경하자 정상 연결됐습니다. ISP의 DNS 서버가 배틀넷 서버 주소를 올바르게 반환하지 못하는 것이 원인이었습니다.","insight":"배틀넷 연결 문제는 종종 DNS 설정 문제입니다. 네트워크 어댑터 설정에서 DNS를 8.8.8.8이나 1.1.1.1로 변경해보세요."}],
-      officialSource: {"title":"블리자드 고객지원: Battle.net 연결 문제 해결","url":"https://kr.battle.net/support/ko/article/99037"}
+      officialSource: {"title":"블리자드 고객지원: Battle.net 연결 문제 해결","url":"https://kr.support.blizzard.com/ko/help/article/99037"}
     },
     {
       code: "로스트아크 실행 오류",

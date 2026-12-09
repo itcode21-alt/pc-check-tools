@@ -514,7 +514,7 @@ const gameErrors = [
       "**4단계 - 재설치 (Blizzard 공식 안내):**\n① 위 방법이 모두 실패하면 게임을 완전히 삭제한 뒤 재설치"
     ],
 
-    officialSource: { title: "블리자드 고객지원: 디아블로 IV 기술 문제 해결", url: "https://kr.battle.net/support/ko/article/360013" },
+    officialSource: { title: "블리자드 고객지원: 디아블로 IV 기술 문제 해결", url: "https://kr.support.blizzard.com/ko/help/article/360013" },
     communityReports: [],
     keywords: ["디아블로4", "디아블로 IV", "Fenris", "응용 프로그램 오류", "실행 안됨"],
     lastUpdated: "2026-12-03"
@@ -538,7 +538,7 @@ const gameErrors = [
 
     solutions: [
       "**1단계 - 잠시 대기 후 재시도 (문서 외 일반 점검):**\n① 반복 로그인 시도로 인한 일시 잠금일 수 있으므로 몇 분 정도 기다린 뒤 다시 시도하세요.",
-      "**2단계 - Battle.net 캐시 폴더 삭제 (Blizzard 공식 안내):**\n① 키보드에서 Ctrl + Shift + Esc를 눌러 작업 관리자를 엽니다.\n② 프로세스 목록에서 Agent, Battle.net(블리자드 배틀넷 앱), 실행 중인 게임 항목을 하나씩 선택하고 '작업 끝내기'를 누릅니다.\n③ 키보드에서 윈도우 키 + R을 눌러 '실행' 창을 열고, 입력칸에 C:ProgramData 를 입력한 뒤 Enter를 누릅니다. 이 폴더는 숨김 폴더라 탐색기에서 안 보일 수 있으니 꼭 직접 입력하세요.\n④ 열린 폴더 목록에서 Battle.net 폴더를 마우스 오른쪽 버튼으로 눌러 '삭제'를 선택합니다.\n⑤ Battle.net을 다시 실행하고 게임 업데이트를 진행해 문제가 사라졌는지 확인합니다.\n⑥ 같은 문제가 계속되면 컴퓨터를 재시작한 뒤 ③~④를 한 번 더 합니다.\n⑦ 이 작업 뒤 게임 버튼이 '플레이' 대신 '설치'로 보여도 게임이 지워진 것이 아닙니다. Battle.net이 설치 위치를 잊었을 뿐이니, 그 게임 화면에서 이미 설치된 폴더를 직접 지정해 주세요(Blizzard 안내).",
+      "**2단계 - Battle.net 캐시 폴더 삭제 (Blizzard 공식 안내):**\n① 키보드에서 Ctrl + Shift + Esc를 눌러 작업 관리자를 엽니다.\n② 프로세스 목록에서 Agent, Battle.net(블리자드 배틀넷 앱), 실행 중인 게임 항목을 하나씩 선택하고 '작업 끝내기'를 누릅니다.\n③ 키보드에서 윈도우 키 + R을 눌러 '실행' 창을 열고, 입력칸에 C:\\ProgramData 를 입력한 뒤 Enter를 누릅니다. 이 폴더는 숨김 폴더라 탐색기에서 안 보일 수 있으니 꼭 직접 입력하세요.\n④ 열린 폴더 목록에서 Battle.net 폴더를 마우스 오른쪽 버튼으로 눌러 '삭제'를 선택합니다.\n⑤ Battle.net을 다시 실행하고 게임 업데이트를 진행해 문제가 사라졌는지 확인합니다.\n⑥ 같은 문제가 계속되면 컴퓨터를 재시작한 뒤 ③~④를 한 번 더 합니다.\n⑦ 이 작업 뒤 게임 버튼이 '플레이' 대신 '설치'로 보여도 게임이 지워진 것이 아닙니다. Battle.net이 설치 위치를 잊었을 뿐이니, 그 게임 화면에서 이미 설치된 폴더를 직접 지정해 주세요(Blizzard 안내).",
       "**3단계 - 계정 상태 확인 (문서 외 일반 점검):**\n① 웹 브라우저로 Battle.net 계정에 직접 로그인해 계정 제한이나 결제 문제가 없는지 확인",
       "**4단계 - 유선 네트워크로 전환 (문서 외 일반 점검):**\n① Wi-Fi 대신 유선(이더넷) 연결로 바꿔 재접속 시도"
     ],
@@ -904,7 +904,7 @@ const gameErrors = [
 
     solutions: [
       "**1단계 - 네트워크 문제 확인 (펄어비스 공식 안내):**\n① 펄어비스는 이 오류가 개인 PC나 네트워크 환경 등 여러 원인으로 생길 수 있다고 안내합니다(2026-03 갱신 FAQ 기준).\n② 무선(Wi-Fi) 대신 유선 네트워크로 연결합니다.\n③ VPN·프록시 설정을 해제합니다.\n④ 네트워크 방화벽을 일시적으로 비활성화한 뒤 검은사막을 업데이트합니다. 끝나면 다시 켭니다.",
-      "**2단계 - 다른 프로그램 충돌·백신 오탐 확인 (펄어비스 공식 안내):**\n① 검은사막 외 다른 프로그램을 모두 종료한 상태에서 업데이트합니다.\n② 사용 중인 백신으로 바이러스 검사를 합니다.\n③ 백신에서 '검은사막 설치 폴더'와 C:Program Files (x86)EasyAntiCheat 폴더를 탐지에서 제외합니다. 메뉴 이름은 백신마다 다릅니다.",
+      "**2단계 - 다른 프로그램 충돌·백신 오탐 확인 (펄어비스 공식 안내):**\n① 검은사막 외 다른 프로그램을 모두 종료한 상태에서 업데이트합니다.\n② 사용 중인 백신으로 바이러스 검사를 합니다.\n③ 백신에서 '검은사막 설치 폴더'와 C:\\Program Files (x86)\\EasyAntiCheat 폴더를 탐지에서 제외합니다. 메뉴 이름은 백신마다 다릅니다.",
       "**3단계 - 운영체제·디스크 점검 (펄어비스 공식 안내):**\n① 윈도우를 최신 버전으로 업데이트합니다.\n② 파일 탐색기에서 '보기' 메뉴 → '숨긴 항목'(또는 폴더 옵션의 '숨김 파일, 폴더 및 드라이브 표시')을 켭니다.\n③ 기본 드라이브(예: C드라이브) → Pearlabyss → BlackDesert 폴더에서 patch_temp 폴더를 찾아 삭제합니다.\n④ C드라이브를 마우스 오른쪽 버튼으로 눌러 '속성' → '도구' 탭 → '오류 검사'를 실행합니다.\n⑤ 검은사막 런처에서 파일 검사를 진행합니다.",
       "**4단계 - 디스크 저장 공간 확보 (펄어비스 공식 안내):**\n① 펄어비스는 검은사막 설치에 약 80GB 이상의 여유 저장 공간이 필요하다고 안내합니다(이 카드에 있던 '60GB'는 갱신 전 수치였습니다).\n② 파일 탐색기 → '내 PC'에서 설치 드라이브의 남은 공간을 확인하고, 부족하면 확보한 뒤 다시 설치합니다.",
       "**5단계 - 그래도 안 되면 오류 보고 후 문의 (펄어비스 공식 안내):**\n① 검은사막 런처 오른쪽 아래의 '오류 보고' 버튼을 누릅니다.\n② 정보 수집에 동의하고 카테고리를 설정합니다.\n③ 오류 유형을 고르고 문제가 생긴 상황을 적습니다(최소 10자).\n④ 화면 왼쪽 아래 '보내기'를 눌러 로그 파일을 전송합니다. 보내기 전에 화면 아래의 '고유 ID'를 복사해 둡니다.\n⑤ 전송이 끝나면 고객센터 '설치/실행' 카테고리로 문의하면서 그 '고유 ID'를 적어 보냅니다. 고유 ID는 오류 보고를 할 때마다 바뀌니 해당 증상의 ID를 적어야 합니다.\n⑥ 문의할 때 패치 다운로드 실패 메시지가 보이는 스크린샷과 사용 중인 백신 프로그램 이름을 함께 적습니다."
@@ -1018,7 +1018,7 @@ const gameErrors = [
       "**5단계 - 마이크 장치명 변경 (이용자 안내):**\n① 마이크 입력 장치의 시스템 이름을 'Microphone'으로 변경"
     ],
 
-    officialSource: { title: "Blizzard Support: Overwatch 2 Voice Chat Troubleshooting", url: "https://kr.battle.net/support/ko/article/26042" },
+    officialSource: { title: "Blizzard Support: Overwatch 2 Voice Chat Troubleshooting", url: "https://kr.support.blizzard.com/ko/help/article/26042" },
     communityReports: [],
     keywords: ["오버워치2", "음성채팅", "마이크 오류", "보이스 안됨"],
     lastUpdated: "2026-12-03"
@@ -1046,7 +1046,7 @@ const gameErrors = [
       "**4단계 - 그래픽 드라이버 업데이트 (문서 외 일반 점검):**\n① 최신 드라이버로 업데이트 후 재현 여부 확인"
     ],
 
-    officialSource: { title: "Blizzard Support: Overwatch 2 Technical Troubleshooting", url: "https://kr.battle.net/support/ko/article/39980" },
+    officialSource: { title: "Blizzard Support: Overwatch 2 Technical Troubleshooting", url: "https://kr.support.blizzard.com/ko/help/article/39980" },
     communityReports: [
       { summary: "오버워치2 프레임 드랍을 직접 해결한 과정을 정리한 인벤 게시글.", url: "https://www.inven.co.kr/board/overwatch/4680/5889" }
     ],
@@ -1259,14 +1259,14 @@ const gameErrors = [
     solutions: [
       "**1단계 - 자동 업데이트 설정 확인 (문서 외 일반 점검):**\n① 런처 설정에서 '자동 업데이트 적용 금지'가 켜져 있다면 해제",
       "**2단계 - 시간을 두고 재시도 (문서 외 일반 점검):**\n① 몇 분 정도 기다린 뒤 실행 버튼을 다시 클릭",
-      "**3단계 - 캐시 폴더 삭제 후 재시작 (Blizzard 공식 안내):**\n① 키보드에서 Ctrl + Shift + Esc를 눌러 작업 관리자를 엽니다.\n② 프로세스 목록에서 Agent, Battle.net(블리자드 배틀넷 앱), 실행 중인 게임 항목을 하나씩 선택하고 '작업 끝내기'를 누릅니다.\n③ 키보드에서 윈도우 키 + R을 눌러 '실행' 창을 열고, 입력칸에 C:ProgramData 를 입력한 뒤 Enter를 누릅니다. 이 폴더는 숨김 폴더라 탐색기에서 안 보일 수 있으니 꼭 직접 입력하세요.\n④ 열린 폴더 목록에서 Battle.net 폴더를 마우스 오른쪽 버튼으로 눌러 '삭제'를 선택합니다.\n⑤ Battle.net을 다시 실행하고 게임 업데이트를 진행해 문제가 사라졌는지 확인합니다.\n⑥ 같은 문제가 계속되면 컴퓨터를 재시작한 뒤 ③~④를 한 번 더 합니다.\n⑦ 이 작업 뒤 게임 버튼이 '플레이' 대신 '설치'로 보여도 게임이 지워진 것이 아닙니다. Battle.net이 설치 위치를 잊었을 뿐이니, 그 게임 화면에서 이미 설치된 폴더를 직접 지정해 주세요(Blizzard 안내).\n⑧ 마지막으로 컴퓨터를 재시작한 뒤 Battle.net에서 게임 실행 버튼을 다시 눌러 봅니다.",
+      "**3단계 - 캐시 폴더 삭제 후 재시작 (Blizzard 공식 안내):**\n① 키보드에서 Ctrl + Shift + Esc를 눌러 작업 관리자를 엽니다.\n② 프로세스 목록에서 Agent, Battle.net(블리자드 배틀넷 앱), 실행 중인 게임 항목을 하나씩 선택하고 '작업 끝내기'를 누릅니다.\n③ 키보드에서 윈도우 키 + R을 눌러 '실행' 창을 열고, 입력칸에 C:\\ProgramData 를 입력한 뒤 Enter를 누릅니다. 이 폴더는 숨김 폴더라 탐색기에서 안 보일 수 있으니 꼭 직접 입력하세요.\n④ 열린 폴더 목록에서 Battle.net 폴더를 마우스 오른쪽 버튼으로 눌러 '삭제'를 선택합니다.\n⑤ Battle.net을 다시 실행하고 게임 업데이트를 진행해 문제가 사라졌는지 확인합니다.\n⑥ 같은 문제가 계속되면 컴퓨터를 재시작한 뒤 ③~④를 한 번 더 합니다.\n⑦ 이 작업 뒤 게임 버튼이 '플레이' 대신 '설치'로 보여도 게임이 지워진 것이 아닙니다. Battle.net이 설치 위치를 잊었을 뿐이니, 그 게임 화면에서 이미 설치된 폴더를 직접 지정해 주세요(Blizzard 안내).\n⑧ 마지막으로 컴퓨터를 재시작한 뒤 Battle.net에서 게임 실행 버튼을 다시 눌러 봅니다.",
       "**4단계 - 복구 도구 실행 (Blizzard 공식 안내):**\n① Blizzard 패치 문제 항목은 복구 도구를 실행해 손상된 게임 파일을 복구하라고 안내합니다. Battle.net 앱에서 디아블로 IV를 선택하고 옵션에서 스캔 및 복구를 실행합니다.",
       "**5단계 - 보안 소프트웨어 설정 (Blizzard 공식 안내):**\n① Blizzard는 게임에 패치가 적용될 수 있도록 보안 소프트웨어를 설정하라고 안내합니다. 백신·방화벽이 Battle.net과 디아블로 IV를 막고 있지 않은지 확인합니다.",
       "**6단계 - Battle.net 앱 재설치와 새 관리자 계정 (Blizzard 공식 안내):**\n① Blizzard는 Battle.net 앱을 제거하고 다시 설치하라고 안내합니다. ② 위 방법이 모두 실패하면 새 관리자 계정을 만들어 운영 체제의 권한 문제를 해결해 보라고 안내합니다.",
       "**7단계 - 재설치 (문서 외 일반 점검):**\n① 위 방법으로도 반복되면 게임을 완전히 삭제한 뒤 재설치"
     ],
 
-    officialSource: { title: "블리자드 고객지원: 디아블로 IV 기술 문제 해결", url: "https://kr.battle.net/support/ko/article/360013" },
+    officialSource: { title: "블리자드 고객지원: 디아블로 IV 기술 문제 해결", url: "https://kr.support.blizzard.com/ko/help/article/360013" },
     communityReports: [
       { summary: "패치 후 게임 실행 불가 무한반복 문제에 대한 디아블로4 공식 포럼 스레드.", url: "https://kr.forums.blizzard.com/ko/d4/t/%ED%8C%A8%EC%B9%98%ED%9B%84-%EA%B2%8C%EC%9E%84%EC%8B%A4%ED%96%89%EB%B6%88%EA%B0%80-%EB%AC%B4%ED%95%9C%EB%B0%98%EB%B3%B5%EC%A4%91/17414" }
     ],
@@ -1844,7 +1844,7 @@ const gameErrors = [
       "**4단계 - 계정 도용이 의심될 때 (Blizzard 공식 안내):**\n① 계정이 해킹·도용됐다고 생각되면 컴퓨터와 계정을 보호한 뒤 블리자드 고객지원에 문의하라고 안내합니다.\n② 비밀번호 변경과 보안 설정을 진행합니다.",
       "**5단계 - 콜 오브 듀티 정지 (Blizzard 공식 안내):**\n① 콜 오브 듀티 이용 정지 처분에 이의를 제기하려면 Activision 고객지원에 문의하라고 안내합니다."
     ],
-    officialSource: { title: "블리자드 고객지원: 계정 정지 또는 정지", url: "https://kr.battle.net/support/ko/article/20182" },
+    officialSource: { title: "블리자드 고객지원: 계정 정지 또는 정지", url: "https://kr.support.blizzard.com/ko/help/article/20182" },
     communityReports: [],
     keywords: [
       "오버워치2",
@@ -2668,7 +2668,7 @@ const gameErrors = [
     ],
     solutions: [
       "**1단계 - BattlEye 서비스를 직접 시작 (PUBG 공식 안내):**\n① PUBG 지원 문서는 BattlEye 서비스가 시작되지 않을 때 services.msc에서 직접 시작하라고 안내합니다.\n② 시작 버튼을 누르고 services.msc 를 입력해 Enter를 누릅니다(Windows 10 이상은 바로 입력하면 검색됩니다).\n③ 서비스 목록을 내려 'BattlEye Service'를 찾아 선택하고 '서비스 시작'을 누릅니다.\n④ 작업 관리자(Ctrl+Shift+Esc)의 프로세스 목록에 BattlEye가 실행 중으로 보이는지 확인합니다.",
-      "**2단계 - BattlEye 폴더 삭제 후 무결성 검사 (PUBG 공식 안내):**\n① 게임을 완전히 종료합니다.\n② 게임 설치 폴더 안의 TslGameWin64BattlEye 폴더로 이동합니다(문서 예시는 C:Program Files (x86)SteamsteamappscommonPUBGTslGameWin64BattlEye 이며 설치 위치에 따라 다릅니다).\n③ BattlEye 폴더를 삭제합니다.\n④ Steam에서 게임 파일 무결성 검사를 실행합니다(라이브러리 → PUBG 우클릭 → 속성 → 로컬 파일 → 게임 파일 무결성 검사).\n⑤ 게임을 다시 실행합니다.",
+      "**2단계 - BattlEye 폴더 삭제 후 무결성 검사 (PUBG 공식 안내):**\n① 게임을 완전히 종료합니다.\n② 게임 설치 폴더 안의 TslGameWin64BattlEye 폴더로 이동합니다(문서 예시는 C:\\Program Files (x86)\\Steam\\steamapps\\common\\PUBG\\TslGame\\Win64\\BattlEye 이며 설치 위치에 따라 다릅니다).\n③ BattlEye 폴더를 삭제합니다.\n④ Steam에서 게임 파일 무결성 검사를 실행합니다(라이브러리 → PUBG 우클릭 → 속성 → 로컬 파일 → 게임 파일 무결성 검사).\n⑤ 게임을 다시 실행합니다.",
       "**3단계 - Install_BattlEye.bat 재실행 (문서 외 일반 점검):**\n① 게임 설치 폴더의 BattlEye 폴더에서 Install_BattlEye.bat를 관리자 권한으로 재실행(PUBG 문서에서 확인하지 못한 방법)",
       "**4단계 - 백신 예외 등록 (문서 외 일반 점검):**\n① 백신 프로그램에서 BattlEye 관련 파일을 예외로 등록",
       "**5단계 - PC 재부팅 후 재시도 (문서 외 일반 점검):**\n① 재부팅 후 게임을 관리자 권한으로 다시 실행"
@@ -2981,7 +2981,7 @@ const gameErrors = [
     overview: "Blizzard 고객지원의 '오버워치 경쟁전 등급 변경 없음' 문서(해결법 42746)는 경쟁전 등급 시스템이 바뀌면서 모두의 등급이 초기화되고 10번의 새 배치 경기로 시작한다고 안내합니다. 배치 경기에서는 매 경기가 끝날 때마다 시작 등급이 예측되며, 고객지원 팀은 오버워치 순위를 조정할 수 없습니다.",
     causes: ["등급 시스템 개편으로 모든 등급이 초기화되고 배치 경기를 다시 치르는 경우 (Blizzard 문서)", "배치 경기 도중에는 매 경기 후 시작 등급이 예측값으로만 표시되는 경우 (Blizzard 문서)", "문서의 안내 시점은 9시즌 시작이므로, 현재 시즌의 정확한 배치 규칙은 게임 내 안내를 확인해야 합니다."],
     solutions: ["**1단계 - 배치 경기 구조 확인 (Blizzard 공식 안내):**\n① 시즌 시작 시 등급이 초기화되고 10번의 배치 경기로 시작. 경기마다 종료 후 시작 등급이 예측됨", "**2단계 - 순위 조정 불가 확인 (Blizzard 공식 안내):**\n① 고객지원 팀은 오버워치 순위를 조정할 수 없음. 등급이 마음에 들지 않아도 지원 문의로 바꿀 수 없음", "**3단계 - 문서 외 일반 점검:**\n① 승리했는데 등급이 안 바뀌거나 내려갔다고 느껴지면 경기 기록과 게임 내 경쟁전 화면에서 실제 변동을 먼저 확인"],
-    officialSource: { title: "Overwatch 2 Competitive Rank Not Changing - Blizzard Support", url: "https://kr.battle.net/support/ko/article/42746" },
+    officialSource: { title: "Overwatch 2 Competitive Rank Not Changing - Blizzard Support", url: "https://kr.support.blizzard.com/ko/help/article/42746" },
     communityReports: [],
     keywords: [
       "오버워치2",
@@ -3049,7 +3049,7 @@ const gameErrors = [
     overview: "Blizzard 고객지원의 '오버워치 음성 대화 관련 문제 해결 방법' 문서는 음성 대화의 기본 동작(기본값은 눌러서 말하기, 팀·그룹 채널, 음소거 방법)을 안내합니다. 이 문서는 Windows 마이크 권한이나 기본 녹음 장치 설정을 다루지 않으며, 그 항목은 일반적인 점검입니다.",
     causes: ["눌러서 말하기가 기본값이라 키를 누르지 않으면 말이 전달되지 않는 경우 (Blizzard 문서의 기본 동작 설명)", "음성 대화가 꺼져 있거나 다른 채널(팀·그룹)에 들어가 있는 경우 (Blizzard 문서의 설정·채널 설명)", "본인이 음소거된 상태인 경우 (Blizzard 문서의 음소거 설명)", "Windows 마이크 접근 권한이나 기본 녹음 장치 설정 문제는 이 문서에 없고 일반적인 점검 항목입니다(문서 외)."],
     solutions: ["**1단계 - 눌러서 말하기 키 확인 (Blizzard 공식 안내):**\n① 음성 대화는 기본적으로 눌러서 말하기로 설정되어 있음. 조작 메뉴에서 PC의 눌러서 말하기 키를 확인·변경", "**2단계 - 음성 대화 설정 확인 (Blizzard 공식 안내):**\n① 설정 메뉴 → 소리에서 그룹 음성 대화와 팀 음성 대화 설정이 꺼져 있지 않은지 확인", "**3단계 - 채널과 음소거 확인 (Blizzard 공식 안내):**\n① 소셜 메뉴 채널 화면(기본 키 P)에서 원하는 채널 옆 헤드폰 아이콘으로 채널을 전환\n② 이름 옆 마이크 아이콘으로 본인이 음소거 상태인지 확인", "**4단계 - 문서 외 일반 점검:**\n① 설정 → 개인정보 → 마이크에서 마이크 액세스를 허용\n② 제어판 → 사운드 → 녹음에서 사용 중인 마이크를 기본 장치로 설정"],
-    officialSource: { title: "Overwatch 2 Voice Chat Troubleshooting - Blizzard Support", url: "https://kr.battle.net/support/ko/article/26042" },
+    officialSource: { title: "Overwatch 2 Voice Chat Troubleshooting - Blizzard Support", url: "https://kr.support.blizzard.com/ko/help/article/26042" },
     communityReports: [],
     keywords: [
       "오버워치2",
@@ -3068,7 +3068,7 @@ const gameErrors = [
     overview: "Blizzard 고객지원의 '오버워치 프리미엄 배틀 패스를 받지 못함' 문서(해결법 319150)는 오버워치 코인으로 프리미엄 배틀 패스를 구매했는데 코인이 사라졌어도 패스가 잠겨 있거나 특별 보상을 쓸 수 없는 경우를 다룹니다. 로그아웃 뒤 재접속과 최소 24시간 대기를 안내합니다.",
     causes: ["구매 직후 주문 처리가 끝나지 않은 경우 — 문서는 최소 24시간을 기다리라고 안내", "클라이언트가 구매 결과를 아직 반영하지 못한 경우 — 문서의 해결 단계가 로그아웃 뒤 재접속", "코인이 소모된 뒤에도 패스가 잠겨 있는 정확한 원인은 문서에 없습니다."],
     solutions: ["**1단계 - 완전히 로그아웃 (Blizzard 공식 안내):**\n① 오버워치 게임 클라이언트에서 완전히 로그아웃. PC는 Battle.net 데스크톱 앱에서도 로그아웃", "**2단계 - 재접속 (Blizzard 공식 안내):**\n① 오버워치에 다시 접속해 패스가 열렸는지 확인", "**3단계 - 계정 비밀번호 변경 (Blizzard 공식 안내):**\n① 문서의 단계에 Battle.net 계정 비밀번호 변경이 포함되어 있음(이유는 문서에 설명 없음)", "**4단계 - 24시간 대기 후 문의 (Blizzard 공식 안내):**\n① 최근 주문이면 처리에 최소 24시간이 지났는지 확인하고, 그 뒤에도 지급되지 않으면 고객 지원에 문의"],
-    officialSource: { title: "오버워치 2 프리미엄 배틀 패스를 받지 못했습니다 - 블리자드 고객지원", url: "https://kr.battle.net/support/ko/article/319150" },
+    officialSource: { title: "오버워치 2 프리미엄 배틀 패스를 받지 못했습니다 - 블리자드 고객지원", url: "https://kr.support.blizzard.com/ko/help/article/319150" },
     communityReports: [],
     keywords: [
       "오버워치2",
@@ -3587,7 +3587,7 @@ const gameErrors = [
       "**2단계 - 배틀넷 로그인 지역 변경 (문서 외 일반 점검):**\n① Battle.net 데스크톱 앱 로그인 화면에서 로그인 지역을 변경해보기",
       "**3단계 - 검사 및 복구 (문서 외 일반 점검):**\n① 배틀넷 앱에서 디아블로 IV 검사 및 복구 기능 실행"
     ],
-    officialSource: { title: "디아블로 IV 기술 문제 해결 - 블리자드 고객지원", url: "https://kr.battle.net/support/ko/article/360013" },
+    officialSource: { title: "디아블로 IV 기술 문제 해결 - 블리자드 고객지원", url: "https://kr.support.blizzard.com/ko/help/article/360013" },
     communityReports: [],
     keywords: [
       "디아블로4",
@@ -3642,7 +3642,7 @@ const gameErrors = [
       "**2단계 - 구매 완료면 게임 재시작 후 위치 확인 (Blizzard 공식 안내):**\n① 구매 상태가 완료라면 게임을 다시 시작하고 제품별 게임 내 위치를 확인합니다.\n② 백금화는 상점에서, 프리미엄·가속 배틀 패스는 시즌 캐릭터에 한해 시즌 메뉴에서 확인합니다.\n③ 꾸미기 아이템과 방어구는 해당 직업 캐릭터의 꾸미기 메뉴에서, 감정 표현은 휠 행동 메뉴에서 설정해야 보입니다.\n④ 잠금 해제한 탈것·탈것 방어구·노획품은 야수 관리인을 통해 확인하며, 말을 쓰려면 먼저 게임을 진행해 말을 타는 능력을 잠금 해제해야 합니다.",
       "**3단계 - 그래도 없으면 문의 (Blizzard 공식 안내):**\n① 구매는 완료인데 아직 제품을 받지 못했다면 구매 내역과 함께 블리자드 고객지원에 문의합니다."
     ],
-    officialSource: { title: "디아블로 IV 데스크톱 구매가 지급되지 않았습니다 - 블리자드 고객지원", url: "https://kr.battle.net/support/ko/article/328432" },
+    officialSource: { title: "디아블로 IV 데스크톱 구매가 지급되지 않았습니다 - 블리자드 고객지원", url: "https://kr.support.blizzard.com/ko/help/article/328432" },
     communityReports: [],
     keywords: [
       "디아블로4",
@@ -4180,7 +4180,7 @@ const gameErrors = [
       "**4단계 - 새 관리자 계정으로 확인 (Blizzard 공식 안내):**\n① Blizzard는 권한 문제를 가려내려면 관리자 권한을 가진 새 윈도우 계정을 만들어 같은 증상이 나는지 확인하라고 안내합니다.\n② 시작 → 설정 → 계정 → '가족 및 기타 사용자'(Windows 10은 '가족 및 다른 사용자')에서 '다른 사용자를 이 PC에 추가'를 눌러 새 계정을 만듭니다.\n③ 만든 계정을 선택하고 '계정 유형 변경'에서 '관리자'로 바꾼 뒤, 그 계정으로 로그인해 Battle.net을 실행해 봅니다.",
       "**5단계 - Battle.net 앱·게임 재설치 (Blizzard 공식 안내):**\n① Blizzard는 Battle.net 앱을 삭제하고 다시 설치하면 드물게 생기는 런처 문제가 해결될 수 있고, 게임을 제거한 뒤 다시 설치하는 방법도 안내합니다.\n② 삭제 전에 게임 폴더와 설정·세이브를 백업할 수 있는지 먼저 확인합니다(일반 주의)."
     ],
-    officialSource: { title: "BLZBNTAGT00000840 - 블리자드 고객지원", url: "https://kr.battle.net/support/ko/article/23418" },
+    officialSource: { title: "BLZBNTAGT00000840 - 블리자드 고객지원", url: "https://kr.support.blizzard.com/ko/help/article/23418" },
     communityReports: [],
     keywords: ["Battle.net", "배틀넷", "BLZBNTAGT00000840", "업데이트 에이전트", "파일 잠김"],
     lastUpdated: "2026-11-23"
@@ -4383,7 +4383,7 @@ const gameErrors = [
       "**3단계 - 연결 환경 점검 (문서 외 일반 점검):**\n① VPN·프록시를 끄고 유선 또는 다른 네트워크에서 재시도\n② 방화벽·보안 프로그램의 Battle.net 차단 기록 확인",
       "**4단계 - 지속되면 문의 (문서 외 일반 점검):**\n① 오류 코드, 발생 시각, 서버 상태 확인 결과를 기록해 Blizzard 고객지원에 제출"
     ],
-    officialSource: { title: "BLZBNTTAS00000001 - 블리자드 고객지원", url: "https://kr.battle.net/support/ko/article/26793" },
+    officialSource: { title: "BLZBNTTAS00000001 - 블리자드 고객지원", url: "https://kr.support.blizzard.com/ko/help/article/26793" },
     communityReports: [],
     keywords: ["Battle.net", "배틀넷", "BLZBNTTAS00000001", "서비스 사용 불가", "로그인 오류"],
     lastUpdated: "2026-11-23"
@@ -4408,7 +4408,7 @@ const gameErrors = [
       "**4단계 - Battle.net 데스크톱 앱 삭제 후 재설치 (Blizzard 공식 안내):**\n① Blizzard는 앱을 삭제하고 다시 설치하면 드물게 발생하는 런처 문제가 해결될 수 있다고 안내합니다.\n② 삭제 전에 게임 폴더와 설정·세이브 백업 여부를 먼저 확인합니다(일반 주의).",
       "**5단계 - 충돌 분리 (문서 외 일반 점검):**\n① 오버레이·화면 녹화·튜닝 도구를 종료\n② VPN·프록시를 끄고 앱 실행 여부를 비교"
     ],
-    officialSource: { title: "Battle.net 데스크톱 앱이 실행되지 않습니다 - 블리자드 고객지원", url: "https://kr.battle.net/support/ko/article/16441" },
+    officialSource: { title: "Battle.net 데스크톱 앱이 실행되지 않습니다 - 블리자드 고객지원", url: "https://kr.support.blizzard.com/ko/help/article/16441" },
     communityReports: [],
     keywords: ["Battle.net", "배틀넷", "실행 안됨", "런처 무반응", "오류 메시지 없음"],
     lastUpdated: "2026-11-23"
@@ -4436,7 +4436,7 @@ const gameErrors = [
       "**7단계 - 노트북은 전원·그래픽 설정 최적화 (Blizzard 공식 안내):**\n① 노트북으로 플레이한다면 전원 관리 설정과 그래픽 옵션을 성능 위주로 최적화하라고 안내합니다.\n② 블루 스크린이 함께 나오면 Blizzard의 '블루 스크린 충돌' 문서를, 앱 실행 중 컴퓨터가 잠기면 '컴퓨터 재시작 또는 종료' 문서를 따르라고 안내합니다.",
       "**8단계 - 하드웨어 점검 (Blizzard 공식 안내):**\n① Blizzard 고급 문제 해결은 과열이 성능 문제·게임 충돌·컴퓨터 정지를 일으킬 수 있으니 구성 요소가 과열되었는지 확인하라고 안내합니다. 오버클럭했다면 구성 요소를 기본 속도로 되돌려 안정성을 확인하고, 비디오 드라이버 설정도 재설정해 봅니다.\n② 하드 드라이브 테스트로 불량 섹터를 진단하고(SSD는 조각 모음하지 않음), 메모리 테스트로 메모리 오류를 확인하라고 안내합니다.\n③ 이벤트 뷰어 기록 확인은 문서 외 일반 점검입니다."
     ],
-    officialSource: { title: "멈춤 및 충돌 오류 문제 해결 방법 - 블리자드 고객지원", url: "https://kr.battle.net/support/ko/article/320955" },
+    officialSource: { title: "멈춤 및 충돌 오류 문제 해결 방법 - 블리자드 고객지원", url: "https://kr.support.blizzard.com/ko/help/article/320955" },
     communityReports: [],
     keywords: ["Battle.net", "배틀넷", "게임 멈춤", "게임 충돌", "검사 및 복구", "발열"],
     lastUpdated: "2026-11-23"
@@ -4484,7 +4484,7 @@ const gameErrors = [
       "**4단계 - 인터넷 연결 확인 (Blizzard 공식 안내):**\n① 인터넷 연결 상태를 확인합니다.",
       "**5단계 - 네트워크 추가 점검 (문서 외 일반 점검):**\n① 유선 연결이나 다른 네트워크에서 재현 여부 비교\n② VPN·프록시를 끄고 방화벽의 Battle.net·게임 차단 기록 확인"
     ],
-    officialSource: { title: "BLZBNTBGS000003F8 - 블리자드 고객지원", url: "https://kr.battle.net/support/ko/article/187482" },
+    officialSource: { title: "BLZBNTBGS000003F8 - 블리자드 고객지원", url: "https://kr.support.blizzard.com/ko/help/article/187482" },
     communityReports: [],
     keywords: ["Battle.net", "배틀넷", "BLZBNTBGS000003F8", "게임 서버 연결 끊김", "콜 오브 듀티"],
     lastUpdated: "2026-11-23"
@@ -4509,7 +4509,7 @@ const gameErrors = [
       "**4단계 - 다른 네트워크로 테스트 (Blizzard 공식 안내):**\n① 인터넷 공급자(통신사) 문제를 가려내기 위해 다른 네트워크 연결(예: 휴대폰 핫스팟)에서 로그인해 봅니다.\n② VPN·프록시를 쓰고 있다면 끄고 다시 시도합니다(이 부분은 문서 외 일반 점검).",
       "**5단계 - 문의 자료 준비 (문서 외 일반 점검):**\n① 오류 코드와 발생 시각, 웹 로그인 결과, 네트워크 변경 결과를 기록해 Blizzard 고객지원에 제출"
     ],
-    officialSource: { title: "BLZBNTBNA00000A8E - 블리자드 고객지원", url: "https://kr.battle.net/support/ko/article/65035" },
+    officialSource: { title: "BLZBNTBNA00000A8E - 블리자드 고객지원", url: "https://kr.support.blizzard.com/ko/help/article/65035" },
     communityReports: [],
     keywords: ["Battle.net", "배틀넷", "BLZBNTBNA00000A8E", "A8E", "로그인 오류", "BattleTag"],
     lastUpdated: "2026-12-10"
@@ -4535,7 +4535,7 @@ const gameErrors = [
       "**5단계 - 인터넷 연결 최적화 (Blizzard 공식 안내):**\n① 무선이거나 속도가 느린 인터넷이라면 연결 문제를 배제하기 위해 유선 연결로 바꾸거나 공유기를 재시작해 최적화합니다.",
       "**6단계 - 설치 조건 확인 (문서 외 일반 점검):**\n① 설치 드라이브 여유 공간과 폴더 권한을 확인\n② 계속 실패하면 런처 로그와 오류 코드를 보관해 Blizzard 지원에 문의"
     ],
-    officialSource: { title: "콜 오브 듀티: 워존을 설치하거나 패치할 수 없습니다 - 블리자드 고객지원", url: "https://kr.battle.net/support/ko/article/347096" },
+    officialSource: { title: "콜 오브 듀티: 워존을 설치하거나 패치할 수 없습니다 - 블리자드 고객지원", url: "https://kr.support.blizzard.com/ko/help/article/347096" },
     communityReports: [],
     keywords: ["Battle.net", "배틀넷", "BLZBNTAGT00000BB8", "BB8", "패치 오류", "다운로드 멈춤"],
     lastUpdated: "2026-11-23"
@@ -4579,7 +4579,7 @@ const gameErrors = [
     ],
     solutions: [
       "**1단계 - 강제 종료 후 재시작 (문서 외 일반 점검):**\n① 작업 관리자에서 Battle.net·Agent 관련 프로세스를 모두 종료\n② Battle.net을 관리자 권한으로 다시 실행",
-      "**2단계 - 캐시 폴더 삭제 (Blizzard 공식 안내):**\n① 키보드에서 Ctrl + Shift + Esc를 눌러 작업 관리자를 엽니다.\n② 프로세스 목록에서 Agent, Battle.net(블리자드 배틀넷 앱), 실행 중인 게임 항목을 하나씩 선택하고 '작업 끝내기'를 누릅니다.\n③ 키보드에서 윈도우 키 + R을 눌러 '실행' 창을 열고, 입력칸에 C:ProgramData 를 입력한 뒤 Enter를 누릅니다. 이 폴더는 숨김 폴더라 탐색기에서 안 보일 수 있으니 꼭 직접 입력하세요.\n④ 열린 폴더 목록에서 Battle.net 폴더를 마우스 오른쪽 버튼으로 눌러 '삭제'를 선택합니다.\n⑤ Battle.net을 다시 실행하고 게임 업데이트를 진행해 문제가 사라졌는지 확인합니다.\n⑥ 같은 문제가 계속되면 컴퓨터를 재시작한 뒤 ③~④를 한 번 더 합니다.\n⑦ 이 작업 뒤 게임 버튼이 '플레이' 대신 '설치'로 보여도 게임이 지워진 것이 아닙니다. Battle.net이 설치 위치를 잊었을 뿐이니, 그 게임 화면에서 이미 설치된 폴더를 직접 지정해 주세요(Blizzard 안내).",
+      "**2단계 - 캐시 폴더 삭제 (Blizzard 공식 안내):**\n① 키보드에서 Ctrl + Shift + Esc를 눌러 작업 관리자를 엽니다.\n② 프로세스 목록에서 Agent, Battle.net(블리자드 배틀넷 앱), 실행 중인 게임 항목을 하나씩 선택하고 '작업 끝내기'를 누릅니다.\n③ 키보드에서 윈도우 키 + R을 눌러 '실행' 창을 열고, 입력칸에 C:\\ProgramData 를 입력한 뒤 Enter를 누릅니다. 이 폴더는 숨김 폴더라 탐색기에서 안 보일 수 있으니 꼭 직접 입력하세요.\n④ 열린 폴더 목록에서 Battle.net 폴더를 마우스 오른쪽 버튼으로 눌러 '삭제'를 선택합니다.\n⑤ Battle.net을 다시 실행하고 게임 업데이트를 진행해 문제가 사라졌는지 확인합니다.\n⑥ 같은 문제가 계속되면 컴퓨터를 재시작한 뒤 ③~④를 한 번 더 합니다.\n⑦ 이 작업 뒤 게임 버튼이 '플레이' 대신 '설치'로 보여도 게임이 지워진 것이 아닙니다. Battle.net이 설치 위치를 잊었을 뿐이니, 그 게임 화면에서 이미 설치된 폴더를 직접 지정해 주세요(Blizzard 안내).",
       "**3단계 - 보안 프로그램 확인 (문서 외 일반 점검):**\n① 백신의 최근 차단·격리 기록에서 Battle.net 관련 항목 확인\n② 오탐으로 확인되면 Battle.net 설치 폴더를 예외로 등록",
       "**4단계 - 재설치 (문서 외 일반 점검):**\n① 위 방법으로도 멈춤이 반복되면 Battle.net 앱을 완전히 제거 후 공식 홈페이지에서 재설치\n② 게임 자체 파일은 삭제하지 않고 런처만 재설치해 재다운로드를 피함"
     ],
@@ -4848,7 +4848,7 @@ const gameErrors = [
       "**2단계 - 백신 실시간 검사 예외에 NEXON 폴더 추가 (넥슨 공통 안내·서든어택 문서 아님):**\n① 넥슨은 보안 프로그램이 게임을 차단할 가능성이 있으면 사용 중인 백신의 실시간 검사 예외 경로에 NEXON 폴더를 추가하라고 안내합니다.\n② 백신 프로그램의 설정에서 '예외' 또는 '제외' 메뉴를 찾아 C드라이브의 Nexon 폴더를 등록합니다. 메뉴 이름은 백신마다 다릅니다.",
       "**3단계 - 에러복구프로그램 실행 (넥슨 공통 안내·서든어택 문서 아님):**\n① help.nexon.com의 '다운로드' 메뉴에서 에러복구프로그램(NexonRepair.exe)을 받아 저장합니다.\n② 작업 중인 내용을 저장한 뒤 NexonRepair.exe를 더블클릭해 자동 복구가 끝날 때까지 기다립니다.",
       "**4단계 - 관리자 권한 실행 (문서 외 일반 점검):**\n① 서든어택 실행 파일 우클릭 → 관리자 권한으로 실행",
-      "**5단계 - 그래도 안 되면 로그 파일과 함께 문의 (넥슨 공통 안내·서든어택 문서 아님):**\n① 넥슨은 도움말로 해결되지 않으면 오류 화면 스크린샷과 PC 사양 정보('수집' 버튼)와 함께 로그 파일을 접수하라고 안내합니다.\n② 파일 탐색기에서 서든어택 설치 폴더로 이동합니다(대부분 C:NexonSuddenAttack).\n③ 폴더 안에서 Ctrl + F를 눌러 SAClient.log, BlackCall.log, BlackCipher.log, BlackXchg.log, NGClient.log, launcher.log, *.dmp 를 하나씩 검색합니다. 오류에 따라 dmp 파일은 없을 수 있습니다.\n④ 찾은 파일을 바탕화면으로 복사해 ZIP 파일로 압축합니다.\n⑤ ZIP 파일을 '문의하기'에 첨부해 접수합니다.",
+      "**5단계 - 그래도 안 되면 로그 파일과 함께 문의 (넥슨 공통 안내·서든어택 문서 아님):**\n① 넥슨은 도움말로 해결되지 않으면 오류 화면 스크린샷과 PC 사양 정보('수집' 버튼)와 함께 로그 파일을 접수하라고 안내합니다.\n② 파일 탐색기에서 서든어택 설치 폴더로 이동합니다(대부분 C:\\Nexon\\SuddenAttack).\n③ 폴더 안에서 Ctrl + F를 눌러 SAClient.log, BlackCall.log, BlackCipher.log, BlackXchg.log, NGClient.log, launcher.log, *.dmp 를 하나씩 검색합니다. 오류에 따라 dmp 파일은 없을 수 있습니다.\n④ 찾은 파일을 바탕화면으로 복사해 ZIP 파일로 압축합니다.\n⑤ ZIP 파일을 '문의하기'에 첨부해 접수합니다.",
       "**6단계 - EAC 설치 오류일 때 수동 설치 (서든어택 공식 안내):**\n① 서든어택 고객센터는 EAC 설치 오류가 주로 보안 모듈 설치 중 관리자 권한을 받지 못해 생긴다고 안내합니다.\n② 관리자 권한으로 명령 프롬프트를 열고, 설치 폴더의 Easyanticheat\\easyanticheat_eos_setup.exe에 install과 공식 안내에 적힌 ID 값을 붙여 실행한 뒤 게임을 다시 실행합니다. 정확한 명령어는 서든어택 고객센터의 해당 도움말을 보고 입력하세요.",
       "**7단계 - EAC Launch Error일 때 드라이버 정리 (서든어택 공식 안내):**\n① 서든어택 고객센터는 Microsoft가 취약 드라이버로 지정한 목록에 해당하는 드라이버가 있으면 EAC가 게임 실행을 제한한다고 안내합니다.\n② Windows·그래픽카드·주변기기 드라이버를 최신 버전으로 업데이트하고, 사용하지 않는 오래된 유틸리티·드라이버는 삭제합니다."
     ],
@@ -5921,12 +5921,12 @@ const gameErrors = [
       "네트워크가 불안정해 설치 파일 다운로드가 중간에 끊기는 경우"
     ],
     solutions: [
-      "**1단계 - ERROR CODE -40/-50의 의미와 삭제할 폴더 (넥슨 공식 안내):**\n① 넥슨은 -40, -50을 게임 업데이트가 제대로 이뤄지지 않아 나오는 오류로 안내합니다(어센던트 원·마영전 문서에 실린 NGM 공통 오류).\n② 파일 탐색기(윈도우 키 + E)를 열고 주소창에 C:Nexon\nxDownload 를 입력한 뒤 Enter를 누릅니다. 이 경로는 기본 설치 위치 기준이며, 다른 드라이브에 설치했다면 해당 드라이브의 Nexon 폴더를 찾아야 합니다.\n③ 폴더 안의 파일을 모두 선택(Ctrl + A)해 삭제합니다.\n④ 게임을 다시 설치한 뒤 실행합니다.",
+      "**1단계 - ERROR CODE -40/-50의 의미와 삭제할 폴더 (넥슨 공식 안내):**\n① 넥슨은 -40, -50을 게임 업데이트가 제대로 이뤄지지 않아 나오는 오류로 안내합니다(어센던트 원·마영전 문서에 실린 NGM 공통 오류).\n② 파일 탐색기(윈도우 키 + E)를 열고 주소창에 C:\\Nexon\\nxDownload 를 입력한 뒤 Enter를 누릅니다. 이 경로는 기본 설치 위치 기준이며, 다른 드라이브에 설치했다면 해당 드라이브의 Nexon 폴더를 찾아야 합니다.\n③ 폴더 안의 파일을 모두 선택(Ctrl + A)해 삭제합니다.\n④ 게임을 다시 설치한 뒤 실행합니다.",
       "**2단계 - 재부팅 후 재설치, 임시 인터넷 파일 삭제 (넥슨 공식 안내):**\n① 넥슨 NGM 오류 안내는 -40에서 PC를 재부팅한 뒤 게임을 다시 설치해 보라고 안내합니다.\n② 이어서 브라우저의 임시 인터넷 파일과 캐시를 지운 뒤 새 브라우저 창에서 다시 시도하라고 안내합니다. 크롬·엣지에서는 Ctrl + Shift + Delete로 지울 수 있습니다.",
       "**3단계 - 안전 모드(네트워킹 사용)로 설치·패치 (넥슨 공식 안내):**\n① 위로도 같으면 넥슨은 PC를 '안전 모드 - 네트워킹 사용'으로 부팅해 설치와 패치를 진행한 뒤 표준 모드로 다시 부팅해 실행하라고 안내합니다.\n② 안전 모드로 들어가는 방법(일반적인 윈도우 방법): 윈도우 키 + R → msconfig → '부팅' 탭에서 '안전 부팅'을 체크하고 '네트워크'를 선택 → 확인 → 다시 시작합니다.\n③ 설치와 패치가 끝나면 같은 창에서 '안전 부팅' 체크를 풀고 다시 시작해 표준 모드로 돌아옵니다. 풀지 않으면 계속 안전 모드로 켜집니다.",
       "**4단계 - 에러복구프로그램 실행 (넥슨 공식 안내):**\n① help.nexon.com의 '다운로드' 메뉴에서 에러복구프로그램(NexonRepair.exe)을 받아 저장합니다.\n② 실행 전에 매크로·자동 프로그램, 게임과 상관없는 프로그램을 종료하고 작업 중인 내용을 저장합니다.\n③ NexonRepair.exe를 더블클릭해 자동 복구가 끝날 때까지 기다립니다.",
       "**5단계 - 저장 공간 확보 (넥슨 공식 안내):**\n① 넥슨 NGM 문서는 게임 설치 용량으로 20GB 이상 확보를 권장합니다.\n② 파일 탐색기 → '내 PC'에서 설치 드라이브의 남은 공간을 확인하고, 부족하면 디스크 정리 등으로 확보합니다.",
-      "**6단계 - 그래도 반복되면 로그와 함께 문의 (넥슨 공식 안내):**\n① 오류가 난 직후에는 게임을 다시 실행하지 마세요. 다시 실행하면 로그가 최신 내용으로 덮여 원인 추적이 어려워진다고 넥슨이 안내합니다.\n② 파일 탐색기에서 C:ProgramDataNexonNGM 을 열고 NGM.log 파일을 찾습니다. ProgramData는 숨김 폴더라 안 보이면 탐색기 '보기' 메뉴에서 '숨긴 항목'을 켭니다.\n③ 오류 메시지 스크린샷과 NGM.log를 1:1 문의에 첨부해 접수합니다.\n④ 로그 파일이 지워져 있으면 백신이 삭제했을 수 있으니, 백신의 예외 경로에 NEXON 폴더를 추가한 뒤 다시 재현해 확인합니다.",
+      "**6단계 - 그래도 반복되면 로그와 함께 문의 (넥슨 공식 안내):**\n① 오류가 난 직후에는 게임을 다시 실행하지 마세요. 다시 실행하면 로그가 최신 내용으로 덮여 원인 추적이 어려워진다고 넥슨이 안내합니다.\n② 파일 탐색기에서 C:\\ProgramData\\Nexon\\NGM 을 열고 NGM.log 파일을 찾습니다. ProgramData는 숨김 폴더라 안 보이면 탐색기 '보기' 메뉴에서 '숨긴 항목'을 켭니다.\n③ 오류 메시지 스크린샷과 NGM.log를 1:1 문의에 첨부해 접수합니다.\n④ 로그 파일이 지워져 있으면 백신이 삭제했을 수 있으니, 백신의 예외 경로에 NEXON 폴더를 추가한 뒤 다시 재현해 확인합니다.",
       "**7단계 - 설치 중 백신 실시간 감시 일시 중지 (문서 외 일반 점검):**\n① 설치가 진행되는 동안만 백신 실시간 감시를 끄기\n② 설치 완료 후 반드시 다시 켜기"
     ],
     officialSource: { title: "넥슨 고객센터: 에러복구프로그램", url: "https://help.nexon.com/download/restore" },
