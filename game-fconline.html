@@ -8,7 +8,7 @@
   <meta name="description" content="FC 온라인(구 피파 온라인 4)에서 자주 보고되는 오류 8가지의 원인과 해결 순서를 정리했습니다. 실행 오류·자동 종료, 업데이트 후 네트워크 에러, 결제 오류 등 실제 사례 기준입니다.">
   <meta name="author" content="아이티에스">
   <link rel="canonical" href="https://itsvc.co.kr/game-fconline.html">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"FC 온라인 오류 모음과 점검 순서","description":"FC 온라인(구 피파 온라인 4)에서 자주 보고되는 오류 8가지의 원인과 해결 순서를 정리했습니다. 실행 오류·자동 종료, 업데이트 후 네트워크 에러, 결제 오류 등 실제 사례 기준입니다.","url":"https://itsvc.co.kr/game-fconline.html","mainEntityOfPage":"https://itsvc.co.kr/game-fconline.html","inLanguage":"ko-KR","dateModified":"2026-11-23","author":{"@type":"Organization","name":"PC 윈도우 진단 센터","url":"https://itsvc.co.kr/about.html"},"publisher":{"@type":"Organization","name":"PC 윈도우 진단 센터","url":"https://itsvc.co.kr/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"FC 온라인 오류 모음과 점검 순서","description":"FC 온라인(구 피파 온라인 4)에서 자주 보고되는 오류 8가지의 원인과 해결 순서를 정리했습니다. 실행 오류·자동 종료, 업데이트 후 네트워크 에러, 결제 오류 등 실제 사례 기준입니다.","url":"https://itsvc.co.kr/game-fconline.html","mainEntityOfPage":"https://itsvc.co.kr/game-fconline.html","inLanguage":"ko-KR","dateModified":"2026-12-10","author":{"@type":"Organization","name":"PC 윈도우 진단 센터","url":"https://itsvc.co.kr/about.html"},"publisher":{"@type":"Organization","name":"PC 윈도우 진단 센터","url":"https://itsvc.co.kr/"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://itsvc.co.kr/"},{"@type":"ListItem","position":2,"name":"게임 오류 진단 센터","item":"https://itsvc.co.kr/games-diagnostic.html"},{"@type":"ListItem","position":3,"name":"FC 온라인","item":"https://itsvc.co.kr/game-fconline.html"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"백신을 꺼도 안전한가요?","acceptedAnswer":{"@type":"Answer","text":"설치 과정에서만 잠깐 끄는 것은 흔히 안내되는 방법입니다. 설치가 끝나면 반드시 다시 켜고, 게임 실행 파일을 예외로 등록하는 방식으로 바꾸는 것을 권장합니다."}},{"@type":"Question","name":"업데이트할 때마다 네트워크 에러가 반복되는 이유는 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"패치로 실행 파일이 바뀌면 방화벽·백신이 이를 새로운 프로그램으로 인식해 다시 차단하는 경우가 많습니다. 업데이트 후에는 방화벽 예외를 다시 확인하는 습관이 도움이 됩니다."}}]}</script>
   <meta property="og:title" content="FC 온라인(구 피파온라인4) 오류 · 실행·네트워크 에러"><meta property="og:description" content="FC 온라인(구 피파 온라인 4)에서 자주 보고되는 오류 8가지의 원인과 해결 순서를 정리했습니다. 실행 오류·자동 종료, 업데이트 후 네트워크 에러, 결제 오류 등 실제 사례 기준입니다."><meta property="og:type" content="article"><meta property="og:url" content="https://itsvc.co.kr/game-fconline.html"><meta property="og:image" content="https://itsvc.co.kr/assets/og-share.jpg">
@@ -61,19 +61,20 @@
       <header class="game-err-head"><h3 id="fco-launch-auto-close">게임 실행 시 자동으로 종료되는 문제 · 실행 후 자동 종료</h3><div class="game-err-badges"><span class="game-err-chip">실행/설치</span><span class="game-err-chip game-err-chip--ref">참고 자료 있음</span></div></header>
       <div class="ad-unit" style="margin:20px 0"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9907102461716567" data-ad-slot="5782540132" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
 
-      <p>게임을 실행하면 잠깐 떴다가 곧바로 자동 종료되는 문제로, 백신 프로그램이 넥슨 보안 모듈을 악성코드로 오인해 삭제하는 경우를 의심해 볼 수 있습니다.</p>
+      <p>게임을 실행하면 잠깐 떴다가 곧바로, 또는 일정 시간이 지나면 자동 종료되는 문제입니다. 넥슨 FC 온라인 고객센터는 비인가 프로그램이 실행 중이면 일정 시간 뒤 게임이 종료될 수 있고, 게임 중 NGS 보안 프로세스(BlackCipher)를 끄면 강제 종료된다고 안내합니다. 백신의 오탐 삭제나 그래픽 드라이버는 문서에서 확인되지 않은 추정입니다.</p>
       <h4>가능한 원인</h4>
       <ul class="mini-list">
-          <li>백신 프로그램이 넥슨 보안 모듈을 오탐해 삭제한 경우</li><li>게임 파일 일부가 손상된 경우</li><li>그래픽 드라이버가 오래된 경우</li>
+          <li>비인가 프로그램(매크로·불법 프로그램 등)이 함께 실행 중이라 보안 프로그램이 감지해 게임이 종료되는 경우 (넥슨 공식 안내)</li><li>게임 이용 중 NGS 보안 프로세스(BlackCipher)를 종료해 강제 종료되는 경우 (넥슨 공식 안내)</li><li>게임 파일이 바이러스·악성코드에 의해 변조된 경우 (넥슨 공식 안내: '게임 파일이 변조 되었습니다' 문서)</li><li>백신 프로그램이 넥슨 보안 모듈을 오탐해 삭제한 경우 (문서 외 가능성)</li><li>그래픽 드라이버가 오래된 경우 (문서 외 가능성)</li>
       </ul>
       <h4>점검 순서</h4>
       <ol class="mini-list">
-          <li><strong>1단계 - 실행 오류 기본 점검 4가지 (넥슨 공식 안내):</strong><br>① 넥슨 고객센터의 '설치/실행 오류' 안내는 실행 오류가 나면 PC 환경을 아래 순서로 먼저 점검하라고 안내합니다(마비노기 영웅전 문서에 실린 넥슨 공통 순서이며, FC 온라인 전용 문서는 찾지 못했습니다).<br>② 첫째, 설치돼 있는 백신 프로그램으로 바이러스 검사를 합니다.<br>③ 둘째, 넥슨 에러복구프로그램(NexonRepair.exe)을 받아 실행합니다. 받는 곳은 help.nexon.com의 '다운로드' 메뉴입니다.<br>④ 셋째, 매크로·자동 프로그램 같은 비인가 프로그램과 게임과 상관없는 프로그램을 모두 종료합니다.<br>⑤ 넷째, 위로도 안 되면 제어판 → 프로그램 추가/제거에서 게임 클라이언트를 삭제하고 공식 홈페이지에서 다시 내려받아 설치합니다.</li>
-          <li><strong>2단계 - 보안 프로그램이 막고 있는지 확인 (넥슨 공식 안내):</strong><br>① 넥슨은 보안 프로그램이 게임을 차단했을 가능성이 있으면 백신 등 보안 프로그램을 종료한 뒤 게임을 실행해 보라고 안내합니다.<br>② 계속 필요하다면 사용 중인 백신의 실시간 검사 예외 경로에 NEXON 폴더를 추가하라고 안내합니다. 메뉴 이름은 백신마다 다르니 해당 백신의 '예외' 설정을 찾아 폴더를 등록하세요.<br>③ 확인이 끝나면 종료했던 보안 프로그램을 반드시 다시 켭니다.</li>
-          <li><strong>3단계 - 그래픽 드라이버 최신화 (문서 외 일반 점검):</strong><br>① 그래픽카드 제조사 최신 드라이버로 업데이트</li>
+          <li><strong>1단계 - 비인가 프로그램 확인과 제거 (넥슨 공식 안내):</strong><br>① 넥슨 FC 온라인 고객센터 문서는 게임이 일정 시간 뒤 종료되거나 '불법 프로그램 감지' 메시지가 뜨면 비인가 프로그램(매크로·불법 프로그램 등)이 설치돼 있는지 확인하고 삭제하라고 안내합니다.<br>② 제거 경로는 시작 → 제어판 → 프로그램 제거 → 비인가 프로그램 선택 → 제거이며, 또는 그 프로그램이 설치된 폴더를 지우라고 안내합니다.<br>③ 게임을 하는 중에 NGS 보안 프로세스(BlackCipher)를 종료하면 강제 종료되므로 멈추지 말라고 안내합니다. 문서는 BlackCipher 실행이 게임 서버 환경에는 영향을 주지 않는다고 설명합니다.</li>
+          <li><strong>2단계 - 파일 변조가 의심되면 검사와 재설치 (넥슨 공식 안내):</strong><br>① 문서는 설치된 게임 파일이 바이러스·악성코드에 변조됐거나 불법·불필요한 프로그램이 실행 중일 때 '게임 파일이 변조 되었습니다' 오류가 날 수 있다고 안내합니다.<br>② 개인 백신 2개 이상으로 시스템 전체 검사를 합니다.<br>③ 넥슨 에러 복구 프로그램을 내려받아 실행합니다.<br>④ 그래도 안 되면 제어판 → 프로그램 추가/제거에서 게임을 삭제하고, 다운로드 경로에 있던 폴더를 모두 지운 뒤 다시 설치합니다.</li>
+          <li><strong>3단계 - 그래도 종료되면 1:1 문의 (넥슨 공식 안내):</strong><br>① 비인가 프로그램이 없는데도 게임이 종료되면 1:1 문의를 접수하라고 안내합니다. 오류 메시지 전체, PC에 매크로 등 비정상 프로그램이 있는지(O 또는 X), 오류가 난 날짜를 적습니다.<br>② 오류가 계속되면 게임 설치 폴더의 BlackCipher 폴더에 있는 NGClient64.log, BlackXchg.log, BlackCall64.log, BlackCipher64.log를 함께 첨부하라고 안내합니다.</li>
+          <li><strong>4단계 - 백신 예외 등록과 그래픽 드라이버 (문서 외 일반 점검):</strong><br>① 백신이 게임을 막는지 보려고 잠시 종료한 뒤 게임을 실행해 보고, 계속 필요하면 실시간 검사 예외에 NEXON 폴더를 추가합니다. 확인이 끝나면 백신을 반드시 다시 켭니다.<br>② 그래픽카드 제조사의 최신 드라이버로 업데이트합니다.</li>
       </ol>
       <h4>참고 자료</h4>
-      <div class="link-list"><a href="https://cs.nexon.com/HelpBoard/Nexon?gamecode=329" target="_blank" rel="noopener noreferrer">FC 온라인 고객센터</a></div>
+      <div class="link-list"><a href="https://cs.nexon.com/helpBoard/popuphelpview/15230" target="_blank" rel="noopener noreferrer">넥슨 고객센터(FC 온라인): 일정 시간이 지나면 게임이 종료됩니다.</a></div>
       </section>
       <section class="game-err-card" data-group="install">
       <header class="game-err-head"><h3 id="fco-network-error-after-update">업데이트 이후 네트워크 에러가 반복되는 문제 · 네트워크 에러</h3><div class="game-err-badges"><span class="game-err-chip">패치/네트워크</span><span class="game-err-chip game-err-chip--ref">참고 자료 있음</span></div></header>
@@ -91,17 +92,21 @@
       </section>
       <section class="game-err-card" data-group="screen">
       <header class="game-err-head"><h3 id="fco-blank-screen-running">작업 관리자에는 실행 중으로 뜨는데 화면이 안 나오는 문제 · 실행됨에도 화면 미출력</h3><div class="game-err-badges"><span class="game-err-chip">그래픽/실행</span><span class="game-err-chip game-err-chip--ref">참고 자료 있음</span></div></header>
-      <p>작업 관리자에는 프로세스가 떠 있는데 실제 화면은 나타나지 않는 경우로, 그래픽 드라이버나 다중 모니터 설정과 충돌하는 경우를 의심해 볼 수 있습니다. 출처 확인: 연결된 출처가 사이트 첫 화면·일반 안내라 이 증상을 직접 다루는 문서로 확인하지 못했습니다(2026-12-04 기준). 아래 원인과 단계는 문서 외 일반 점검입니다.</p>
+      <p>작업 관리자에는 프로세스가 떠 있는데 화면이 나타나지 않거나 메인 화면에서 멈추는 경우입니다. 넥슨 FC 온라인 고객센터는 '게임 실행 후 메인 화면에서 멈춤'을 그래픽카드 사양 부족이나 내장 그래픽으로 게임이 실행된 경우로 안내합니다. 완전한 빈 화면을 직접 다룬 문서는 아니어서, 창 위치·다중 모니터 확인은 문서 외 일반 점검입니다.</p>
       <h4>가능한 원인</h4>
       <ul class="mini-list">
-          <li>문서 외 가능성: 그래픽 드라이버가 최신 게임 버전과 호환되지 않는 경우</li><li>문서 외 가능성: 다중 모니터 환경에서 창이 다른 화면으로 넘어간 경우</li>
+          <li>PC의 그래픽카드 사양이 부족한 경우 (넥슨 공식 안내)</li><li>외장 그래픽카드가 있는데 내장 그래픽카드로 게임이 실행된 경우 (넥슨 공식 안내)</li><li>문서 외 가능성: 그래픽 드라이버가 최신 게임 버전과 호환되지 않는 경우</li><li>문서 외 가능성: 다중 모니터 환경에서 창이 다른 화면으로 넘어간 경우</li>
       </ul>
       <h4>점검 순서</h4>
       <ol class="mini-list">
-          <li><strong>1단계 - 창 위치 확인 (문서 외 일반 점검):</strong><br>① Alt+Tab으로 창 전환 시도<br>② Win+Shift+화살표로 다른 모니터에 있는 창을 현재 화면으로 이동</li><li><strong>2단계 - 그래픽 드라이버 재설치 (문서 외 일반 점검):</strong><br>① 그래픽카드 제조사 최신 드라이버로 재설치</li><li><strong>3단계 - 프로세스 강제 종료 후 재시작 (문서 외 일반 점검):</strong><br>① 작업 관리자에서 프로세스를 완전히 종료한 뒤 다시 실행</li>
+          <li><strong>1단계 - PC 사양과 그래픽 드라이버 확인 (넥슨 공식 안내):</strong><br>① 넥슨 문서는 FC 온라인 홈페이지 자료실 → 다운로드의 '내 PC 사양 확인'으로 게임을 실행할 수 있는 PC인지 확인하라고 안내합니다.<br>② 자료실에서 그래픽 드라이버도 업데이트할 수 있다고 안내하며, 설치된 그래픽카드에 맞는 드라이버로 업데이트하라고 합니다.</li>
+          <li><strong>2단계 - 외장 그래픽카드로 실행되는지 확인 (넥슨 공식 안내):</strong><br>① 데스크톱은 모니터 선이 내장 그래픽이 아닌 외장 그래픽카드에 연결돼 있는지 확인합니다. 문서는 모니터 선이 내장 그래픽에 연결되면 내장 그래픽으로 게임이 실행될 수 있다고 설명합니다.<br>② 노트북이 저전력 설정으로 내장 그래픽을 쓰는 경우, 문서의 Windows 10 기준 방법은 윈도우키 + X → 설정 → 그래픽 설정 → 찾아보기에서 FC 온라인 설치 폴더의 fczf.exe를 추가 → 추가된 항목 선택 → 옵션에서 '고성능' 체크 후 저장입니다.<br>③ 문서는 NVIDIA는 제어판의 3D 설정 관리에서 fczf.exe를, AMD는 '전환 가능 그래픽 구성'에서 고성능으로 지정하라고 안내합니다. 메뉴 이름은 드라이버 버전에 따라 다를 수 있습니다.<br>④ 내장 그래픽카드만 있는 PC라면 설치 폴더의 fczf.exe 우클릭 → 속성 → 호환성에서 호환 모드를 Windows 7로 바꾸고 적용한 뒤 다시 실행하라고 안내합니다.<br>⑤ 문서는 이 방법으로 실행해도 PC 환경에 따라 원활한 이용이 어려울 수 있다고 덧붙입니다.</li>
+          <li><strong>3단계 - 창 위치 확인 (문서 외 일반 점검):</strong><br>① Alt+Tab으로 창 전환 시도<br>② Win+Shift+화살표로 다른 모니터에 있는 창을 현재 화면으로 이동</li>
+          <li><strong>4단계 - 그래픽 드라이버 재설치 (문서 외 일반 점검):</strong><br>① 그래픽카드 제조사 최신 드라이버로 재설치</li>
+          <li><strong>5단계 - 프로세스 강제 종료 후 재시작 (문서 외 일반 점검):</strong><br>① 작업 관리자에서 프로세스를 완전히 종료한 뒤 다시 실행</li>
       </ol>
       <h4>참고 자료</h4>
-      <div class="link-list"><a href="https://cs.nexon.com/HelpBoard/Nexon?gamecode=329" target="_blank" rel="noopener noreferrer">FC 온라인 고객센터</a></div>
+      <div class="link-list"><a href="https://cs.nexon.com/helpBoard/popuphelpview/15243" target="_blank" rel="noopener noreferrer">넥슨 고객센터(FC 온라인): 게임 실행 후 메인 화면에서 멈춰요.</a></div>
       </section>
       <section class="game-err-card" data-group="login">
       <header class="game-err-head"><h3 id="fco-payment-error">캐시 결제 후 재화가 지급되지 않는 문제 · 결제 오류</h3><div class="game-err-badges"><span class="game-err-chip">결제</span><span class="game-err-chip game-err-chip--ref">참고 자료 있음</span></div></header>
@@ -120,17 +125,21 @@
       </section>
       <section class="game-err-card" data-group="screen">
       <header class="game-err-head"><h3 id="fco-lag-during-match">경기 중 반복되는 렉과 튕김 · 경기 중 렉·튕김</h3><div class="game-err-badges"><span class="game-err-chip">그래픽/성능</span><span class="game-err-chip game-err-chip--ref">참고 자료 있음</span></div></header>
-      <p>매치 도중 조작이 늦게 반영되거나 갑자기 튕기는 문제로, 서버 응답 지연과 로컬 PC 자원 부족이 함께 영향을 줄 수 있습니다. 출처 확인: 연결된 출처가 사이트 첫 화면·일반 안내라 이 증상을 직접 다루는 문서로 확인하지 못했습니다(2026-12-04 기준). 아래 원인과 단계는 문서 외 일반 점검입니다.</p>
+      <p>매치 도중 조작이 늦게 반영되거나 갑자기 튕기는 문제로, 서버 응답 지연과 로컬 PC 자원 부족이 함께 영향을 줄 수 있습니다. 넥슨 FC 온라인 고객센터에는 렉·핑 지연 자체를 다룬 문서는 없고, 비인가 프로그램이 있으면 일정 시간 뒤 게임이 종료된다는 안내와 일부 인텔 그래픽 PC에서 접속 중 튕김이 생길 수 있다는 안내가 있습니다. 렉·핑 점검은 문서 외 일반 점검입니다.</p>
       <h4>가능한 원인</h4>
       <ul class="mini-list">
-          <li>문서 외 가능성: 네트워크 지연(핑)이 순간적으로 튀는 경우</li><li>문서 외 가능성: 백그라운드 프로그램이 자원을 점유하는 경우</li>
+          <li>비인가 프로그램이 실행 중이라 일정 시간 뒤 게임이 종료되는 경우 (넥슨 공식 안내)</li><li>Intel Arc·Iris·내장 그래픽 등 일부 인텔 그래픽 PC에서 접속 중 튕김이 생기는 경우 (넥슨 공식 안내)</li><li>문서 외 가능성: 네트워크 지연(핑)이 순간적으로 튀는 경우</li><li>문서 외 가능성: 백그라운드 프로그램이 자원을 점유하는 경우</li>
       </ul>
       <h4>점검 순서</h4>
       <ol class="mini-list">
-          <li><strong>1단계 - 유선 네트워크로 전환 (문서 외 일반 점검):</strong><br>① Wi-Fi 대신 유선 연결로 핑 안정성 비교</li><li><strong>2단계 - 백그라운드 프로그램 정리 (문서 외 일반 점검):</strong><br>① 작업 관리자에서 불필요한 프로그램 종료</li><li><strong>3단계 - 그래픽 옵션 낮춰 재현 확인 (문서 외 일반 점검):</strong><br>① 게임 내 그래픽 설정을 낮춰 프레임이 안정되는지 확인</li>
+          <li><strong>1단계 - 비인가 프로그램 확인 (넥슨 공식 안내):</strong><br>① 넥슨 문서는 게임이 종료되는 원인은 다양하지만 비인가 프로그램이 실행 중이면 일정 시간이 지나 게임이 종료될 수 있다고 안내합니다. 설치 여부를 확인하고 삭제하라고 합니다.<br>② 제거 경로는 시작 → 제어판 → 프로그램 제거 → 비인가 프로그램 선택 → 제거이며, 또는 그 프로그램이 설치된 폴더를 지우라고 안내합니다.<br>③ 설치돼 있지 않은데도 게임이 종료되면 1:1 문의를 접수하라고 안내합니다.</li>
+          <li><strong>2단계 - 인텔 그래픽 PC는 호환 모드 설정 (넥슨 공식 안내):</strong><br>① 넥슨 문서는 Intel Arc·Iris·내장 그래픽 등 일부 인텔 그래픽 제품을 쓰는 PC에서 설치나 접속 중 튕김이 생길 수 있다고 안내합니다.<br>② 내 PC → C드라이브 → NEXON 폴더 → 게임 폴더(설치 경로가 다르면 게임이 설치된 폴더)에서 fczf.exe의 속성을 엽니다.<br>③ 호환성 탭에서 호환 모드를 체크하고 Windows 7을 선택합니다. 호환 모드가 동작하지 않으면 아래의 '관리자 권한으로 이 프로그램 실행'을 체크하라고 안내합니다.<br>④ 적용·확인을 누른 뒤 게임을 다시 실행합니다.</li>
+          <li><strong>3단계 - 유선 네트워크로 전환 (문서 외 일반 점검):</strong><br>① Wi-Fi 대신 유선 연결로 핑 안정성 비교</li>
+          <li><strong>4단계 - 백그라운드 프로그램 정리 (문서 외 일반 점검):</strong><br>① 작업 관리자에서 불필요한 프로그램 종료</li>
+          <li><strong>5단계 - 그래픽 옵션 낮춰 재현 확인 (문서 외 일반 점검):</strong><br>① 게임 내 그래픽 설정을 낮춰 프레임이 안정되는지 확인</li>
       </ol>
       <h4>참고 자료</h4>
-      <div class="link-list"><a href="https://cs.nexon.com/HelpBoard/Nexon?gamecode=329" target="_blank" rel="noopener noreferrer">FC 온라인 고객센터</a></div>
+      <div class="link-list"><a href="https://cs.nexon.com/helpBoard/popuphelpview/26418" target="_blank" rel="noopener noreferrer">넥슨 고객센터(FC 온라인): 일부 인텔 그래픽 제품을 사용하는 PC에서 설치 또는 접속 중 튕김현상 발생</a></div>
       </section>
       <section class="game-err-card" data-group="info">
       <header class="game-err-head"><h3 id="fco-account-ban-appeal">계정이 이용 제한되었을 때 이의신청하는 방법 · 계정 이용 제한 이의신청</h3><div class="game-err-badges"><span class="game-err-chip">기타</span><span class="game-err-chip game-err-chip--ref">참고 자료 있음</span></div></header>
@@ -207,7 +216,7 @@
           <li><a href="windows-game-launch-error.html">게임 실행 오류 해결 가이드</a> — 실행 후 자동 종료와 화면이 뜨지 않는 증상의 Windows 쪽 원인을 확인합니다.</li>
           <li><a href="hardware-game-lag-fps-drop.html">게임 렉·프레임 드랍 원인과 해결</a> — 경기 중 반복되는 렉이 네트워크 문제인지 PC 성능 문제인지 구분합니다.</li>
       </ul>
-      <p class="muted">최종 검토일: 2026-11-23</p>
+      <p class="muted">최종 검토일: 2026-12-10</p>
       <p><a href="games-diagnostic.html?game=fconline">진단 도구에서 FC 온라인 오류 검색하기</a></p>
     <div class="ad-unit" style="margin:20px 0"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9907102461716567" data-ad-slot="1101059097" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
 </article>
@@ -222,7 +231,7 @@
     <p class="footer-links"><a href="about.html">소개</a> · <a href="editorial-policy.html">작성 기준</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="terms.html">이용약관</a> · <a href="games-diagnostic.html">게임</a> · <a href="nas-diagnostic.html">NAS</a> · <a href="community-cases.html">해결 사례</a> · <a href="remote-support.html">원격지원</a> · <a href="contact.html">문의</a> · <a href="https://blog.naver.com/itcode21" target="_blank" rel="noopener">블로그</a></p>
   </footer>
   <script defer src="site.js?v=nav-lang-20261129a"></script>
-  <script defer src="search-index.js?v=e8-idx-1210b"></script><script defer src="ui-init.js?v=init-cmd-20261120d"></script><script defer src="search-core.js"></script>
+  <script defer src="search-index.js?v=e8-idx-1210d"></script><script defer src="ui-init.js?v=init-cmd-20261120d"></script><script defer src="search-core.js"></script>
   <script defer src="search.js"></script>
   <script defer src="repair-cta.js?v=cta-tool-20261210a"></script>
   <script defer src="game-status.js?v=gstatus-20261117dx"></script>
