@@ -96,6 +96,9 @@
 - [x] 12/4 완료: GA4 맞춤 측정기준(이벤트 범위) 14개 등록 — wizard, node, reason, action, place, entry, from_path, step_index, steps_done, target_path, mode, run_kind, cta_action, top_category. `wizard_solved`·`wizard_contact_click`은 주요 이벤트로 지정. 등록 이후 데이터부터 보고서에서 값별로 나눌 수 있음. 폼 상호작용은 끔. `remote_click` 이벤트는 GA4 UI로 생성 불가(작업 이력 참고).
 - [x] 12/4 완료: GA4에서 `tool_click`, `outbound_official`, `affiliate_click`, `game_status_report`를 주요 이벤트로 지정(`next_page_click`은 일반 유지). 효과 비교는 12/4 이후 데이터부터 1~2주 뒤.
 - [x] 12/10 확인: Daum 검색등록은 이미 등록돼 있음(등록조회: 제목 'PC 윈도우 진단 센터', URL http://itsvc.co.kr, 상태 '신청자 등록'). 신규 제출 불필요. 선택 사항: 등록 URL이 http라 https로 바꾸거나 설명 문구 갱신하려면 '사이트 정보 수정'(Daum 로그인 필요).
+- [ ] 사용자: 네이버 서치어드바이저 수집 요청 21순위 7개 제출(목록은 `docs/naver-request-list.md`, 12/10 저장, 사용자가 나중에 진행). `game-poe2.html`은 12/12 출시 후 문구 수정 뒤 제출해도 됨.
+- [ ] 12/17 전후: Daum 변경신청(12/10 제출) 심사 결과·등록조회 반영 확인.
+- [ ] 12/12 이후(사용자 요청 시): `game-poe2.html` '얼리 액세스' 기준 문장 마무리(lead의 '정식 출시가 예정', '지금 얼리 액세스로 플레이 중이라면', '서버 오픈 시각과 사전 다운로드').
 - [ ] 게임 허브 대조 잔여: 위 12/10 일지 참고(FC 온라인 4개·Steam e84·Battle.net 4개 재확인 외 대부분 완료).
 - [ ] 오류 코드 공식 문서 대조는 12/4 기준 읽을 수 있는 출처는 모두 대조함. 남은 것: 로그인이 필요한 출처(PUBG 제재 이의 제기), 챗봇 화면이라 본문이 안 보이는 넥슨 고객센터(FC 온라인 메인·서든어택 HelpBoard gamecode=156), 녹스·LDPlayer 개별 문서 재확인. 새 해결방법이 나오면 카드에 바로 반영.
 - [ ] 공식 출처가 없는 인용 상위 페이지: `windows-disk-usage-100`(MS 공식 문서 못 찾음), `hardware-gamepad-controller-not-detected`, `network-specific-website-not-loading`.
