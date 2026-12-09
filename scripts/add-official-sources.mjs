@@ -114,7 +114,7 @@ const sources = {
   // Third-party vendor sources (games, anti-cheat, browser)
   "뱅가드 오류": { title: "Riot 지원: VALORANT 오류 코드 및 해결 방법", url: "https://support.riotgames.com/ko/valorant/performance/error-codes-and-solutions-in-valorant" },
   "이지 안티치트 오류": { title: "Easy Anti-Cheat 공식 지원", url: "https://www.easy.ac/support/articles" },
-  "배틀넷 연결 오류": { title: "블리자드 고객지원: Battle.net 연결 문제 해결", url: "https://kr.battle.net/support/ko/article/99037" },
+  "배틀넷 연결 오류": { title: "블리자드 고객지원: Battle.net 연결 문제 해결", url: "https://kr.support.blizzard.com/ko/help/article/99037" },
   "로스트아크 실행 오류": { title: "로스트아크 공식 고객센터", url: "https://lostark.support.onstove.com/hc/ko" },
   "메이플스토리 실행 오류": { title: "넥슨 에러복구프로그램", url: "https://help.nexon.com/download/restore" },
   "리그오브레전드 패치 오류": { title: "Riot 지원: League of Legends 패치 문제 해결", url: "https://support.riotgames.com/ko/league-of-legends/client/patching-issues" },
