@@ -1,6 +1,6 @@
-# 네이버 서치어드바이저 수집 요청 — 제출 완료 이력 (1~16순위)
+# 네이버 서치어드바이저 수집 요청 — 제출 완료 이력 (1~15순위)
 
-아래 1~16순위는 사용자가 모두 제출을 마쳤다(2026-12-06 기준). 새로 요청할 목록은 `docs/naver-request-list.md`에 있다. 같은 페이지는 내용이 바뀌기 전에는 다시 요청하지 않는다.
+아래 1~15순위는 사용자가 모두 제출을 마쳤다(2026-11-29 기준). 새로 요청할 목록은 `docs/naver-request-list.md`에 있다. 같은 페이지는 내용이 바뀌기 전에는 다시 요청하지 않는다.
 
 ## 1순위: 게임·검색 키워드 직결 (27개)
 
@@ -283,25 +283,7 @@ https://itsvc.co.kr/game-lostark.html
 https://itsvc.co.kr/pc-storage-check.html
 ```
 
-## 16순위: 12/3 정리, 11/29 15순위 이후 변경분 (신규 1·수정 5·후순위 5, 2026-12-06 제출 완료)
-```
-https://itsvc.co.kr/windows-shared-printer-not-working.html
-https://itsvc.co.kr/error-code-0x00000709.html
-https://itsvc.co.kr/game-aion2.html
-https://itsvc.co.kr/game-battlenet.html
-https://itsvc.co.kr/pricing.html
-https://itsvc.co.kr/remote-support.html
-```
-후순위(링크 추가·소폭 수정):
-```
-https://itsvc.co.kr/windows-printer-offline.html
-https://itsvc.co.kr/printer-troubleshooting-wizard.html
-https://itsvc.co.kr/guides.html
-https://itsvc.co.kr/index.html
-https://itsvc.co.kr/error-code-0x0000001e.html
-```
-
-## 17순위: 12/3~12/4 게임 허브·오류 코드 본문 변경 (31개, 2026-12-06 제출 완료)
+## 17순위: 12/3~12/4 게임 허브·오류 코드 본문 변경 (2026-12-06 제출 완료)
 ```
 https://itsvc.co.kr/game-suddenattack.html
 https://itsvc.co.kr/game-lostark.html
@@ -336,19 +318,34 @@ https://itsvc.co.kr/error-code-c0000142.html
 https://itsvc.co.kr/minidump-analyzer.html
 ```
 
-## 18순위: 12/5~12/6 본문 변경 (5개, 2026-12-06 제출 완료)
+## 16순위: 12/3 정리, 신규 1·수정 10 (2026-12-06 제출 완료)
 ```
-https://itsvc.co.kr/windows-update-tracker.html
-https://itsvc.co.kr/news.html
-https://itsvc.co.kr/windows-update-network-broken.html
-https://itsvc.co.kr/minidump-analyzer.html
-https://itsvc.co.kr/error-code-0x0000013a.html
+https://itsvc.co.kr/windows-shared-printer-not-working.html
+https://itsvc.co.kr/error-code-0x00000709.html
+https://itsvc.co.kr/game-aion2.html
+https://itsvc.co.kr/game-battlenet.html
+https://itsvc.co.kr/pricing.html
+https://itsvc.co.kr/remote-support.html
+https://itsvc.co.kr/windows-printer-offline.html
+https://itsvc.co.kr/printer-troubleshooting-wizard.html
+https://itsvc.co.kr/guides.html
+https://itsvc.co.kr/index.html
+https://itsvc.co.kr/error-code-0x0000001e.html
+```
+
+## 18순위: 기존 제출 후 재수정 (2026-12-07 제출 완료)
+```
+https://itsvc.co.kr/game-roblox.html
+https://itsvc.co.kr/game-overwatch2.html
 ```
 
 ## 요청 기록
-- 2026-12-06: 18순위 5개(`windows-update-tracker`·`news`·`windows-update-network-broken`·`minidump-analyzer`·`error-code-0x0000013a`)를 모두 제출 완료(총 267개).
-- 2026-12-06: 17순위 31개(게임 허브 19·오류 코드·도구 12)를 모두 제출 완료(총 262개).
-- 2026-12-06: 16순위 11개(본문 6 + 후순위 5)를 `error-code-0x0000001e`까지 모두 제출 완료(총 231개).
+- 2026-12-09 12:09:35~12:09:51: 재수정 요청 5개(`game-roblox`·`game-overwatch2`·`windows-update-tracker`·`news`·`minidump-analyzer`) 수집 요청 제출 완료.
+- 2026-12-09 12:09:35~12:09:51: 재수정 요청 5개(`game-roblox`, `game-overwatch2`, `windows-update-tracker`, `news`, `minidump-analyzer`) 수집 요청 제출 완료.
+- 2026-12-07 11:52:42~11:52:46: 18순위 2개 수집 요청 제출 완료.
+- 2026-12-06 23:12:33: `https://itsvc.co.kr/windows-update-network-broken.html` 수집 요청 제출 완료.
+- 2026-12-06: 16순위 11개를 모두 제출 완료.
+- 2026-12-06: 17순위 게임 허브 19개와 후순위 오류 코드 12개를 모두 제출 완료.
 - 2026-11-29: 14순위 4개·15순위 15개를 모두 제출 완료(총 219개). 후순위 `https://itsvc.co.kr/error-codes-index.html`도 같은 날 제출(총 220개).
 
 - 2026-11-17: 사용자가 1순위 앞쪽 8개(`error-code-vanguard-error`, `game-starcraft2`, `windows-bsod-critical-process`, `error-code-c0000142`, `error-code-maplestory-error`, `game-maplestory`, `error-code-fconline-error`, `game-fconline`)까지 제출. 9번째 `error-code-0x80070079`에서 한도에 걸려 중단. 다음 제출은 `error-code-0x80070079`부터 이어서(1순위 19개 남음 → 2~4순위). 한도 해제 시각은 확인 못 함.
