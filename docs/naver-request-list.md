@@ -10,7 +10,7 @@
 
 **목록 작성 규칙(고정, 사용자 지시 11/29)**: 대기 목록은 항상 `https://itsvc.co.kr/...html` 전체 주소로, 한 줄에 하나씩 코드 블록에 적어 복사해 바로 붙여넣을 수 있게 한다. 제출한 항목은 지운다.
 
-**21순위 (12/10 공식 문서 대조·출처 보강, 남은 수정 페이지 5개)**
+**21순위 (12/10 공식 문서 대조·출처 보강, 남은 수정 페이지 6개)**
 
 ```
 https://itsvc.co.kr/game-steam.html
@@ -18,6 +18,7 @@ https://itsvc.co.kr/game-battlenet.html
 https://itsvc.co.kr/windows-disk-usage-100.html
 https://itsvc.co.kr/hardware-gamepad-controller-not-detected.html
 https://itsvc.co.kr/network-specific-website-not-loading.html
+https://itsvc.co.kr/hardware-nvidia-app-install-error.html
 ```
 
 ## 요청 기록 (최근)

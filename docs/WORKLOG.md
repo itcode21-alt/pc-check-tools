@@ -660,3 +660,4 @@
 - [ ] 12/12 이후: `game-poe2.html` 출시 안내 상자의 '출시 예정' 문구 갱신.
 - 2026-12-11: 네이버 수집 요청 22순위 5개(starcraft2·maplestory·fconline·suddenattack·poe2) 제출 완료(사용자). 21순위는 5개 남음.
 - 2026-12-11: 서치콘솔 확인(28일, 11/11~12/8): 클릭 39·노출 606·CTR 6.4%·평균 27.6위, 색인 362 / 미색인 258(발견됨 237·크롤링됨 10·표준태그 7), 외부 링크 11개 전부 naver.com. 순위 10~30위 우선 후보: hardware-nvidia-app-install-error(노출 36·16위, 0xe6000000), game-blackdesert(30·17), memory-test-guide(25·15), game-aion2(23·20), hardware-gpu-not-detected(19·27). 사이트 수정 없음.
+- 2026-12-11: NVIDIA App 0xE6000000 페이지 보강(서치콘솔 노출 상위). NVIDIA 지원 문서(a_id 5799·5676)를 직접 읽어 Maxwell·Pascal·Volta는 NVIDIA App 11.0.5.420을 안내한다는 해결책을 맨 위에 추가, 보안 업데이트 기간(2025-10~2028-10) 명시, "앱이 설치를 막아놓았다"·R580 단정 삭제, 최신 카드 경우는 문서 외로 구분. 색인 재요청(구글)·수집 요청(네이버) 대상: https://itsvc.co.kr/hardware-nvidia-app-install-error.html
