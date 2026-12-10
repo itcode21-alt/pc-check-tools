@@ -483,3 +483,69 @@
     init();
   }
 })();
+
+// 본문에 이름만 적힌 점검 프로그램 뒤에 제작사 공식 다운로드 페이지 링크를 붙인다(파일은 이 사이트에 올리지 않는다).
+// 주소는 2026-12-11에 열림을 확인했다. MemTest86과 MemTest86+는 다른 프로그램이다.
+// MemTest86 무료판에도 UEFI 부팅·멀티코어·Row Hammer 검사가 있다(memtest86.com/compare.html 확인).
+(() => {
+  if (/^en/i.test(document.documentElement.lang || "")) return;
+  const TOOLS = [
+    { name: "DDU", re: /DDU(?:\s*\(Display Driver Uninstaller\))?|Display Driver Uninstaller(?:\s*\(DDU\))?/, url: "https://www.wagnardsoft.com/display-driver-uninstaller-ddu" },
+    { name: "CrystalDiskInfo", re: /CrystalDiskInfo|크리스탈\s?디스크\s?인포/, url: "https://crystalmark.info/en/software/crystaldiskinfo/" },
+    { name: "HWiNFO", re: /HWiNFO(?:64)?/, url: "https://www.hwinfo.com/download/" },
+    { name: "MemTest86", re: /MemTest86(?!\+)/i, url: "https://www.memtest86.com/download.htm", label: "무료판 다운로드(일반 점검에 충분) ↗" },
+    { name: "MemTest86+", re: /MemTest86\+/i, url: "https://memtest.org/" },
+    { name: "CPU-Z", re: /CPU-Z/, url: "https://www.cpuid.com/softwares/cpu-z.html" },
+  ];
+  const SKIP = "a, button, h1, h2, summary, label, script, style, textarea, select, option, code, pre, nav, aside.guide-summary, .toc, [data-no-dl]";
+  const scopeOf = (el) => el.closest(".game-err-card, section, article, main") || document.body;
+  const link = (tool) => {
+    const a = document.createElement("a");
+    a.className = "dl-link";
+    a.href = tool.url;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.setAttribute("data-dl", tool.name);
+    a.setAttribute("aria-label", `${tool.name} 공식 다운로드(새 창)`);
+    a.textContent = tool.label || "공식 다운로드 ↗";
+    return a;
+  };
+  const apply = (root) => {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    TOOLS.forEach((tool) => {
+      nodes.forEach((node) => {
+        const parent = node.parentElement;
+        if (!parent || !node.isConnected || parent.closest(SKIP)) return;
+        const match = tool.re.exec(node.nodeValue);
+        if (!match) return;
+        const scope = scopeOf(parent);
+        if (scope.querySelector(`a[data-dl="${tool.name}"], a[href="${tool.url}"]`)) return;
+        const rest = node.splitText(match.index + match[0].length);
+        parent.insertBefore(document.createTextNode(" "), rest);
+        parent.insertBefore(link(tool), rest);
+      });
+    });
+  };
+  const start = () => {
+    const root = document.getElementById("content") || document.querySelector("main");
+    if (!root) return;
+    if (!document.getElementById("dl-link-style")) {
+      const style = document.createElement("style");
+      style.id = "dl-link-style";
+      style.textContent = ".dl-link{display:inline-block;padding:0 8px;border:1px solid var(--line,#dadce0);border-radius:999px;font-size:.82em;font-weight:700;text-decoration:none}";
+      document.head.appendChild(style);
+    }
+    let timer = 0;
+    const observer = new MutationObserver(() => { clearTimeout(timer); timer = setTimeout(run, 200); });
+    const run = () => {
+      observer.disconnect();
+      apply(root);
+      observer.observe(root, { childList: true, subtree: true });
+    };
+    run();
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => setTimeout(start, 0), { once: true });
+  else setTimeout(start, 0);
+})();
