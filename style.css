@@ -5826,3 +5826,23 @@ body:has(.hero-home) .hero-home { padding-left: 48px; padding-right: 48px; }
 
 /* 원격 점검 보장 문구(히어로) */
 body .svc-page .svc-hero .svc-guarantee { color: #ffffff; font-weight: 800; font-size: 1.05rem; margin: 6px 0 10px; }
+
+/* ===== 게임 허브: 대표 증상 바로가기(첫 화면) ===== */
+.hub-quick { margin: 4px 0 16px; }
+.hub-quick strong { display: block; margin-bottom: 8px; font-size: .95rem; }
+.hub-quick ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.hub-quick li { margin: 0; flex: 1 1 220px; }
+.hub-quick a { display: flex; align-items: center; min-height: 44px; padding: 8px 14px; border: 1px solid var(--line, #dadce0); border-radius: 10px; background: var(--panel-strong, #f5f5f7); font-weight: 700; text-decoration: none; }
+
+/* 게임 허브: 서버·PC 구분, 출시·점검 안내, 해결 확인 */
+.hub-check { margin: 0 0 16px; border: 1px solid var(--line, #dadce0); border-radius: 10px; padding: 0 14px; }
+.hub-check summary { cursor: pointer; font-weight: 700; padding: 12px 0; }
+.hub-check ol { margin: 0 0 8px; padding-left: 20px; }
+.hub-check-note { margin: 0 0 12px; font-size: .85rem; color: var(--muted, #5f6368); }
+.hub-notice { margin: 4px 0 16px; padding: 12px 14px; border: 1px solid var(--line, #dadce0); border-left: 4px solid var(--accent-link, #1967d2); border-radius: 10px; background: var(--panel-strong, #f5f5f7); }
+.hub-notice p { margin: 6px 0 0; }
+.hub-feedback { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0 0; padding-top: 12px; border-top: 1px dashed var(--line, #dadce0); }
+.hub-feedback > span { font-weight: 700; }
+.hub-feedback button { min-height: 40px; padding: 6px 16px; border: 1px solid var(--line, #dadce0); border-radius: 8px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.hub-feedback button[aria-pressed="true"] { border-color: var(--accent-link, #1967d2); font-weight: 700; }
+.hub-feedback p { flex: 1 0 100%; margin: 0; }

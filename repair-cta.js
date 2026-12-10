@@ -252,7 +252,9 @@
     const card = makeSummaryCard();
     if (!card) return;
     ensureRepairStyle();
-    const anchor = section.querySelector(".lead") || section.querySelector("h2");
+    // 게임 오류 상세는 위쪽에 '먼저 해 볼 것'이 있으므로 요약 카드를 한눈에 보기 아래에 둔다.
+    const afterQuick = section.querySelector(".lead + .quick-answer") && section.querySelector(".code-glance");
+    const anchor = afterQuick || section.querySelector(".lead") || section.querySelector("h2");
     if (anchor) anchor.after(card);
     else section.prepend(card);
   };
