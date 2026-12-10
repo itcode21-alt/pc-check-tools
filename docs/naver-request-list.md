@@ -24,6 +24,7 @@ https://itsvc.co.kr/memory-test-guide.html
 ```
 
 ## 요청 기록 (최근)
+- 2026-12-11: 본문 보강 3개(`hardware-sound-not-working`·`windows-phone-link-not-working`·`windows-explorer-freeze`)를 사용자가 제출 완료(이력은 `docs/naver-request-submitted.md`). 21순위 대기는 그대로.
 - 2026-12-11: 게임 첫 화면 개선 5개(`game-starcraft2`·`game-maplestory`·`game-fconline`·`game-suddenattack`·`game-poe2`)를 제출 완료. 21순위의 `game-fconline`·`game-poe2`도 함께 해소되어 21순위는 5개 남음.
 - 2026-12-10: 21순위에 `game-fconline`(FC 온라인 카드 4개 넥슨 문서 기준 수정)·`game-poe2`(출시 일정·문구) 2개 추가(제출 전, 총 7개). 링크만 바꾼 4개(`game-diablo4`·`game-overwatch2`·`windows-game-connection-error`·`error-code-battlenet-error`)는 의도적으로 제외.
 - 2026-12-10: 21순위 5개(Steam·Battle.net 카드 보강, 증상 가이드 3개 공식 자료 추가)를 대기 목록에 추가(제출 전).
