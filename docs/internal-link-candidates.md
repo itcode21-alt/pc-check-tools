@@ -89,3 +89,10 @@
 **12/6 2순위 추가분(미커밋)**: `windbg-dump-analysis-guide`·`windows-bsod-critical-process` 사이드바에 `event-volmgr-161`, `ransomware-first-hour-guide`(한 줄 사이드바)에 `event-defender-5007`·`event-service-7045`를 "관련 이벤트 기록"으로 연결했다. 이벤트 중 맥락 링크 0~1개: 21 → 20(세 페이지는 0 → 1이라 아직 1개 상태).
 - 나머지 이벤트(`event-ntfs-98`·`-137`, `event-vss-8194`, `event-service-7032`·`-7040`, `event-distributedcom-10029`, `event-diagnostics-performance-200`, `event-time-service-158`, `event-kernel-general-1`·`-12`·`-13` 등)는 사이트에 해당 주제를 다루는 가이드가 없고(전체 검색에서 본문 언급 0건) 억지로 걸면 저품질 위험이 있어 보류했다. 이들은 새 가이드(예: 종료·시간 동기화·볼륨 섀도 복사)를 만들 때 함께 연결한다.
 - 점검 5종 통과.
+
+**12/11 마저 보강(사용자 지시)**: 원천 페이지의 "같은 영역 기록" 링크 목록(이벤트 → 이벤트)과 사이드바(가이드·오류 코드 → 대상)에 링크를 추가했다(HTML 62개). 본문 문장·`dateModified`·토큰은 그대로.
+- 본문 안 링크 0~1개: 이벤트 29 → 0. 맥락 링크 0개였던 `error-code-0x80073cf9`·`error-code-80070643`·`hardware-pawnio-driver-guide`도 2개. 남은 1개: `error-code-0x8007000e`, `hardware-laptop-charge-led-no-boot`(주제가 맞는 원천이 더 없음).
+- `ram-ssd-price-surge-guide`는 원천(`ram-upgrade-checker`)에 사이드바가 없어 건너뜀. 2개인 오류 코드·가이드는 더 늘리지 않았다.
+- 이번 집계에는 이벤트 → 이벤트 링크도 포함된다. 게임 허브(`game-*`)는 건드리지 않았다.
+- 효과 확인: 12/25 전후 서치콘솔 "발견됨" 수(12/4 기준 239)와 비교.
+
