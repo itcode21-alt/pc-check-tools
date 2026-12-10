@@ -10,14 +10,6 @@
 
 **목록 작성 규칙(고정, 사용자 지시 11/29)**: 대기 목록은 항상 `https://itsvc.co.kr/...html` 전체 주소로, 한 줄에 하나씩 코드 블록에 적어 복사해 바로 붙여넣을 수 있게 한다. 제출한 항목은 지운다.
 
-**21순위 (남은 3개: 신규 1 + 수정 2)**
-
-```
-https://itsvc.co.kr/memtest86-usb-guide.html
-https://itsvc.co.kr/hardware-nvidia-app-install-error.html
-https://itsvc.co.kr/memory-test-guide.html
-```
-
 **23순위: 제출 기록이 없는 오류 코드 페이지 (51개)**
 
 ```
@@ -154,6 +146,7 @@ https://itsvc.co.kr/windows-update-fail-loop.html
 제출 기록이 없는 나머지 167개(이벤트 해설·NAS·계산기·소개 페이지 등)는 아직 목록에 넣지 않았다. "기록 없음"은 네이버가 수집하지 않았다는 뜻이 아니다(사이트맵·RSS로 이미 수집됐을 수 있다). 23·24순위를 넣기 전에 서치어드바이저에서 한두 개의 수집 상태를 확인하면 좋다.
 
 ## 요청 기록 (최근)
+- 2026-12-11: 21순위 남은 3개(`memtest86-usb-guide`·`hardware-nvidia-app-install-error`·`memory-test-guide`)를 제출 완료(사용자 확인). 21순위 완료, 남은 것은 23·24순위(급하지 않음).
 - 2026-12-11: 서치어드바이저 "수집 요청 내역" 화면(사용자 캡처)으로 확인 — 21순위 중 5개(`game-steam`·`game-battlenet`·`windows-disk-usage-100`·`hardware-gamepad-controller-not-detected`·`network-specific-website-not-loading`)는 01:08~01:09에 이미 제출됨. 남은 3개.
 - 2026-12-11: 본문 보강 3개(`hardware-sound-not-working`·`windows-phone-link-not-working`·`windows-explorer-freeze`)를 사용자가 제출 완료(이력은 `docs/naver-request-submitted.md`). 21순위 대기는 그대로.
 - 2026-12-11: 게임 첫 화면 개선 5개(`game-starcraft2`·`game-maplestory`·`game-fconline`·`game-suddenattack`·`game-poe2`)를 제출 완료. 21순위의 `game-fconline`·`game-poe2`도 함께 해소되어 21순위는 5개 남음.

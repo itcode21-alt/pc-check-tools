@@ -378,6 +378,12 @@ https://itsvc.co.kr/game-poe2.html
 - https://itsvc.co.kr/hardware-gamepad-controller-not-detected.html
 - https://itsvc.co.kr/network-specific-website-not-loading.html
 
+## 21순위 나머지: 12/11 신규 1·수정 2 (2026-12-11 제출 완료)
+
+- https://itsvc.co.kr/memtest86-usb-guide.html
+- https://itsvc.co.kr/hardware-nvidia-app-install-error.html
+- https://itsvc.co.kr/memory-test-guide.html
+
 ## 요청 기록
 - 2026-12-11: 22순위 5개(게임 허브)를 사용자가 제출 완료.
 - 2026-12-09: 19순위 2개(`game-roblox`·`game-overwatch2`)·20순위 3개(`windows-update-tracker`·`news`·`minidump-analyzer`)를 모두 제출 완료(총 272개).
