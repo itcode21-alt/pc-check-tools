@@ -144,6 +144,7 @@
 - **색인·수집 요청 후보(신규 페이지)**: `remote-support`, `device-test`, `inspection-report`, `as-center-finder`, `parts-support`, `hardware-pawnio-driver-guide` — 구글·네이버·Bing 요청 여부 미확인. 다른 장치에서 이미 요청했다면 알려 주세요.
 
 ## 작업 이력 (최신순)
+- 12/11 네이버 수집 요청 내역 확인(사용자 캡처): 21순위 5개는 이미 제출됨, 남은 3개. 서치어드바이저·네이버 검색은 Claude 도구의 브라우저에서 차단.
 - 12/11 네이버 수집 요청 대기 정리(사용자 직접 제출): 21순위 8개 유지, 제출 기록 없는 오류 코드(23순위)·윈도우/하드웨어 가이드(24순위) 추가. `docs/naver-request-list.md`.
 - 12/11 새벽 맥북 구글 색인 요청 12건 접수(미등록 오류 코드), `suddenattack-error`에서 "할당량 초과". 서치콘솔 개요: 색인 362·안 됨 258(발견됨 237). 남은 16건은 `docs/google-index-request-list.md`.
 - 12/11 맥북 내부 링크 마저 보강(사용자 지시): HTML 62개의 관련 링크 목록에 추가, 본문 안 링크 0~1개인 이벤트 29→0. `dateModified`·토큰 변경 없음, 점검 통과. 12/25 전후 "발견됨"(12/4 239) 비교. 상세 `docs/internal-link-candidates.md`.
