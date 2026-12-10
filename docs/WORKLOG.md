@@ -96,7 +96,7 @@
 - [x] 12/4 완료: GA4 맞춤 측정기준(이벤트 범위) 14개 등록 — wizard, node, reason, action, place, entry, from_path, step_index, steps_done, target_path, mode, run_kind, cta_action, top_category. `wizard_solved`·`wizard_contact_click`은 주요 이벤트로 지정. 등록 이후 데이터부터 보고서에서 값별로 나눌 수 있음. 폼 상호작용은 끔. `remote_click` 이벤트는 GA4 UI로 생성 불가(작업 이력 참고).
 - [x] 12/4 완료: GA4에서 `tool_click`, `outbound_official`, `affiliate_click`, `game_status_report`를 주요 이벤트로 지정(`next_page_click`은 일반 유지). 효과 비교는 12/4 이후 데이터부터 1~2주 뒤.
 - [x] 12/10 확인: Daum 검색등록은 이미 등록돼 있음(등록조회: 제목 'PC 윈도우 진단 센터', URL http://itsvc.co.kr, 상태 '신청자 등록'). 신규 제출 불필요. 선택 사항: 등록 URL이 http라 https로 바꾸거나 설명 문구 갱신하려면 '사이트 정보 수정'(Daum 로그인 필요).
-- [ ] 사용자: 네이버 서치어드바이저 수집 요청 21순위 7개 제출(목록은 `docs/naver-request-list.md`, 12/10 저장, 사용자가 나중에 진행). `game-poe2.html`은 12/12 출시 후 문구 수정 뒤 제출해도 됨.
+- [ ] 사용자: 네이버 서치어드바이저 수집 요청 21순위 남은 5개 제출(목록은 `docs/naver-request-list.md`, 12/10 저장, 사용자가 나중에 진행). 12/11 `game-fconline`·`game-poe2`는 제출됨.
 - [ ] 12/17 전후: Daum 변경신청(12/10 제출) 심사 결과·등록조회 반영 확인.
 - [ ] 12/12 이후(사용자 요청 시): `game-poe2.html` '얼리 액세스' 기준 문장 마무리(lead의 '정식 출시가 예정', '지금 얼리 액세스로 플레이 중이라면', '서버 오픈 시각과 사전 다운로드').
 - [ ] 게임 허브 대조 잔여: 위 12/10 일지 참고(FC 온라인 4개·Steam e84·Battle.net 4개 재확인 외 대부분 완료).
@@ -657,4 +657,5 @@
 - 2026-12-07 갭 후보 공식 확인 결과(사이트 미반영, 근거 없음): Roblox 262(공식 문서 없음, 서드파티는 연결 오류·제작자 밴으로 엇갈림), 마인크래프트 0x80004003·0x800711c7·0x89245111(공식 없음), 스팀 2104·2107·0x11c7(공식 없음, 0x11c7은 서드파티뿐), 넥슨 3017·3089·10009·19210(공식 없음). 공식 문서가 생기거나 제보 사례가 확인될 때까지 쓰지 않음. 다음 3일 점검에서 재확인.
 - 2026-12-07: 공식 근거가 없는 갭 후보도 "공식 발표 없음 · 사례 기준" 표시로 반영하기로 함(사용자 지시). Roblox 오류 262를 game-roblox에 추가(gHacks 기사 직접 확인, 정지 아님·연결 오류 설명, 일부 사이트의 제작자 차단 설명과 엇갈림 명시). 스팀 0x11c7은 출처가 코드 정의 없는 일반 글이고, 마인크래프트·넥슨 코드는 해당 코드를 다룬 사례 자료를 못 찾아 추가하지 않음. 토큰 games-data e7-20261207b·search-index e7-idx-1207b.
 - 2026-12-11: 게임 페이지 첫 화면 개선(사용자 승인, GA4 상위 7개 중 6개가 게임 페이지). ①게임 오류 상세(gameHubs 있는 코드)는 '먼저 해 볼 것'을 설명 바로 아래로 ②스타크래프트·메이플·FC·서든 허브에 대표 증상 바로가기 3개와 ③서버·PC 30초 확인(접이식) ④허브 점검 카드마다 '해결됐나요' 버튼(GA4 card_feedback, action·entry) ⑤POE2 허브 출시 안내 상자(12/12 출시 후 문구 수정 필요). 해결률로 단계 순서를 바꾸는 것은 데이터가 쌓인 뒤. 1~2주 뒤 이탈률·card_feedback 비교.
-- [ ] 12/12 이후: `game-poe2.html` 출시 안내 상자의 '출시 예정' 문구 갱신. 네이버 수집 요청 후보: game-starcraft2·game-maplestory·game-fconline·game-suddenattack·game-poe2.
+- [ ] 12/12 이후: `game-poe2.html` 출시 안내 상자의 '출시 예정' 문구 갱신.
+- 2026-12-11: 네이버 수집 요청 22순위 5개(starcraft2·maplestory·fconline·suddenattack·poe2) 제출 완료(사용자). 21순위는 5개 남음.

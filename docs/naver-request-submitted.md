@@ -361,7 +361,17 @@ https://itsvc.co.kr/news.html
 https://itsvc.co.kr/minidump-analyzer.html
 ```
 
+## 22순위: 12/11 게임 페이지 첫 화면 개선 (5개, 2026-12-11 제출 완료)
+```
+https://itsvc.co.kr/game-starcraft2.html
+https://itsvc.co.kr/game-maplestory.html
+https://itsvc.co.kr/game-fconline.html
+https://itsvc.co.kr/game-suddenattack.html
+https://itsvc.co.kr/game-poe2.html
+```
+
 ## 요청 기록
+- 2026-12-11: 22순위 5개(게임 허브)를 사용자가 제출 완료.
 - 2026-12-09: 19순위 2개(`game-roblox`·`game-overwatch2`)·20순위 3개(`windows-update-tracker`·`news`·`minidump-analyzer`)를 모두 제출 완료(총 272개).
 - 2026-12-09 12:09:35~12:09:51: 재수정 요청 5개(`game-roblox`·`game-overwatch2`·`windows-update-tracker`·`news`·`minidump-analyzer`) 수집 요청 제출 완료.
 - 2026-12-07 11:52:42~11:52:46: 18순위 2개 수집 요청 제출 완료.
