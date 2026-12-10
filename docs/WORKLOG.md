@@ -144,6 +144,7 @@
 - **색인·수집 요청 후보(신규 페이지)**: `remote-support`, `device-test`, `inspection-report`, `as-center-finder`, `parts-support`, `hardware-pawnio-driver-guide` — 구글·네이버·Bing 요청 여부 미확인. 다른 장치에서 이미 요청했다면 알려 주세요.
 
 ## 작업 이력 (최신순)
+- 12/11 새벽 맥북 구글 색인 요청 12건 접수(미등록 오류 코드), `suddenattack-error`에서 "할당량 초과". 서치콘솔 개요: 색인 362·안 됨 258(발견됨 237). 남은 16건은 `docs/google-index-request-list.md`.
 - 12/11 맥북 내부 링크 마저 보강(사용자 지시): HTML 62개의 관련 링크 목록에 추가, 본문 안 링크 0~1개인 이벤트 29→0. `dateModified`·토큰 변경 없음, 점검 통과. 12/25 전후 "발견됨"(12/4 239) 비교. 상세 `docs/internal-link-candidates.md`.
 - 12/11 맥북 구글 유입 확대 방안 조사(Search Console 9/9~12/8 3개월, 코드 변경 없음): 클릭 56(홈 25)·노출 906·CTR 6.2%·평균 순위 23.8, 노출 페이지 159·검색어 174. 순위별 페이지: 1~10위 57개(클릭 8), 11~20위 30개(클릭 40, 홈 포함), 21~40위 39개, 41위 이하 33개. **외부 링크 11개가 전부 naver.com**. 클릭이 난 검색어는 구체적 오류 코드(엔비디아 앱 0xe6000000 등), 일반어(kernel power 41, whea)는 30~60위권. 제안(미적용): ①11~27위 페이지(검은사막·FC 온라인·스타·오버워치2·아이온2·메모리 검사) 검색어 기준 보강 ②노출이 있는 증상별 전용 페이지 ③외부 링크 확보(링크 구매 금지) ④`docs/internal-link-candidates.md` 남은 적용.
 - 12/11 맥북: '크롤링됨-미색인' 중 본문이 얇은 3개(`hardware-sound-not-working`·`windows-phone-link-not-working`·`windows-explorer-freeze`) 보강. `data.js`와 정적 본문에 점검·원인 구분 항목 추가, 근거 없는 '대부분 해결' 류 문장 완화, '참고한 Microsoft 문서' 절 추가(소리·휴대폰과 연결·파일 탐색기·Autoruns·SFC 문서를 직접 읽고 반영). 윈도우에서 실제 실행 확인은 하지 못함. 배포 뒤 3개 URL을 구글·네이버 재요청 대상으로.

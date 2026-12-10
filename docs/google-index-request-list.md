@@ -1,6 +1,6 @@
 # 구글 서치콘솔 색인 요청 목록
 
-마지막 갱신: 2026-12-11(8건 + 본문 보강 3건 접수, 대기 없음). 상태 기록은 `docs/WORKLOG.md`의 "색인 요청" 항목과 함께 본다.
+마지막 갱신: 2026-12-11(새벽 오류 코드 12건 접수, 대기 16건). 상태 기록은 `docs/WORKLOG.md`의 "색인 요청" 항목과 함께 본다.
 
 ## 진행 방법
 1. 서치콘솔(sc-domain:itsvc.co.kr) 상단 검색창에 아래 URL을 넣어 URL 검사를 한다.
@@ -10,23 +10,26 @@
 5. 함정: 성공 팝업이 떠 있으면 검색창 입력이 먹지 않는다. 팝업을 닫고, 검사 결과의 URL이 바뀐 것을 확인한 뒤 요청한다.
 
 ## 다음에 할 것
-**▶ 12/11 정리 · 지금 대기 목록(위에서부터, 신규 미등록 먼저)**
+**▶ 지금 대기 목록(12/11 새벽 정리, "발견됨" 미등록 오류 코드)** — `suddenattack-error`는 "할당량 초과"와 겹쳐 접수 불명이니 URL 검사로 먼저 확인한다.
 
 ```
-https://itsvc.co.kr/memtest86-usb-guide.html
-https://itsvc.co.kr/hardware-nvidia-app-install-error.html
-https://itsvc.co.kr/memory-test-guide.html
-https://itsvc.co.kr/game-poe2.html
-https://itsvc.co.kr/game-starcraft2.html
-https://itsvc.co.kr/game-maplestory.html
-https://itsvc.co.kr/game-fconline.html
-https://itsvc.co.kr/game-suddenattack.html
-https://itsvc.co.kr/game-diablo4.html
-https://itsvc.co.kr/game-overwatch2.html
-https://itsvc.co.kr/error-code-battlenet-error.html
+https://itsvc.co.kr/error-code-suddenattack-error.html
+https://itsvc.co.kr/error-code-fconline-error.html
+https://itsvc.co.kr/error-code-0x0000009e.html
+https://itsvc.co.kr/error-code-0x0000005c.html
+https://itsvc.co.kr/error-code-0x000000fe.html
+https://itsvc.co.kr/error-code-0x0000010e.html
+https://itsvc.co.kr/error-code-0x00000119.html
+https://itsvc.co.kr/error-code-0x00000122.html
+https://itsvc.co.kr/error-code-0x0000012b.html
+https://itsvc.co.kr/error-code-0x00000135.html
+https://itsvc.co.kr/error-code-0x00000144.html
+https://itsvc.co.kr/error-code-1935.html
+https://itsvc.co.kr/error-code-install-access-denied.html
+https://itsvc.co.kr/error-code-print-spooler-not-responding.html
+https://itsvc.co.kr/error-code-shell-extension-conflict.html
+https://itsvc.co.kr/error-code-explorer-network-drive-freeze.html
 ```
-
-각 URL은 URL 검사에서 마지막 크롤링이 본문 수정일보다 앞설 때만 요청한다.
 
 **▶▶▶ 대기 목록(11/29 정리, 어느 장치에서든 이 순서로 진행)** — 11/29 오전 11:40~11:56 커밋으로 본문이 바뀐 페이지다. 11/29는 이미 10건을 접수해 할당량이 찰 가능성이 커서 **다음 날 이후**에 한다. 각 URL은 URL 검사 후 "페이지 색인 생성" 행을 펼쳐 **마지막 크롤링이 11/29 11:56 이전이면 요청**, 그 뒤면 건너뛴다(마지막 크롤링은 날짜만 보이는 경우가 많다. 날짜가 11/29이면 시각을 알 수 없으니 11/30 이후 검사에서 날짜가 11/30 이후인지로 판단한다). 이 목록은 요청할 때마다 접수한 것을 지워 나간다.
 **목록 작성 규칙(고정, 사용자 지시 11/29)**: 대기 목록은 항상 전체 주소로, 한 줄에 하나씩 코드 블록에 적어 복사해 바로 붙여넣을 수 있게 한다. 순서는 오류 코드 4 → 게임 허브 8(`game-blackdesert`는 오늘 요청했으나 11:40 이후 수정본 반영 여부 불명) → `pc-storage-check`(11:56 커밋, 11/29 크롤링이 그 뒤였는지 불명) → 영문 `en/pc-storage-check` → 후순위 `error-codes-index`.
@@ -43,6 +46,7 @@ https://itsvc.co.kr/error-code-battlenet-error.html
 함정: 요청 직후 결과 창을 닫고 3초 기다린 뒤 검색창에 다음 URL을 넣어야 검사 대상이 바뀐다(바로 넣으면 이전 URL이 그대로 남음). 신규 미등록 페이지는 없었다.
 
 ## 접수 기록(최신 위)
+**12/11 새벽(맥북, 12건 접수 후 "할당량 초과")**: 모두 미등록("발견됨" 또는 "알려지지 않은 URL") 오류 코드 — `c0000005`·`0xc000021a`·`0x00000124`·`c0000142`·`0xc000000e`·`0x8007007b`·`0x800704cf`·`app-cant-run-on-pc`·`0x8007274c`·`0xc0000225`·`easyanticheat-error`·`steam-connection-fail`.
 **12/11 추가 진행(맥북, 3건 접수) — 대기 없음**: 본문 보강 배포 뒤 `hardware-sound-not-working`(마지막 크롤링 10/19)·`windows-phone-link-not-working`(10/3)·`windows-explorer-freeze`(8/13). 셋 다 접수 전 상태는 크롤링됨-미색인. 보강 효과는 색인 여부로 확인한다.
 **12/11 진행(맥북, 8건 접수, 할당량 초과 없음) — 대기 없음**: `memtest86-usb-guide`(신규, 미등록)·`game-diablo4`·`error-code-battlenet-error`(크롤링 11/30)·`hardware-nvidia-app-install-error`(크롤링 12/10, 12/11 보강)·`memory-test-guide`(크롤링 11/13, JEDEC 안내)·`game-maplestory`(12/5)·`game-starcraft2`(11/30)·`game-suddenattack`(12/5)(마지막 셋은 12/11 첫 화면 개편). 건너뜀: `game-overwatch2`(12/7 요청 후 아직 크롤링 전).
 **12/10 진행(맥북, 6건 접수, `game-diablo4`에서 "일일 할당량 초과"로 중단)**: 12/9 이후 본문이 바뀐 페이지를 확인해 접수: `game-steam`(크롤링 12/4, e84·e87 재작성)·`game-battlenet`(12/4, 문서 링크 교체)·`windows-disk-usage-100`(10/16, 공식 출처 추가)·`network-specific-website-not-loading`(11/12, 공식 출처 추가)·`game-fconline`(11/23, 카드 7개 넥슨 문서 기준)·`game-poe2`(12/4, 출시 문구). 건너뜀: `hardware-gamepad-controller-not-detected`("발견됨" 미색인 — 내부 링크 효과 비교를 위해 요청 안 함, 출처만 추가한 수정). 당시 대기 3건은 12/11에 처리(아래).
