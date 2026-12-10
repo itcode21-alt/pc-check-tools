@@ -493,7 +493,7 @@
     { name: "DDU", re: /DDU(?:\s*\(Display Driver Uninstaller\))?|Display Driver Uninstaller(?:\s*\(DDU\))?/, url: "https://www.wagnardsoft.com/display-driver-uninstaller-ddu" },
     { name: "CrystalDiskInfo", re: /CrystalDiskInfo|크리스탈\s?디스크\s?인포/, url: "https://crystalmark.info/en/software/crystaldiskinfo/" },
     { name: "HWiNFO", re: /HWiNFO(?:64)?/, url: "https://www.hwinfo.com/download/" },
-    { name: "MemTest86", re: /MemTest86(?!\+)/i, url: "https://www.memtest86.com/download.htm", label: "무료판 다운로드(일반 점검에 충분) ↗" },
+    { name: "MemTest86", re: /MemTest86(?!\+)/i, url: "https://www.memtest86.com/download.htm", label: "무료판 다운로드(일반 점검에 충분) ↗", guide: "memtest86-usb-guide.html" },
     { name: "MemTest86+", re: /MemTest86\+/i, url: "https://memtest.org/" },
     { name: "CPU-Z", re: /CPU-Z/, url: "https://www.cpuid.com/softwares/cpu-z.html" },
   ];
@@ -525,6 +525,14 @@
         const rest = node.splitText(match.index + match[0].length);
         parent.insertBefore(document.createTextNode(" "), rest);
         parent.insertBefore(link(tool), rest);
+        if (tool.guide && !location.pathname.endsWith("/" + tool.guide)) {
+          const how = document.createElement("a");
+          how.className = "dl-link";
+          how.href = tool.guide;
+          how.textContent = "USB 만드는 법";
+          parent.insertBefore(document.createTextNode(" "), rest);
+          parent.insertBefore(how, rest);
+        }
       });
     });
   };

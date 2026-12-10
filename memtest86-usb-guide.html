@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ko">
+<head><script async src="https://www.googletagmanager.com/gtag/js?id=G-EQK19KNQR6"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EQK19KNQR6');</script>
+  <meta charset="utf-8">
+  <link rel="icon" href="favicon.ico" sizes="32x32"><link rel="icon" type="image/svg+xml" href="assets/favicon.svg"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="manifest" href="manifest.json">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#1f2937">
+  <title>MemTest86 부팅 USB 만들기와 메모리 검사 방법 | PC 윈도우 진단 센터</title>
+  <meta name="description" content="MemTest86 무료판으로 부팅 USB를 만들고 메모리를 검사하는 순서입니다. 준비물, imageUSB 사용법, 부팅, 오류가 나왔을 때 확인할 것을 정리했습니다.">
+  <meta name="author" content="아이티에스">
+  <link rel="canonical" href="https://itsvc.co.kr/memtest86-usb-guide.html">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"MemTest86 부팅 USB 만들기와 메모리 검사 방법","description":"MemTest86 무료판으로 부팅 USB를 만들고 메모리를 검사하는 순서입니다. 준비물, imageUSB 사용법, 부팅, 오류가 나왔을 때 확인할 것을 정리했습니다.","url":"https://itsvc.co.kr/memtest86-usb-guide.html","mainEntityOfPage":"https://itsvc.co.kr/memtest86-usb-guide.html","inLanguage":"ko-KR","datePublished":"2026-12-11","dateModified":"2026-12-11","author":{"@type":"Organization","name":"PC 윈도우 진단 센터","url":"https://itsvc.co.kr/about.html"},"publisher":{"@type":"Organization","name":"PC 윈도우 진단 센터","url":"https://itsvc.co.kr/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://itsvc.co.kr/"},{"@type":"ListItem","position":2,"name":"가이드","item":"https://itsvc.co.kr/guides.html"},{"@type":"ListItem","position":3,"name":"MemTest86 USB 만들기","item":"https://itsvc.co.kr/memtest86-usb-guide.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"MemTest86 무료판으로 충분한가요?","acceptedAnswer":{"@type":"Answer","text":"일반적인 메모리 점검은 무료판(Free Edition)으로 할 수 있습니다. 무료판에도 USB 부팅, 멀티코어 검사, Row Hammer 검사가 들어 있고, 설정 파일을 이용한 자동화나 일부 새 검사는 유료판 기능입니다."}},{"@type":"Question","name":"USB를 만들지 않고 Windows 안에서 실행할 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. MemTest86은 운영체제 없이 단독으로 실행하는 프로그램이라 부팅 USB가 필요합니다. Windows는 USB를 만드는 데만 씁니다."}},{"@type":"Question","name":"오류가 나오면 RAM이 고장난 건가요?","acceptedAnswer":{"@type":"Answer","text":"대부분은 메모리 문제지만 제작사는 CPU 캐시나 메인보드가 원인일 수도 있다고 설명합니다. 모듈을 하나씩 검사해 좁혀 보세요."}}]}</script>
+    <meta property="og:title" content="MemTest86 부팅 USB 만들기와 메모리 검사 방법"><meta property="og:description" content="MemTest86 무료판으로 부팅 USB를 만들고 메모리를 검사하는 순서입니다. 준비물, imageUSB 사용법, 부팅, 오류가 나왔을 때 확인할 것을 정리했습니다."><meta property="og:type" content="article"><meta property="og:url" content="https://itsvc.co.kr/memtest86-usb-guide.html"><meta property="og:image" content="https://itsvc.co.kr/assets/og-share.jpg">
+  <meta property="og:image:alt" content="PC 윈도우 진단 센터 아이티판다 마스코트">
+<link rel="stylesheet" href="style.css?v=ui-20261211a">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9907102461716567" crossorigin="anonymous"></script></head>
+<body>
+  <a class="skip-link" href="#content">본문 바로가기</a>
+  <header class="site-header compact"><div class="brand"><a class="brand-mark" href="./" aria-label="홈으로 이동">PC</a><div><p class="eyebrow">MEMORY TEST</p><h1>MemTest86 USB 만들기</h1></div></div><nav class="nav" aria-label="주요 메뉴"><a href="./">홈</a><a href="diagnostic.html">진단</a><a href="guides.html" aria-current="page">가이드</a><a href="pc-recommendation.html">PC 추천</a></nav><div class="site-search" data-site-search><input type="search" class="site-search-input" placeholder="증상, 오류코드, 게임 오류 검색" aria-label="사이트 검색" data-site-search-input autocomplete="off"><div class="site-search-results" data-site-search-results hidden></div></div></header>
+<nav class="breadcrumb" aria-label="현재 위치"><div class="breadcrumb-inner"><a href="./">홈</a><span class="bc-sep" aria-hidden="true">/</span><a href="guides.html">가이드</a><span class="bc-sep" aria-hidden="true">/</span><span aria-current="page">MemTest86 USB 만들기</span></div></nav>
+  <main id="content" class="page article article-cols">
+    <!-- 좌측 고정 목차 -->
+    <div class="toc" id="page-toc">
+      <h4>📑 목차</h4>
+      <ul id="toc-list"><!-- ui-init.js가 동적으로 채움 --></ul>
+      <div class="toc-progress">
+        <div class="toc-progress-bar">
+          <div class="toc-progress-fill"></div>
+        </div>
+      </div>
+    </div><article class="section">
+    <p class="eyebrow">MEMTEST86 USB</p>
+<h2>MemTest86 부팅 USB 만들기와 메모리 검사 방법</h2>
+    <p class="lead">MemTest86은 Windows 안에서 실행하는 프로그램이 아닙니다. USB로 부팅해서 검사하므로, 먼저 부팅 USB를 만들어야 합니다. 일반 점검은 무료판으로 할 수 있습니다.</p>
+    <div class="callout"><strong>시작하기 전에</strong><p>USB에 있는 자료는 <b>모두 지워집니다</b>. 필요한 파일은 먼저 옮기고, 작업 중인 문서를 저장하세요. 검사에는 시간이 오래 걸릴 수 있으니 노트북은 전원 어댑터를 연결해 두세요(문서 외 일반 점검).</p></div>
+    <h3>준비물</h3>
+    <ul class="mini-list">
+      <li>1GB보다 큰 USB 메모리(제작사 안내 기준)</li>
+      <li>USB를 만들 Windows PC (Linux·Intel Mac에서도 만들 수 있습니다)</li>
+      <li>검사할 PC가 <b>UEFI</b>를 지원해야 합니다. 현재 버전(V11.7)은 UEFI 부팅만 지원하며, 구형 BIOS PC는 제작사 다운로드 페이지의 V4 이전 버전을 써야 합니다.</li>
+      <li>Apple Silicon(M 계열) Mac은 지원하지 않습니다.</li>
+    </ul>
+    <h3>1단계 · 무료판 내려받기</h3>
+    <p><a href="https://www.memtest86.com/download.htm" target="_blank" rel="noopener noreferrer">MemTest86 공식 다운로드 페이지</a>에서 <b>Download MemTest86 Free</b>를 선택합니다(약 12.3MB, 2026-12-11 확인 기준 버전 11.7). 다른 사이트의 파일은 쓰지 마세요.</p>
+    <h3>2단계 · 부팅 USB 만들기 (제작사 안내)</h3>
+    <ol class="mini-list">
+      <li>내려받은 압축 파일을 마우스 오른쪽 버튼으로 눌러 압축을 풉니다.</li>
+      <li>압축을 푼 폴더에 있는 <b>imageUSB</b>를 실행합니다. 이미지 파일은 이미 선택되어 있습니다.</li>
+      <li>목록에서 <b>부팅용으로 쓸 USB 드라이브</b>를 선택합니다. 드라이브 문자와 용량을 보고 다른 저장장치를 고르지 않았는지 확인하세요.</li>
+      <li>쓰기를 시작하고 끝날 때까지 USB를 뽑지 않습니다.</li>
+    </ol>
+    <p>원문과 영상은 <a href="https://www.memtest86.com/tech_creating-window.html" target="_blank" rel="noopener noreferrer">MemTest86: Windows에서 부팅 디스크 만들기</a>에서 볼 수 있습니다. 검사 후 USB를 다시 일반 용도로 쓰려면 제작사의 USB 공간 복구 안내를 따라 하세요.</p>
+    <h3>3단계 · USB로 부팅하기 (문서 외 일반 점검)</h3>
+    <ol class="mini-list">
+      <li>검사할 PC에 USB를 꽂고 전원을 켠 직후 부팅 메뉴 키를 누릅니다. 보통 <b>F12, F11, F8, Esc</b> 중 하나이며 제조사마다 다릅니다.</li>
+      <li>목록에서 UEFI로 표시된 USB를 선택합니다.</li>
+      <li>USB가 보이지 않거나 부팅되지 않으면 BIOS 설정에서 USB 부팅과 UEFI 설정을 확인합니다. <a href="bios-boot-guide.html">BIOS 부팅 설정 방법</a></li>
+      <li>Secure Boot 때문에 막히는 것처럼 보이면 설정을 바꾸기 전에 BitLocker 복구 키를 먼저 확인하세요. <a href="windows-bitlocker-recovery-key.html">BitLocker 복구 키 찾기</a></li>
+    </ol>
+    <h3>4단계 · 검사하고 결과 읽기</h3>
+    <ul class="mini-list">
+      <li>검사가 시작되면 중간에 끄지 말고 최소 한 번의 전체 검사(pass)가 끝날 때까지 기다립니다.</li>
+      <li>오류가 나오면 화면을 사진으로 찍어 두세요. 어떤 검사에서, 어떤 주소에서 나왔는지가 단서입니다.</li>
+      <li><b>13번 Hammer Test에서만 오류가 나오는 경우</b>는 제작사가 별도로 설명합니다. 빠른 1차에서만 나오면 경고로 표시되고, 느린 2차에서도 나오면 오류로 보고합니다.</li>
+      <li>오류가 없어도 RAM이 완전히 정상이라고 단정할 수는 없습니다. 제작사도 검사마다 결과가 달라질 수 있다고 설명합니다.</li>
+    </ul>
+    <h3>오류가 나왔을 때</h3>
+    <ul class="mini-list">
+      <li><b>원인이 RAM만은 아닐 수 있습니다.</b> 제작사는 이 검사가 CPU 캐시와 메인보드도 함께 시험하며, 대부분은 메모리 모듈 문제라고 설명합니다.</li>
+      <li>XMP/EXPO나 오버클럭을 끄고 기본값에서 다시 검사합니다. 제작사는 더 보수적인 메모리 설정으로 오류가 사라지는 경우가 있다고 설명합니다. <a href="hardware-ddr5-dual-channel-xmp-issue.html">XMP·듀얼채널 문제</a></li>
+      <li>전원을 끄고 플러그를 뽑은 뒤 RAM을 <b>한 개씩</b> 꽂아 검사합니다. 어떤 모듈이 꽂혀 있을 때 통과하고 실패하는지 적어 두세요(제작사 안내).</li>
+      <li>같은 모듈을 다른 슬롯에 꽂았을 때도 오류가 나는지 확인합니다.</li>
+      <li>중요한 파일을 먼저 백업하고, 불량이 의심되는 모듈은 교체나 A/S를 맡기세요.</li>
+    </ul>
+    <h3>MemTest86과 MemTest86+는 다른 프로그램입니다</h3>
+    <p>MemTest86은 PassMark의 프로그램이고, <a href="https://memtest.org/" target="_blank" rel="noopener noreferrer">MemTest86+</a>는 별개의 오픈소스 프로그램입니다. 둘 다 USB 부팅 방식이지만 화면과 사용법이 다르므로 이 안내는 MemTest86 기준입니다. Windows에서 바로 할 수 있는 검사는 <a href="memory-test-guide.html">메모리 검사 방법</a>을 참고하세요.</p>
+    <h3>자주 묻는 질문</h3>
+    <ul class="mini-list">
+      <li><strong>MemTest86 무료판으로 충분한가요?</strong> 일반적인 메모리 점검은 무료판(Free Edition)으로 할 수 있습니다. 무료판에도 USB 부팅, 멀티코어 검사, Row Hammer 검사가 들어 있고, 설정 파일을 이용한 자동화나 일부 새 검사는 유료판 기능입니다.</li>
+      <li><strong>USB를 만들지 않고 Windows 안에서 실행할 수 있나요?</strong> 아니요. MemTest86은 운영체제 없이 단독으로 실행하는 프로그램이라 부팅 USB가 필요합니다. Windows는 USB를 만드는 데만 씁니다.</li>
+      <li><strong>오류가 나오면 RAM이 고장난 건가요?</strong> 대부분은 메모리 문제지만 제작사는 CPU 캐시나 메인보드가 원인일 수도 있다고 설명합니다. 모듈을 하나씩 검사해 좁혀 보세요.</li>
+    </ul>
+    <h3>공식 자료</h3>
+    <div class="link-list"><a href="https://www.memtest86.com/download.htm" target="_blank" rel="noopener noreferrer">MemTest86 다운로드</a><a href="https://www.memtest86.com/tech_creating-window.html" target="_blank" rel="noopener noreferrer">Windows에서 부팅 USB 만들기</a><a href="https://www.memtest86.com/troubleshooting.htm" target="_blank" rel="noopener noreferrer">메모리 오류 문제 해결</a><a href="https://www.memtest86.com/compare.html" target="_blank" rel="noopener noreferrer">무료판·유료판 비교</a></div>
+    <p class="muted">최종 검토일: 2026-12-11 · 제작사 공식 문서를 기준으로 정리했습니다. 이 사이트에서 USB를 만들어 부팅해 보는 시험은 하지 않았습니다.</p>
+    <div class="ad-unit" style="margin:20px 0"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9907102461716567" data-ad-slot="1101059097" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+</article>
+    <div class="sidebar" id="page-sidebar">
+      <h4>📅 관련 가이드</h4>
+      <ul>
+        <li><a href="graphics-driver-guide.html">그래픽 드라이버 설치</a></li>
+        <li><a href="memory-test-guide.html">메모리 검사 가이드</a></li>
+        <li><a href="windows-repair-tools-guide.html#install-media-guide">Windows 복구 도구</a></li>
+        <li><a href="ssd-upgrade-guide.html">SSD 업그레이드</a></li>
+        <li><a href="network-connection-guide.html">네트워크 연결 가이드</a></li>
+        <li><a href="hardware-ddr5-dual-channel-xmp-issue.html">DDR5 듀얼채널·XMP 문제</a></li>
+      </ul>
+      <h4>⚠️ 관련 오류코드</h4>
+      <ul>
+        <li><a href="common-error-codes.html">BSOD 오류코드 목록</a></li>
+        <li><a href="device-manager-codes.html">장치관리자 코드</a></li>
+      </ul>
+      <h4>🧾 관련 이벤트 기록</h4>
+      <ul>
+        <li><a href="event-whea-logger-1.html">WHEA-Logger 1 수정 불가 하드웨어 오류</a></li>
+      </ul>
+      <h4>🛠️ 진단 도구</h4>
+      <ul>
+        <li><a href="diagnostic.html">PC 진단</a></li>
+        <li><a href="event-viewer-guide.html">이벤트 뷰어</a></li>
+      </ul>
+    </div>
+  </main>
+  <footer class="site-footer"><p>© <span data-year>2026</span> PC 윈도우 진단 센터</p><p class="footer-links"><a href="about.html">소개</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="sitemap.html">사이트맵</a> · <a href="editorial-policy.html">작성 기준</a> · <a href="terms.html">이용약관</a> · <a href="community-cases.html">해결 사례</a> · <a href="remote-support.html">원격지원</a> · <a href="contact.html">문의</a> · <a href="https://blog.naver.com/itcode21" target="_blank" rel="noopener">블로그</a></p></footer>
+  <script defer src="ui-init.js?v=init-cmd-20261120d"></script>
+  <script defer src="site.js?v=nav-lang-20261129a"></script><script defer src="search-index.js?v=e8-idx-1211a"></script><script defer src="search-core.js"></script>
+  <script defer src="search.js"></script>
+  <script defer src="repair-cta.js?v=cta-tool-20261211c"></script>
+  <script defer src="admin-cmd-note.js?v=adminnote-20261029"></script>
+</body></html>
