@@ -1,6 +1,6 @@
 # 구글 서치콘솔 색인 요청 목록
 
-마지막 갱신: 2026-12-11(저녁 3건 접수 뒤 할당량 초과, 대기 12건). 상태 기록은 `docs/WORKLOG.md`의 "색인 요청" 항목과 함께 본다.
+마지막 갱신: 2026-12-11(저녁 3건 접수 뒤 할당량 초과, 대기 9건). 상태 기록은 `docs/WORKLOG.md`의 "색인 요청" 항목과 함께 본다.
 
 ## 진행 방법
 1. 서치콘솔(sc-domain:itsvc.co.kr) 상단 검색창에 아래 URL을 넣어 URL 검사를 한다.
@@ -10,12 +10,9 @@
 5. 함정: 성공 팝업이 떠 있으면 검색창 입력이 먹지 않는다. 팝업을 닫고, 검사 결과의 URL이 바뀐 것을 확인한 뒤 요청한다.
 
 ## 다음에 할 것
-**▶ 지금 대기 목록(12/11 저녁 갱신, "발견됨·알려지지 않음" 미등록)** — `0x000000fe`에서 "할당량 초과"가 나와 여기부터 다시 시작한다. 12/11 저녁 접수: `windows-printer-offline`·`0x0000009e`·`0x0000005c`. `error-code-suddenattack-error`는 URL 검사 결과 이미 등록됨(요청 불필요).
+**▶ 지금 대기 목록(12/11 저녁 갱신, "발견됨·알려지지 않음" 미등록)** — `0x00000122`에서 "할당량 초과"가 나와 여기부터 다시 시작한다. 12/11 밤 추가 접수: `0x000000fe`·`0x0000010e`·`0x00000119`. 12/11 저녁 접수: `windows-printer-offline`·`0x0000009e`·`0x0000005c`. `error-code-suddenattack-error`는 URL 검사 결과 이미 등록됨(요청 불필요).
 
 ```
-https://itsvc.co.kr/error-code-0x000000fe.html
-https://itsvc.co.kr/error-code-0x0000010e.html
-https://itsvc.co.kr/error-code-0x00000119.html
 https://itsvc.co.kr/error-code-0x00000122.html
 https://itsvc.co.kr/error-code-0x0000012b.html
 https://itsvc.co.kr/error-code-0x00000135.html
