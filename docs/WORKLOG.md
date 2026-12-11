@@ -145,6 +145,7 @@
 - **색인·수집 요청 후보(신규 페이지)**: `remote-support`, `device-test`, `inspection-report`, `as-center-finder`, `parts-support`, `hardware-pawnio-driver-guide` — 구글·네이버·Bing 요청 여부 미확인. 다른 장치에서 이미 요청했다면 알려 주세요.
 
 ## 작업 이력 (최신순)
+- 12/11 맥북: **미니덤프 분석기에도 '분석 완료 · 결과 보기' 알림 적용(사용자 요청)**: `minidump-analyzer.html` 인라인 스크립트에 별도 함수(진단 도구와 같은 모양·CSS), 분석 완료 900ms 뒤 결과 첫 칸이 화면 밖일 때만 표시, 새 분석·초기화 때 제거, 추가 문진 재분석에는 안 띄움. 로컬에서 hardware.json만으로(분석 서버 연결 불가 상태) 확인. 덤프 포함 실제 서버 분석은 확인하지 않음. 영문 분석기 페이지는 없음.
 - 12/11 맥북: **'분석 완료 · 결과 보기' 알림을 이벤트 로그·시간축 리포트·종합 분석 1단계에도 적용(사용자 '모두 적용')**. 알림 함수를 `__initDiagnosticTool` 맨 위 공용으로 옮김. 결과가 화면 위로 지나간 경우(종합 분석을 기다리며 내려간 경우)에는 ↑ 버튼, 다른 진단 탭을 누르면 알림 제거. diagnostic.html에는 단독 덤프 업로드 UI(`data-dmp-drop`)가 없어(덤프는 시간축·minidump-analyzer) 코드에만 연결. minidump-analyzer.html에는 적용 안 함. 로컬 미리보기에서 이벤트·종합(AI 응답은 가짜로 대체)·시간축 확인. 주의: app-diagnostic-tool.js는 CRLF라 Python으로 고칠 때 줄바꿈 보존할 것.
 - 12/11 맥북: **진단 도구 하드웨어 로그(HWiNFO 등) 분석 완료 알림 추가(사용자 요청)**. 결과가 화면 아래(뷰포트 60% 밑)에 생기면 하단에 '✅ 분석이 완료됐습니다 · 결과 보기 ↓' 알림, 누르면 결과로 이동, 직접 스크롤해 보이면 사라짐. 파일 첨부·끌어놓기·분석 버튼·붙여넣기에 적용(타자 입력 중에는 안 띄움). `app-diagnostic-tool.js`(머리말의 'app.js를 원본으로 옮길 것' 문구는 낡음 — app.js에 이 코드 없음), `style.css` `.analysis-done-toast`. 로컬 미리보기에서 HWiNFO CSV로 PC·375px 확인. 이벤트·덤프·종합 분석에는 아직 적용 안 함.
 - 12/11 도구 3종(SSD 건강 판정·덤프 분석기·해상도 점검) 소개 초안 작성(저장소 밖 로컬, 게시 전). 효과는 GA4 `utm_source=community`·`threads`로 확인.

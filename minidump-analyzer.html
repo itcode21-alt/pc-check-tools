@@ -1120,7 +1120,45 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\
       spinner.classList.remove('visible');
     }
 
+    // 결과가 화면에 안 보이면 '분석 완료 · 결과 보기' 알림을 띄운다(진단 도구와 같은 모양).
+    let doneToast = null;
+    let doneToastWatcher = null;
+    let doneToastTimer = null;
+    function hideAnalysisDone() {
+      clearTimeout(doneToastTimer);
+      if (doneToastWatcher) doneToastWatcher.disconnect();
+      if (doneToast) doneToast.remove();
+      doneToastWatcher = doneToast = null;
+    }
+    function showAnalysisDone(box) {
+      hideAnalysisDone();
+      // 결과로 자동 스크롤하는 경우가 있어, 스크롤이 끝난 뒤에 화면에 보이는지 판단한다.
+      doneToastTimer = setTimeout(() => {
+        if (!box || !box.offsetParent) return;
+        const rect = box.getBoundingClientRect();
+        const above = rect.bottom <= 0;
+        if (!above && rect.top < window.innerHeight * 0.6) return;
+        doneToast = document.createElement('div');
+        doneToast.className = 'analysis-done-toast';
+        doneToast.setAttribute('role', 'status');
+        doneToast.innerHTML = `<span>✅ 분석이 완료됐습니다</span><button type="button">결과 보기 ${above ? '↑' : '↓'}</button>`;
+        doneToast.querySelector('button').addEventListener('click', () => {
+          const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          hideAnalysisDone();
+          box.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+        });
+        document.body.appendChild(doneToast);
+        if ('IntersectionObserver' in window) {
+          doneToastWatcher = new IntersectionObserver((entries) => {
+            if (entries.some((entry) => entry.isIntersecting)) hideAnalysisDone();
+          }, { rootMargin: '0px 0px -40% 0px' });
+          doneToastWatcher.observe(box);
+        }
+      }, 900);
+    }
+
     function clearAll() {
+      hideAnalysisDone();
       errorBox.classList.remove('visible');
       result.classList.remove('visible');
       result.style.display = 'none';
@@ -2245,6 +2283,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\
         if (refining) document.getElementById('res-rule').scrollIntoView({ behavior: 'smooth', block: 'start' });
         showAiAndRemote();
         updateBasketAddButton();
+        if (!refining) showAnalysisDone(document.getElementById('res-summary'));
         const msgs = [...notes, ...errors.map((x) => `${x.name}: ${x.message}`)];
         if (msgs.length) setError(msgs.join(' / '));
       } catch (e) {
