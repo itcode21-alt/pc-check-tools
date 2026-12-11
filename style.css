@@ -3675,6 +3675,11 @@ details:not([open]) > summary .sum-caret {
   align-items: start;
 }
 
+/* 분석 결과는 길어서 입력 칸 아래 전체 폭을 쓴다(절반 폭이면 한쪽으로만 길게 늘어졌음). */
+.log-panel-grid > .log-result {
+  grid-column: 1 / -1;
+}
+
 .log-panel-inputs {
   display: flex;
   flex-direction: column;
