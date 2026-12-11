@@ -7,8 +7,11 @@ window.__initDiagnosticTool = function (__deps) {
   // 결과가 화면에 안 보일 때만 '분석 완료 · 결과 보기' 알림을 띄운다. (로그·이벤트·덤프·시간축·종합 분석 공용)
   let analysisToast = null;
   let analysisToastWatcher = null;
+  let analysisToastScroll = null;
   const hideAnalysisDone = () => {
     analysisToastWatcher?.disconnect();
+    if (analysisToastScroll) window.removeEventListener("scroll", analysisToastScroll);
+    analysisToastScroll = null;
     analysisToastWatcher = null;
     analysisToast?.remove();
     analysisToast = null;
@@ -22,7 +25,12 @@ window.__initDiagnosticTool = function (__deps) {
     analysisToast = document.createElement("div");
     analysisToast.className = "analysis-done-toast";
     analysisToast.setAttribute("role", "status");
-    analysisToast.innerHTML = `<span>✅ 분석이 완료됐습니다</span><button type="button">결과 보기 ${above ? "↑" : "↓"}</button>`;
+    analysisToast.innerHTML = `<span>✅ 분석이 완료됐습니다</span><button type="button">결과 보기 <span data-toast-arrow></span></button>`;
+    // 알림이 뜬 뒤에도 스크롤할 수 있으므로 화살표는 결과의 현재 위치를 따라간다.
+    const arrow = analysisToast.querySelector("[data-toast-arrow]");
+    analysisToastScroll = () => { arrow.textContent = box.getBoundingClientRect().top < 0 ? "↑" : "↓"; };
+    analysisToastScroll();
+    window.addEventListener("scroll", analysisToastScroll, { passive: true });
     analysisToast.querySelector("button").addEventListener("click", () => {
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       hideAnalysisDone();

@@ -1123,10 +1123,13 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\
     // 결과가 화면에 안 보이면 '분석 완료 · 결과 보기' 알림을 띄운다(진단 도구와 같은 모양).
     let doneToast = null;
     let doneToastWatcher = null;
+    let doneToastScroll = null;
     let doneToastTimer = null;
     function hideAnalysisDone() {
       clearTimeout(doneToastTimer);
       if (doneToastWatcher) doneToastWatcher.disconnect();
+      if (doneToastScroll) window.removeEventListener('scroll', doneToastScroll);
+      doneToastScroll = null;
       if (doneToast) doneToast.remove();
       doneToastWatcher = doneToast = null;
     }
@@ -1141,7 +1144,12 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\
         doneToast = document.createElement('div');
         doneToast.className = 'analysis-done-toast';
         doneToast.setAttribute('role', 'status');
-        doneToast.innerHTML = `<span>✅ 분석이 완료됐습니다</span><button type="button">결과 보기 ${above ? '↑' : '↓'}</button>`;
+        doneToast.innerHTML = `<span>✅ 분석이 완료됐습니다</span><button type="button">결과 보기 <span data-toast-arrow></span></button>`;
+        // 알림이 뜬 뒤에도 스크롤할 수 있으므로 화살표는 결과의 현재 위치를 따라간다.
+        const arrow = doneToast.querySelector('[data-toast-arrow]');
+        doneToastScroll = () => { arrow.textContent = box.getBoundingClientRect().top < 0 ? '↑' : '↓'; };
+        doneToastScroll();
+        window.addEventListener('scroll', doneToastScroll, { passive: true });
         doneToast.querySelector('button').addEventListener('click', () => {
           const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
           hideAnalysisDone();
