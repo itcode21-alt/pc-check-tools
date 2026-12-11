@@ -140,6 +140,7 @@
 - **색인·수집 요청 후보(신규 페이지)**: `remote-support`, `device-test`, `inspection-report`, `as-center-finder`, `parts-support`, `hardware-pawnio-driver-guide` — 구글·네이버·Bing 요청 여부 미확인. 다른 장치에서 이미 요청했다면 알려 주세요.
 
 ## 작업 이력 (최신순)
+- 12/11 맥북: **오류 코드 상세 "가능성 높은 원인" 카드를 2열로(사용자 스크린샷 제보)**: 원인 영역이 `.detail-grid`의 절반 칸(304px)에 갇혀 카드가 1열이고 오른쪽이 비었음 → `#error-causes`도 전체 폭(`grid-column: 1 / -1`). 데스크톱 2열·375px 1열 확인(코드 28). `style.css` 토큰 `ui-20261211c`.
 - 12/11 저녁 맥북 네이버 수집 요청 목록 정리: 1순위 4개(update-tracker·홈·진단 도구·문의) 추가, 대기 127개. "색인·수집 요청 기록"의 오래된 네이버 목록(11/17 기준)은 삭제.
 - 12/11 저녁 맥북 구글 색인 요청 3건 접수(`windows-printer-offline`·`error-code-0x0000009e`·`error-code-0x0000005c`), `error-code-0x000000fe`에서 "할당량 초과"로 중단. `error-code-suddenattack-error`는 등록 확인. 대기 12건은 `docs/google-index-request-list.md`.
 - 12/11 맥북: **CDN에 옛 JS가 새 토큰으로 캐시된 것 수정**: 배포가 끝나기 전에 `?v=diag-done-20261211c` 주소를 curl로 조회해 Cloudflare가 이전 파일을 4시간(max-age=14400) 캐시함 → 토큰 d로 다시 올림. **교훈: 새 토큰 자산 URL은 pages-build-deployment가 끝난 뒤에 조회할 것(먼저 보면 옛 파일이 캐시됨).**

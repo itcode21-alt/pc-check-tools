@@ -5712,7 +5712,7 @@ body:has(.hero-home) .hero-home { padding-left: 48px; padding-right: 48px; }
 .check-step-main > .step-source { align-self: flex-start; }
 .step-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 8px; }
 .step-legend-item { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; }
-#error-first-checks { grid-column: 1 / -1; }
+#error-causes, #error-first-checks { grid-column: 1 / -1; }
 #error-first-checks .check-step summary b { font-size: 16px; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .step-source--info { background: rgba(35, 104, 196, .22); color: #93c5fd; }
