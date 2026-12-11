@@ -3886,7 +3886,39 @@ if (diagnosticRoot) {
     const renderLogBatchButton = () => lastLogBasketBundle?.sessions?.length
       ? `<div class="event-batch-actions"><p>업로드한 ${lastLogBasketBundle.sessions.length}개 로그 세션의 분석 결과를 하나로 묶습니다.</p><button type="button" class="btn primary code-button" data-basket-add-all-logs>이 결과로 종합진단 계속하기</button></div>`
       : "";
+    // 로그 파일은 작으면 바로 분석되는데 결과가 화면 아래에 생겨, 끝난 줄 모르고 기다리는
+    // 경우가 있다. 결과가 화면 밖(아래)에 있을 때만 '분석 완료 · 결과 보기' 알림을 띄운다.
+    let analysisToast = null;
+    let analysisToastWatcher = null;
+    const hideAnalysisDone = () => {
+      analysisToastWatcher?.disconnect();
+      analysisToastWatcher = null;
+      analysisToast?.remove();
+      analysisToast = null;
+    };
+    const showAnalysisDone = (box) => {
+      hideAnalysisDone();
+      if (!box || !box.offsetParent || box.getBoundingClientRect().top < window.innerHeight * 0.6) return;
+      analysisToast = document.createElement("div");
+      analysisToast.className = "analysis-done-toast";
+      analysisToast.setAttribute("role", "status");
+      analysisToast.innerHTML = '<span>✅ 분석이 완료됐습니다</span><button type="button">결과 보기 ↓</button>';
+      analysisToast.querySelector("button").addEventListener("click", () => {
+        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        hideAnalysisDone();
+        box.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      });
+      document.body.appendChild(analysisToast);
+      if ("IntersectionObserver" in window) {
+        // 직접 스크롤해서 결과가 보이면 알림을 치운다.
+        analysisToastWatcher = new IntersectionObserver((entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) hideAnalysisDone();
+        }, { rootMargin: "0px 0px -40% 0px" });
+        analysisToastWatcher.observe(box);
+      }
+    };
     const renderHardwareLog = (value) => {
+      hideAnalysisDone();
       // selectedLogFormat: 사용자가 로그 종류 칩을 직접 선택했다면 그 형식을
       // 그대로 강제 적용한다(아래에서 선언되지만, 이 함수는 이벤트로만
       // 호출되므로 실행 시점에는 이미 초기화되어 있다).
@@ -4613,6 +4645,7 @@ if (diagnosticRoot) {
     });
     diagnosticRoot.querySelector("[data-log-analyze]").addEventListener("click", () => {
       renderHardwareLog(logInput.value);
+      if (lastLogReport && !lastLogReport.empty) showAnalysisDone(logResult);
     });
     diagnosticRoot.querySelector("[data-log-clear]").addEventListener("click", () => {
       openConfirmDialog({
@@ -6562,6 +6595,7 @@ if (diagnosticRoot) {
       const text = await decodeHardwareFile(file);
       logInput.value = text;
       renderHardwareLog(text);
+      if (lastLogReport && !lastLogReport.empty) showAnalysisDone(logResult);
     };
     const LOG_EXTENSIONS = ["csv", "txt", "log"];
     const hasLogExtension = (file) => LOG_EXTENSIONS.includes(String(file.name || "").split(".").pop().toLowerCase());
@@ -6610,10 +6644,13 @@ if (diagnosticRoot) {
       logResult.innerHTML = rejectedNote + renderMultiLogAnalysis(items);
       logResult.insertAdjacentHTML("beforeend", renderFeedbackHtml("hwinfo"));
       items.slice(0, 5).forEach((item) => maybeSubmitLogSample(item.report));
+      showAnalysisDone(logResult);
     };
-    logInput.addEventListener("input", () => {
+    logInput.addEventListener("input", (event) => {
       currentHardwareLogMeta = null;
       renderHardwareLog(logInput.value);
+      // 직접 타자 치는 중에는 띄우지 않고, 붙여넣기일 때만 알린다.
+      if (event.inputType === "insertFromPaste" && lastLogReport && !lastLogReport.empty) showAnalysisDone(logResult);
     });
     logFileInput.addEventListener("change", async () => {
       await readAndRenderLogFiles(logFileInput.files);

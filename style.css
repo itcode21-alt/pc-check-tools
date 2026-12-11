@@ -5846,3 +5846,7 @@ body .svc-page .svc-hero .svc-guarantee { color: #ffffff; font-weight: 800; font
 .hub-feedback button { min-height: 40px; padding: 6px 16px; border: 1px solid var(--line, #dadce0); border-radius: 8px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
 .hub-feedback button[aria-pressed="true"] { border-color: var(--accent-link, #1967d2); font-weight: 700; }
 .hub-feedback p { flex: 1 0 100%; margin: 0; }
+
+/* 로그 분석 완료 알림(결과가 화면 아래에 있을 때) */
+.analysis-done-toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: 88px; z-index: 1200; display: flex; align-items: center; gap: 12px; width: max-content; max-width: calc(100vw - 24px); padding: 10px 10px 10px 18px; border-radius: 999px; background: #14532d; color: #fff; font-weight: 700; font-size: .95rem; box-shadow: 0 8px 24px rgba(0,0,0,.28); }
+.analysis-done-toast button { flex: none; border: 0; border-radius: 999px; padding: 9px 14px; min-height: 40px; background: #fff; color: #14532d; font: inherit; font-weight: 800; cursor: pointer; }

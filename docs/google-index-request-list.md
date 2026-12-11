@@ -13,8 +13,7 @@
 **▶ 지금 대기 목록(12/11 새벽 정리, "발견됨" 미등록 오류 코드)** — `suddenattack-error`는 "할당량 초과"와 겹쳐 접수 불명이니 URL 검사로 먼저 확인한다.
 
 ```
-https://itsvc.co.kr/error-code-suddenattack-error.html
-https://itsvc.co.kr/error-code-fconline-error.html
+https://itsvc.co.kr/windows-printer-offline.html
 https://itsvc.co.kr/error-code-0x0000009e.html
 https://itsvc.co.kr/error-code-0x0000005c.html
 https://itsvc.co.kr/error-code-0x000000fe.html
@@ -46,6 +45,8 @@ https://itsvc.co.kr/error-code-explorer-network-drive-freeze.html
 함정: 요청 직후 결과 창을 닫고 3초 기다린 뒤 검색창에 다음 URL을 넣어야 검사 대상이 바뀐다(바로 넣으면 이전 URL이 그대로 남음). 신규 미등록 페이지는 없었다.
 
 ## 접수 기록(최신 위)
+**12/11 낮 진행(맥북, 3건 접수, `windows-printer-offline`에서 "할당량 초과"로 중단)**: 접수: `windows-game-launch-error`·`error-code-fconline-error`·`windows-update-errors-guide`(셋 다 미등록). 이미 등록이라 건너뜀: `memtest86-usb-guide`·`error-code-c0000005`·`error-code-c0000142`·`error-code-suddenattack-error`. **다음 첫 번째: `windows-printer-offline`**.
+
 **12/11 새벽(맥북, 12건 접수 후 "할당량 초과")**: 모두 미등록("발견됨" 또는 "알려지지 않은 URL") 오류 코드 — `c0000005`·`0xc000021a`·`0x00000124`·`c0000142`·`0xc000000e`·`0x8007007b`·`0x800704cf`·`app-cant-run-on-pc`·`0x8007274c`·`0xc0000225`·`easyanticheat-error`·`steam-connection-fail`.
 **12/11 추가 진행(맥북, 3건 접수) — 대기 없음**: 본문 보강 배포 뒤 `hardware-sound-not-working`(마지막 크롤링 10/19)·`windows-phone-link-not-working`(10/3)·`windows-explorer-freeze`(8/13). 셋 다 접수 전 상태는 크롤링됨-미색인. 보강 효과는 색인 여부로 확인한다.
 **12/11 진행(맥북, 8건 접수, 할당량 초과 없음) — 대기 없음**: `memtest86-usb-guide`(신규, 미등록)·`game-diablo4`·`error-code-battlenet-error`(크롤링 11/30)·`hardware-nvidia-app-install-error`(크롤링 12/10, 12/11 보강)·`memory-test-guide`(크롤링 11/13, JEDEC 안내)·`game-maplestory`(12/5)·`game-starcraft2`(11/30)·`game-suddenattack`(12/5)(마지막 셋은 12/11 첫 화면 개편). 건너뜀: `game-overwatch2`(12/7 요청 후 아직 크롤링 전).
