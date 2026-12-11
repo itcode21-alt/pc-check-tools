@@ -3,6 +3,44 @@
 // 옮겨야 하며, 손으로 이 파일만 따로 고치지 말 것.
 window.__initDiagnosticTool = function (__deps) {
   const { CONFIDENCE_LABEL, MISSING_EVENT_KEY, buildAddToBasketButton, buildEventEvidence, buildSaveCardButton, data, escapeEventText, findErrorCode, getErrorCodeIcon, getErrorCodeKind, getErrorCodeLabel, getEventTone, getSupplementalChecks, lookupDriverModule, normalizeCode, normalizeEventSource, readMissingEventReports, readRecentCodes, storageKey } = __deps;
+  // 분석이 금방 끝나도 결과가 화면 밖에 생겨, 끝난 줄 모르고 기다리는 경우가 있다.
+  // 결과가 화면에 안 보일 때만 '분석 완료 · 결과 보기' 알림을 띄운다. (로그·이벤트·덤프·시간축·종합 분석 공용)
+  let analysisToast = null;
+  let analysisToastWatcher = null;
+  const hideAnalysisDone = () => {
+    analysisToastWatcher?.disconnect();
+    analysisToastWatcher = null;
+    analysisToast?.remove();
+    analysisToast = null;
+  };
+  const showAnalysisDone = (box) => {
+    hideAnalysisDone();
+    if (!box || !box.offsetParent) return;
+    const rect = box.getBoundingClientRect();
+    const above = rect.bottom <= 0;
+    if (!above && rect.top < window.innerHeight * 0.6) return;
+    analysisToast = document.createElement("div");
+    analysisToast.className = "analysis-done-toast";
+    analysisToast.setAttribute("role", "status");
+    analysisToast.innerHTML = `<span>✅ 분석이 완료됐습니다</span><button type="button">결과 보기 ${above ? "↑" : "↓"}</button>`;
+    analysisToast.querySelector("button").addEventListener("click", () => {
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      hideAnalysisDone();
+      box.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    });
+    document.body.appendChild(analysisToast);
+    if ("IntersectionObserver" in window) {
+      // 직접 스크롤해서 결과가 보이면 알림을 치운다.
+      analysisToastWatcher = new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) hideAnalysisDone();
+      }, { rootMargin: "0px 0px -40% 0px" });
+      analysisToastWatcher.observe(box);
+    }
+  };
+  // 다른 진단 탭으로 옮기면 알림을 치운다.
+  document.addEventListener("click", (event) => {
+    if (event.target.closest?.("[data-diagnostic-mode],[data-diagnostic-goto]")) hideAnalysisDone();
+  });
 const kindFilters = [
     { key: "all", label: "전체", className: "general" },
     { key: "boot", label: "부팅", className: "boot" },
@@ -3886,37 +3924,6 @@ if (diagnosticRoot) {
     const renderLogBatchButton = () => lastLogBasketBundle?.sessions?.length
       ? `<div class="event-batch-actions"><p>업로드한 ${lastLogBasketBundle.sessions.length}개 로그 세션의 분석 결과를 하나로 묶습니다.</p><button type="button" class="btn primary code-button" data-basket-add-all-logs>이 결과로 종합진단 계속하기</button></div>`
       : "";
-    // 로그 파일은 작으면 바로 분석되는데 결과가 화면 아래에 생겨, 끝난 줄 모르고 기다리는
-    // 경우가 있다. 결과가 화면 밖(아래)에 있을 때만 '분석 완료 · 결과 보기' 알림을 띄운다.
-    let analysisToast = null;
-    let analysisToastWatcher = null;
-    const hideAnalysisDone = () => {
-      analysisToastWatcher?.disconnect();
-      analysisToastWatcher = null;
-      analysisToast?.remove();
-      analysisToast = null;
-    };
-    const showAnalysisDone = (box) => {
-      hideAnalysisDone();
-      if (!box || !box.offsetParent || box.getBoundingClientRect().top < window.innerHeight * 0.6) return;
-      analysisToast = document.createElement("div");
-      analysisToast.className = "analysis-done-toast";
-      analysisToast.setAttribute("role", "status");
-      analysisToast.innerHTML = '<span>✅ 분석이 완료됐습니다</span><button type="button">결과 보기 ↓</button>';
-      analysisToast.querySelector("button").addEventListener("click", () => {
-        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        hideAnalysisDone();
-        box.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
-      });
-      document.body.appendChild(analysisToast);
-      if ("IntersectionObserver" in window) {
-        // 직접 스크롤해서 결과가 보이면 알림을 치운다.
-        analysisToastWatcher = new IntersectionObserver((entries) => {
-          if (entries.some((entry) => entry.isIntersecting)) hideAnalysisDone();
-        }, { rootMargin: "0px 0px -40% 0px" });
-        analysisToastWatcher.observe(box);
-      }
-    };
     const renderHardwareLog = (value) => {
       hideAnalysisDone();
       // selectedLogFormat: 사용자가 로그 종류 칩을 직접 선택했다면 그 형식을
@@ -4658,6 +4665,7 @@ if (diagnosticRoot) {
     eventForm.addEventListener("submit", (event) => {
       event.preventDefault();
       analyzeEventViewer();
+      if (!eventResult.querySelector(".event-empty")) showAnalysisDone(eventResult);
     });
     diagnosticRoot.querySelector("[data-event-clear]").addEventListener("click", () => {
       openConfirmDialog({
@@ -4760,6 +4768,7 @@ if (diagnosticRoot) {
       }
       analyzeEventViewer();
       eventResult.insertAdjacentHTML("afterbegin", truncatedNote + skippedNote + rangeNote + fileNote);
+      showAnalysisDone(eventResult);
     };
     eventTextInput.addEventListener("input", () => { eventBlocksOverride = null; });
     eventFileInput.addEventListener("change", () => {
@@ -6175,6 +6184,7 @@ if (diagnosticRoot) {
         const againBtn = basketRoot.querySelector("[data-basket-analyze]");
         if (againBtn) { againBtn.textContent = "자료를 바꿨다면 다시 분석"; againBtn.classList.replace("primary", "secondary"); }
         if (stepNext) stepNext.innerHTML = `<div class="step-next" role="status"><p><strong>1단계 종합 분석이 끝났습니다. 다음: 2단계 점검하고 체크하기</strong><br><span class="muted">위 분석${verdictFlow() ? "과 로그 규칙 판정" : ""}을 보고 권장 점검을 해 본 뒤 체크하고, 부품 교체·검사 결과를 답하세요.</span></p><button type="button" class="btn primary code-button" data-goto-check>2단계로 이동 ↓</button></div>`;
+        showAnalysisDone(resultBox);
       }
     };
     renderBasket();
@@ -6949,6 +6959,7 @@ if (diagnosticRoot) {
         const failures = results.filter((item) => item.error).map((item) => ({ name: item.name, message: item.error }));
         if (results.length === 1 && failures.length) { renderDmpError(failures[0].message); return; }
         renderDmpBatch(results, failures);
+        showAnalysisDone(resultBox);
       };
 
       dropZone.addEventListener("dragover", (e) => { e.preventDefault(); dropZone.classList.add("drag-over"); });
@@ -8056,6 +8067,7 @@ self.onmessage = async (event) => {
         }
         render();
         resultBox.removeAttribute("aria-busy");
+        showAnalysisDone(resultBox);
         const rc = model.receipts || [];
         const n = (st) => rc.filter((r) => r.status === st).length;
         const parts = [["ok", "성공"], ["partial", "부분 성공"], ["fail", "실패"], ["skip", "건너뜀"]].filter(([st]) => n(st)).map(([st, label]) => `${label} ${n(st)}개`);
