@@ -145,6 +145,7 @@
 - **색인·수집 요청 후보(신규 페이지)**: `remote-support`, `device-test`, `inspection-report`, `as-center-finder`, `parts-support`, `hardware-pawnio-driver-guide` — 구글·네이버·Bing 요청 여부 미확인. 다른 장치에서 이미 요청했다면 알려 주세요.
 
 ## 작업 이력 (최신순)
+- 12/11 저녁 맥북 구글 색인 요청 3건 접수(`windows-printer-offline`·`error-code-0x0000009e`·`error-code-0x0000005c`), `error-code-0x000000fe`에서 "할당량 초과"로 중단. `error-code-suddenattack-error`는 등록 확인. 대기 12건은 `docs/google-index-request-list.md`.
 - 12/11 맥북: **CDN에 옛 JS가 새 토큰으로 캐시된 것 수정**: 배포가 끝나기 전에 `?v=diag-done-20261211c` 주소를 curl로 조회해 Cloudflare가 이전 파일을 4시간(max-age=14400) 캐시함 → 토큰 d로 다시 올림. **교훈: 새 토큰 자산 URL은 pages-build-deployment가 끝난 뒤에 조회할 것(먼저 보면 옛 파일이 캐시됨).**
 - 12/11 맥북: **분석 완료 알림 화살표가 스크롤을 따르게 수정(사용자 요청)**: 알림 생성 때 고정하던 ↑/↓를 결과 칸의 현재 위치로 갱신(진단 도구·미니덤프 분석기, 알림 제거 때 스크롤 감시 해제). 배포 사이트 확인(같은 날, 수정 전): 로그·이벤트·종합·분석기 알림 모두 동작, AI·분석 서버는 가짜 응답이라 실제 덤프 서버 분석은 미확인. 토큰 diag-done-20261211c.
 - 12/11 맥북: **미니덤프 분석기에도 '분석 완료 · 결과 보기' 알림 적용(사용자 요청)**: `minidump-analyzer.html` 인라인 스크립트에 별도 함수(진단 도구와 같은 모양·CSS), 분석 완료 900ms 뒤 결과 첫 칸이 화면 밖일 때만 표시, 새 분석·초기화 때 제거, 추가 문진 재분석에는 안 띄움. 로컬에서 hardware.json만으로(분석 서버 연결 불가 상태) 확인. 덤프 포함 실제 서버 분석은 확인하지 않음. 영문 분석기 페이지는 없음.
