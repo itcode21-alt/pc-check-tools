@@ -78,12 +78,7 @@
 - **남은 순서**: 11/17 보강 오류 코드 재요청은 11/19에 모두 접수해 대기 목록 없음(`docs/google-index-request-list.md`). 새로 크게 고친 페이지가 생기면 추가.
 - 11/17에 다른 PC에서 5건 요청(어떤 페이지인지 미확인 — 알게 되면 여기에 적기).
 
-**네이버(사용자 직접 제출)** 아직 미제출. 최신 목록은 `docs/naver-request-list.md`(11/19 갱신, 92개: 5순위로 계산기 3개·windows-cpu-usage-100 추가). 아래 59개 목록은 11/17 오전 기준. 2026-11-17 최신 목록 59개(A 27 + B 26 + C 6, 우선순위 순서로 제출, 11/17 갱신). 11/10에 요청한 26건 중 이후 내용이 바뀐 것도 재요청 대상으로 포함.
-- A. 검색 키워드 직결·제목 변경 27: `error-code-vanguard-error`, `game-starcraft2`, `windows-bsod-critical-process`, `error-code-c0000142`, `error-code-maplestory-error`, `game-maplestory`, `error-code-fconline-error`, `game-fconline`, `error-code-0x80070079`, `game-aion2`, `error-code-0x80070035`, `error-code-0x0000001a`, `error-code-msvcp140`, `error-code-suddenattack-error`, `game-suddenattack`, `game-blackdesert`, `game-lineageclassic`, `game-battlegrounds`, `game-lol`, `game-valorant`, `game-overwatch2`, `game-lostark`, `error-code-lostark-error`, `error-code-steam-connection-fail`, `error-code-battlenet-error`, `error-code-easyanticheat-error`, `error-code-lol-patch-error`
-- B. 이번 주 공식 문서 기준으로 고친 페이지 26: 장치 관리자 코드 `error-code-device-manager-code-{1,10,24,28,31,34,37,38,39,41,43,45}`, `device-manager-codes`, `common-error-codes`, `security-access-errors`, `event-viewer-guide`, `hardware-screen-flicker`, `network-connection-guide`, `windows-update-tracker`, `error-code-1603`, `error-code-0x800f0922`, `guides`, `error-codes-index`, `windows-11-25h2-upgrade-issues`, `news`, `tools`
-- C. 데스크탑에서 새로 만든 페이지 6: `remote-support`, `device-test`, `inspection-report`, `as-center-finder`, `parts-support`, `hardware-pawnio-driver-guide`
-- 제외: `error-code-80070643`(noindex 리다이렉트), 캐시 토큰만 바뀐 페이지, `en/`, 관리자 페이지.
-- 서치어드바이저 "사이트맵·RSS(`rss.xml`) 제출" 여부는 사용자 확인 필요.
+**네이버(사용자 직접 제출)** 대기 목록은 `docs/naver-request-list.md`, 제출 이력은 `docs/naver-request-submitted.md`만 본다.
 
 **Bing**: 사이트맵 2개 등록(www 쪽은 중복, 삭제는 선택). IndexNow는 배포 때 바뀐 HTML만 제출하되 `?v=` 토큰만 바뀐 파일은 제외하도록 수정함(11/17). 효과(제출 수 감소)는 다음 배포 후 확인. 수동 URL 제출 할당량 하루 100건.
 
@@ -97,7 +92,7 @@
 - [x] 12/4 완료: GA4 맞춤 측정기준(이벤트 범위) 14개 등록 — wizard, node, reason, action, place, entry, from_path, step_index, steps_done, target_path, mode, run_kind, cta_action, top_category. `wizard_solved`·`wizard_contact_click`은 주요 이벤트로 지정. 등록 이후 데이터부터 보고서에서 값별로 나눌 수 있음. 폼 상호작용은 끔. `remote_click` 이벤트는 GA4 UI로 생성 불가(작업 이력 참고).
 - [x] 12/4 완료: GA4에서 `tool_click`, `outbound_official`, `affiliate_click`, `game_status_report`를 주요 이벤트로 지정(`next_page_click`은 일반 유지). 효과 비교는 12/4 이후 데이터부터 1~2주 뒤.
 - [x] 12/10 확인: Daum 검색등록은 이미 등록돼 있음(등록조회: 제목 'PC 윈도우 진단 센터', URL http://itsvc.co.kr, 상태 '신청자 등록'). 신규 제출 불필요. 선택 사항: 등록 URL이 http라 https로 바꾸거나 설명 문구 갱신하려면 '사이트 정보 수정'(Daum 로그인 필요).
-- [ ] 사용자: 네이버 서치어드바이저 수집 요청 21순위 남은 5개 제출(목록은 `docs/naver-request-list.md`, 12/10 저장, 사용자가 나중에 진행). 12/11 `game-fconline`·`game-poe2`는 제출됨.
+- [ ] 사용자: 네이버 서치어드바이저 수집 요청 제출(1순위 4개 → 23순위 51개 → 24순위 72개, `docs/naver-request-list.md`).
 - [ ] 12/17 전후: Daum 변경신청(12/10 제출) 심사 결과·등록조회 반영 확인.
 - [ ] 12/12 이후(사용자 요청 시): `game-poe2.html` '얼리 액세스' 기준 문장 마무리(lead의 '정식 출시가 예정', '지금 얼리 액세스로 플레이 중이라면', '서버 오픈 시각과 사전 다운로드').
 - [ ] 게임 허브 대조 잔여: 위 12/10 일지 참고(FC 온라인 4개·Steam e84·Battle.net 4개 재확인 외 대부분 완료).
@@ -145,6 +140,7 @@
 - **색인·수집 요청 후보(신규 페이지)**: `remote-support`, `device-test`, `inspection-report`, `as-center-finder`, `parts-support`, `hardware-pawnio-driver-guide` — 구글·네이버·Bing 요청 여부 미확인. 다른 장치에서 이미 요청했다면 알려 주세요.
 
 ## 작업 이력 (최신순)
+- 12/11 저녁 맥북 네이버 수집 요청 목록 정리: 1순위 4개(update-tracker·홈·진단 도구·문의) 추가, 대기 127개. "색인·수집 요청 기록"의 오래된 네이버 목록(11/17 기준)은 삭제.
 - 12/11 저녁 맥북 구글 색인 요청 3건 접수(`windows-printer-offline`·`error-code-0x0000009e`·`error-code-0x0000005c`), `error-code-0x000000fe`에서 "할당량 초과"로 중단. `error-code-suddenattack-error`는 등록 확인. 대기 12건은 `docs/google-index-request-list.md`.
 - 12/11 맥북: **CDN에 옛 JS가 새 토큰으로 캐시된 것 수정**: 배포가 끝나기 전에 `?v=diag-done-20261211c` 주소를 curl로 조회해 Cloudflare가 이전 파일을 4시간(max-age=14400) 캐시함 → 토큰 d로 다시 올림. **교훈: 새 토큰 자산 URL은 pages-build-deployment가 끝난 뒤에 조회할 것(먼저 보면 옛 파일이 캐시됨).**
 - 12/11 맥북: **분석 완료 알림 화살표가 스크롤을 따르게 수정(사용자 요청)**: 알림 생성 때 고정하던 ↑/↓를 결과 칸의 현재 위치로 갱신(진단 도구·미니덤프 분석기, 알림 제거 때 스크롤 감시 해제). 배포 사이트 확인(같은 날, 수정 전): 로그·이벤트·종합·분석기 알림 모두 동작, AI·분석 서버는 가짜 응답이라 실제 덤프 서버 분석은 미확인. 토큰 diag-done-20261211c.
