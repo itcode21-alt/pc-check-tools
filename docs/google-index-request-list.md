@@ -1,6 +1,6 @@
 # 구글 서치콘솔 색인 요청 목록
 
-마지막 갱신: 2026-12-11(저녁 3건 접수 뒤 할당량 초과, 대기 9건). 상태 기록은 `docs/WORKLOG.md`의 "색인 요청" 항목과 함께 본다.
+마지막 갱신: 2026-12-12(10건 접수, 할당량 초과 없음, 대기 없음). 상태 기록은 `docs/WORKLOG.md`의 "색인 요청" 항목과 함께 본다.
 
 ## 진행 방법
 1. 서치콘솔(sc-domain:itsvc.co.kr) 상단 검색창에 아래 URL을 넣어 URL 검사를 한다.
@@ -10,19 +10,7 @@
 5. 함정: 성공 팝업이 떠 있으면 검색창 입력이 먹지 않는다. 팝업을 닫고, 검사 결과의 URL이 바뀐 것을 확인한 뒤 요청한다.
 
 ## 다음에 할 것
-**▶ 지금 대기 목록(12/11 저녁 갱신, "발견됨·알려지지 않음" 미등록)** — `0x00000122`에서 "할당량 초과"가 나와 여기부터 다시 시작한다. 12/11 밤 추가 접수: `0x000000fe`·`0x0000010e`·`0x00000119`. 12/11 저녁 접수: `windows-printer-offline`·`0x0000009e`·`0x0000005c`. `error-code-suddenattack-error`는 URL 검사 결과 이미 등록됨(요청 불필요).
-
-```
-https://itsvc.co.kr/error-code-0x00000122.html
-https://itsvc.co.kr/error-code-0x0000012b.html
-https://itsvc.co.kr/error-code-0x00000135.html
-https://itsvc.co.kr/error-code-0x00000144.html
-https://itsvc.co.kr/error-code-1935.html
-https://itsvc.co.kr/error-code-install-access-denied.html
-https://itsvc.co.kr/error-code-print-spooler-not-responding.html
-https://itsvc.co.kr/error-code-shell-extension-conflict.html
-https://itsvc.co.kr/error-code-explorer-network-drive-freeze.html
-```
+**▶ 12/12 진행(맥북 크롬, 10건 접수, 할당량 초과 없음) — 대기 없음**: `error-code-0x00000122`·`0x0000012b`·`0x00000135`·`0x00000144`·`1935`·`install-access-denied`·`print-spooler-not-responding`·`shell-extension-conflict`·`explorer-network-drive-freeze`(이상 미등록 9건)와 `game-poe2`(등록됨, 마지막 크롤링 12/10 < 12/12 수정) 접수.
 
 **▶▶▶ 대기 목록(11/29 정리, 어느 장치에서든 이 순서로 진행)** — 11/29 오전 11:40~11:56 커밋으로 본문이 바뀐 페이지다. 11/29는 이미 10건을 접수해 할당량이 찰 가능성이 커서 **다음 날 이후**에 한다. 각 URL은 URL 검사 후 "페이지 색인 생성" 행을 펼쳐 **마지막 크롤링이 11/29 11:56 이전이면 요청**, 그 뒤면 건너뛴다(마지막 크롤링은 날짜만 보이는 경우가 많다. 날짜가 11/29이면 시각을 알 수 없으니 11/30 이후 검사에서 날짜가 11/30 이후인지로 판단한다). 이 목록은 요청할 때마다 접수한 것을 지워 나간다.
 **목록 작성 규칙(고정, 사용자 지시 11/29)**: 대기 목록은 항상 전체 주소로, 한 줄에 하나씩 코드 블록에 적어 복사해 바로 붙여넣을 수 있게 한다. 순서는 오류 코드 4 → 게임 허브 8(`game-blackdesert`는 오늘 요청했으나 11:40 이후 수정본 반영 여부 불명) → `pc-storage-check`(11:56 커밋, 11/29 크롤링이 그 뒤였는지 불명) → 영문 `en/pc-storage-check` → 후순위 `error-codes-index`.

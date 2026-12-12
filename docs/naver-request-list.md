@@ -1,4 +1,4 @@
-# 네이버 서치어드바이저 수집 요청 목록 (2026-12-11 갱신)
+# 네이버 서치어드바이저 수집 요청 목록 (2026-12-12 갱신)
 
 사용자가 직접 제출합니다(클로드 도구는 searchadvisor.naver.com 접속이 차단됨). 위에서부터 순서대로 제출하고, 안내 메시지(한도 등)가 뜨면 거기서 멈춘 뒤 날짜를 이 파일에 기록합니다. 한 번 요청한 페이지는 내용이 바뀌기 전에는 다시 요청하지 않습니다. 제외: `error-code-80070643`(noindex 리다이렉트), 캐시 토큰만 바뀐 페이지, `en/`, 관리자 페이지.
 
@@ -10,9 +10,10 @@
 
 **목록 작성 규칙(고정, 사용자 지시 11/29)**: 대기 목록은 항상 `https://itsvc.co.kr/...html` 전체 주소로, 한 줄에 하나씩 코드 블록에 적어 복사해 바로 붙여넣을 수 있게 한다. 제출한 항목은 지운다.
 
-**1순위(먼저 제출): 바뀌었거나 제출 기록이 없는 주요 페이지 (4개)** — `windows-update-tracker`는 12/9 제출 뒤 내용 갱신, 홈은 12/6 제출 뒤 검색 설명 변경, 진단 도구·문의 페이지는 제출 기록 없음.
+**1순위(먼저 제출): 바뀌었거나 제출 기록이 없는 주요 페이지 (5개)** — `game-poe2`는 12/12 정식 출시 반영(12/11 제출 뒤 본문 변경), `windows-update-tracker`는 12/9 제출 뒤 내용 갱신, 홈은 12/6 제출 뒤 검색 설명 변경, 진단 도구·문의 페이지는 제출 기록 없음.
 
 ```
+https://itsvc.co.kr/game-poe2.html
 https://itsvc.co.kr/windows-update-tracker.html
 https://itsvc.co.kr/index.html
 https://itsvc.co.kr/diagnostic.html
@@ -155,6 +156,7 @@ https://itsvc.co.kr/windows-update-fail-loop.html
 제출 기록이 없는 나머지 167개(이벤트 해설·NAS·계산기·소개 페이지 등)는 아직 목록에 넣지 않았다. "기록 없음"은 네이버가 수집하지 않았다는 뜻이 아니다(사이트맵·RSS로 이미 수집됐을 수 있다). 23·24순위를 넣기 전에 서치어드바이저에서 한두 개의 수집 상태를 확인하면 좋다.
 
 ## 요청 기록 (최근)
+- 2026-12-12: `game-poe2`를 1순위 맨 위에 추가(정식 출시 반영). 대기 합계 128개.
 - 2026-12-11 저녁: 대기 목록 정리 — 1순위 4개 추가, 23순위 51개·24순위 72개 유지(합계 127개, 중복·없는 파일·noindex 없음 확인).
 - 2026-12-11: 21순위 남은 3개(`memtest86-usb-guide`·`hardware-nvidia-app-install-error`·`memory-test-guide`)를 제출 완료(사용자 확인). 21순위 완료, 남은 것은 23·24순위(급하지 않음).
 - 2026-12-11: 서치어드바이저 "수집 요청 내역" 화면(사용자 캡처)으로 확인 — 21순위 중 5개(`game-steam`·`game-battlenet`·`windows-disk-usage-100`·`hardware-gamepad-controller-not-detected`·`network-specific-website-not-loading`)는 01:08~01:09에 이미 제출됨. 남은 3개.
