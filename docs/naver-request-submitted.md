@@ -414,3 +414,4 @@ https://itsvc.co.kr/game-poe2.html
 - 2026-11-26 목록 갱신(6): 11/23 제출 이후 신규 페이지 6개와 본문이 바뀐 페이지 24개를 13순위로 추가(168→198개, 남은 30개). 신규 6개를 먼저 제출한다.
 - 2026-11-26: 사용자가 13순위 30개(신규 6·게임 오류 보강 10·그 밖의 수정 14)를 모두 제출 완료. 1~13순위 합계 목록상 200개 항목. 이 시점 네이버 남은 항목 없음.
 - 2026-12-11: 본문 보강 3개(`hardware-sound-not-working`·`windows-phone-link-not-working`·`windows-explorer-freeze`)를 사용자가 제출 완료.
+- 2026-12-12: 1순위 5개(`game-poe2`·`windows-update-tracker`·`index`·`diagnostic`·`contact`)를 사용자가 제출 완료.

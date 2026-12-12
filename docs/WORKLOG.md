@@ -140,6 +140,7 @@
 - **색인·수집 요청 후보(신규 페이지)**: `remote-support`, `device-test`, `inspection-report`, `as-center-finder`, `parts-support`, `hardware-pawnio-driver-guide` — 구글·네이버·Bing 요청 여부 미확인. 다른 장치에서 이미 요청했다면 알려 주세요.
 
 ## 작업 이력 (최신순)
+- 12/12 네이버 수집 요청 1순위 5개 제출 완료(사용자 확인). 대기 123개(23·24순위).
 - 12/12 맥북 구글 색인 요청 10건 접수(크롬, 미등록 오류 코드 9 + `game-poe2`), 할당량 초과 없음, 구글 대기 없음. 네이버 대기 128개(`game-poe2` 추가, 사용자 직접 제출).
 - 12/12 맥북: **POE2 정식 출시 반영(사용자 지시)**. 개발사 1.0 FAQ·출시 안내(Steam 뉴스 API로 본문 확인) 기준으로 `game-poe2.html` 안내 배너·lead·출시 카드와 `games-data.js` `poe2-full-release`를 수정(사전 등록 안내·언론 보도 인용 삭제). 카카오게임즈·GGG 사이트는 점검 화면이라 직접 열지 못함. 남음: 1.0 알려진 문제·핫픽스 확인, 구글·네이버 `game-poe2` 재요청 여부.
 - 12/12 트래커에 12월 10일 긴급(OOB) 보안 업데이트 KB5143579 카드 추가(IIS 취약점 수정, Autodesk 알려진 문제 동일, 블루투스 HFP 해결 언급 없음). 자동 루틴(외부 조사 성공: learn.microsoft.com·support.microsoft.com).
