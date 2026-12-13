@@ -687,3 +687,4 @@
 - 2026-12-11: 신규 가이드 `memtest86-usb-guide`(MemTest86 무료판 부팅 USB 만들기·검사·결과 해석, 사용자 요청). 제작사 문서(download·tech_creating-window·troubleshooting·compare)를 브라우저로 읽고 작성, 부팅 키 등은 문서 외로 구분, 실제 USB 부팅 시험은 하지 않음. memory-test-guide·guides·sitemap 연결, 본문의 MemTest86 링크 옆 "USB 만드는 법". 구글·네이버 수집 요청 대상(신규): https://itsvc.co.kr/memtest86-usb-guide.html
 - 2026-12-11: 메모리 검사 가이드 2곳에 판정 기준 추가(사용자 지시): JEDEC 기본값에서 정상이면 메모리 제품 불량으로 보지 않음. XMP/EXPO에서만 오류면 설정·CPU·메인보드 조합 우선, 표기 속도 보증은 제조사 정책 확인.
 - 2026-12-11: 색인 대기 목록 정리 — 네이버 21순위 8개(신규 memtest86-usb-guide 먼저), 구글 11개(신규 1개 먼저). 둘 다 제출 전.
+- 2026-12-13: 구글 색인 요청 1건 접수(graphics-errors-guide), graphics-driver-guide에서 할당량 초과. 대기 목록 `docs/google-index-request-list.md`.
