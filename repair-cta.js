@@ -492,7 +492,9 @@
   const TOOLS = [
     { name: "DDU", re: /DDU(?:\s*\(Display Driver Uninstaller\))?|Display Driver Uninstaller(?:\s*\(DDU\))?/, url: "https://www.wagnardsoft.com/display-driver-uninstaller-ddu" },
     { name: "CrystalDiskInfo", re: /CrystalDiskInfo|크리스탈\s?디스크\s?인포/, url: "https://crystalmark.info/en/software/crystaldiskinfo/" },
-    { name: "HWiNFO", re: /HWiNFO(?:64)?/, url: "https://www.hwinfo.com/download/" },
+    // "HWiNFO 로그·기록·시각"은 프로그램이 아니라 올린 자료를 가리키는 말이라 링크를 붙이지 않는다
+    // (분석 결과에서 "HWiNFO [공식 다운로드] 기록이 이 시각에 끊겼습니다"처럼 판정 문장이 갈라지던 문제).
+    { name: "HWiNFO", re: /HWiNFO(?:64)?(?!64|\s*(?:센서 로그|로그|기록|시각|구간|시간별|CSV))/, url: "https://www.hwinfo.com/download/" },
     { name: "MemTest86", re: /MemTest86(?!\+)/i, url: "https://www.memtest86.com/download.htm", label: "무료판 다운로드(일반 점검에 충분) ↗", guide: "memtest86-usb-guide.html" },
     { name: "MemTest86+", re: /MemTest86\+/i, url: "https://memtest.org/" },
     { name: "CPU-Z", re: /CPU-Z/, url: "https://www.cpuid.com/softwares/cpu-z.html" },

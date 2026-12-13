@@ -157,6 +157,8 @@ window.ANALYZER_CASES = (() => {
   add("timeline/events-only", "HWiNFO 없이 이벤트만 → 사건은 표시하고 온도는 비교 불가 안내", "timeline", ["tl_events.txt"], [["has", /예기치 않은 종료 뒤 재부팅/], ["has", /HWiNFO 로그를 올리지 않아 이 시각의 온도·전압은 알 수 없습니다/]]);
   add("timeline/timezone-hint", "HWiNFO가 9시간 어긋나 있으면 보정을 제안", "timeline", ["tl_heat_tz9.csv", "tl_events.txt"], [
     ["has", /HWiNFO 시각이 사건과 겹치지 않습니다/], ["has", /-9시간 보정해서 다시 분석/],
+    // 본문 자동 링크("공식 다운로드 ↗", repair-cta.js)가 판정 문장 중간에 끼어들지 않는다.
+    ["not", /공식 다운로드 ↗\s*(?:로그|기록|시각)/],
     ["has", /자동으로 적용하지 않았습니다/], ["has", /기록 범위 밖이라 이 시각의 온도·전압은 비교할 수 없습니다/],
   ]);
   // 실제 PC 로그(2026-07-30 20:17에 꺼진 사례)에서 잘라 낸 HWiNFO 마지막 100행 + 그 시각의 이벤트.
