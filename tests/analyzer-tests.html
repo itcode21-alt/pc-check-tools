@@ -194,7 +194,9 @@
   const runAll = async () => {
     runBtn.disabled = true;
     const only = new URLSearchParams(location.search).get("case");
-    const list = CASES.filter((c) => !only || c.name.includes(only));
+    // ?shard=2/4 : 전체를 4묶음으로 나눈 것 중 2번째(scripts/check-analyzer.mjs가 탭 여러 개로 나눠 돌릴 때)
+    const [shardNo, shardTotal] = (new URLSearchParams(location.search).get("shard") || "1/1").split("/").map(Number);
+    const list = CASES.filter((c, i) => (!only || c.name.includes(only)) && i % shardTotal === shardNo - 1);
     CASES.forEach((c) => { c._state = list.includes(c) ? "대기" : "건너뜀"; c._failures = []; });
     render();
     for (const c of list) {

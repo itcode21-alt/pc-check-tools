@@ -42,6 +42,7 @@ node scripts/check-asset-versions.mjs --base=origin/main
 node scripts/check-page-data-sources.mjs
 node scripts/check-content-quality.mjs --base=origin/main
 node scripts/check-rss-freshness.mjs --base=origin/main
+node scripts/check-analyzer.mjs --base=origin/main   # 진단 도구가 쓰는 파일이 바뀌었을 때만 실제 Chrome으로 55건 실행(약 15초)
 node tests/ssd-health-tests.mjs        # SSD 건강 판정을 건드렸을 때
 node scripts/build-related-guides.mjs && node tests/related-guides-tests.mjs   # 페이지를 추가·삭제·크게 고쳤을 때("함께 볼 가이드" 데이터 갱신)
 ```

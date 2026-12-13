@@ -20,7 +20,11 @@ jobs:
       with:
         node-version: '24'
 
+    # 여기서 바로 실패하면 아래 사이트·서버 확인이 통째로 건너뛰어져 장애인지 알 수 없다.
+    # 끝까지 확인한 뒤 마지막 단계에서 실패로 처리한다.
     - name: Run production analyzer smoke test
+      id: smoke
+      continue-on-error: true
       run: node tests/production-smoke.mjs
 
     - name: Check main site
@@ -81,6 +85,7 @@ jobs:
         echo ""
         echo "Timestamp: $(date -u)"
         echo ""
+        echo "Analyzer smoke test: ${{ steps.smoke.outcome }}"
         echo "Main Site: ${{ steps.main_site.outputs.status }}"
         echo "AI API: ${{ steps.ai_api.outputs.status }}"
         echo "Search Index: ${{ steps.search.outputs.status }}"
@@ -109,6 +114,18 @@ jobs:
             `,
             labels: ['bug', 'urgent']
           })
+
+    - name: Fail the run if any check failed
+      if: |
+        always() && (
+          steps.smoke.outcome == 'failure' ||
+          steps.main_site.outcome == 'failure' ||
+          steps.ai_api.outcome == 'failure' ||
+          steps.search.outcome == 'failure'
+        )
+      run: |
+        echo "❌ smoke=${{ steps.smoke.outcome }} site=${{ steps.main_site.outcome }} api=${{ steps.ai_api.outcome }} search=${{ steps.search.outcome }}"
+        exit 1
 
   check-code-quality:
     name: Code Quality Check

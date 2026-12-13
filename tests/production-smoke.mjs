@@ -7,9 +7,16 @@ const apiUrl = process.env.ITSVC_API_URL || "https://ai.itsvc.co.kr";
 const page = await fetch(`${siteUrl}/minidump-analyzer.html`);
 assert.equal(page.status, 200, `분석기 페이지 HTTP ${page.status}`);
 const html = await page.text();
-assert.match(html, /System\.evtx/);
-assert.match(html, /Application\.evtx/);
-assert.match(html, /이벤트 로그 최대 2개/);
+// 안내 문구가 아니라 업로드·분석에 꼭 필요한 요소를 본다. 문구(Application.evtx)를 찾던 검사는
+// 12/9에 안내 글을 다듬은 뒤 사이트가 정상인데도 4일 연속 실패했다.
+// assert.match는 실패하면 페이지 전체를 로그에 쏟아내므로 무엇이 없는지만 적는다.
+const need = {
+  "덤프·이벤트 로그 파일 선택 칸": /<input[^>]*id="dmp-file-input"[^>]*accept="[^"]*\.dmp[^"]*\.evtx/,
+  "HWiNFO 기록 선택 칸": /<input[^>]*id="hwinfo-input"/,
+  "이벤트 로그 분석 스크립트": /<script[^>]*src="event-engine\.js/,
+  "분석 서버 주소": /https:\/\/ai\.itsvc\.co\.kr/,
+};
+for (const [name, re] of Object.entries(need)) assert.ok(re.test(html), `분석기 페이지에 ${name}이(가) 없습니다: ${re}`);
 
 const health = await fetch(`${apiUrl}/api/health`);
 assert.equal(health.status, 200, `AI API HTTP ${health.status}`);
