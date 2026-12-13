@@ -415,3 +415,13 @@ https://itsvc.co.kr/game-poe2.html
 - 2026-11-26: 사용자가 13순위 30개(신규 6·게임 오류 보강 10·그 밖의 수정 14)를 모두 제출 완료. 1~13순위 합계 목록상 200개 항목. 이 시점 네이버 남은 항목 없음.
 - 2026-12-11: 본문 보강 3개(`hardware-sound-not-working`·`windows-phone-link-not-working`·`windows-explorer-freeze`)를 사용자가 제출 완료.
 - 2026-12-12: 1순위 5개(`game-poe2`·`windows-update-tracker`·`index`·`diagnostic`·`contact`)를 사용자가 제출 완료.
+- 2026-11-26: 13순위 30개를 모두 제출 완료(자세한 이력은 `docs/naver-request-submitted.md`).
+- 2026-11-29: 14순위 4개·15순위 15개를 모두 제출 완료후순위 `error-codes-index`까지 모두 제출(총 220개, 이력은 `docs/naver-request-submitted.md`).
+- 2026-12-06: 16순위 11개를 모두 제출 완료(이력은 `docs/naver-request-submitted.md`).
+- 2026-12-06: 17순위 게임 허브 19개와 후순위 오류 코드 12개를 모두 제출 완료(이력은 `docs/naver-request-submitted.md`).
+- 2026-12-06: 18순위 5개를 모두 제출 완료(이력은 `docs/naver-request-submitted.md`). 19순위 2개는 대기.
+- 2026-12-07: 19순위 2개(`game-roblox`·`game-overwatch2`)를 대기 목록에 추가(제출 전).
+- 2026-12-07: 18순위 재수집 2개를 모두 제출 완료(자세한 이력은 `docs/naver-request-submitted.md`). 현재 대기 목록에 남은 항목 없음.
+- 2026-12-09: 19순위 2개·20순위 3개를 모두 제출 완료(이력은 `docs/naver-request-submitted.md`). 대기 없음.
+- 2026-12-10: 21순위 5개(Steam·Battle.net 카드 보강, 증상 가이드 3개 공식 자료 추가)를 대기 목록에 추가(제출 전).
+- 2026-12-10: 21순위에 `game-fconline`(FC 온라인 카드 4개 넥슨 문서 기준 수정)·`game-poe2`(출시 일정·문구) 2개 추가(제출 전, 총 7개). 링크만 바꾼 4개(`game-diablo4`·`game-overwatch2`·`windows-game-connection-error`·`error-code-battlenet-error`)는 의도적으로 제외.
