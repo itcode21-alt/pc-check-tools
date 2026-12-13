@@ -2551,7 +2551,7 @@ const gameErrors = [
       "소리 문제",
       "디스코드"
     ],
-    lastUpdated: "2026-12-03"
+    lastUpdated: "2026-12-13"
   },
   {
     id: "lostark-macro-false-positive",
@@ -3560,9 +3560,7 @@ const gameErrors = [
       "**3단계 - NPC 음성 언어 재설정 (문서 외 일반 점검):**\n① NPC 음성만 안 들린다면 배틀넷 게임 설정에서 음성 언어를 English로 변경 후 업데이트, 다시 한국어로 변경"
     ],
     officialSource: {"title":"디아블로 IV 지원 | Blizzard 고객지원","url":"https://kr.support.blizzard.com/ko/games/diablo-iv"},
-    communityReports: [
-      { summary: "디아블로4 소리 안날 때 해결 팁을 정리한 게시글.", url: "https://risingstargameclub.com/entry/%EB%94%94%EC%95%84%EB%B8%94%EB%A1%9C-4-%EC%86%8C%EB%A6%AC-%EC%95%88%EB%82%A0-%EB%95%8C-Tip" }
-    ],
+    communityReports: [],
     keywords: [
       "디아블로4",
       "사운드 안남",

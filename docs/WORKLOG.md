@@ -688,3 +688,4 @@
 - 2026-12-11: 메모리 검사 가이드 2곳에 판정 기준 추가(사용자 지시): JEDEC 기본값에서 정상이면 메모리 제품 불량으로 보지 않음. XMP/EXPO에서만 오류면 설정·CPU·메인보드 조합 우선, 표기 속도 보증은 제조사 정책 확인.
 - 2026-12-11: 색인 대기 목록 정리 — 네이버 21순위 8개(신규 memtest86-usb-guide 먼저), 구글 11개(신규 1개 먼저). 둘 다 제출 전.
 - 2026-12-13: 구글 색인 요청 1건 접수(graphics-errors-guide), graphics-driver-guide에서 할당량 초과. 대기 목록 `docs/google-index-request-list.md`.
+- 2026-12-13: 게임 점검 후 수정: diablo4의 도메인 없어진 커뮤니티 사례 링크(risingstargameclub) 삭제, 게임 허브 사이드바 "오류 N" 불일치 9곳 정정(서든어택 40·던파 18·Battle.net 11).
