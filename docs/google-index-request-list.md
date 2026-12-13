@@ -10,20 +10,19 @@
 5. 함정: 성공 팝업이 떠 있으면 검색창 입력이 먹지 않는다. 팝업을 닫고, 검사 결과의 URL이 바뀐 것을 확인한 뒤 요청한다.
 
 ## 다음에 할 것
-**▶ 지금 대기 목록(12/13 갱신, 미등록 먼저. "할당량 초과"가 뜨면 멈춘다)** — 앞 3개는 12/13 URL 검사로 미등록 확인, 나머지는 12/7 "발견됨" 자료라 검사 후 이미 등록이면 건너뛴다.
+**▶ 지금 대기 목록(12/14 갱신, 미등록 먼저. "할당량 초과"가 뜨면 멈춘다)** — 첫 줄은 12/14 검사로 미등록 확인, 나머지는 12/7 "발견됨" 자료라 검사 후 이미 등록이면 건너뛴다.
 
 ```
-https://itsvc.co.kr/cpu-temperature-limits.html
-https://itsvc.co.kr/graphics-driver-guide.html
-https://itsvc.co.kr/windows-activation-error.html
-https://itsvc.co.kr/windows-black-screen-after-login.html
-https://itsvc.co.kr/windows-game-connection-error.html
-https://itsvc.co.kr/windows-install-failure.html
-https://itsvc.co.kr/windows-login-screen-freeze.html
-https://itsvc.co.kr/windows-11-24h2-update-fail.html
-https://itsvc.co.kr/hardware-laptop-battery-drains-fast.html
-https://itsvc.co.kr/hardware-fan-noise.html
-https://itsvc.co.kr/hardware-microphone-not-detected.html
+https://itsvc.co.kr/hardware-webcam-not-detected.html
+https://itsvc.co.kr/windows-printer-add-freeze.html
+https://itsvc.co.kr/windows-remote-desktop-not-connecting.html
+https://itsvc.co.kr/windows-sleep-resume-fail.html
+https://itsvc.co.kr/windows-file-in-use-cannot-delete.html
+https://itsvc.co.kr/hardware-keyboard-specific-keys-not-working.html
+https://itsvc.co.kr/laptop-bios-entry-guide.html
+https://itsvc.co.kr/windows-shell-multiple-apps-not-opening.html
+https://itsvc.co.kr/remote-support.html
+https://itsvc.co.kr/pc-recommendation.html
 ```
 
 **▶ 12/12 진행(맥북 크롬, 10건 접수, 할당량 초과 없음) — 대기 없음**: `error-code-0x00000122`·`0x0000012b`·`0x00000135`·`0x00000144`·`1935`·`install-access-denied`·`print-spooler-not-responding`·`shell-extension-conflict`·`explorer-network-drive-freeze`(이상 미등록 9건)와 `game-poe2`(등록됨, 마지막 크롤링 12/10 < 12/12 수정) 접수.
@@ -43,6 +42,8 @@ https://itsvc.co.kr/hardware-microphone-not-detected.html
 함정: 요청 직후 결과 창을 닫고 3초 기다린 뒤 검색창에 다음 URL을 넣어야 검사 대상이 바뀐다(바로 넣으면 이전 URL이 그대로 남음). 신규 미등록 페이지는 없었다.
 
 ## 접수 기록(최신 위)
+**12/14 진행(맥북 크롬, 11건 접수 후 "할당량 초과")**: `cpu-temperature-limits`·`graphics-driver-guide`·`windows-activation-error`·`windows-black-screen-after-login`·`windows-game-connection-error`·`windows-install-failure`·`windows-login-screen-freeze`·`windows-11-24h2-update-fail`·`hardware-laptop-battery-drains-fast`·`hardware-fan-noise`·`hardware-microphone-not-detected`(모두 미등록). `hardware-webcam-not-detected`에서 중단(다음 첫 번째).
+
 **12/13 진행(맥북 크롬, 1건 접수 후 "할당량 초과")**: 접수: `graphics-errors-guide`(미등록). `graphics-driver-guide`에서 중단(다음 첫 번째). `windows-printer-offline`은 이미 등록이라 건너뜀.
 
 **12/11 낮 진행(맥북, 3건 접수, `windows-printer-offline`에서 "할당량 초과"로 중단)**: 접수: `windows-game-launch-error`·`error-code-fconline-error`·`windows-update-errors-guide`(셋 다 미등록). 이미 등록이라 건너뜀: `memtest86-usb-guide`·`error-code-c0000005`·`error-code-c0000142`·`error-code-suddenattack-error`. **다음 첫 번째: `windows-printer-offline`**.
