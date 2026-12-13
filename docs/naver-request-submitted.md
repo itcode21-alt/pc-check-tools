@@ -384,7 +384,21 @@ https://itsvc.co.kr/game-poe2.html
 - https://itsvc.co.kr/hardware-nvidia-app-install-error.html
 - https://itsvc.co.kr/memory-test-guide.html
 
+## 12/14 제출: 급한 묶음 (9개, 2026-12-14 제출 완료)
+```
+https://itsvc.co.kr/cpu-temperature-limits.html
+https://itsvc.co.kr/game-fconline.html
+https://itsvc.co.kr/game-poe2.html
+https://itsvc.co.kr/hardware-overheat-shutdown.html
+https://itsvc.co.kr/hardware-fan-noise.html
+https://itsvc.co.kr/hardware-gaming-reboot.html
+https://itsvc.co.kr/hardware-game-lag-fps-drop.html
+https://itsvc.co.kr/beginner-guide.html
+https://itsvc.co.kr/windows-update-tracker.html
+```
+
 ## 요청 기록
+- 2026-12-14: 급한 묶음 9개(`cpu-temperature-limits`·`game-fconline`·`game-poe2` 등)를 사용자가 제출 완료.
 - 2026-12-11: 22순위 5개(게임 허브)를 사용자가 제출 완료.
 - 2026-12-09: 19순위 2개(`game-roblox`·`game-overwatch2`)·20순위 3개(`windows-update-tracker`·`news`·`minidump-analyzer`)를 모두 제출 완료(총 272개).
 - 2026-12-09 12:09:35~12:09:51: 재수정 요청 5개(`game-roblox`·`game-overwatch2`·`windows-update-tracker`·`news`·`minidump-analyzer`) 수집 요청 제출 완료.

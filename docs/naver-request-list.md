@@ -14,20 +14,6 @@
 
 ## 대기 목록
 
-**1. 급한 것: 새 페이지와 최근 고친 페이지 (9개)** — 첫 줄이 신규, 다음 두 줄은 12/14 게임 카드 추가, 나머지는 12/13 수정
-
-```
-https://itsvc.co.kr/cpu-temperature-limits.html
-https://itsvc.co.kr/game-fconline.html
-https://itsvc.co.kr/game-poe2.html
-https://itsvc.co.kr/hardware-overheat-shutdown.html
-https://itsvc.co.kr/hardware-fan-noise.html
-https://itsvc.co.kr/hardware-gaming-reboot.html
-https://itsvc.co.kr/hardware-game-lag-fps-drop.html
-https://itsvc.co.kr/beginner-guide.html
-https://itsvc.co.kr/windows-update-tracker.html
-```
-
 **2. 검색 수요가 있거나 구글에도 미등록인 페이지 (4개)** — 배터리·0xc0000005는 네이버 검색 키워드(11/26)와 관련, 나머지 둘은 구글 URL 검사에서도 미등록
 
 ```
@@ -180,6 +166,7 @@ https://itsvc.co.kr/error-code-windows-audio-service-stopped.html
 - 제외: `error-code-80070643`(noindex 리다이렉트), 캐시 토큰만 바뀐 페이지, `en/`, 관리자 페이지.
 
 ## 요청 기록 (최근)
+- 2026-12-14: 1묶음 9개 제출 완료(사용자 확인). 대기 120개(급하지 않음).
 - 2026-12-14: 1묶음에 `game-fconline`·`game-poe2`(공식 공지 카드 추가) 2개 추가. 대기 합계 129개.
 - 2026-12-13: 묶음 5개로 다시 정리(합계 127개). 새 페이지 1개와 오늘 고친 페이지를 맨 위로, `beginner-guide`·`windows-update-tracker`·`graphics-driver-guide` 추가. 중복·없는 파일·noindex 없음 확인. 이전의 23·24순위는 1~5번으로 나뉨.
 - 2026-12-12: 1순위 5개 제출 완료(사용자 확인). 대기 123개(23순위 51·24순위 72, 급하지 않음).
