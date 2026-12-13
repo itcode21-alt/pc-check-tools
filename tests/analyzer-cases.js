@@ -33,6 +33,19 @@ window.ANALYZER_CASES = (() => {
   add("hwinfo/abrupt-end", "꼬리 행 없이 정상 온도에서 끊긴 로그는 전원 차단 가능성을 알림", "log", "hw_abrupt_en.csv", [
     ["has", /온도·전력이 정상 범위인 채로 로그가 끊겼습니다/], ["not", /정상적으로 종료 저장/],
   ], "HWiNFO");
+  // CPU 온도는 모델별 제조사 최대 작동 온도(cpu-temps.js)로 판정한다.
+  add("hwinfo/cpu-limit-boost", "한계 95℃인 7600X가 부하 중 95℃: 과열로 단정하지 않음", "log", "hw_cpu_boost_7600x.csv", [
+    ["has", /CPU가 이 모델의 공식 온도 한계까지 올라갔습니다/], ["has", /최대 작동 온도는 95°C/], ["not", /발열이 기준을 넘었습니다/], ["not", /고온이 순간 피크가 아니라/], ["not", /온도 또는 냉각 점검/],
+  ], "HWiNFO");
+  add("hwinfo/cpu-limit-over", "한계 89℃인 7800X3D가 95℃: 한계 초과", "log", "hw_cpu_over_7800x3d.csv", [
+    ["has", /CPU 온도가 이 모델의 공식 한계를 넘었습니다/], ["has", /최대 작동 온도는 89°C/], ["has", /공기 방향도 확인하세요/],
+  ], "HWiNFO");
+  add("hwinfo/cpu-limit-idle-hot", "한계 안쪽이라도 저부하에서 90℃대면 냉각 점검", "log", "hw_cpu_idlehot_14700k.csv", [
+    ["has", /CPU 온도가 이 모델의 공식 한계에 가깝습니다/], ["has", /사용률이 30% 이하인 구간에서도/],
+  ], "HWiNFO");
+  add("hwinfo/cpu-limit-unknown", "표에 없는 CPU는 일반 기준을 쓰고 그 사실을 알림", "log", "hw_cpu_unknown_95.csv", [
+    ["has", /CPU 온도는 모델에 따라 판정이 달라집니다/], ["has", /CPU 발열이 기준을 넘었습니다/],
+  ], "HWiNFO");
   add("hwinfo/heat-per-device", "CPU·GPU·VRM·칩셋이 뜨거우면 부품별로 진단과 조치가 갈림", "log", "hw_hot.csv", [
     ["has", /CPU 발열이 기준을 넘었습니다/], ["has", /그래픽카드 발열이 기준을 넘었습니다/], ["has", /메인보드 전원부\(VRM\) 발열이 기준을 넘었습니다/], ["has", /칩셋\/메인보드 발열이 기준을 넘었습니다/],
     ["has", /공기 방향도 확인하세요/], ["has", /카드 팬 앞을 케이블 뭉치/], ["has", /핫스팟이 코어보다 19°C 높아/], ["not", /SSD 온도가 높게 기록되었습니다/], ["not", /HDD 온도가 높게 기록되었습니다/],

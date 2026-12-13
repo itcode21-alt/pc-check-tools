@@ -437,7 +437,7 @@ const parseHWiNFOCsv = (text) => {
       // 단어를 아예 쓰지 않는 경우가 많다. cpu/시피유 접두어만 요구하면 이런
       // 로그에서는 CPU 온도를 통째로 못 찾는다 — 대신 gpu/그래픽/디스크 계열
       // 헤더는 부정형 전방탐색으로 명시적으로 제외해 오탐을 막는다.
-      { key: "cpuTemp", label: "CPU 온도", unit: "°C", pattern: /^(?!.*(?:gpu|그래픽|디스크|disk|drive|ssd|nvme|vrm|vddcr|vdd[_ ]?misc|vdd[_ ]?soc)).*(?:cpu|시피유|코어|core|package|다이|tctl|tdie).*(?:tctl|tdie|temp|temperature|온도)/i, thresholds: [85, 95] },
+      { key: "cpuTemp", label: "CPU 온도", unit: "°C", pattern: /^(?!.*(?:gpu|그래픽|디스크|disk|drive|ssd|nvme|vrm|vddcr|vdd[_ ]?misc|vdd[_ ]?soc)).*(?:cpu|시피유|코어|core|package|다이|tctl|tdie).*(?:tctl|tdie|temp|temperature|온도)|^cpu\s*(?:package|패키지)\s*\[[^\]\w]*c\]\s*$/i, thresholds: [85, 95] },
       { key: "gpuTemp", label: "GPU 코어 온도", unit: "°C", pattern: /(?:gpu|그래픽).*(?:temp|temperature|온도)/i, thresholds: [80, 90] },
       { key: "gpuHotspot", label: "GPU 핫스팟", unit: "°C", pattern: /(?:gpu|그래픽).*(?:hot[ -]?spot|junction|핫스팟|접합)/i, thresholds: [95, 105] },
       // CPU VRM(전원부) 온도: 보드 전원부가 과열되면 CPU/GPU 코어 온도는
@@ -503,7 +503,12 @@ const parseHWiNFOCsv = (text) => {
       return new Date(ms).toLocaleString("ko-KR", { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" });
     };
     const metrics = [];
-    for (const category of categories) {
+    // CPU 최대 작동 온도는 모델마다 다르다(2세대 스레드리퍼 68°C ~ 일부 노트북 110°C). 꼬리 행에서 모델명을 읽었고
+    // 제조사 공식값이 cpu-temps.js에 있으면 고정 기준(85/95°C) 대신 그 값으로 판정한다.
+    // 한계에 닿는 것 자체는 부스트 동작일 수 있어 "한계 근처(5°C 이내)"는 주의, 한계를 3°C 이상 넘을 때만 위험으로 둔다.
+    const cpuLimit = typeof window !== "undefined" && window.ITSVC_CpuTemps ? window.ITSVC_CpuTemps.lookup(devices.cpu) : null;
+    for (const baseCategory of categories) {
+      let category = baseCategory;
       const candidates = headers.map((header, index) => ({ header, index }))
         .filter(({ header }) => category.pattern.test(header)
           && !/\[\s*(?:yes\s*\/\s*no|예\s*\/\s*아니[오요])\s*\]/i.test(header)
@@ -516,6 +521,7 @@ const parseHWiNFOCsv = (text) => {
           // GPU 사용률에 VRAM(메모리) 사용량이 섞이지 않게 한다. HWiNFO 영문판의 "GPU Memory Usage [%]"도 해당.
           && !(category.key === "gpuUsage" && /메모리|memory|vram|dedicated|shared|전용|공유/i.test(header))
           && !/maximum|minimum|average|최대|최소|평균/i.test(header));
+      if (category.key === "cpuTemp" && cpuLimit) category = { ...category, thresholds: [cpuLimit.t - 5, cpuLimit.t + 3], limit: cpuLimit.t, limitModel: cpuLimit.name };
       const summaries = candidates.map(({ header, index }) => {
         const points = rows.map((row, rowIndex) => ({ value: numericValue(row[index]), rowIndex }))
           .filter((point) => point.value !== null && Math.abs(point.value) < 100000);
@@ -534,7 +540,8 @@ const parseHWiNFOCsv = (text) => {
         const criticalSamples = thresholds ? values.filter((value) => (isLow ? value <= thresholds[1] : value >= thresholds[1])).length : 0;
         // "디스크 기류 온도(Airflow Temperature)"는 SMART 보조 속성이라 드라이브 본체
         // 온도("디스크 온도")보다 값이 높게 나오는 일이 흔하다. 같은 조건이면 본체 온도를 대표로 삼는다.
-        const score = (/(package|tdie|tctl|core|effective|total|junction|hotspot)/i.test(header) ? 2 : 0)
+        // 인텔 로그의 "CPU Package [°C]"는 열 이름에 온도라는 말이 없고 단위로만 구분된다. 코어 평균 온도보다 이 열을 대표로 쓴다.
+        const score = (category.key === "cpuTemp" && /^cpu\s*(?:package|패키지)/i.test(header.trim()) ? 1 : 0) + (/(package|tdie|tctl|core|effective|total|junction|hotspot)/i.test(header) ? 2 : 0)
           + (/(average|maximum|minimum)/i.test(header) ? -3 : 0)
           + (/airflow|기류/i.test(header) ? -1 : 0)
           // GPU 사용률은 엔진별 열(비디오 디코드·컴퓨팅·D3D)보다 GPU 전체 활용률 열을 대표로 삼는다.
@@ -558,12 +565,17 @@ const parseHWiNFOCsv = (text) => {
         };
       }).filter(Boolean);
       if (!summaries.length) continue;
+      if (category !== baseCategory) {
+        // 아래에서 쓰는 대표 열이 Tctl 전용이면(초기 라이젠은 Tctl이 실제 온도보다 높게 표시됨) 공식 한계와 비교하지 않는다.
+        const top = summaries.slice().sort((a, b) => b.score - a.score || b.samples - a.samples || b.max - a.max)[0];
+        if (/tctl/i.test(top.header) && !/tdie/i.test(top.header)) category = baseCategory;
+      }
       const thresholds = category.thresholds;
       const isLow = category.direction === "low";
       const buildMetric = (best) => {
         const worstValue = isLow ? best.min : best.max;
         const status = thresholds
-          ? ((isLow ? worstValue <= thresholds[1] : worstValue >= thresholds[1]) || (best.highRatio >= 0.2 && best.sustainedSeconds >= 30)
+          ? ((isLow ? worstValue <= thresholds[1] : worstValue >= thresholds[1]) || (!category.limit && best.highRatio >= 0.2 && best.sustainedSeconds >= 30)
             ? "high"
             : (isLow ? worstValue <= thresholds[0] : worstValue >= thresholds[0]) ? "medium" : "normal")
           : "info";
@@ -683,6 +695,17 @@ const parseHWiNFOCsv = (text) => {
       if (ratio === null || ratio >= 0.75) return null;
       return { label, avgHighLoadClock, maxClock: clockMetric.max, ratio, sampleCount: pairedHighLoad.length };
     };
+    // 공식 한계 근처 온도가 "무거운 작업 중"인지 "가벼운 사용 중"인지 같은 행의 CPU 사용률로 나눈다.
+    const cpuTempMetric = metrics.find((metric) => metric.key === "cpuTemp" && metric.limit);
+    const cpuUsageMetric = metrics.find((metric) => metric.key === "cpuUsage");
+    if (cpuTempMetric && cpuUsageMetric) {
+      // 가벼운 사용 구간(사용률 30% 이하)의 절반 이상이 한계까지 10°C도 안 남았다면 부스트로 설명하기 어렵다. 잠깐 튄 값은 세지 않는다.
+      const light = rows.map((row) => ({ temp: numericValue(row[cpuTempMetric.index]), usage: numericValue(row[cpuUsageMetric.index]) }))
+        .filter((point) => point.temp !== null && point.usage !== null && point.usage <= 30);
+      const lightHot = light.filter((point) => point.temp >= cpuTempMetric.limit - 10).length;
+      cpuTempMetric.lowLoadHot = lightHot >= 5 && lightHot / light.length >= 0.5;
+      if (cpuTempMetric.lowLoadHot && cpuTempMetric.status === "normal") cpuTempMetric.status = "medium";
+    }
     const throttleInferences = [
       inferThrottle("cpuUsage", "cpuClock", "CPU"),
       inferThrottle("gpuUsage", "gpuClock", "GPU"),
@@ -1636,6 +1659,28 @@ const analyzeHardwareLog = (rawValue, forcedFormat) => {
           focus: ["칩셋/메인보드 온도"],
         },
       };
+      // CPU 모델의 공식 최대 작동 온도를 아는 경우: 한계 근처는 "정상 부스트일 수도, 냉각 부족일 수도" 있으므로
+      // 같은 로그의 다른 기록(쓰로틀링 플래그·부하 중 클럭·저부하 고온)을 함께 적어 판단을 돕는다.
+      const cpuKnown = otherThermal.find((metric) => metric.key === "cpuTemp" && metric.limit && metric.status !== "normal");
+      const cpuThermalFlag = hwinThrottleEvents.some((event) => event.kind === "thermal" && !/gpu|그래픽/i.test(event.header));
+      const cpuClockDrop = hwinThrottleInferences.some((inference) => inference.label === "CPU");
+      if (cpuKnown) {
+        const over = cpuKnown.max - cpuKnown.limit;
+        const lowLoad = Boolean(cpuKnown.lowLoadHot);
+        const signs = [
+          cpuThermalFlag ? "온도 제한(쓰로틀링) 플래그가 함께 기록됐습니다" : "",
+          cpuClockDrop ? "사용률 90% 이상에서 평균 클럭이 관측 최대보다 크게 낮았습니다" : "",
+          lowLoad ? "CPU 사용률이 30% 이하인 구간에서도 절반 이상이 한계 근처(10°C 이내)였습니다" : "",
+        ].filter(Boolean);
+        addDiagnosis(over >= 3 || lowLoad ? "high" : "medium",
+          over >= 3 ? "CPU 온도가 이 모델의 공식 한계를 넘었습니다" : over >= -1 ? "CPU가 이 모델의 공식 온도 한계까지 올라갔습니다" : "CPU 온도가 이 모델의 공식 한계에 가깝습니다",
+          `${cpuKnown.limitModel}의 제조사 최대 작동 온도는 ${cpuKnown.limit}°C이고, 로그 최대는 ${cpuKnown.max.toFixed(1)}°C·평균 ${cpuKnown.average.toFixed(1)}°C입니다. ${over >= 3 ? "한계를 넘긴 값이므로 냉각 상태와 BIOS의 오버클럭·온도 한계 설정부터 확인하세요." : "무거운 작업 중 한계 근처까지 오르는 것은 정상 부스트 동작일 수 있어, 온도만으로는 냉각 이상을 확정할 수 없습니다."} ${signs.length ? `다만 ${signs.join(", ")}. 쿨러 밀착·써멀구리스·팬/펌프 회전을 먼저 확인하세요.` : "이 로그에서는 CPU 온도 제한 플래그, 부하 중 큰 클럭 저하, 저부하 고온이 확인되지 않았습니다(해당 센서가 기록되지 않았을 수도 있습니다). 예전보다 온도가 올랐거나 대기 중에도 높다면 냉각을 점검하세요."}`,
+          over >= 3 || lowLoad ? "high" : "verify");
+        addLink("CPU 모델별 최대 허용 온도", "cpu-temperature-limits.html");
+      } else if (otherThermal.some((metric) => metric.key === "cpuTemp" && !metric.limit && metric.status !== "normal")) {
+        addDiagnosis("info", "CPU 온도는 모델에 따라 판정이 달라집니다", `이 로그의 CPU를 공식 허용 온도와 짝지을 수 없어(이름이 기록되지 않았거나 표에 없는 모델) 일반 기준(주의 85°C, 위험 95°C)을 적용했습니다. 제조사 최대 작동 온도는 모델에 따라 68~110°C로 다르므로, 95°C라도 정상 부스트일 수도 있고 냉각 이상일 수도 있습니다. 아래 "CPU 모델별 최대 허용 온도"에서 내 CPU를 확인하세요. HWiNFO 기록을 정상 종료하면 파일 끝에 CPU 이름이 저장되어 모델 기준으로 판정할 수 있습니다.`);
+        addLink("CPU 모델별 최대 허용 온도", "cpu-temperature-limits.html");
+      }
       const groupedHot = new Map();
       otherHot.forEach((metric) => {
         const key = heatGroupOf(metric);
@@ -1647,7 +1692,8 @@ const analyzeHardwareLog = (rawValue, forcedFormat) => {
         reportThermalFault = true;
         groupedHot.forEach((group, key) => {
           const advice = HEAT_ADVICE[key] || HEAT_ADVICE.cpuTemp;
-          addDiagnosis("high", `${advice.name} 발열이 기준을 넘었습니다`, `${group.map(describeMetric).join(", ")}가 감지되었습니다. ${advice.detail(group)} 증상이 발생한 시각과 위 시간을 대조해 보세요.`, "high");
+          if (group.some((metric) => metric.limit)) addDiagnosis("info", "CPU 냉각 점검 방법", advice.detail(group));
+          else addDiagnosis("high", `${advice.name} 발열이 기준을 넘었습니다`, `${group.map(describeMetric).join(", ")}가 감지되었습니다. ${advice.detail(group)} 증상이 발생한 시각과 위 시간을 대조해 보세요.`, "high");
           advice.parts.forEach((value) => addItem(parts, value));
           advice.settings.forEach((value) => addItem(settings, value));
           advice.steps.forEach((value) => addItem(steps, value));
@@ -1661,18 +1707,22 @@ const analyzeHardwareLog = (rawValue, forcedFormat) => {
       }
       if (otherWarm.length && !otherHot.length) {
         const warmGroups = new Map();
-        otherWarm.forEach((metric) => {
+        otherWarm.filter((metric) => !metric.limit).forEach((metric) => {
           const key = heatGroupOf(metric);
           if (!warmGroups.has(key)) warmGroups.set(key, []);
           warmGroups.get(key).push(metric);
         });
         const lines = [...warmGroups.entries()].map(([key, group]) => `${group.map((metric) => `${metric.label} ${metric.max.toFixed(1)}°C`).join(", ")} → 먼저 볼 곳: ${(HEAT_ADVICE[key] || HEAT_ADVICE.cpuTemp).first}`);
-        addDiagnosis("medium", "온도 여유가 크지 않아 재현 조건을 확인하세요", `${lines.join(" / ")}. 같은 작업을 기본 팬 프로필과 측면 패널을 연 상태에서 비교해 냉각 문제인지 분리하세요.`, "verify");
+        if (lines.length) addDiagnosis("medium", "온도 여유가 크지 않아 재현 조건을 확인하세요", `${lines.join(" / ")}. 같은 작업을 기본 팬 프로필과 측면 패널을 연 상태에서 비교해 냉각 문제인지 분리하세요.`, "verify");
         warmGroups.forEach((group, key) => {
           const advice = HEAT_ADVICE[key] || HEAT_ADVICE.cpuTemp;
           advice.parts.slice(0, 1).forEach((value) => addItem(parts, value));
           advice.focus.slice(0, 1).forEach((value) => addItem(focus, value));
         });
+        if (otherWarm.some((metric) => metric.limit)) {
+          addItem(parts, HEAT_ADVICE.cpuTemp.parts[0]);
+          addItem(focus, HEAT_ADVICE.cpuTemp.focus[0]);
+        }
         addItem(settings, "팬 곡선/쿨링 프로필");
         addItem(steps, "같은 작업을 기본 팬 프로필·측면 패널 개방 상태로 재현해 온도 비교");
       }
@@ -1765,7 +1815,7 @@ const analyzeHardwareLog = (rawValue, forcedFormat) => {
       if (hwinQuality?.gapCount) {
         addDiagnosis("medium", "센서 기록에 시간 공백이 있습니다", `기록 간격이 평소보다 크게 벌어진 구간이 ${hwinQuality.gapCount}개 있습니다. 화면 꺼짐이나 재부팅 시각이 이 공백과 겹치면 로그만으로는 원인을 확정하기 어렵습니다.`);
       }
-      const sustainedHot = otherThermal.filter((metric) => metric.sustainedSeconds >= 30);
+      const sustainedHot = otherThermal.filter((metric) => metric.sustainedSeconds >= 30 && !metric.limit);
       if (sustainedHot.length) {
         addDiagnosis("high", "고온이 순간 피크가 아니라 지속되었습니다", `${sustainedHot.map((metric) => `${metric.label} 약 ${Math.round(metric.sustainedSeconds)}초 이상`).join(", ")} 임계 구간이 이어졌습니다. 순간 스파이크가 아니라 방열이 계속 부족한 상태이므로, 위 부품별 점검(${[...new Set(sustainedHot.map((metric) => (HEAT_ADVICE[heatGroupOf(metric)] || HEAT_ADVICE.cpuTemp).first))].join(" · ")})을 우선하세요.`, "high");
       }
@@ -5349,7 +5399,7 @@ if (diagnosticRoot) {
       { key: "panel", name: "케이스 전원 버튼 배선", kind: "swap", q: "케이스 전원 버튼 배선을 빼고(또는 케이스 밖 최소 구성으로) 켜도 증상이 똑같나요?", yes: "예, 그래도 똑같음", no: "아니요, 그 뒤로 사라짐", how: "케이스 전원·리셋 버튼 배선(F_PANEL)을 뽑고 PWR 핀을 드라이버로 잠깐 맞대 켜거나, 케이스 밖에서 최소 구성으로 켜 봅니다." },
       { key: "disktest", name: "저장장치 상태 검사", kind: "test", q: "저장장치 상태 검사(CrystalDiskInfo 등)에서 이상이 없다고 나왔나요?", yes: "예, 이상 없음", no: "아니요, 주의·나쁨이 나옴", how: "CrystalDiskInfo나 제조사 도구로 저장장치 상태(SMART)를 확인합니다." },
       { key: "storage", name: "SSD/HDD", kind: "swap", q: "다른 SSD에 Windows를 새로 설치해 써도 증상이 똑같나요?", yes: "예, 바꿔도 똑같음", no: "아니요, 바꾼 뒤 사라짐", how: "다른 SSD에 Windows를 새로 설치해 그 디스크로 부팅해 봅니다." },
-      { key: "temptest", name: "부하 중 온도 확인", kind: "test", q: "HWiNFO로 기록하며 부하를 걸었을 때 온도가 정상 범위였나요?", yes: "예, 정상 범위", no: "아니요, 과열됨", how: "HWiNFO로 센서를 기록하면서 OCCT·Cinebench 같은 부하를 10~20분 걸어 CPU 95℃·그래픽카드 핫스팟 100℃를 넘는지 봅니다. 기록(.csv)은 수집 폴더에 넣어 함께 올리면 분석에 쓰입니다." },
+      { key: "temptest", name: "부하 중 온도 확인", kind: "test", q: "HWiNFO로 기록하며 부하를 걸었을 때 온도가 정상 범위였나요?", yes: "예, 정상 범위", no: "아니요, 과열됨", how: "HWiNFO로 센서를 기록하면서 OCCT·Cinebench 같은 부하를 10~20분 걸어 CPU가 모델별 공식 온도 한계(모델마다 다름)에 닿은 채 클럭이 떨어지는지, 그래픽카드 핫스팟이 100℃를 넘는지 봅니다. 기록(.csv)은 수집 폴더에 넣어 함께 올리면 분석에 쓰입니다." },
       { key: "cooling", name: "쿨러·서멀·청소", kind: "swap", q: "쿨러 재장착·서멀 재도포·청소 뒤에도 증상이 똑같나요?", yes: "예, 그래도 똑같음", no: "아니요, 그 뒤로 사라짐", how: "쿨러 재장착·서멀 재도포·먼지 청소 뒤 온도를 기록하며 써 봅니다." },
       { key: "systest", name: "Windows 시스템 파일 검사", kind: "test", q: "시스템 파일 검사(DISM·sfc /scannow)에서 손상이 없다고 나왔나요?", yes: "예, 손상 없음", no: "아니요, 손상이 발견됨", how: "관리자 명령 프롬프트에서 DISM /Online /Cleanup-Image /RestoreHealth를 실행한 뒤 sfc /scannow를 실행합니다." },
       { key: "os", name: "Windows 재설치", kind: "swap", q: "Windows를 다시 설치(초기화)해도 증상이 똑같나요?", yes: "예, 재설치해도 똑같음", no: "아니요, 재설치 후 사라짐", how: "Windows를 초기화(재설치)하고 드라이버를 최소로 설치한 상태에서 지켜봅니다." },

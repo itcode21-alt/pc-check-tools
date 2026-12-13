@@ -13,6 +13,7 @@
 **▶ 지금 대기 목록(12/13 갱신, 미등록 먼저. "할당량 초과"가 뜨면 멈춘다)** — 앞 3개는 12/13 URL 검사로 미등록 확인, 나머지는 12/7 "발견됨" 자료라 검사 후 이미 등록이면 건너뛴다.
 
 ```
+https://itsvc.co.kr/cpu-temperature-limits.html
 https://itsvc.co.kr/graphics-driver-guide.html
 https://itsvc.co.kr/windows-activation-error.html
 https://itsvc.co.kr/windows-black-screen-after-login.html

@@ -233,7 +233,7 @@ CHECKLIST = [
     ("memory", ("memory", "cpu_hw"), "다른 메모리로 바꾸거나 모듈을 하나만 꽂아 슬롯을 바꿔 가며 써 봅니다."),
     ("disktest", ("storage", "pcie_device"), "CrystalDiskInfo나 제조사 도구로 저장장치 상태(SMART)를 확인합니다."),
     ("storage", ("storage", "pcie_device"), "다른 SSD에 Windows를 새로 설치해 그 디스크로 부팅해 봅니다."),
-    ("temptest", ("thermal",), "HWiNFO로 센서를 기록하면서 OCCT·Cinebench 같은 부하를 10~20분 걸어 CPU 95℃·그래픽카드 핫스팟 100℃를 넘는지 봅니다."),
+    ("temptest", ("thermal",), "HWiNFO로 센서를 기록하면서 OCCT·Cinebench 같은 부하를 10~20분 걸어 CPU가 모델별 공식 온도 한계(모델마다 다름)에 닿은 채 클럭이 떨어지는지, 그래픽카드 핫스팟이 100℃를 넘는지 봅니다."),
     ("cooling", ("thermal",), "쿨러 재장착·서멀 재도포·먼지 청소 뒤 온도를 기록하며 써 봅니다."),
     ("systest", ("driver_generic", "gpu_driver"), "관리자 명령 프롬프트에서 DISM /Online /Cleanup-Image /RestoreHealth 뒤 sfc /scannow를 실행해 손상된 시스템 파일이 있는지 봅니다."),
     ("os", ("driver_generic", "gpu_driver"), "Windows를 초기화(재설치)하고 드라이버를 최소로 설치한 상태에서 지켜봅니다."),
