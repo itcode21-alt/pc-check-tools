@@ -14,10 +14,12 @@
 
 ## 대기 목록
 
-**1. 오늘 새로 만들거나 고친 페이지 (7개)** — 첫 줄이 신규, 나머지는 수정
+**1. 급한 것: 새 페이지와 최근 고친 페이지 (9개)** — 첫 줄이 신규, 다음 두 줄은 12/14 게임 카드 추가, 나머지는 12/13 수정
 
 ```
 https://itsvc.co.kr/cpu-temperature-limits.html
+https://itsvc.co.kr/game-fconline.html
+https://itsvc.co.kr/game-poe2.html
 https://itsvc.co.kr/hardware-overheat-shutdown.html
 https://itsvc.co.kr/hardware-fan-noise.html
 https://itsvc.co.kr/hardware-gaming-reboot.html
@@ -178,6 +180,7 @@ https://itsvc.co.kr/error-code-windows-audio-service-stopped.html
 - 제외: `error-code-80070643`(noindex 리다이렉트), 캐시 토큰만 바뀐 페이지, `en/`, 관리자 페이지.
 
 ## 요청 기록 (최근)
+- 2026-12-14: 1묶음에 `game-fconline`·`game-poe2`(공식 공지 카드 추가) 2개 추가. 대기 합계 129개.
 - 2026-12-13: 묶음 5개로 다시 정리(합계 127개). 새 페이지 1개와 오늘 고친 페이지를 맨 위로, `beginner-guide`·`windows-update-tracker`·`graphics-driver-guide` 추가. 중복·없는 파일·noindex 없음 확인. 이전의 23·24순위는 1~5번으로 나뉨.
 - 2026-12-12: 1순위 5개 제출 완료(사용자 확인). 대기 123개(23순위 51·24순위 72, 급하지 않음).
 - 2026-12-12: `game-poe2`를 1순위 맨 위에 추가(정식 출시 반영). 대기 합계 128개.
