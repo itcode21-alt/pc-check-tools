@@ -5,14 +5,14 @@
   <link rel="icon" href="favicon.ico" sizes="32x32"><link rel="icon" type="image/svg+xml" href="assets/favicon.svg"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="manifest" href="manifest.json">
   <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#1f2937">
   <title>NAS에 연결한 외장하드가 인식 안 됨 해결 가이드</title>
-  <meta name="description" content="NAS의 USB 포트에 외장하드나 USB 메모리를 연결해도 저장소 관리자에 나타나지 않는 경우 실제 원인과 단계별 해결 방법을 정리했습니다.">
+  <meta name="description" content="NAS USB 포트에 꽂은 외장하드·USB 메모리가 저장소 관리자에 안 보일 때, exFAT 등 파일 시스템 지원과 무전원 허브·전면 포트의 전원 부족을 확인하는 방법입니다.">
   <meta name="author" content="아이티에스">
   <link rel="canonical" href="https://itsvc.co.kr/nas-usb-not-detected.html">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"NAS에 연결한 외장하드가 인식 안 됨 원인과 점검 순서","description":"NAS의 USB 포트에 외장하드나 USB 메모리를 연결해도 저장소 관리자에 나타나지 않는 경우","url":"https://itsvc.co.kr/nas-usb-not-detected.html","mainEntityOfPage":"https://itsvc.co.kr/nas-usb-not-detected.html","inLanguage":"ko-KR","datePublished":"2026-09-25","dateModified":"2026-11-04","author":{"@type":"Organization","name":"PC 윈도우 진단 센터","url":"https://itsvc.co.kr/about.html"},"publisher":{"@type":"Organization","name":"PC 윈도우 진단 센터","url":"https://itsvc.co.kr/"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://itsvc.co.kr/"},{"@type":"ListItem","position":2,"name":"NAS","item":"https://itsvc.co.kr/nas-diagnostic.html"},{"@type":"ListItem","position":3,"name":"NAS에 연결한 외장하드가 인식 안 됨","item":"https://itsvc.co.kr/nas-usb-not-detected.html"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"exFAT Access 패키지는 무료인가요?","acceptedAnswer":{"@type":"Answer","text":"모델과 시기에 따라 다를 수 있어 패키지 센터에서 정확한 가격 정책을 확인해야 합니다. 유료인 경우가 많으므로, 자주 쓸 계획이 아니라면 NAS에서 직접 포맷(ext4 등)하는 것도 대안입니다."}},{"@type":"Question","name":"장치 관리자에는 나오는데 파일이 안 보입니다.","acceptedAnswer":{"@type":"Answer","text":"장치는 인식됐지만 파일 시스템을 DSM이 읽지 못하는 상태입니다. exFAT이라면 패키지를 설치하고, 그래도 안 되면 파티션 방식(GPT/MBR)이나 포맷 손상 여부를 PC에서 먼저 확인하세요."}}]}</script>
   <meta property="og:title" content="NAS에 연결한 외장하드가 인식 안 됨 해결 가이드">
-  <meta property="og:description" content="NAS의 USB 포트에 외장하드나 USB 메모리를 연결해도 저장소 관리자에 나타나지 않는 경우 실제 원인과 단계별 해결 방법을 정리했습니다.">
+  <meta property="og:description" content="NAS USB 포트에 꽂은 외장하드·USB 메모리가 저장소 관리자에 안 보일 때, exFAT 등 파일 시스템 지원과 무전원 허브·전면 포트의 전원 부족을 확인하는 방법입니다.">
   <meta property="og:url" content="https://itsvc.co.kr/nas-usb-not-detected.html">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://itsvc.co.kr/assets/og-share.jpg">
