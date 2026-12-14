@@ -10,11 +10,9 @@
 5. 함정: 성공 팝업이 떠 있으면 검색창 입력이 먹지 않는다. 팝업을 닫고, 검사 결과의 URL이 바뀐 것을 확인한 뒤 요청한다.
 
 ## 다음에 할 것
-**▶ 지금 대기 목록(12/14 갱신, 미등록 먼저. "할당량 초과"가 뜨면 멈춘다)** — 첫 줄은 12/14 검사로 미등록 확인, 나머지는 12/7 "발견됨" 자료라 검사 후 이미 등록이면 건너뛴다.
+**▶ 지금 대기 목록(12/14 갱신, 미등록 먼저. "할당량 초과"가 뜨면 멈춘다)** — 첫 줄은 12/14 밤 검사로 미등록 확인, 나머지는 12/7 "발견됨" 자료라 검사 후 이미 등록이면 건너뛴다.
 
 ```
-https://itsvc.co.kr/hardware-webcam-not-detected.html
-https://itsvc.co.kr/windows-printer-add-freeze.html
 https://itsvc.co.kr/windows-remote-desktop-not-connecting.html
 https://itsvc.co.kr/windows-sleep-resume-fail.html
 https://itsvc.co.kr/windows-file-in-use-cannot-delete.html
@@ -42,6 +40,8 @@ https://itsvc.co.kr/pc-recommendation.html
 함정: 요청 직후 결과 창을 닫고 3초 기다린 뒤 검색창에 다음 URL을 넣어야 검사 대상이 바뀐다(바로 넣으면 이전 URL이 그대로 남음). 신규 미등록 페이지는 없었다.
 
 ## 접수 기록(최신 위)
+**12/14 밤 진행(맥북 크롬, 2건 접수 후 "할당량 초과")**: `hardware-webcam-not-detected`·`windows-printer-add-freeze`(미등록). `windows-remote-desktop-not-connecting`에서 중단(다음 첫 번째).
+
 **12/14 진행(맥북 크롬, 11건 접수 후 "할당량 초과")**: `cpu-temperature-limits`·`graphics-driver-guide`·`windows-activation-error`·`windows-black-screen-after-login`·`windows-game-connection-error`·`windows-install-failure`·`windows-login-screen-freeze`·`windows-11-24h2-update-fail`·`hardware-laptop-battery-drains-fast`·`hardware-fan-noise`·`hardware-microphone-not-detected`(모두 미등록). `hardware-webcam-not-detected`에서 중단(다음 첫 번째).
 
 **12/13 진행(맥북 크롬, 1건 접수 후 "할당량 초과")**: 접수: `graphics-errors-guide`(미등록). `graphics-driver-guide`에서 중단(다음 첫 번째). `windows-printer-offline`은 이미 등록이라 건너뜀.

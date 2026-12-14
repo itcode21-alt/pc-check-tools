@@ -698,3 +698,4 @@
 - 2026-12-14: 네이버 대기 목록 1묶음에 game-fconline·game-poe2 추가(합계 129개, 제출 전).
 - 2026-12-14: 네이버 수집 요청 급한 묶음 9개 제출 완료(사용자). 대기 120개.
 - 2026-12-14: 구글 색인 요청 11건 접수(cpu-temperature-limits 등 미등록), hardware-webcam-not-detected에서 할당량 초과.
+- 2026-12-14 밤: 구글 색인 요청 2건 접수(hardware-webcam-not-detected·windows-printer-add-freeze), windows-remote-desktop-not-connecting에서 할당량 초과.
