@@ -60,6 +60,18 @@
         </div>
 
         <div class="update-issue-card">
+          <div class="update-issue-head"><h4>26H1 긴급 업데이트 (KB5143901) — 블루투스 핸즈프리 통화 문제 해결</h4><span class="update-issue-date">2026-12-11 · 정기 일정 외(OOB) 비보안 업데이트 · Windows 11 26H1 (OS Build 28000.3784)</span></div>
+          <span class="update-status update-status--resolved">해결됨 · 26H1의 블루투스 핸즈프리(HFP) 통화 문제 · 알려진 문제 1건(Autodesk Desktop Connector)</span>
+          <p>26H1은 일부 신형 PC에 미리 설치되어 나오는 버전이라 위의 KB5143899(26H2·25H2·24H2용)와 번호가 다릅니다. 12월 8일 업데이트(KB5135564) 뒤에 휴대폰과 연결 등에서 핸즈프리 통화가 안 되던 문제를 고칩니다.</p>
+          <ul>
+            <li><strong>설치</strong> — 지원 문서는 Windows Update에서 자동으로 받아 설치된다고 적고, Microsoft 메시지 센터는 선택 업데이트로도 제공된다고 안내합니다.</li>
+            <li><strong>설치 전 조건</strong> — 서비스 스택 업데이트 28000.3501 이상이 먼저 필요합니다.</li>
+            <li><strong>알려진 문제</strong> — Autodesk Desktop Connector로 동기화한 파일을 읽을 수 없게 될 수 있습니다.</li>
+          </ul>
+          <p class="muted">출처: <a href="https://support.microsoft.com/help/5143901" target="_blank" rel="noopener noreferrer">Microsoft 지원: KB5143901</a> · <a href="https://learn.microsoft.com/en-us/windows/release-health/windows-message-center" target="_blank" rel="noopener noreferrer">Microsoft Learn: Windows 메시지 센터</a> (2026-12-14 확인)</p>
+        </div>
+
+        <div class="update-issue-card">
           <div class="update-issue-head"><h4>12월 보안 업데이트(KB5135566) 설치가 0x800f081f 오류로 반복 실패 — Microsoft 조사 중</h4><span class="update-issue-date">2026-12-11 · 알려진 문제(조사 중) · Windows 11 24H2·25H2·26H2 · 원인 업데이트 KB5135566(12월 8일)</span></div>
           <span class="update-status update-status--investigating">조사 중 · 해결 업데이트·완화 방법 미공개(2026-12-13 확인 시점)</span>
           <p>Microsoft Learn의 Windows 11 25H2 알려진 문제 페이지에 따르면, 일부 PC에서 12월 보안 업데이트(KB5135566)와 이후 업데이트 설치가 0x800f081f 오류로 반복 실패합니다. 초기 조사에서 영향받은 PC는 10월 미리보기 업데이트(KB5127936)를 이미 설치했던 장치로 나타났다고 합니다.</p>
@@ -140,6 +152,44 @@
             <li><strong>해당 드라이버가 없는데도 재시작이 반복될 때</strong> — 문서는 이 경우 Microsoft 지원에 문의하라고 안내합니다. 이 사이트의 <a href="windows-auto-repair-loop.html">자동 복구 반복 가이드</a>도 함께 참고하세요.</li>
           </ul>
           <p class="muted">출처: <a href="https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-25h2" target="_blank" rel="noopener noreferrer">Microsoft Learn: Windows 11 25H2 known issues</a> (2026-12-09 확인)</p>
+        </div>
+
+        <h3>예정된 변경·지원 종료</h3>
+
+        <div class="update-issue-card">
+          <div class="update-issue-head"><h4>이동식 디스크의 ReFS 볼륨이 2027년 1월 업데이트부터 차단됨</h4><span class="update-issue-date">2026-10-13 공지(KB5130741) · 지원 중인 모든 Windows · 감사 단계 2026-10-13부터, 적용 단계 2027년 1월 보안 업데이트</span></div>
+          <span class="update-status update-status--workaround">예정 · 2027년 1월 보안 업데이트부터 기본 차단</span>
+          <p>USB 디스크 같은 이동식 미디어의 ReFS는 지원되지 않는 구성입니다. 2027년 1월 보안 업데이트부터는 관리자가 설정을 바꾸지 않으면 이런 ReFS 볼륨이 탑재되지 않아 안에 든 데이터에 접근할 수 없게 됩니다.</p>
+          <ul>
+            <li><strong>해당되는지 확인</strong> — 이벤트 뷰어의 시스템 로그에서 원본 ReFS, 이벤트 ID 524 경고가 있는지 봅니다.</li>
+            <li><strong>할 일</strong> — 외장 디스크를 ReFS로 쓰고 있다면 1월 업데이트 전에 필요한 데이터를 지원되는 저장소(내부 디스크 등)로 옮기거나 백업합니다.</li>
+            <li><strong>설정(관리자용)</strong> — RefsRemovableDeviceMountPolicy 값이 0은 끔, 1은 감사(현재 기본), 2는 차단입니다. 레지스트리 위치는 <code>HKLM\SYSTEM\CurrentControlSet\Control\FileSystem</code>이며 그룹 정책이 우선하고, 바꾼 뒤 다시 시작해야 합니다.</li>
+          </ul>
+          <p class="muted">출처: <a href="https://support.microsoft.com/servicing/os/windows/docs/2026/10/hardening-changes-for-refs-volumes-on-removable-media" target="_blank" rel="noopener noreferrer">Microsoft 지원: 이동식 미디어의 ReFS 볼륨 강화</a> · <a href="https://learn.microsoft.com/en-us/windows/release-health/windows-message-center" target="_blank" rel="noopener noreferrer">Microsoft Learn: Windows 메시지 센터</a> (2026-12-14 확인)</p>
+        </div>
+
+        <div class="update-issue-card">
+          <div class="update-issue-head"><h4>VBScript가 2027년 연례 업데이트부터 기본으로 꺼짐</h4><span class="update-issue-date">2026-12-11 안내 · Windows 11 24H2 이후와 Windows Server 2025 이후가 대상</span></div>
+          <span class="update-status update-status--workaround">예정 · 2027년 Windows 11 연례 기능 업데이트와 Windows Server 2028부터 기본 꺼짐</span>
+          <p>VBScript 지원 중단 2단계에서는 VBScript가 선택 기능(FOD)으로 남되 기본값이 꺼짐이 됩니다. 대상은 vbscript.dll 하나이며, 2023년 이전에 나온 지원 중인 Windows는 영향을 받지 않습니다. 오래된 업무용 스크립트(.vbs)나 VBScript를 쓰는 프로그램이 있으면 확인이 필요합니다.</p>
+          <ul>
+            <li><strong>지금</strong> — 1단계(2024년 10월부터)라 24H2 이상에서도 기본으로 켜져 있어 당장 할 일은 없습니다.</li>
+            <li><strong>2단계에서 계속 필요할 때</strong> — 설정 → 시스템 → 선택적 기능에서 VBScript를 추가하거나, 관리자 PowerShell에서 <code>Add-WindowsCapability -Online -Name 'VBSCRIPT~~~~'</code>를 실행합니다. 설치 여부는 <code>Get-WindowsCapability -Online -Name 'VBSCRIPT*'</code>로 봅니다. (이 명령은 실제 Windows에서 실행해 보지 못했습니다.)</li>
+            <li><strong>이후</strong> — Windows Server 2028 다음 주요 버전부터는 완전히 제거할 계획이라 대체 방식으로 옮기는 것이 필요합니다.</li>
+          </ul>
+          <p class="muted">출처: <a href="https://techcommunity.microsoft.com/blog/windows-itpro-blog/vbscript-deprecation-frequently-asked-questions/4581478" target="_blank" rel="noopener noreferrer">Windows IT Pro 블로그: VBScript 지원 중단 FAQ</a> · <a href="https://learn.microsoft.com/en-us/windows/release-health/windows-message-center" target="_blank" rel="noopener noreferrer">Microsoft Learn: Windows 메시지 센터</a> (2026-12-14 확인)</p>
+        </div>
+
+        <div class="update-issue-card">
+          <div class="update-issue-head"><h4>Windows 10 Enterprise LTSC 2021 일반 지원이 2027년 1월 13일에 끝남</h4><span class="update-issue-date">2026-12-11 30일 전 안내 · Windows 10 Enterprise LTSC 2021, IoT Enterprise LTSC 2021 (개인용 Windows 10 22H2와는 별개)</span></div>
+          <span class="update-status update-status--workaround">예정 · 2027-01-13 일반 지원 종료</span>
+          <p>2027년 1월 보안 업데이트가 일반 지원 기간의 마지막 업데이트입니다.</p>
+          <ul>
+            <li><strong>Enterprise LTSC 2021</strong> — 이후 월간 보안 업데이트는 확장 보안 업데이트(ESU)에 가입한 장치만 받습니다.</li>
+            <li><strong>IoT Enterprise LTSC 2021</strong> — 확장 지원이 끝나는 2032년 1월 14일까지 월간 보안 업데이트를 계속 받습니다.</li>
+            <li><strong>권장</strong> — Microsoft는 Windows 11 Enterprise LTSC 2024로 옮기고, 기한 안에 어려우면 ESU를 검토하라고 안내합니다.</li>
+          </ul>
+          <p class="muted">출처: <a href="https://learn.microsoft.com/en-us/lifecycle/products/windows-10-enterprise-ltsc-2021" target="_blank" rel="noopener noreferrer">Microsoft Learn: LTSC 2021 수명 주기</a> · <a href="https://learn.microsoft.com/en-us/windows/release-health/windows-message-center" target="_blank" rel="noopener noreferrer">Microsoft Learn: Windows 메시지 센터</a> (2026-12-14 확인)</p>
         </div>
 
         <h3>지난 이슈 (2026년 11월)</h3>
