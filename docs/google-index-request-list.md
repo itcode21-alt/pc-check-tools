@@ -1,6 +1,6 @@
 # 구글 서치 콘솔 색인 요청 목록
 
-마지막 갱신: 2026-12-15 · 대기 11개(1단계 8개, 2단계 3개)
+마지막 갱신: 2026-12-15 · 대기 12개(1단계 9개, 2단계 3개)
 
 이 파일 하나로 어느 PC에서든 이어서 할 수 있게 정리했습니다. 지난 기록은 [google-index-request-history.md](google-index-request-history.md)에 있습니다.
 
@@ -30,8 +30,8 @@ git pull 한 뒤 docs/google-index-request-list.md 를 읽고, 대기 목록을 
 
 ## 대기 목록
 
-### 1단계 · 미등록 페이지 (8개)
-첫 번째 주소는 12/14 검사에서 미등록을 확인했고, 나머지는 12/7 색인 보고서의 "발견됨" 자료라 그 사이 등록됐을 수 있습니다.
+### 1단계 · 미등록 페이지 (9개)
+첫 번째 주소는 12/14 검사에서 미등록을 확인했고, 나머지는 12/7 색인 보고서의 "발견됨" 자료라 그 사이 등록됐을 수 있습니다. 마지막 주소는 12/15에 새로 만든 페이지입니다.
 
 ```
 https://itsvc.co.kr/windows-remote-desktop-not-connecting.html
@@ -42,6 +42,7 @@ https://itsvc.co.kr/laptop-bios-entry-guide.html
 https://itsvc.co.kr/windows-shell-multiple-apps-not-opening.html
 https://itsvc.co.kr/remote-support.html
 https://itsvc.co.kr/pc-recommendation.html
+https://itsvc.co.kr/case-ram-one-stick-boot-bsod.html
 ```
 
 ### 2단계 · 등록된 뒤 본문이 바뀐 페이지 (3개)

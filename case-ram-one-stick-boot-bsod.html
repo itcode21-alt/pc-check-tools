@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko"><head><script async src="https://www.googletagmanager.com/gtag/js?id=G-EQK19KNQR6"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EQK19KNQR6');</script><meta charset="utf-8">
+  <link rel="icon" href="favicon.ico" sizes="32x32"><link rel="icon" type="image/svg+xml" href="assets/favicon.svg"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="manifest" href="manifest.json"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#1f2937">
+<title>부팅 20초 만에 반복된 블루스크린, 8GB 램 2개 중 1개 불량으로 확인한 사례</title>
+  <meta name="description" content="윈도우 부팅 20초 안팎에 블루스크린이 반복된 PC에서 덤프 4개의 코드가 서로 달랐고, MemTest86 오류로 8GB 램 2개 중 1개 불량을 확인한 사례입니다.">
+<meta name="author" content="아이티에스">
+<link rel="canonical" href="https://itsvc.co.kr/case-ram-one-stick-boot-bsod.html"><meta property="og:title" content="부팅 20초 만에 반복된 블루스크린, 8GB 램 2개 중 1개 불량으로 확인한 사례"><meta property="og:description" content="덤프 4개의 정지 코드와 지목 파일이 제각각이던 PC를 MemTest86으로 검사해, 램 2개 중 1개가 불량임을 확인한 사례입니다."><meta property="og:type" content="article"><meta property="og:url" content="https://itsvc.co.kr/case-ram-one-stick-boot-bsod.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"부팅 20초 만에 반복된 블루스크린, 8GB 램 2개 중 1개 불량으로 확인한 사례","description":"윈도우 부팅 20초 안팎에 블루스크린이 반복된 PC에서 덤프 4개의 코드가 서로 달랐고, MemTest86 오류로 8GB 램 2개 중 1개 불량을 확인한 사례입니다.","url":"https://itsvc.co.kr/case-ram-one-stick-boot-bsod.html","mainEntityOfPage":"https://itsvc.co.kr/case-ram-one-stick-boot-bsod.html","inLanguage":"ko-KR","datePublished":"2026-12-15","dateModified":"2026-12-15","author":{"@type":"Organization","name":"PC 윈도우 진단 센터","url":"https://itsvc.co.kr/about.html"},"publisher":{"@type":"Organization","name":"PC 윈도우 진단 센터","url":"https://itsvc.co.kr/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://itsvc.co.kr/"},{"@type":"ListItem","position":2,"name":"가이드","item":"https://itsvc.co.kr/guides.html"},{"@type":"ListItem","position":3,"name":"램 2개 중 1개 불량 부팅 블루스크린 사례","item":"https://itsvc.co.kr/case-ram-one-stick-boot-bsod.html"}]}</script>
+<meta property="og:image" content="https://itsvc.co.kr/assets/og-share.jpg"><meta property="og:image:alt" content="PC 윈도우 진단 센터 아이티판다 마스코트"><link rel="stylesheet" href="style.css?v=ui-20261211d"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9907102461716567" crossorigin="anonymous"></script></head>
+<body><a class="skip-link" href="#content">본문 바로가기</a><header class="site-header compact"><div class="brand"><a class="brand-mark" href="./" aria-label="홈으로 이동">PC</a><div><p class="eyebrow">해결 사례</p><h1>램 2개 중 1개 불량 부팅 블루스크린 사례</h1></div></div><nav class="nav" aria-label="주요 메뉴"><a href="./">홈</a><a href="diagnostic.html">진단</a><a href="guides.html" aria-current="page">가이드</a><a href="pc-recommendation.html">PC 추천</a></nav>
+    <div class="site-search" data-site-search>
+      <input type="search" class="site-search-input" placeholder="증상, 오류코드, 게임 오류 검색" aria-label="사이트 검색" data-site-search-input autocomplete="off">
+      <div class="site-search-results" data-site-search-results hidden></div>
+    </div></header>
+<nav class="breadcrumb" aria-label="현재 위치"><div class="breadcrumb-inner"><a href="./">홈</a><span class="bc-sep" aria-hidden="true">/</span><a href="guides.html">가이드</a><span class="bc-sep" aria-hidden="true">/</span><span aria-current="page">램 2개 중 1개 불량 부팅 블루스크린 사례</span></div></nav>
+<main id="content" class="page article article-cols">
+    <!-- 좌측 고정 목차 -->
+    <div class="toc" id="page-toc">
+      <h4>📑 목차</h4>
+      <ul id="toc-list"><!-- ui-init.js가 동적으로 채움 --></ul>
+      <div class="toc-progress">
+        <div class="toc-progress-bar">
+          <div class="toc-progress-fill"></div>
+        </div>
+      </div>
+    </div><article class="section"><p class="eyebrow">해결 사례</p>
+<h2>램 2개를 꽂으면 윈도우 부팅 중 블루스크린 — 코드가 매번 달랐고, 원인은 램 1개 불량이었던 PC</h2>
+<p class="lead">8GB 램 2개를 꽂은 데스크탑이 윈도우로 정상 부팅되지 않던 사례입니다. MemTest86으로 검사하자 메모리 오류가 나왔고, 고장 난 램 1개를 빼자 윈도우가 부팅됐습니다. 그다음 남아 있던 로그와 덤프를 확인해 보니, 약 45분 사이에 블루스크린 덤프 4개가 생겼고 모두 켠 지 19~23초 만에 멈춘 기록이었습니다.</p>
+<div class="callout"><strong>이 사례를 읽을 때</strong><p><strong>참고 자료로 읽어 주세요.</strong> PC 수리 작업자가 직접 점검한 1대의 기록이며, 같은 증상이어도 원인은 PC마다 다를 수 있습니다. 로그와 덤프는 의심할 곳을 좁히는 단서였고, 원인은 메모리 검사와 램을 뺀 뒤의 부팅 결과로 판단했습니다. 고객·장소·제품 모델 정보는 싣지 않았습니다.</p></div>
+<h3>증상</h3>
+<ul class="mini-list"><li>8GB 램 2개(DDR4)를 모두 꽂으면 윈도우가 정상적으로 부팅되지 않음</li><li>부팅 중 블루스크린이 나고 다시 시작됨</li></ul>
+<h3>점검 순서와 결과</h3>
+<ol class="mini-list"><li>윈도우로 들어가기 어려운 상태라, USB로 부팅하는 <strong>MemTest86</strong>으로 먼저 메모리를 검사했습니다. 오류가 나왔습니다.</li><li>고장 난 램 1개를 빼고 정상 램 1개만 남겼습니다.</li><li>윈도우가 부팅됐고, 그 상태에서 이벤트 로그와 미니덤프를 모아 앞서 무슨 일이 있었는지 확인했습니다.</li></ol>
+<h3>덤프에서 확인한 것: 네 번 모두 20초 안팎, 내용은 제각각</h3>
+<p>아래는 덤프 4개를 WinDbg의 <code>!analyze -v</code>로 확인한 결과입니다. 발생 순서대로 적었습니다.</p>
+<div class="table-wrap"><table class="ev-table"><thead><tr><th>순서</th><th>정지 코드</th><th>켠 뒤 경과</th><th>WinDbg가 지목한 위치</th></tr></thead><tbody><tr><td>1</td><td><a href="error-code-0x00000139.html">0x139</a> KERNEL_SECURITY_CHECK_FAILURE (매개변수 1 = 3, 연결 목록 손상)</td><td>19초</td><td>윈도우 커널(nt)</td></tr><tr><td>2</td><td><a href="error-code-0x00000139.html">0x139</a> KERNEL_SECURITY_CHECK_FAILURE (매개변수 1 = 2, 스택 버퍼 초과 감지)</td><td>19초</td><td><code>netbt.sys</code></td></tr><tr><td>3</td><td><a href="error-code-0x0000003b.html">0x3B</a> SYSTEM_SERVICE_EXCEPTION (0xC0000005, 메모리 접근 위반)</td><td>20초</td><td><code>vwififlt.sys</code></td></tr><tr><td>4</td><td><a href="error-code-0x0000007e.html">0x7E</a> SYSTEM_THREAD_EXCEPTION_NOT_HANDLED (0xC0000005, 메모리 접근 위반)</td><td>23초</td><td><code>netbt.sys</code></td></tr></tbody></table></div>
+<ul class="mini-list"><li><strong>정지 코드가 4번 중 3종류</strong>였고, 같은 0x139도 감지한 손상의 종류가 서로 달랐습니다.</li><li><strong>지목된 파일은 모두 윈도우에 기본으로 들어 있는 구성 요소</strong>였습니다. <code>netbt.sys</code>와 <code>vwififlt.sys</code>는 네트워크 관련 파일이라, 이름만 보면 랜카드나 무선랜 드라이버 문제로 오해하기 쉽습니다.</li></ul>
+<h3>이벤트 로그에서 확인한 것</h3>
+<p>시스템 이벤트 로그 14일 치(1,705건)를 확인했습니다.</p>
+<div class="table-wrap"><table class="ev-table"><thead><tr><th>기록</th><th>건수</th><th>의미</th></tr></thead><tbody><tr><td>예기치 않은 재시작(<a href="event-kernel-power-41.html">Kernel-Power 41</a>)</td><td>4건</td><td>2건에는 정지 코드(0x3B, 0x139)가 있었고, 2건은 코드 없이(0) 기록됨</td></tr><tr><td>블루스크린 기록(<a href="event-bugcheck-1001.html">BugCheck 1001</a>)</td><td>1건</td><td>덤프는 4개인데 로그에는 첫 번째 0x139만 남음</td></tr><tr><td>WHEA-Logger(하드웨어 오류)</td><td>0건</td><td>램이 불량이었지만 하드웨어 오류 기록은 없었음</td></tr><tr><td>Ntfs 55(파일 시스템 손상)</td><td>0건</td><td>디스크 손상으로 이어진 기록은 보이지 않음</td></tr></tbody></table></div>
+<ul class="mini-list"><li><strong>이벤트 로그만 봤다면 반복 횟수를 놓쳤을 것입니다.</strong> 2~4번째 블루스크린은 이벤트 로그에 없고 덤프 파일로만 확인됐습니다. 부팅 초반에 멈춰 로그가 저장되지 못한 것으로 보이지만, 이유를 따로 확인하지는 못했습니다.</li><li><strong>일주일 전에도 0x3B 블루스크린이 한 번 있었습니다.</strong> 그 뒤 며칠은 사용한 기록이 이어지다가 부팅이 안 되는 상태가 됐습니다.</li><li><strong>문제가 커진 날 새벽에 윈도우 업데이트 설치 기록이 있었습니다.</strong> 시기만 보면 업데이트를 의심할 만했지만, 업데이트 뒤 한 번은 정상 부팅돼 여러 시간 켜져 있었습니다. 그리고 윈도우 밖에서 실행되는 MemTest86에서 오류가 나왔으므로 업데이트나 드라이버만으로는 설명되지 않습니다.</li></ul>
+<h3>해석</h3>
+<ul class="mini-list"><li><strong>한 드라이버로 모이지 않았습니다.</strong> 드라이버 하나가 원인이면 같은 파일과 비슷한 코드가 반복되는 경우가 많습니다. 이 PC는 코드, 손상의 종류, 지목된 위치가 계속 바뀌어 메모리 쪽을 의심할 만했습니다.</li><li><strong>로그와 덤프만으로는 확정할 수 없습니다.</strong> Microsoft 문서는 0x139의 연결 목록 손상을 주로 드라이버 문제로 설명하고, 0x7E에서는 하드웨어 문제도 원인이 될 수 있다고 안내합니다. 램 불량으로 판단한 근거는 MemTest86 오류와, 그 램을 빼자 윈도우가 부팅된 결과입니다.</li><li><strong>이 사이트의 분석 도구도 같은 방향을 가리켰습니다.</strong> 덤프 4개와 시스템 로그를 <a href="minidump-analyzer.html">미니덤프 분석기</a>의 판정 코드로 돌려 보니 1순위는 메모리·CPU 안정성, 신뢰도는 「중간」이었고, 첫 안내는 메모리 검사였습니다.</li></ul>
+<h3>해결</h3>
+<p>고장 난 8GB 램 1개를 빼고 정상 램 1개(8GB)로 부팅했습니다. 로그를 수집할 때 윈도우는 앞서 멈추던 20초 구간을 지나 정상적으로 켜져 있었습니다.</p>
+<p><strong>이 글에서 확인하지 못한 것</strong>: 램을 뺀 뒤 며칠 이상 지켜본 결과(로그는 부팅 직후에 수집), 빼낸 램을 다른 슬롯이나 다른 PC에서 다시 검사했는지, MemTest86의 오류 개수와 검사 횟수, 불량이 생긴 이유.</p>
+<h3>이 사례에서 배운 점</h3>
+<ul class="mini-list"><li><strong>켜자마자 멈추는데 코드가 매번 다르면</strong> 드라이버를 하나씩 지우기 전에 메모리부터 검사합니다.</li><li><strong>윈도우가 안 켜져도 메모리 검사는 할 수 있습니다.</strong> MemTest86은 USB로 부팅해 윈도우 없이 실행됩니다.</li><li><strong>WHEA 기록이 없다고 램이 정상인 것은 아닙니다.</strong> 이 PC는 램이 불량이었는데도 WHEA 기록이 0건이었습니다.</li><li><strong>이벤트 로그와 덤프 폴더(<code>C:\Windows\Minidump</code>)를 함께 봅니다.</strong> 한쪽에만 남는 기록이 있습니다.</li></ul>
+<h3>비슷한 증상일 때 확인 순서</h3>
+<p>아래는 Microsoft 문서의 절차가 아니라 현장에서 쓰는 일반 점검 순서입니다.</p>
+<ol class="mini-list"><li>BIOS에서 XMP/EXPO·오버클럭을 켰다면 기본값으로 되돌리고 다시 부팅해 봅니다.</li><li><a href="memtest86-usb-guide.html">MemTest86 부팅 USB</a>를 만들어 램을 꽂은 그대로 검사합니다.</li><li>오류가 나오면 전원을 끄고 콘센트를 분리한 뒤, 램을 1개만 꽂고 같은 슬롯에서 하나씩 검사합니다.</li><li>오류가 나온 램을 다른 슬롯에서도 검사합니다. 램을 따라 오류가 옮겨 가면 램, 특정 슬롯에서만 나면 슬롯·메인보드 쪽을 봅니다.</li><li>오류가 없는 램만 꽂고 부팅해 며칠 지켜봅니다. 중요한 파일은 이때 백업합니다.</li><li>불량 램은 구매처나 제조사에 보증 기간과 교환 조건을 문의합니다. 2개 묶음(키트) 제품은 함께 보내야 하는지도 확인하세요.</li></ol>
+<h3>관련 가이드</h3>
+<div class="link-list"><a href="memory-test-guide.html">메모리 검사 방법과 결과 해석</a><a href="memtest86-usb-guide.html">MemTest86 부팅 USB 만들기</a><a href="error-code-0x00000139.html">0x00000139 오류 코드</a><a href="error-code-0x0000003b.html">0x0000003B 오류 코드</a><a href="error-code-0x0000007e.html">0x0000007E 오류 코드</a><a href="minidump-analyzer.html">미니덤프 분석기</a><a href="community-cases.html">다른 해결 사례</a></div>
+<h3>참고한 공식 문서</h3>
+<ul class="mini-list"><li><a href="https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x139--kernel-security-check-failure" target="_blank" rel="noopener">Bug Check 0x139: KERNEL_SECURITY_CHECK_FAILURE (Microsoft Learn)</a></li><li><a href="https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x3b--system-service-exception" target="_blank" rel="noopener">Bug Check 0x3B: SYSTEM_SERVICE_EXCEPTION (Microsoft Learn)</a></li><li><a href="https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x7e--system-thread-exception-not-handled" target="_blank" rel="noopener">Bug Check 0x7E: SYSTEM_THREAD_EXCEPTION_NOT_HANDLED (Microsoft Learn)</a></li></ul>
+  <p class="muted">작성일: 2026-12-15 · 작성: 아이티에스 · 최종 검토일: 2026-12-15</p>
+</article>
+    <div class="sidebar" id="page-sidebar"><h4>🔗 관련 가이드</h4><ul><li><a href="memory-test-guide.html">메모리 검사 가이드</a></li><li><a href="memtest86-usb-guide.html">MemTest86 부팅 USB</a></li></ul><h4>⚠️ 관련 코드·이벤트</h4><ul><li><a href="error-code-0x00000139.html">0x00000139</a></li><li><a href="error-code-0x0000003b.html">0x0000003B</a></li><li><a href="error-code-0x0000007e.html">0x0000007E</a></li><li><a href="event-kernel-power-41.html">Kernel-Power 41</a></li></ul><h4>🛠️ 진단 도구</h4><ul><li><a href="minidump-analyzer.html">미니덤프 분석기</a></li><li><a href="community-cases.html">해결 사례</a></li></ul></div>
+  </main>
+<footer class="site-footer"><p>© <span data-year>2026</span> PC 윈도우 진단 센터</p><p class="footer-links"><a href="about.html">소개</a> · <a href="editorial-policy.html">작성 기준</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="terms.html">이용약관</a> · <a href="games-diagnostic.html">게임</a> · <a href="nas-diagnostic.html">NAS</a> · <a href="community-cases.html">해결 사례</a> · <a href="remote-support.html">원격지원</a> · <a href="contact.html">문의</a> · <a href="https://blog.naver.com/itcode21" target="_blank" rel="noopener">블로그</a></p></footer><script defer src="site.js?v=nav-lang-20261129a"></script>  <script defer src="search-index.js?v=e8-idx-1215a"></script>
+  <script defer src="ui-init.js?v=init-cmd-20261120d"></script>
+  <script defer src="search-core.js"></script>
+  <script defer src="search.js"></script>
+  <script defer src="repair-cta.js?v=cta-tool-20261213a"></script>
+  <script defer src="admin-cmd-note.js?v=adminnote-20261029"></script>
+</body></html>
