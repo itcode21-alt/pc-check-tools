@@ -498,6 +498,30 @@
     { name: "MemTest86", re: /MemTest86(?!\+)/i, url: "https://www.memtest86.com/download.htm", label: "무료판 다운로드(일반 점검에 충분) ↗", guide: "memtest86-usb-guide.html" },
     { name: "MemTest86+", re: /MemTest86\+/i, url: "https://memtest.org/" },
     { name: "CPU-Z", re: /CPU-Z/, url: "https://www.cpuid.com/softwares/cpu-z.html" },
+    // 아래 항목은 2026-12-15에 제작사 페이지가 열리는 것을 확인했다(IPDT 4.5).
+    { name: "Intel Processor Diagnostic Tool", re: /Intel Processor Diagnostic Tool|인텔 프로세서 진단 도구/, url: "https://www.intel.com/content/www/us/en/download/15951/intel-processor-diagnostic-tool.html" },
+    { name: "OCCT", re: /OCCT/, url: "https://www.ocbase.com/download" },
+    { name: "BlueScreenView", re: /BlueScreenView/, url: "https://www.nirsoft.net/utils/blue_screen_view.html" },
+    { name: "ShellExView", re: /ShellExView/, url: "https://www.nirsoft.net/utils/shexview.html" },
+    { name: "WinDbg", re: /WinDbg(?: Preview)?(?!\s*(?:Preview|방식|대조|의|와|가|!analyze|덤프 분석 가이드))/, url: "https://learn.microsoft.com/windows-hardware/drivers/debugger/" },
+    { name: "Autoruns", re: /Autoruns/, url: "https://learn.microsoft.com/sysinternals/downloads/autoruns" },
+    { name: "Process Explorer", re: /Process Explorer/, url: "https://learn.microsoft.com/sysinternals/downloads/process-explorer" },
+    { name: "Process Monitor", re: /Process Monitor/, url: "https://learn.microsoft.com/sysinternals/downloads/procmon" },
+    { name: "Visual C++ 재배포 패키지", once: true, re: /Visual C\+\+ 재배포(?: 가능)?(?: 패키지)?/, url: "https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist" },
+    { name: "DirectX 최종 사용자 런타임", once: true, re: /DirectX 최종 사용자(?: 웹)? 런타임/, url: "https://www.microsoft.com/download/details.aspx?id=35" },
+    { name: "미디어 생성 도구", once: true, re: /Media Creation Tool(?:\s*\(미디어 생성 도구\))?|미디어 생성 도구(?:\s*\(Media Creation Tool\))?/, url: "https://www.microsoft.com/software-download/windows11" },
+    { name: "PC 상태 확인 앱", once: true, re: /PC 상태 (?:확인|검사)(?:\s*\(PC Health Check\))?['’]? 앱|PC Health Check(?: 앱)?/, url: "https://support.microsoft.com/windows/how-to-use-the-pc-health-check-app-9c8abd9b-03ba-4e67-81ef-36f37caa7844" },
+    { name: "MSI Afterburner", re: /MSI Afterburner/, url: "https://www.msi.com/Landing/afterburner/graphics-cards" },
+    { name: "GPU-Z", re: /GPU-Z/, url: "https://www.techpowerup.com/gpuz/" },
+    { name: "HWMonitor", re: /HWMonitor/, url: "https://www.cpuid.com/softwares/hwmonitor.html" },
+    { name: "FurMark", re: /FurMark/, url: "https://geeks3d.com/furmark/" },
+    { name: "3DMark", re: /3DMark/, url: "https://benchmarks.ul.com/3dmark" },
+    { name: "Cinebench", re: /Cinebench(?! R\d)/, url: "https://www.maxon.net/en/downloads/cinebench-downloads" },
+    { name: "SeaTools", re: /SeaTools/, url: "https://www.seagate.com/support/downloads/seatools/" },
+    { name: "Samsung Magician", re: /Samsung Magician|삼성 매지션/, url: "https://semiconductor.samsung.com/consumer-storage/support/tools/" },
+    { name: "Crucial Storage Executive", re: /Crucial Storage Executive/, url: "https://www.crucial.com/support/storage-executive" },
+    { name: "AMD Cleanup Utility", re: /AMD Cleanup Utility|AMD 정리 (?:유틸리티|도구)/, url: "https://www.amd.com/en/resources/support-articles/faqs/GPU-601.html" },
+    { name: "Argus Monitor", re: /Argus Monitor/, url: "https://www.argusmonitor.com/" },
   ];
   const SKIP = "a, button, h1, h2, summary, label, script, style, textarea, select, option, code, pre, nav, aside.guide-summary, .toc, [data-no-dl]";
   const scopeOf = (el) => el.closest(".game-err-card, section, article, main") || document.body;
@@ -517,14 +541,17 @@
     const nodes = [];
     while (walker.nextNode()) nodes.push(walker.currentNode);
     TOOLS.forEach((tool) => {
-      nodes.forEach((node) => {
+      for (let i = 0; i < nodes.length; i += 1) {
+        const node = nodes[i];
         const parent = node.parentElement;
-        if (!parent || !node.isConnected || parent.closest(SKIP)) return;
+        if (!parent || !node.isConnected || parent.closest(SKIP)) continue;
         const match = tool.re.exec(node.nodeValue);
-        if (!match) return;
-        const scope = scopeOf(parent);
-        if (scope.querySelector(`a[data-dl="${tool.name}"], a[href="${tool.url}"]`)) return;
+        if (!match) continue;
+        // once: 본문 곳곳에 되풀이되는 이름은 페이지에 한 번만(게임 오류 카드는 카드마다)
+        const scope = tool.once && !parent.closest(".game-err-card") ? root : scopeOf(parent);
+        if (scope.querySelector(`a[data-dl="${tool.name}"], a[href="${tool.url}"]`)) continue;
         const rest = node.splitText(match.index + match[0].length);
+        nodes.splice(i + 1, 0, rest);
         parent.insertBefore(document.createTextNode(" "), rest);
         parent.insertBefore(link(tool), rest);
         if (tool.guide && !location.pathname.endsWith("/" + tool.guide)) {
@@ -535,7 +562,7 @@
           parent.insertBefore(document.createTextNode(" "), rest);
           parent.insertBefore(how, rest);
         }
-      });
+      }
     });
   };
   const start = () => {

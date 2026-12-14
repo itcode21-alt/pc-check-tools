@@ -58,6 +58,24 @@ const gameErrors = [
   },
 
   {
+    id: "lol-keypress-freeze",
+    game: "리그 오브 레전드",
+    category: "클라이언트",
+    errorCode: "키 입력 시 8초 멈춤",
+    title: "Tab·ESC를 누르면 화면과 소리가 8초쯤 멈추는 문제",
+    overview: "첫 게임을 시작한 뒤 Tab이나 ESC를 누르면 화면·소리가 8초가량 멈추고 '응답 없음'이 뜨는 증상입니다. 마우스와 Shift+Tab은 정상이었습니다. 아래는 운영자가 확인한 사례를 바탕으로 한 점검입니다.",
+    causes: ["운영자 확인 사례: 삼성 프린터 모듈(SmartScreenPrint, CDAKEYMonitor64.dll)이 키보드를 감시하다 롤 프로세스에 개입했고, Vanguard가 이를 검사하느라 지연된 것으로 판단", "문서 외 가능성: 키보드 입력을 감시하는 다른 상주 프로그램"],
+    solutions: [
+      "**1단계 - 프린터 프로세스 중지 (운영자 확인 사례):**\n① 작업 관리자(Ctrl+Shift+Esc)에서 삼성 프린터 관련 프로세스(SmartScreenPrint)를 찾아 작업 끝내기\n② 게임에서 Tab·ESC를 눌러 멈춤이 사라지는지 확인",
+      "**2단계 - 시작프로그램에서 해제 (운영자 확인 사례):**\n① 작업 관리자의 시작 앱에서 해당 프린터 프로그램을 사용 안 함으로 설정\n② 재부팅한 뒤 다시 확인",
+      "**3단계 - 일반 점검 (문서 외):**\n① 해당 프린터 유틸리티가 필요 없으면 설정 → 앱에서 제거(DLL 파일만 직접 지우지 않기)\n② 해당 프로세스가 없다면 시작 앱을 절반씩 꺼 가며 어느 프로그램인지 좁히기"
+    ],
+    communityReports: [],
+    keywords: ["롤", "프리징", "Tab", "ESC", "응답 없음", "삼성 프린터", "CDAKEYMonitor64"],
+    lastUpdated: "2026-12-15"
+  },
+
+  {
     id: "lol-client-crash",
     relatedErrorCodePage: "error-code-lol-patch-error.html",
     game: "리그 오브 레전드",
@@ -4671,6 +4689,24 @@ const gameErrors = [
     communityReports: [],
     keywords: ["게임", "Xbox Game Bar", "Win+G", "오버레이 충돌", "입력 씹힘"],
     lastUpdated: "2026-12-04"
+  },
+
+  {
+    id: "common-gpu-undervolt-crash",
+    game: "PC 게임 공통",
+    category: "그래픽/실행",
+    errorCode: "GPU 언더볼팅 불안정",
+    title: "사양이 충분한데 고사양 게임이 불규칙하게 튕기는 문제",
+    overview: "옵션을 낮추거나 DLSS·프레임 생성을 조절해도 스파이더맨 2 같은 고사양 게임이 불규칙하게 종료되는 증상입니다. GPU 언더볼팅·오버클럭을 쓰고 있다면 순정 상태에서 먼저 비교합니다.",
+    causes: ["운영자 확인 사례: 보수적으로 잡은 GPU 언더볼팅이 특정 부하 구간에서 불안정", "문서 외 가능성: 그래픽카드 오버클럭 설정, 오래된 드라이버"],
+    solutions: [
+      "**1단계 - 언더볼팅·오버클럭 해제 (운영자 확인 사례):**\n① MSI Afterburner 등 튜닝 프로그램에서 값을 초기화(Reset)\n② Windows 시작 시 자동 적용 설정도 끄고 재부팅",
+      "**2단계 - Windows·드라이버 최신화 (운영자 확인 사례):**\n① 위 사례에서는 언더볼팅 해제와 함께 Windows 11 25H2와 그래픽 드라이버를 최신으로 맞춰 해결\n② 업데이트 전에 중요한 자료는 백업",
+      "**3단계 - 원인 나누기 (문서 외):**\n① 한 번에 하나씩 바꾸고 같은 구간을 플레이해 비교\n② 순정에서도 튕기면 이벤트 뷰어 기록과 온도를 함께 확인"
+    ],
+    communityReports: [],
+    keywords: ["게임", "튕김", "언더볼팅", "GPU", "애프터버너", "스파이더맨"],
+    lastUpdated: "2026-12-15"
   },
 
   {

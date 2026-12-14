@@ -10,6 +10,12 @@
 4. 개인적이거나 민감한 메모는 이 파일이 아니라 각 장치의 로컬 메모리에 둡니다.
 
 ## 사이트 구조와 파이프라인
+- 12/15 맥북: `game-fconline`·`error-code-0x00000709`의 JSON-LD 따옴표 이스케이프 수정(구글 "파싱할 수 없는 구조화된 데이터" 원인). 전체 HTML의 ld+json 1768개 재검사 대상.
+- 12/15 맥북: 구글 색인 대기 20개 전부 접수(미등록 8 + 수정 12, 할당량 초과 없음). 검사에서 FC 온라인 구조화 데이터 구문 오류 확인 → 전체 HTML을 검사해 `game-fconline`·`error-code-0x00000709` 2곳 발견.
+- 12/15 맥북: 사용자가 확인한 사례 6건(클리앙 정리분) 추가: 디스플레이 드라이버(RGB 번들 충돌)·화면 깜빡임(HDMI 2.1·BIOS)·USB(eGPU 전원 절약)·PC 느려짐(DynamicTick, Microsoft는 디버깅용이라 안내 — 마지막 수단·되돌리기 명시)·디스크 100%(팁 알림)·프레임 드랍(백신 예외·CPU 0). Windows 명령은 실제 실행해 보지 않음. 색인 대기 목록에 5개 더해 총 20개.
+- 12/15 맥북: 구글 색인 대기 목록에 `hardware-gaming-reboot`·`hardware-game-lag-fps-drop`·`game-lol`·`game-common` 추가(2단계, 대기 총 15개).
+- 12/15 맥북: 사용자가 확인한 게임 장애 사례 6건 반영. `hardware-gaming-reboot`(9800X3D 램 누락·CPU 교체, 보조 HDD 배드섹터), `hardware-game-lag-fps-drop`(아드레날린 CPU 자동 오버클럭, GPU 교체 뒤 SSD 접촉), `game-lol` 카드(키 입력 8초 멈춤·삼성 프린터 모듈), `game-common` 카드(GPU 언더볼팅). 사례는 `communityCases`에 `confirmed: true`로 넣으면 '확인된 사례'로 예시와 구분해 표시(app.js). 원문 링크는 받지 않음. 색인 재요청은 게임 중 재부팅·프레임 드랍·롤·게임 공통 4개가 후보.
+- 12/15 맥북: 본문 자동 다운로드 링크(`repair-cta.js`)에 Intel Processor Diagnostic Tool(인텔 공식 페이지, 4.5)·OCCT(ocbase.com) 추가(사용자 지적: 12/11 목록에서 빠져 있었음). 이어 사용자 요청으로 본문에 나오는 다른 점검 프로그램 21개도 추가(BlueScreenView·WinDbg·Sysinternals 3종·GPU-Z·HWMonitor·FurMark·3DMark·Cinebench·SeaTools 등, 모두 제작사 페이지가 열리는 것 확인). 본문에 자주 반복되는 4개(Visual C++·DirectX·미디어 생성 도구·PC 상태 확인)는 페이지당 한 번. 한 문장에 도구가 둘이면 뒤의 것이 빠지던 것도 수정. 넣지 않음: GeForce Experience·NVIDIA App(대부분 오버레이 끄기 문맥), 제조사 유틸리티(Vantage 등), WD Dashboard·Kingston SSD Manager(주소 미확인). 토큰 `cta-tool-20261215a`. 분석기 점검 55건 통과.
 - 12/15 맥북: Bing 웹마스터 '메타 설명이 너무 짧음'(166개, 내보낸 목록 50개) 대응. 한국어 80자 미만 24개를 본문 내용 기준으로 89~110자로 다시 씀(meta·og). 한글 기준 80~110자를 유지하기로 해 80자 이상은 그대로라 Bing 경고(150~160자 권장)는 다 사라지지 않음. 사용자 결정: 일단 80~110자 기준으로 가고, 150자 이상 확장은 하지 않음(결과를 보고 재검토). 영문(en/)은 모두 110자 이상이라 대상 아님.
 - 12/15 맥북: 구글 색인 요청 목록을 다른 PC에서도 바로 쓰게 다시 정리(사용자 요청). `docs/google-index-request-list.md`에는 시작 방법·요청 절차·대기 11개(미등록 8 → 수정 3)만 두고, 지난 기록은 `docs/google-index-request-history.md`로 옮김. 서치 콘솔 요청은 이번에 하지 않음.
 - 12/14 맥북: 푸터 블로그 링크 점검(사용자 요청). 주소는 모두 blog.naver.com/itcode21 로 정상이었고, 링크가 빠져 있던 `error-code-0x0000010e·00000122·00000135·8007000d·800f0983` 5개에 추가. 앞의 3개는 겹쳐 열린 footer 태그도 정리. 영문 페이지(en/)는 원래 블로그 링크 없음(변경 안 함).
@@ -97,7 +103,7 @@
 - [x] 12/4 완료: GA4 맞춤 측정기준(이벤트 범위) 14개 등록 — wizard, node, reason, action, place, entry, from_path, step_index, steps_done, target_path, mode, run_kind, cta_action, top_category. `wizard_solved`·`wizard_contact_click`은 주요 이벤트로 지정. 등록 이후 데이터부터 보고서에서 값별로 나눌 수 있음. 폼 상호작용은 끔. `remote_click` 이벤트는 GA4 UI로 생성 불가(작업 이력 참고).
 - [x] 12/4 완료: GA4에서 `tool_click`, `outbound_official`, `affiliate_click`, `game_status_report`를 주요 이벤트로 지정(`next_page_click`은 일반 유지). 효과 비교는 12/4 이후 데이터부터 1~2주 뒤.
 - [x] 12/10 확인: Daum 검색등록은 이미 등록돼 있음(등록조회: 제목 'PC 윈도우 진단 센터', URL http://itsvc.co.kr, 상태 '신청자 등록'). 신규 제출 불필요. 선택 사항: 등록 URL이 http라 https로 바꾸거나 설명 문구 갱신하려면 '사이트 정보 수정'(Daum 로그인 필요).
-- [ ] 사용자: 네이버 서치어드바이저 수집 요청 제출(12/13 정리, 5묶음 127개 — 1~3번 31개 먼저, `docs/naver-request-list.md`).
+- [ ] 사용자: 네이버 서치어드바이저 수집 요청 제출(12/13 정리, 5묶음 121개 — 1~3번 25개 먼저, `docs/naver-request-list.md`).
 - [ ] 12/17 전후: Daum 변경신청(12/10 제출) 심사 결과·등록조회 반영 확인.
 - [ ] 12/12 이후(사용자 요청 시): `game-poe2.html` '얼리 액세스' 기준 문장 마무리(lead의 '정식 출시가 예정', '지금 얼리 액세스로 플레이 중이라면', '서버 오픈 시각과 사전 다운로드').
 - [ ] 게임 허브 대조 잔여: 위 12/10 일지 참고(FC 온라인 4개·Steam e84·Battle.net 4개 재확인 외 대부분 완료).
@@ -145,7 +151,7 @@
 - **색인·수집 요청 후보(신규 페이지)**: `remote-support`, `device-test`, `inspection-report`, `as-center-finder`, `parts-support`, `hardware-pawnio-driver-guide` — 구글·네이버·Bing 요청 여부 미확인. 다른 장치에서 이미 요청했다면 알려 주세요.
 
 ## 작업 이력 (최신순)
-- 12/15 윈도우 PC: **신규 해결 사례 `case-ram-one-stick-boot-bsod`(8GB 램 2개 중 1개 불량, 부팅 20초 안팎 블루스크린 반복)**(사용자 요청·원인 확인: 2개 장착 시 부팅 불량 → MemTest86 오류 → 불량 램 제거 → 부팅 후 로그 수집). 덤프 4개(0x139 P1=3, 0x139 P1=2, 0x3B, 0x7E, 켠 뒤 19~23초)와 시스템 로그 14일 치(1,705건, WHEA 0건, Ntfs 55 0건) 기준. 컴퓨터·사용자 이름, 장소, 부품 모델은 싣지 않음. 연결: `community-cases`·`guides`·`index`·`tools`·`memory-test-guide`(사례 추가)·0x139·0x3B·0x7E 사이드바, 검색 색인 토큰 `e8-idx-1215a`.
+- 12/15 윈도우 PC: **신규 해결 사례 `case-ram-one-stick-boot-bsod`(8GB 램 2개 중 1개 불량, 부팅 20초 안팎 블루스크린 반복)**(사용자 요청·원인 확인: 2개 장착 시 부팅 불량 → MemTest86 오류 → 불량 램 제거 → 부팅 후 로그 수집). 덤프 4개(0x139 P1=3, 0x139 P1=2, 0x3B, 0x7E, 켠 뒤 19~23초)와 시스템 로그 14일 치(1,705건, WHEA 0건, Ntfs 55 0건) 기준. 컴퓨터·사용자 이름, 장소, 부품 모델은 싣지 않음. 연결: `community-cases`·`guides`·`index`·`tools`·`memory-test-guide`(사례 추가)·0x139·0x3B·0x7E 사이드바, 검색 색인 토큰 `ramcase-idx-20261215b`. **윈도우에서 커밋 훅이 멈추던 문제 수정**: `build-event-engine.mjs`가 경로를 `C:\C:\`로 만들던 것을 `fileURLToPath`로 바꿈(`build-cpu-temps-page.mjs`에도 같은 코드가 남아 있음).
 - 12/15 윈도우 PC: **정답 확인 사례로 분석기 점검(메모리 불량)**: 저장소 코드로 로컬 실행한 종합 판정은 1순위 "메모리·CPU 안정성" 67%(신뢰도 중간), 첫 안내 메모리 검사 → 정답과 방향 일치. WinDbg 대조(덤프 4개): STOP 코드·매개변수·프로세스 4/4 일치, 문제 함수 1/4, 실패 버킷 1/4(불일치 1·미생성 2). **고칠 것(코드는 아직 안 바꿈)**: ① 0x139는 `nt!KiBugCheckDispatch+0x69`로 표시되지만 WinDbg는 P1=3 `nt!KiFastFailDispatch`(버킷 `0x139_3_CORRUPT_LIST_ENTRY_nt!KiFastFailDispatch`), P1=2 `netbt!_report_gsfailure`(버킷 `0x139_MISSING_GSFRAME_netbt!_report_gsfailure`) ② 0x7E는 `nt!IoFreeMdl`을 건너뛰고 호출자 `netbt!DelayedWipeOutLowerconn`을 잡아야 함 ③ `evtx_analyzer.py`가 volmgr 162를 "덤프 파일 생성 실패"로 표시하는데, 이 로그의 실제 메시지는 "Dump file generation succeded."(성공)임. `crash_verdict.py`의 재분류 근거 문구도 함께 확인 필요.
 - 12/14 트래커에 "작업 관리자 CPU 속도가 기본 클럭에 고정돼 보임"(KB5132057 이후, 확인됨·수정 예정, 실제 성능 무관) 카드 추가. Microsoft Learn 25H2 알려진 문제 기준, 외부 조사 성공.
 - 12/13 네이버 수집 요청 목록 재정리(사용자 요청): 급한 순서로 5묶음 127개. 오늘 새 페이지·수정 7개를 맨 위로, 제출 기록 없는 123개는 나눠 배치. 제출은 사용자가 직접.
