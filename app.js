@@ -360,6 +360,22 @@
           <a class="btn secondary" href="community-cases.html">해결 사례 공유하기</a>
         </section>`;
     }
+    const confirmed = cases.filter((c) => c.confirmed);
+    if (confirmed.length) {
+      const others = cases.filter((c) => !c.confirmed);
+      return `
+        <section class="${wrapperClass}">
+          <h3>확인된 사례</h3>
+          <p class="muted">운영자가 확인한 사례를 요약한 것입니다. 원인과 해결 방법은 해당 PC에서의 결과라 환경에 따라 다를 수 있습니다.</p>
+          ${confirmed.map((c) => `
+            <div class="community-case">
+              <p class="community-case-title">${c.title || ""}</p>
+              <p>${c.summary}</p>
+              <p class="community-case-insight"><strong>포인트:</strong> ${c.insight}</p>
+            </div>
+          `).join("")}
+        </section>${others.length ? renderCommunityCases(others, wrapperClass) : ""}`;
+    }
     const allSourced = cases.every((c) => c.sourceUrl);
     if (allSourced) {
       return `
