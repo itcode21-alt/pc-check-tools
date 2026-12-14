@@ -1,6 +1,6 @@
 # 구글 서치 콘솔 색인 요청 목록
 
-마지막 갱신: 2026-12-15 · 대기 15개(1단계 8개, 2단계 7개)
+마지막 갱신: 2026-12-15 · 대기 20개(1단계 8개, 2단계 12개)
 
 이 파일 하나로 어느 PC에서든 이어서 할 수 있게 정리했습니다. 지난 기록은 [google-index-request-history.md](google-index-request-history.md)에 있습니다.
 
@@ -44,7 +44,7 @@ https://itsvc.co.kr/remote-support.html
 https://itsvc.co.kr/pc-recommendation.html
 ```
 
-### 2단계 · 등록된 뒤 본문이 바뀐 페이지 (7개)
+### 2단계 · 등록된 뒤 본문이 바뀐 페이지 (12개)
 
 ```
 https://itsvc.co.kr/windows-update-tracker.html
@@ -54,6 +54,11 @@ https://itsvc.co.kr/hardware-gaming-reboot.html
 https://itsvc.co.kr/hardware-game-lag-fps-drop.html
 https://itsvc.co.kr/game-lol.html
 https://itsvc.co.kr/game-common.html
+https://itsvc.co.kr/windows-display-driver-crash.html
+https://itsvc.co.kr/hardware-screen-flicker.html
+https://itsvc.co.kr/hardware-usb-not-detected.html
+https://itsvc.co.kr/windows-pc-slow.html
+https://itsvc.co.kr/windows-disk-usage-100.html
 ```
 
 | 페이지 | 본문 수정 | 지난 요청 | 바뀐 내용 |
@@ -65,6 +70,11 @@ https://itsvc.co.kr/game-common.html
 | `hardware-game-lag-fps-drop` | 12/15 | 12/7 | 점검 항목 2개·확인된 사례 2건 |
 | `game-lol` | 12/15 | 11/29 | Tab·ESC 8초 멈춤 카드 추가 |
 | `game-common` | 12/15 | 12/4 | GPU 언더볼팅 튕김 카드 추가 |
+| `windows-display-driver-crash` | 12/15 | 검사 때 마지막 크롤링 확인 | 점검 항목·확인된 사례 추가 |
+| `hardware-screen-flicker` | 12/15 | 검사 때 마지막 크롤링 확인 | 점검 항목·확인된 사례 추가 |
+| `hardware-usb-not-detected` | 12/15 | 검사 때 마지막 크롤링 확인 | 점검 항목·확인된 사례 추가 |
+| `windows-pc-slow` | 12/15 | 검사 때 마지막 크롤링 확인 | 점검 항목·확인된 사례 추가 |
+| `windows-disk-usage-100` | 12/15 | 검사 때 마지막 크롤링 확인 | 점검 항목·확인된 사례 추가 |
 
 제외한 것: 12/11 내부 링크 보강, 12/13 CPU 온도 문구 정리, 12/14 푸터 블로그 링크 추가처럼 본문 변화가 작은 수정.
 

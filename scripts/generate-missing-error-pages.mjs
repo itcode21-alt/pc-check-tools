@@ -47,7 +47,7 @@ const shell = (entry) => {
     <p>© <span data-year></span> PC 윈도우 진단 센터</p>
     <p class="footer-links"><a href="about.html">소개</a> · <a href="editorial-policy.html">작성 기준</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="terms.html">이용약관</a></p>
   </footer>
-  <script defer src="data.js?v=cases-20261215a"></script>
+  <script defer src="data.js?v=cases-20261215b"></script>
   <script defer src="app.js?v=cases-20261215a"></script>
   <script defer src="search-index.js?v=cases-20261215a"></script>
   <script defer src="search.js"></script>
