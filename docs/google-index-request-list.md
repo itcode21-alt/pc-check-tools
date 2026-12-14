@@ -1,6 +1,6 @@
 # 구글 서치 콘솔 색인 요청 목록
 
-마지막 갱신: 2026-12-15 · 대기 1개(1단계 1개)
+마지막 갱신: 2026-12-15 · 대기 17개(1단계 1개, 2단계 16개)
 
 이 파일 하나로 어느 PC에서든 이어서 할 수 있게 정리했습니다. 지난 기록은 [google-index-request-history.md](google-index-request-history.md)에 있습니다.
 
@@ -35,6 +35,28 @@ git pull 한 뒤 docs/google-index-request-list.md 를 읽고, 대기 목록을 
 
 ```
 https://itsvc.co.kr/case-ram-one-stick-boot-bsod.html
+```
+
+### 2단계 · 등록된 뒤 본문이 바뀐 페이지 (16개)
+12/15 사례 2차 추가분입니다. 요청 전에 마지막 크롤링이 12/15 04시보다 앞서는지 확인합니다.
+
+```
+https://itsvc.co.kr/error-code-0x0000009f.html
+https://itsvc.co.kr/error-code-0x000000ef.html
+https://itsvc.co.kr/error-code-0x00000154.html
+https://itsvc.co.kr/hardware-dual-monitor-dp-not-detected.html
+https://itsvc.co.kr/hardware-game-lag-fps-drop.html
+https://itsvc.co.kr/hardware-gaming-reboot.html
+https://itsvc.co.kr/hardware-gpu-coil-whine.html
+https://itsvc.co.kr/hardware-no-display.html
+https://itsvc.co.kr/hardware-screen-tearing.html
+https://itsvc.co.kr/hardware-usb-not-detected.html
+https://itsvc.co.kr/windows-11-upgrade-blocked.html
+https://itsvc.co.kr/windows-black-screen-after-login.html
+https://itsvc.co.kr/windows-display-driver-crash.html
+https://itsvc.co.kr/windows-login-screen-freeze.html
+https://itsvc.co.kr/windows-network-drive-error.html
+https://itsvc.co.kr/windows-pc-slow.html
 ```
 
 ## 끝난 뒤 기록
