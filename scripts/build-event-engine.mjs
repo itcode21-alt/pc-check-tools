@@ -3,8 +3,9 @@
 // 미니덤프 분석기 페이지가 같은 결과를 낸다. (--check: 복사본이 최신인지 검사만 한다)
 import fs from "node:fs";
 import vm from "node:vm";
+import { fileURLToPath } from "node:url";
 
-const root = new URL("..", import.meta.url).pathname;
+const root = fileURLToPath(new URL("..", import.meta.url));
 const src = fs.readFileSync(root + "app-diagnostic-tool.js", "utf8").split("\n");
 const lineOf = (re, from = 0) => {
   const i = src.findIndex((line, n) => n >= from && re.test(line));
