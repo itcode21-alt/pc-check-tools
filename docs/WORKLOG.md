@@ -10,6 +10,7 @@
 4. 개인적이거나 민감한 메모는 이 파일이 아니라 각 장치의 로컬 메모리에 둡니다.
 
 ## 사이트 구조와 파이프라인
+- 12/15 맥북: 구글 색인 대기 20개 전부 접수(미등록 8 + 수정 12, 할당량 초과 없음). 검사에서 FC 온라인 구조화 데이터 구문 오류 확인 → 전체 HTML을 검사해 `game-fconline`·`error-code-0x00000709` 2곳 발견.
 - 12/15 맥북: 사용자가 확인한 사례 6건(클리앙 정리분) 추가: 디스플레이 드라이버(RGB 번들 충돌)·화면 깜빡임(HDMI 2.1·BIOS)·USB(eGPU 전원 절약)·PC 느려짐(DynamicTick, Microsoft는 디버깅용이라 안내 — 마지막 수단·되돌리기 명시)·디스크 100%(팁 알림)·프레임 드랍(백신 예외·CPU 0). Windows 명령은 실제 실행해 보지 않음. 색인 대기 목록에 5개 더해 총 20개.
 - 12/15 맥북: 구글 색인 대기 목록에 `hardware-gaming-reboot`·`hardware-game-lag-fps-drop`·`game-lol`·`game-common` 추가(2단계, 대기 총 15개).
 - 12/15 맥북: 사용자가 확인한 게임 장애 사례 6건 반영. `hardware-gaming-reboot`(9800X3D 램 누락·CPU 교체, 보조 HDD 배드섹터), `hardware-game-lag-fps-drop`(아드레날린 CPU 자동 오버클럭, GPU 교체 뒤 SSD 접촉), `game-lol` 카드(키 입력 8초 멈춤·삼성 프린터 모듈), `game-common` 카드(GPU 언더볼팅). 사례는 `communityCases`에 `confirmed: true`로 넣으면 '확인된 사례'로 예시와 구분해 표시(app.js). 원문 링크는 받지 않음. 색인 재요청은 게임 중 재부팅·프레임 드랍·롤·게임 공통 4개가 후보.
