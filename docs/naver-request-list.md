@@ -1,23 +1,33 @@
-# 네이버 서치어드바이저 수집 요청 목록 (2026-12-13 갱신)
+# 네이버 서치어드바이저 수집 요청 목록 (2026-12-16 갱신)
 
 사용자가 직접 제출합니다(클로드 도구는 searchadvisor.naver.com 접속이 차단됨). **위에서부터 순서대로** 제출하고, 한도 안내가 뜨면 거기서 멈춘 뒤 어디까지 했는지 알려 주면 됩니다.
 
 | 묶음 | 내용 | 개수 | 급한 정도 |
 |---|---|---|---|
-| 1 | 12/15 새로 만든 페이지 | 1 | 먼저 |
+| 1 | 새 페이지 1개 + 12/14 제출 뒤 본문이 바뀐 페이지 10개 | 11 | 먼저 |
 | 2 | 검색 수요가 있거나 구글에도 아직 등록되지 않은 페이지 | 4 | 먼저 |
 | 3 | 12/6 이후 본문이 바뀐 가이드(제출 기록 없음) | 20 | 다음 |
 | 4 | 제출 기록이 없는 나머지 가이드 | 46 | 급하지 않음 |
 | 5 | 제출 기록이 없는 오류 코드 | 50 | 급하지 않음 |
 
-합계 121개. 하루에 들어가는 수는 일정하지 않았다(11/17 8개에서 한도, 11/19 하루 50개). 첫날 1~3번(25개), 이후 4번(46개), 5번(50개) 순으로 하루씩 나누면 된다.
+합계 131개. 하루에 들어가는 수는 일정하지 않았다(11/17 8개에서 한도, 11/19 하루 50개). 첫날 1~3번(35개), 이후 4번(46개), 5번(50개) 순으로 하루씩 나누면 된다.
 
 ## 대기 목록
 
-**1. 새로 만든 페이지 (1개)**
+**1. 새 페이지 1개 + 12/14 제출 뒤 본문이 바뀐 페이지 10개 (11개)** — 첫 줄이 신규, 나머지는 12/15 사례 추가·공식 출처 보강으로 다시 제출
 
 ```
 https://itsvc.co.kr/case-ram-one-stick-boot-bsod.html
+https://itsvc.co.kr/windows-update-tracker.html
+https://itsvc.co.kr/hardware-game-lag-fps-drop.html
+https://itsvc.co.kr/game-lol.html
+https://itsvc.co.kr/game-common.html
+https://itsvc.co.kr/hardware-gaming-reboot.html
+https://itsvc.co.kr/hardware-screen-flicker.html
+https://itsvc.co.kr/windows-disk-usage-100.html
+https://itsvc.co.kr/error-code-0x00000154.html
+https://itsvc.co.kr/error-code-0x000000ef.html
+https://itsvc.co.kr/game-valorant.html
 ```
 
 **2. 검색 수요가 있거나 구글에도 미등록인 페이지 (4개)** — 배터리·0xc0000005는 네이버 검색 키워드(11/26)와 관련, 나머지 둘은 구글 URL 검사에서도 미등록
@@ -172,6 +182,7 @@ https://itsvc.co.kr/error-code-windows-audio-service-stopped.html
 - 제외: `error-code-80070643`(noindex 리다이렉트), 캐시 토큰만 바뀐 페이지, `en/`, 관리자 페이지.
 
 ## 요청 기록 (최근)
+- 2026-12-16: 1묶음에 12/14 제출 이후 본문이 바뀐 10개(`windows-update-tracker`·`hardware-game-lag-fps-drop`·`game-lol`·`game-common`·`hardware-gaming-reboot`·`hardware-screen-flicker`·`windows-disk-usage-100`·`error-code-0x00000154`·`error-code-0x000000ef`·`game-valorant`) 추가. 합계 131개. 링크·토큰만 바뀐 페이지는 제외.
 - 2026-12-14: 1묶음 9개 제출 완료(사용자 확인). 대기 120개(급하지 않음).
 - 2026-12-14: 1묶음에 `game-fconline`·`game-poe2`(공식 공지 카드 추가) 2개 추가. 대기 합계 129개.
 - 2026-12-13: 묶음 5개로 다시 정리(합계 127개). 새 페이지 1개와 오늘 고친 페이지를 맨 위로, `beginner-guide`·`windows-update-tracker`·`graphics-driver-guide` 추가. 중복·없는 파일·noindex 없음 확인. 이전의 23·24순위는 1~5번으로 나뉨.

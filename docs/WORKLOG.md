@@ -719,3 +719,4 @@
 - 2026-12-15: 게임 데이터 키워드 3개 미만이던 32개 항목(서든어택 6·FC 온라인 6·POE2 5·아이온2 5·마인크래프트 5·에이펙스 5)에 검색 표현 3개씩 추가. 데이터 점검 결과: 3주 넘게 점검 안 한 65개·350자 미만 52개·공식 근거 없음 3개(lol-keypress-freeze·valorant-launch-no-error·common-gpu-undervolt-crash)는 남음. 토큰 games-data e8-20261215b.
 - 2026-12-15: 공식 출처 없던 게임 카드 3개 확인. valorant-launch-no-error: Riot 문서 "발로란트 업데이트 및 실행 불가"(2026-05-30판, 업데이트 0% 멈춤 시 Avast·AVG 수동 모드)를 근거로 4단계·공식 링크 추가, 오류 메시지 없는 실행 실패 전반을 다루는 문서는 없음으로 명시. lol-keypress-freeze·common-gpu-undervolt-crash는 공식 문서(Riot·NVIDIA·AMD)를 찾지 못해 "운영자 확인 사례 · 공식 문서 없음" 표시만 추가. 로블록스 3개는 기존 "공식 정의 없음" 유지.
 - 2026-12-16: 구글 색인 요청 2건 접수(windows-login-screen-freeze·windows-network-drive-error), 대기 목록 완료, 할당량 초과 없음.
+- 2026-12-16: 구글 색인 요청 3건 추가 접수(game-valorant·game-lol·game-common, 12/15 수정분; common은 일시 오류 뒤 재시도로 접수). 네이버 대기 목록 1묶음을 11개로 정리(합계 131개).
