@@ -1,6 +1,6 @@
 # 구글 서치 콘솔 색인 요청 목록
 
-마지막 갱신: 2026-12-15 · 대기 4개(1단계 4개)
+마지막 갱신: 2026-12-15 · 대기 3개(1단계 3개)
 
 이 파일 하나로 어느 PC에서든 이어서 할 수 있게 정리했습니다. 지난 기록은 [google-index-request-history.md](google-index-request-history.md)에 있습니다.
 
@@ -30,11 +30,10 @@ git pull 한 뒤 docs/google-index-request-list.md 를 읽고, 대기 목록을 
 
 ## 대기 목록
 
-### 1단계 · 등록된 뒤 본문이 바뀐 페이지 (4개)
-12/15 사례 2차 추가분 중 남은 것입니다. 화면 드라이버는 요청이 들어갔는지 확인하지 못해 다시 요청합니다.
+### 1단계 · 등록된 뒤 본문이 바뀐 페이지 (3개)
+12/15 사례 2차 추가분 중 남은 것입니다. 로그인 화면 멈춤은 구글에 아직 등록되지 않은 페이지라 첫 번째로 요청합니다.
 
 ```
-https://itsvc.co.kr/windows-display-driver-crash.html
 https://itsvc.co.kr/windows-login-screen-freeze.html
 https://itsvc.co.kr/windows-network-drive-error.html
 https://itsvc.co.kr/windows-pc-slow.html
@@ -47,6 +46,7 @@ https://itsvc.co.kr/windows-pc-slow.html
 4. 새 페이지를 만들면 1단계에, 본문을 크게 고치면 2단계에 전체 주소를 한 줄씩 적습니다.
 
 ## 최근 접수
+- 12/15 맥북(이어서): 디스플레이 드라이버 1건 접수, `windows-login-screen-freeze`에서 "할당량 초과"로 멈춤. 같은 날 접수한 14건이 일일 한도에 닿은 것으로 보임.
 - 12/15 2차 사례분 13개 접수(램 사례·0x9F·0xEF·0x154·듀얼 모니터·프레임 드랍·게임 재부팅·그래픽 고주파·화면 안 나옴·화면 찢어짐·USB·Windows 11 업그레이드·로그인 후 검은 화면). 그래픽 고주파 페이지는 구글에 등록되지 않은 상태였음.
 - 연결이 끊긴 뒤 맥북 Chrome의 다른 프로필로 잡혀 서치 콘솔 접근 불가. 남은 4개는 권한 있는 프로필에서 요청.
 - 12/15 윈도우 PC: 사용자가 직접 요청했으나 첫 주소(`case-ram-one-stick-boot-bsod`)에서 "할당량 초과"로 실패, 0건 접수. 같은 날 맥북에서 20건을 이미 접수한 뒤였음.
