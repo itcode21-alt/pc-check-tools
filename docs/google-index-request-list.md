@@ -1,6 +1,6 @@
 # 구글 서치 콘솔 색인 요청 목록
 
-마지막 갱신: 2026-12-15 · 대기 17개(1단계 1개, 2단계 16개)
+마지막 갱신: 2026-12-15 · 대기 4개
 
 이 파일 하나로 어느 PC에서든 이어서 할 수 있게 정리했습니다. 지난 기록은 [google-index-request-history.md](google-index-request-history.md)에 있습니다.
 
@@ -34,25 +34,12 @@ git pull 한 뒤 docs/google-index-request-list.md 를 읽고, 대기 목록을 
 12/15에 새로 만든 해결 사례입니다. 12/15 요청은 "할당량 초과"로 실패해 다음 번 첫 번째입니다.
 
 ```
-https://itsvc.co.kr/case-ram-one-stick-boot-bsod.html
 ```
 
-### 2단계 · 등록된 뒤 본문이 바뀐 페이지 (16개)
-12/15 사례 2차 추가분입니다. 요청 전에 마지막 크롤링이 12/15 04시보다 앞서는지 확인합니다.
+### 등록된 뒤 본문이 바뀐 페이지 (4개)
+12/15 사례 2차 추가분 중 남은 것입니다. 화면 드라이버는 요청이 들어갔는지 확인하지 못해 다시 요청합니다.
 
 ```
-https://itsvc.co.kr/error-code-0x0000009f.html
-https://itsvc.co.kr/error-code-0x000000ef.html
-https://itsvc.co.kr/error-code-0x00000154.html
-https://itsvc.co.kr/hardware-dual-monitor-dp-not-detected.html
-https://itsvc.co.kr/hardware-game-lag-fps-drop.html
-https://itsvc.co.kr/hardware-gaming-reboot.html
-https://itsvc.co.kr/hardware-gpu-coil-whine.html
-https://itsvc.co.kr/hardware-no-display.html
-https://itsvc.co.kr/hardware-screen-tearing.html
-https://itsvc.co.kr/hardware-usb-not-detected.html
-https://itsvc.co.kr/windows-11-upgrade-blocked.html
-https://itsvc.co.kr/windows-black-screen-after-login.html
 https://itsvc.co.kr/windows-display-driver-crash.html
 https://itsvc.co.kr/windows-login-screen-freeze.html
 https://itsvc.co.kr/windows-network-drive-error.html
@@ -71,3 +58,6 @@ https://itsvc.co.kr/windows-pc-slow.html
 - 12/14 밤 맥북: 2건 접수(`hardware-webcam-not-detected`·`windows-printer-add-freeze`), `windows-remote-desktop-not-connecting`에서 "할당량 초과".
 - 12/14 맥북: 11건 접수(`cpu-temperature-limits`·`graphics-driver-guide` 등), `hardware-webcam-not-detected`에서 "할당량 초과".
 - 12/13 맥북: 1건 접수(`graphics-errors-guide`), `graphics-driver-guide`에서 "할당량 초과".
+
+- 12/15 2차 사례분 13개 접수(램 사례·0x9F·0xEF·0x154·듀얼 모니터·프레임 드랍·게임 재부팅·그래픽 고주파·화면 안 나옴·화면 찢어짐·USB·Windows 11 업그레이드·로그인 후 검은 화면). 그래픽 고주파 페이지는 구글에 등록되지 않은 상태였음.
+- 연결이 끊긴 뒤 맥북 Chrome의 다른 프로필로 잡혀 서치 콘솔 접근 불가. 남은 4개는 권한 있는 프로필에서 요청.
