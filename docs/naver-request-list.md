@@ -4,31 +4,16 @@
 
 | 묶음 | 내용 | 개수 | 급한 정도 |
 |---|---|---|---|
-| 4 | 제출 기록이 없는 나머지 가이드 | 46 | 급하지 않음 |
+| 4 | 제출 기록이 없는 나머지 가이드(터치패드부터 이어서) | 31 | 급하지 않음 |
 | 5 | 제출 기록이 없는 오류 코드 | 50 | 급하지 않음 |
 
-합계 96개. 하루에 들어가는 수는 일정하지 않았다(11/17 8개에서 한도, 11/19 하루 50개). 4번(46개), 5번(50개) 순으로 하루씩 나누면 된다.
+합계 81개. 하루에 들어가는 수는 일정하지 않았다(11/17 8개에서 한도, 11/19 하루 50개). 4번(46개), 5번(50개) 순으로 하루씩 나누면 된다.
 
 ## 대기 목록
 
-**4. 제출 기록이 없는 나머지 가이드 (46개)**
+**4. 제출 기록이 없는 나머지 가이드 (31개)** — `hardware-laptop-touchpad-not-working`부터 이어서(12/16 한도 초과로 중단)
 
 ```
-https://itsvc.co.kr/hardware-amd-cpu-cooler-pressure-no-post.html
-https://itsvc.co.kr/hardware-bluetooth-not-found.html
-https://itsvc.co.kr/hardware-condensation-damage-guide.html
-https://itsvc.co.kr/hardware-ddr5-dual-channel-xmp-issue.html
-https://itsvc.co.kr/hardware-dual-monitor-dp-not-detected.html
-https://itsvc.co.kr/hardware-earphone-one-side-no-sound.html
-https://itsvc.co.kr/hardware-external-drive-not-detected.html
-https://itsvc.co.kr/hardware-external-monitor-connect-blackout.html
-https://itsvc.co.kr/hardware-gpu-artifacts.html
-https://itsvc.co.kr/hardware-gpu-coil-whine.html
-https://itsvc.co.kr/hardware-gpu-not-detected.html
-https://itsvc.co.kr/hardware-gpu-tdr-pcie-whea-combination.html
-https://itsvc.co.kr/hardware-hdd-clicking-noise.html
-https://itsvc.co.kr/hardware-keyboard-specific-keys-not-working.html
-https://itsvc.co.kr/hardware-laptop-battery-not-charging.html
 https://itsvc.co.kr/hardware-laptop-touchpad-not-working.html
 https://itsvc.co.kr/hardware-microphone-not-detected.html
 https://itsvc.co.kr/hardware-monitor-refresh-rate-stuck.html
@@ -129,6 +114,7 @@ https://itsvc.co.kr/error-code-windows-audio-service-stopped.html
 - 제외: `error-code-80070643`(noindex 리다이렉트), 캐시 토큰만 바뀐 페이지, `en/`, 관리자 페이지.
 
 ## 요청 기록 (최근)
+- 2026-12-16: 4묶음 앞 15개(`hardware-amd-cpu-cooler-pressure-no-post`~`hardware-laptop-battery-not-charging`)를 제출 완료. `hardware-laptop-touchpad-not-working`에서 한도 초과로 중단(다음 첫 번째). 대기 합계 81개(4묶음 31 + 5묶음 50).
 - 2026-12-16: 1·2묶음 15개도 제출 완료(사용자 확인). 대기 합계 96개(4·5묶음, 급하지 않음).
 - 2026-12-16: 3묶음 20개 제출 완료(사용자 확인).
 - 2026-12-16: 1묶음에 12/14 제출 이후 본문이 바뀐 10개(`windows-update-tracker`·`hardware-game-lag-fps-drop`·`game-lol`·`game-common`·`hardware-gaming-reboot`·`hardware-screen-flicker`·`windows-disk-usage-100`·`error-code-0x00000154`·`error-code-0x000000ef`·`game-valorant`) 추가. 합계 131개. 링크·토큰만 바뀐 페이지는 제외.

@@ -440,7 +440,27 @@ https://itsvc.co.kr/windows-activation-error.html
 https://itsvc.co.kr/graphics-driver-guide.html
 ```
 
+## 27순위: 제출 기록이 없던 가이드 앞 15개 (2026-12-16 제출 완료)
+```
+https://itsvc.co.kr/hardware-amd-cpu-cooler-pressure-no-post.html
+https://itsvc.co.kr/hardware-bluetooth-not-found.html
+https://itsvc.co.kr/hardware-condensation-damage-guide.html
+https://itsvc.co.kr/hardware-ddr5-dual-channel-xmp-issue.html
+https://itsvc.co.kr/hardware-dual-monitor-dp-not-detected.html
+https://itsvc.co.kr/hardware-earphone-one-side-no-sound.html
+https://itsvc.co.kr/hardware-external-drive-not-detected.html
+https://itsvc.co.kr/hardware-external-monitor-connect-blackout.html
+https://itsvc.co.kr/hardware-gpu-artifacts.html
+https://itsvc.co.kr/hardware-gpu-coil-whine.html
+https://itsvc.co.kr/hardware-gpu-not-detected.html
+https://itsvc.co.kr/hardware-gpu-tdr-pcie-whea-combination.html
+https://itsvc.co.kr/hardware-hdd-clicking-noise.html
+https://itsvc.co.kr/hardware-keyboard-specific-keys-not-working.html
+https://itsvc.co.kr/hardware-laptop-battery-not-charging.html
+```
+
 ## 요청 기록
+- 2026-12-16: 27순위 가이드 15개를 사용자가 제출, `hardware-laptop-touchpad-not-working`에서 한도 초과로 중단.
 - 2026-12-16: 26순위 15개(`case-ram-one-stick-boot-bsod`·`windows-update-tracker` 등 1묶음 11개, 2묶음 4개)를 사용자가 제출 완료.
 - 2026-12-16: 25순위 20개(가이드, 12/6 이후 본문 변경분)를 사용자가 제출 완료.
 - 2026-12-14: 급한 묶음 9개(`cpu-temperature-limits`·`game-fconline`·`game-poe2` 등)를 사용자가 제출 완료.
