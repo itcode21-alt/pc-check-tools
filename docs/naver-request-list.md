@@ -6,11 +6,10 @@
 |---|---|---|---|
 | 1 | 새 페이지 1개 + 12/14 제출 뒤 본문이 바뀐 페이지 10개 | 11 | 먼저 |
 | 2 | 검색 수요가 있거나 구글에도 아직 등록되지 않은 페이지 | 4 | 먼저 |
-| 3 | 12/6 이후 본문이 바뀐 가이드(제출 기록 없음) | 20 | 다음 |
 | 4 | 제출 기록이 없는 나머지 가이드 | 46 | 급하지 않음 |
 | 5 | 제출 기록이 없는 오류 코드 | 50 | 급하지 않음 |
 
-합계 131개. 하루에 들어가는 수는 일정하지 않았다(11/17 8개에서 한도, 11/19 하루 50개). 첫날 1~3번(35개), 이후 4번(46개), 5번(50개) 순으로 하루씩 나누면 된다.
+합계 111개. 하루에 들어가는 수는 일정하지 않았다(11/17 8개에서 한도, 11/19 하루 50개). 첫날 1~3번(35개), 이후 4번(46개), 5번(50개) 순으로 하루씩 나누면 된다.
 
 ## 대기 목록
 
@@ -37,31 +36,6 @@ https://itsvc.co.kr/hardware-laptop-battery-drains-fast.html
 https://itsvc.co.kr/error-code-c0000005.html
 https://itsvc.co.kr/windows-activation-error.html
 https://itsvc.co.kr/graphics-driver-guide.html
-```
-
-**3. 12/6 이후 본문이 바뀐 가이드 (20개)**
-
-```
-https://itsvc.co.kr/hardware-monitor-color-abnormal.html
-https://itsvc.co.kr/hardware-nvme-delay.html
-https://itsvc.co.kr/hardware-usb-not-detected.html
-https://itsvc.co.kr/hardware-wifi-disconnect.html
-https://itsvc.co.kr/windows-app-not-launching.html
-https://itsvc.co.kr/windows-certificate-not-recognized.html
-https://itsvc.co.kr/windows-copy-paste-not-working.html
-https://itsvc.co.kr/windows-game-connection-error.html
-https://itsvc.co.kr/windows-game-launch-error.html
-https://itsvc.co.kr/windows-login-screen-freeze.html
-https://itsvc.co.kr/windows-ms-account-login-fail.html
-https://itsvc.co.kr/windows-network-drive-error.html
-https://itsvc.co.kr/windows-pc-slow.html
-https://itsvc.co.kr/windows-shell-multiple-apps-not-opening.html
-https://itsvc.co.kr/windows-sleep-resume-fail.html
-https://itsvc.co.kr/windows-startup-slow.html
-https://itsvc.co.kr/windows-store-error.html
-https://itsvc.co.kr/windows-taskbar-freeze.html
-https://itsvc.co.kr/windows-update-errors-guide.html
-https://itsvc.co.kr/windows-update-fail-loop.html
 ```
 
 **4. 제출 기록이 없는 나머지 가이드 (46개)**
@@ -182,6 +156,7 @@ https://itsvc.co.kr/error-code-windows-audio-service-stopped.html
 - 제외: `error-code-80070643`(noindex 리다이렉트), 캐시 토큰만 바뀐 페이지, `en/`, 관리자 페이지.
 
 ## 요청 기록 (최근)
+- 2026-12-16: 3묶음 20개 제출 완료(사용자 확인). 1·2묶음(15개)은 제출 여부 확인 필요. 대기 합계 111개.
 - 2026-12-16: 1묶음에 12/14 제출 이후 본문이 바뀐 10개(`windows-update-tracker`·`hardware-game-lag-fps-drop`·`game-lol`·`game-common`·`hardware-gaming-reboot`·`hardware-screen-flicker`·`windows-disk-usage-100`·`error-code-0x00000154`·`error-code-0x000000ef`·`game-valorant`) 추가. 합계 131개. 링크·토큰만 바뀐 페이지는 제외.
 - 2026-12-14: 1묶음 9개 제출 완료(사용자 확인). 대기 120개(급하지 않음).
 - 2026-12-14: 1묶음에 `game-fconline`·`game-poe2`(공식 공지 카드 추가) 2개 추가. 대기 합계 129개.

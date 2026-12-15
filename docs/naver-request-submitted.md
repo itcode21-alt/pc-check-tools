@@ -397,7 +397,32 @@ https://itsvc.co.kr/beginner-guide.html
 https://itsvc.co.kr/windows-update-tracker.html
 ```
 
+## 25순위: 12/6 이후 본문이 바뀐 가이드 (20개, 2026-12-16 제출 완료)
+```
+https://itsvc.co.kr/hardware-monitor-color-abnormal.html
+https://itsvc.co.kr/hardware-nvme-delay.html
+https://itsvc.co.kr/hardware-usb-not-detected.html
+https://itsvc.co.kr/hardware-wifi-disconnect.html
+https://itsvc.co.kr/windows-app-not-launching.html
+https://itsvc.co.kr/windows-certificate-not-recognized.html
+https://itsvc.co.kr/windows-copy-paste-not-working.html
+https://itsvc.co.kr/windows-game-connection-error.html
+https://itsvc.co.kr/windows-game-launch-error.html
+https://itsvc.co.kr/windows-login-screen-freeze.html
+https://itsvc.co.kr/windows-ms-account-login-fail.html
+https://itsvc.co.kr/windows-network-drive-error.html
+https://itsvc.co.kr/windows-pc-slow.html
+https://itsvc.co.kr/windows-shell-multiple-apps-not-opening.html
+https://itsvc.co.kr/windows-sleep-resume-fail.html
+https://itsvc.co.kr/windows-startup-slow.html
+https://itsvc.co.kr/windows-store-error.html
+https://itsvc.co.kr/windows-taskbar-freeze.html
+https://itsvc.co.kr/windows-update-errors-guide.html
+https://itsvc.co.kr/windows-update-fail-loop.html
+```
+
 ## 요청 기록
+- 2026-12-16: 25순위 20개(가이드, 12/6 이후 본문 변경분)를 사용자가 제출 완료.
 - 2026-12-14: 급한 묶음 9개(`cpu-temperature-limits`·`game-fconline`·`game-poe2` 등)를 사용자가 제출 완료.
 - 2026-12-11: 22순위 5개(게임 허브)를 사용자가 제출 완료.
 - 2026-12-09: 19순위 2개(`game-roblox`·`game-overwatch2`)·20순위 3개(`windows-update-tracker`·`news`·`minidump-analyzer`)를 모두 제출 완료(총 272개).
