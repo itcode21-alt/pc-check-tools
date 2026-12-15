@@ -1,6 +1,6 @@
 # 구글 서치 콘솔 색인 요청 목록
 
-마지막 갱신: 2026-12-15 · 대기 17개(1단계 1개, 2단계 16개)
+마지막 갱신: 2026-12-15 · 대기 16개(2단계 16개)
 
 이 파일 하나로 어느 PC에서든 이어서 할 수 있게 정리했습니다. 지난 기록은 [google-index-request-history.md](google-index-request-history.md)에 있습니다.
 
@@ -29,13 +29,6 @@ git pull 한 뒤 docs/google-index-request-list.md 를 읽고, 대기 목록을 
 7. 순서는 바꾸지 않습니다. 1단계(미등록)를 모두 끝낸 뒤 2단계(수정 페이지)로 갑니다.
 
 ## 대기 목록
-
-### 1단계 · 미등록 페이지 (1개)
-12/15에 새로 만든 해결 사례입니다.
-
-```
-https://itsvc.co.kr/case-ram-one-stick-boot-bsod.html
-```
 
 ### 2단계 · 등록된 뒤 본문이 바뀐 페이지 (16개)
 12/15 사례 2차 추가분입니다. 요청 전에 마지막 크롤링이 12/15 04시보다 앞서는지 확인합니다.
@@ -66,6 +59,7 @@ https://itsvc.co.kr/windows-pc-slow.html
 4. 새 페이지를 만들면 1단계에, 본문을 크게 고치면 2단계에 전체 주소를 한 줄씩 적습니다.
 
 ## 최근 접수
+- 12/15 윈도우 PC: 사용자가 직접 1건 접수(`case-ram-one-stick-boot-bsod`, 1단계). 이 PC의 Chrome 기본 계정에는 서치 콘솔 권한이 없었음.
 - 12/15 맥북: 대기 20개 전부 접수(미등록 8 + 수정 12), "할당량 초과" 없었음. FC 온라인 검사에서 "파싱할 수 없는 구조화된 데이터" 표시 확인.
 - 12/14 밤 맥북: 2건 접수(`hardware-webcam-not-detected`·`windows-printer-add-freeze`), `windows-remote-desktop-not-connecting`에서 "할당량 초과".
 - 12/14 맥북: 11건 접수(`cpu-temperature-limits`·`graphics-driver-guide` 등), `hardware-webcam-not-detected`에서 "할당량 초과".
