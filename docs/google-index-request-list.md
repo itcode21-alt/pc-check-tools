@@ -1,6 +1,6 @@
 # 구글 서치 콘솔 색인 요청 목록
 
-마지막 갱신: 2026-12-16 · 대기 없음
+마지막 갱신: 2026-12-16 · 1·2단계 대기 없음, 3단계(이벤트 해설) 75개를 10일차로 나눔
 
 이 파일 하나로 어느 PC에서든 이어서 할 수 있게 정리했습니다. 지난 기록은 [google-index-request-history.md](google-index-request-history.md)에 있습니다.
 
@@ -35,6 +35,134 @@ git pull 한 뒤 docs/google-index-request-list.md 를 읽고, 대기 목록을 
 
 ```
 (없음)
+```
+
+### 3단계 · 한국어 이벤트 해설 (발견됨, 급하지 않음) — 하루 8개씩
+12/16 서치콘솔 "발견됨" 보고서에서 한국어 이벤트 해설만 뽑아 검색 수요가 큰 순서로 나눴습니다. 영문 `en/` 86개는 요청하지 않습니다. 이미 등록돼 있으면 건너뛰고, "할당량 초과"가 뜨면 그날은 멈춥니다. 이 단계는 1·2단계를 모두 끝낸 뒤에 합니다.
+
+**1일차 (8개)**
+
+```
+https://itsvc.co.kr/event-distributedcom-10016.html
+https://itsvc.co.kr/event-service-7000.html
+https://itsvc.co.kr/event-service-7009.html
+https://itsvc.co.kr/event-service-7031.html
+https://itsvc.co.kr/event-service-7023.html
+https://itsvc.co.kr/event-service-7026.html
+https://itsvc.co.kr/event-disk-9.html
+https://itsvc.co.kr/event-disk-15.html
+```
+
+**2일차 (8개)**
+
+```
+https://itsvc.co.kr/event-disk-52.html
+https://itsvc.co.kr/event-ntfs-55.html
+https://itsvc.co.kr/event-ntfs-137.html
+https://itsvc.co.kr/event-ntfs-98.html
+https://itsvc.co.kr/event-volmgr-161.html
+https://itsvc.co.kr/event-volmgr-162.html
+https://itsvc.co.kr/event-whea-logger-47.html
+https://itsvc.co.kr/event-stornvme-11.html
+```
+
+**3일차 (8개)**
+
+```
+https://itsvc.co.kr/event-stornvme-129.html
+https://itsvc.co.kr/event-nvlddmkm-153.html
+https://itsvc.co.kr/event-bugcheck-1001.html
+https://itsvc.co.kr/event-eventlog-6008.html
+https://itsvc.co.kr/event-eventlog-6005.html
+https://itsvc.co.kr/event-eventlog-6013.html
+https://itsvc.co.kr/event-security-4625.html
+https://itsvc.co.kr/event-security-4740.html
+```
+
+**4일차 (8개)**
+
+```
+https://itsvc.co.kr/event-defender-1116.html
+https://itsvc.co.kr/event-defender-5007.html
+https://itsvc.co.kr/event-kernel-power-109.html
+https://itsvc.co.kr/event-kernel-power-172.html
+https://itsvc.co.kr/event-kernel-power-577.html
+https://itsvc.co.kr/event-tcpip-4199.html
+https://itsvc.co.kr/event-dns-1014.html
+https://itsvc.co.kr/event-schannel-36887.html
+```
+
+**5일차 (8개)**
+
+```
+https://itsvc.co.kr/event-schannel-36888.html
+https://itsvc.co.kr/event-schannel-36874.html
+https://itsvc.co.kr/event-wlan-autoconfig-10002.html
+https://itsvc.co.kr/event-msiinstaller-1033.html
+https://itsvc.co.kr/event-msiinstaller-11708.html
+https://itsvc.co.kr/event-dotnet-runtime-1026.html
+https://itsvc.co.kr/event-time-service-134.html
+https://itsvc.co.kr/event-time-service-158.html
+```
+
+**6일차 (8개)**
+
+```
+https://itsvc.co.kr/event-tpm-wmi-1801.html
+https://itsvc.co.kr/event-tpm-wmi-1040.html
+https://itsvc.co.kr/event-tpm-30.html
+https://itsvc.co.kr/event-user-profile-service-1530.html
+https://itsvc.co.kr/event-winmgmt-10.html
+https://itsvc.co.kr/event-powershell-4104.html
+https://itsvc.co.kr/event-security-1102.html
+https://itsvc.co.kr/event-vss-8194.html
+```
+
+**7일차 (8개)**
+
+```
+https://itsvc.co.kr/event-volsnap-36.html
+https://itsvc.co.kr/event-windowsupdateclient-31.html
+https://itsvc.co.kr/event-service-7045.html
+https://itsvc.co.kr/event-deviceassociationservice-3502.html
+https://itsvc.co.kr/event-diagnostics-performance-200.html
+https://itsvc.co.kr/event-distributedcom-10005.html
+https://itsvc.co.kr/event-distributedcom-10029.html
+https://itsvc.co.kr/event-driverframeworks-10110.html
+```
+
+**8일차 (8개)**
+
+```
+https://itsvc.co.kr/event-e1rexpress-27.html
+https://itsvc.co.kr/event-e2fexpress-32.html
+https://itsvc.co.kr/event-kernel-general-1.html
+https://itsvc.co.kr/event-kernel-general-12.html
+https://itsvc.co.kr/event-kernel-general-13.html
+https://itsvc.co.kr/event-kernel-pnp-219.html
+https://itsvc.co.kr/event-kernel-pnp-411.html
+https://itsvc.co.kr/event-kernel-processor-power-55.html
+```
+
+**9일차 (8개)**
+
+```
+https://itsvc.co.kr/event-service-7011.html
+https://itsvc.co.kr/event-service-7022.html
+https://itsvc.co.kr/event-service-7024.html
+https://itsvc.co.kr/event-service-7032.html
+https://itsvc.co.kr/event-service-7040.html
+https://itsvc.co.kr/event-winsrvext-100.html
+https://itsvc.co.kr/event-info-boot.html
+https://itsvc.co.kr/event-info-devices.html
+```
+
+**10일차 (3개)**
+
+```
+https://itsvc.co.kr/event-info-network.html
+https://itsvc.co.kr/event-info-power-time-update.html
+https://itsvc.co.kr/event-info-security-vbs.html
 ```
 
 ## 끝난 뒤 기록
