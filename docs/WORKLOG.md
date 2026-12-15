@@ -716,3 +716,4 @@
 - 2026-12-14: 네이버 수집 요청 급한 묶음 9개 제출 완료(사용자). 대기 120개.
 - 2026-12-14: 구글 색인 요청 11건 접수(cpu-temperature-limits 등 미등록), hardware-webcam-not-detected에서 할당량 초과.
 - 2026-12-14 밤: 구글 색인 요청 2건 접수(hardware-webcam-not-detected·windows-printer-add-freeze), windows-remote-desktop-not-connecting에서 할당량 초과.
+- 2026-12-15: 게임 데이터 키워드 3개 미만이던 32개 항목(서든어택 6·FC 온라인 6·POE2 5·아이온2 5·마인크래프트 5·에이펙스 5)에 검색 표현 3개씩 추가. 데이터 점검 결과: 3주 넘게 점검 안 한 65개·350자 미만 52개·공식 근거 없음 3개(lol-keypress-freeze·valorant-launch-no-error·common-gpu-undervolt-crash)는 남음. 토큰 games-data e8-20261215b.

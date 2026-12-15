@@ -4891,7 +4891,7 @@ const gameErrors = [
 
     officialSource: { title: "서든어택 고객센터", url: "https://cs.nexon.com/HelpBoard/Nexon?gamecode=156" },
     communityReports: [],
-    keywords: ["서든어택", "넷프로텍트 오류"],
+    keywords: ["서든어택", "넷프로텍트 오류", "서든어택 넷프로텍트", "서든어택 실행 안됨", "서든어택 보안 프로그램 오류"],
     lastUpdated: "2026-12-03"
   },
 
@@ -4916,7 +4916,7 @@ const gameErrors = [
 
     officialSource: { title: "Microsoft: 최신 Visual C++ 재배포 가능 패키지", url: "https://learn.microsoft.com/ko-kr/cpp/windows/latest-supported-vc-redist" },
     communityReports: [],
-    keywords: ["서든어택", "msvcp140.dll 오류"],
+    keywords: ["서든어택", "msvcp140.dll 오류", "서든어택 msvcp140.dll", "서든어택 dll 없음", "서든 msvcp140 오류"],
     lastUpdated: "2026-11-23"
   },
 
@@ -4943,7 +4943,7 @@ const gameErrors = [
 
     officialSource: { title: "Microsoft: DirectX End-User Runtime", url: "https://www.microsoft.com/download/details.aspx?id=35" },
     communityReports: [],
-    keywords: ["서든어택", "0xc000007b 오류"],
+    keywords: ["서든어택", "0xc000007b 오류", "서든어택 0xc000007b", "서든어택 실행 오류", "서든어택 응용 프로그램을 시작하지 못했습니다"],
     lastUpdated: "2026-11-23"
   },
 
@@ -4973,7 +4973,7 @@ const gameErrors = [
 
     officialSource: { title: "서든어택 고객센터", url: "https://cs.nexon.com/HelpBoard/Nexon?gamecode=156" },
     communityReports: [],
-    keywords: ["서든어택", "패치 파일 다운로드 실패"],
+    keywords: ["서든어택", "패치 파일 다운로드 실패", "서든어택 패치 안됨", "서든어택 업데이트 오류", "서든어택 패치 다운로드 오류"],
     lastUpdated: "2026-12-03"
   },
 
@@ -5000,7 +5000,7 @@ const gameErrors = [
 
     officialSource: { title: "서든어택 고객센터", url: "https://cs.nexon.com/HelpBoard/Nexon?gamecode=156" },
     communityReports: [],
-    keywords: ["서든어택", "렉 · 프레임 드랍"],
+    keywords: ["서든어택", "렉 · 프레임 드랍", "서든어택 렉", "서든어택 프레임 드랍", "서든어택 프레임 저하"],
     lastUpdated: "2026-11-23"
   },
 
@@ -5026,7 +5026,7 @@ const gameErrors = [
 
     officialSource: { title: "서든어택 고객센터", url: "https://cs.nexon.com/HelpBoard/Nexon?gamecode=156" },
     communityReports: [],
-    keywords: ["서든어택", "계정 이용 제한 이의신청"],
+    keywords: ["서든어택", "계정 이용 제한 이의신청", "서든어택 이의신청", "서든어택 계정 제한", "서든어택 이용 제한"],
     lastUpdated: "2026-12-03"
   },
   {
@@ -5823,7 +5823,7 @@ const gameErrors = [
 
     officialSource: { title: "넥슨 고객센터(FC 온라인): 일정 시간이 지나면 게임이 종료됩니다.", url: "https://cs.nexon.com/helpBoard/popuphelpview/15230" },
     communityReports: [],
-    keywords: ["FC 온라인", "실행 후 자동 종료"],
+    keywords: ["FC 온라인", "실행 후 자동 종료", "FC 온라인 실행 오류", "FC 온라인 튕김", "피파 온라인 실행 오류"],
     lastUpdated: "2026-12-10"
   },
 
@@ -5852,7 +5852,7 @@ const gameErrors = [
 
     officialSource: { title: "넥슨 고객센터(FC 온라인): 경기 중 \"네트워크 오류\" 메시지가 등장합니다", url: "https://cs.nexon.com/helpBoard/popuphelpview/15231" },
     communityReports: [],
-    keywords: ["FC 온라인", "네트워크 에러"],
+    keywords: ["FC 온라인", "네트워크 에러", "FC 온라인 네트워크 에러", "FC 온라인 업데이트 오류", "피파 온라인 네트워크 오류"],
     lastUpdated: "2026-12-10"
   },
 
@@ -5882,7 +5882,7 @@ const gameErrors = [
 
     officialSource: { title: "넥슨 고객센터(FC 온라인): 게임 실행 후 메인 화면에서 멈춰요.", url: "https://cs.nexon.com/helpBoard/popuphelpview/15243" },
     communityReports: [],
-    keywords: ["FC 온라인", "실행됨에도 화면 미출력"],
+    keywords: ["FC 온라인", "실행됨에도 화면 미출력", "FC 온라인 화면 안 나옴", "FC 온라인 검은 화면", "피파 온라인 실행 안됨"],
     lastUpdated: "2026-12-10"
   },
 
@@ -5907,7 +5907,7 @@ const gameErrors = [
 
     officialSource: { title: "넥슨 고객센터: 넥슨캐시 충전 중 오류/문제가 발생했어요", url: "https://cs.nexon.com/helpBoard/popuphelpview/12608" },
     communityReports: [],
-    keywords: ["FC 온라인", "결제 오류"],
+    keywords: ["FC 온라인", "결제 오류", "FC 온라인 캐시 충전 오류", "FC 온라인 결제 지급 안됨", "피파 온라인 결제 오류"],
     lastUpdated: "2026-11-23"
   },
 
@@ -5937,7 +5937,7 @@ const gameErrors = [
 
     officialSource: { title: "넥슨 고객센터(FC 온라인): 일부 인텔 그래픽 제품을 사용하는 PC에서 설치 또는 접속 중 튕김현상 발생", url: "https://cs.nexon.com/helpBoard/popuphelpview/26418" },
     communityReports: [],
-    keywords: ["FC 온라인", "경기 중 렉·튕김"],
+    keywords: ["FC 온라인", "경기 중 렉·튕김", "FC 온라인 렉", "FC 온라인 경기 중 튕김", "피파 온라인 렉"],
     lastUpdated: "2026-12-10"
   },
 
@@ -5965,7 +5965,7 @@ const gameErrors = [
 
     officialSource: { title: "넥슨 고객센터: 넥슨 아이디가 제재(이용제한) 되었을 경우에는 어떻게 해야 하나요?", url: "https://cs.nexon.com/helpBoard/popuphelpview/2046" },
     communityReports: [],
-    keywords: ["FC 온라인", "계정 이용 제한 이의신청"],
+    keywords: ["FC 온라인", "계정 이용 제한 이의신청", "FC 온라인 이의신청", "FC 온라인 계정 제한", "피파 온라인 이용 제한"],
     lastUpdated: "2026-12-10"
   },
   {
@@ -6048,7 +6048,7 @@ const gameErrors = [
 
     officialSource: { title: "Path of Exile 2 카카오게임즈 공식 홈페이지", url: "https://poe2.kakaogames.com/home" },
     communityReports: [],
-    keywords: ["패스 오브 엑자일 2", "패치 설치 실패"],
+    keywords: ["패스 오브 엑자일 2", "패치 설치 실패", "POE2 패치 오류", "패스 오브 엑자일2 업데이트 안됨", "POE2 패치 안됨"],
     lastUpdated: "2026-12-03"
   },
 
@@ -6094,7 +6094,7 @@ const gameErrors = [
 
     officialSource: { title: "Path of Exile 2 카카오게임즈 공식 홈페이지", url: "https://poe2.kakaogames.com/home" },
     communityReports: [],
-    keywords: ["패스 오브 엑자일 2", "서버 연결 끊김"],
+    keywords: ["패스 오브 엑자일 2", "서버 연결 끊김", "POE2 서버 끊김", "패스 오브 엑자일2 접속 끊김", "POE2 디스커넥트"],
     lastUpdated: "2026-12-03"
   },
 
@@ -6120,7 +6120,7 @@ const gameErrors = [
 
     officialSource: { title: "Microsoft: DirectX End-User Runtime", url: "https://www.microsoft.com/download/details.aspx?id=35" },
     communityReports: [],
-    keywords: ["패스 오브 엑자일 2", "그래픽 크래시"],
+    keywords: ["패스 오브 엑자일 2", "그래픽 크래시", "POE2 튕김", "패스 오브 엑자일2 크래시", "POE2 그래픽 오류"],
     lastUpdated: "2026-12-03"
   },
 
@@ -6146,7 +6146,7 @@ const gameErrors = [
 
     officialSource: { title: "Path of Exile 2 카카오게임즈 공식 홈페이지", url: "https://poe2.kakaogames.com/home" },
     communityReports: [],
-    keywords: ["패스 오브 엑자일 2", "로딩 화면 멈춤"],
+    keywords: ["패스 오브 엑자일 2", "로딩 화면 멈춤", "POE2 로딩 멈춤", "패스 오브 엑자일2 로딩 무한", "POE2 로딩 안됨"],
     lastUpdated: "2026-11-23"
   },
 
@@ -6173,7 +6173,7 @@ const gameErrors = [
 
     officialSource: { title: "Path of Exile 2 카카오게임즈 공식 홈페이지", url: "https://poe2.kakaogames.com/home" },
     communityReports: [],
-    keywords: ["패스 오브 엑자일 2", "실행 불가"],
+    keywords: ["패스 오브 엑자일 2", "실행 불가", "POE2 실행 안됨", "패스 오브 엑자일2 실행 오류", "POE2 시작 안됨"],
     lastUpdated: "2026-12-03"
   },
 
@@ -6302,7 +6302,7 @@ const gameErrors = [
 
     officialSource: { title: "아이온2 공식 고객지원(FAQ)", url: "https://help.plaync.com/faq/aion2" },
     communityReports: [],
-    keywords: ["아이온2", "로그인 서버 접속 오류"],
+    keywords: ["아이온2", "로그인 서버 접속 오류", "아이온2 S:8970", "아이온2 로그인 오류", "아이온2 서버 접속 오류"],
     lastUpdated: "2026-12-03"
   },
 
@@ -6327,7 +6327,7 @@ const gameErrors = [
 
     officialSource: { title: "아이온2 공식 고객지원(FAQ)", url: "https://help.plaync.com/faq/aion2" },
     communityReports: [],
-    keywords: ["아이온2", "접속 대기열"],
+    keywords: ["아이온2", "접속 대기열", "아이온2 대기열", "아이온2 접속 대기", "아이온2 서버 대기"],
     lastUpdated: "2026-12-03"
   },
 
@@ -6354,7 +6354,7 @@ const gameErrors = [
 
     officialSource: { title: "아이온2 공식 고객지원(FAQ) — 오버레이·실행 오류 안내", url: "https://help.plaync.com/faq/aion2" },
     communityReports: [],
-    keywords: ["아이온2", "크래시 · fatal error"],
+    keywords: ["아이온2", "크래시 · fatal error", "아이온2 튕김", "아이온2 fatal error", "아이온2 크래시"],
     lastUpdated: "2026-11-23"
   },
 
@@ -6381,7 +6381,7 @@ const gameErrors = [
 
     officialSource: { title: "아이온2 공식 고객지원(FAQ) — 설치·실행 오류 안내", url: "https://help.plaync.com/faq/aion2" },
     communityReports: [],
-    keywords: ["아이온2", "설치·실행 불가"],
+    keywords: ["아이온2", "설치·실행 불가", "아이온2 설치 오류", "아이온2 실행 안됨", "아이온2 실행 오류"],
     lastUpdated: "2026-11-23"
   },
 
@@ -6407,7 +6407,7 @@ const gameErrors = [
 
     officialSource: { title: "아이온2 공식 고객지원(FAQ)", url: "https://help.plaync.com/faq/aion2" },
     communityReports: [],
-    keywords: ["아이온2", "특정 캐릭터 접속 실패"],
+    keywords: ["아이온2", "특정 캐릭터 접속 실패", "아이온2 캐릭터 접속 안됨", "아이온2 캐릭터 로그인 오류", "아이온2 특정 캐릭터"],
     lastUpdated: "2026-12-03"
   },
   {
@@ -6548,7 +6548,7 @@ const gameErrors = [
 
     officialSource: { title: "Java 공식 다운로드 페이지", url: "https://www.java.com/ko/download/" },
     communityReports: [],
-    keywords: ["마인크래프트", "종료 코드 1"],
+    keywords: ["마인크래프트", "종료 코드 1", "마인크래프트 종료 코드 1", "마인크래프트 exit code 1", "마인크래프트 튕김"],
     lastUpdated: "2026-12-04"
   },
 
@@ -6573,7 +6573,7 @@ const gameErrors = [
 
     officialSource: { title: "마인크래프트 공식 다운로드 페이지", url: "https://www.minecraft.net/ko-kr/download" },
     communityReports: [],
-    keywords: ["마인크래프트", "런처 업데이트 실패"],
+    keywords: ["마인크래프트", "런처 업데이트 실패", "마인크래프트 런처 업데이트 오류", "Unable to update the Minecraft Native Launcher", "마인크래프트 런처 안됨"],
     lastUpdated: "2026-12-03"
   },
 
@@ -6600,7 +6600,7 @@ const gameErrors = [
 
     officialSource: { title: "Minecraft Forge 공식 다운로드", url: "https://files.minecraftforge.net/" },
     communityReports: [],
-    keywords: ["마인크래프트", "모드 크래시"],
+    keywords: ["마인크래프트", "모드 크래시", "마인크래프트 포지 튕김", "마인크래프트 모드 오류", "포지 모드 크래시"],
     lastUpdated: "2026-12-03"
   },
 
@@ -6630,7 +6630,7 @@ const gameErrors = [
 
     officialSource: {"title":"Minecraft 충돌·렉 문제 해결","url":"https://help.minecraft.net/hc/en-us/articles/27554449862285-Fix-Crashes-and-Lag-Issues-in-Minecraft"},
     communityReports: [],
-    keywords: ["마인크래프트", "렉 · 청크 로딩 지연"],
+    keywords: ["마인크래프트", "렉 · 청크 로딩 지연", "마인크래프트 렉", "마인크래프트 청크 로딩", "마인크래프트 프레임 저하"],
     lastUpdated: "2026-12-04"
   },
 
@@ -6657,7 +6657,7 @@ const gameErrors = [
 
     officialSource: { title: "마인크래프트 공식 홈페이지", url: "https://www.minecraft.net/ko-kr" },
     communityReports: [],
-    keywords: ["마인크래프트", "서버 접속 실패"],
+    keywords: ["마인크래프트", "서버 접속 실패", "마인크래프트 서버 접속 안됨", "마인크래프트 멀티플레이 오류", "마인크래프트 서버 연결 실패"],
     lastUpdated: "2026-12-03"
   },
   {
@@ -6756,7 +6756,7 @@ const gameErrors = [
 
     officialSource: { title: "EA 공식 지원: Apex 레전드 오류 코드 수정 방법", url: "https://help.ea.com/kr/help/apex-legends/apex-legends/apex-legends-error-codes/" },
     communityReports: [],
-    keywords: ["에이펙스 레전드", "오류 코드 110"],
+    keywords: ["에이펙스 레전드", "오류 코드 110", "에이펙스 오류 110", "에이펙스 110 오류", "Apex error code 110"],
     lastUpdated: "2026-12-04"
   },
 
@@ -6782,7 +6782,7 @@ const gameErrors = [
 
     officialSource: { title: "EA 공식 지원: Apex 레전드 오류 코드 수정 방법", url: "https://help.ea.com/kr/help/apex-legends/apex-legends/apex-legends-error-codes/" },
     communityReports: [],
-    keywords: ["에이펙스 레전드", "오류 코드 102122"],
+    keywords: ["에이펙스 레전드", "오류 코드 102122", "에이펙스 102122", "에이펙스 계정 연동 오류", "Apex error 102122"],
     lastUpdated: "2026-12-04"
   },
 
@@ -6808,7 +6808,7 @@ const gameErrors = [
 
     officialSource: { title: "EA 공식 지원: Apex 레전드 오류 코드 수정 방법", url: "https://help.ea.com/kr/help/apex-legends/apex-legends/apex-legends-error-codes/" },
     communityReports: [],
-    keywords: ["에이펙스 레전드", "code:net"],
+    keywords: ["에이펙스 레전드", "code:net", "에이펙스 code net", "에이펙스 연결 끊김", "Apex code:net"],
     lastUpdated: "2026-12-04"
   },
 
@@ -6835,7 +6835,7 @@ const gameErrors = [
 
     officialSource: { title: "EA 공식 지원: Apex 레전드 오류 코드 수정 방법", url: "https://help.ea.com/kr/help/apex-legends/apex-legends/apex-legends-error-codes/" },
     communityReports: [],
-    keywords: ["에이펙스 레전드", "시즌 업데이트 오류"],
+    keywords: ["에이펙스 레전드", "시즌 업데이트 오류", "에이펙스 시즌 업데이트 튕김", "에이펙스 실행 안됨", "에이펙스 업데이트 오류"],
     lastUpdated: "2026-12-04"
   },
 
@@ -6861,7 +6861,7 @@ const gameErrors = [
 
     officialSource: { title: "EA 공식 지원: Apex 레전드 오류 코드 수정 방법", url: "https://help.ea.com/kr/help/apex-legends/apex-legends/apex-legends-error-codes/" },
     communityReports: [],
-    keywords: ["에이펙스 레전드", "렉 · 핑 튐"],
+    keywords: ["에이펙스 레전드", "렉 · 핑 튐", "에이펙스 렉", "에이펙스 핑 튐", "에이펙스 프레임 드랍"],
     lastUpdated: "2026-12-03"
   },
   {
