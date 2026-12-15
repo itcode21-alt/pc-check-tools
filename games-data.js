@@ -1362,7 +1362,7 @@ const gameErrors = [
     title: "아무 오류 메시지 없이 게임이 실행되지 않는 문제",
     overview: "클릭해도 로딩 화면조차 뜨지 않고, 오류 메시지도 표시되지 않은 채 조용히 실행이 실패하는 경우입니다. 원인을 특정할 단서가 적어 단계별 점검이 필요합니다.",
     causes: [
-      "공식 출처 확인: 이 카드에는 연결된 공식 문서가 없고, 오류 메시지 없이 실행되지 않는 증상을 직접 다루는 공식 문서는 확인하지 못했습니다",
+      "공식 문서 범위(2026-12-15 확인): Riot 문서는 다운로드가 0%에서 멈추고 업데이트·실행이 안 될 때 Avast·AVG 같은 바이러스 검사 프로그램이 최신 패치와 충돌할 수 있다고 안내합니다. 오류 메시지 없이 실행되지 않는 증상 전반을 다루는 문서는 확인하지 못했습니다",
       "문서 외 가능성: Vanguard 드라이버가 백그라운드에서 멈춰 있는 경우",
       "문서 외 가능성: 그래픽 드라이버나 Windows가 오래된 경우",
       "문서 외 가능성: 이전 프로세스가 완전히 종료되지 않은 채 남아있는 경우"
@@ -1370,8 +1370,10 @@ const gameErrors = [
     solutions: [
       "**1단계 - 잔여 프로세스 확인 (문서 외 일반 점검):**\n① 작업 관리자에서 VALORANT·Riot·Vanguard 관련 프로세스가 남아있으면 모두 종료 후 재시도",
       "**2단계 - PC 재부팅 (문서 외 일반 점검):**\n① 재부팅 후 관리자 권한으로 재실행",
-      "**3단계 - 드라이버·Windows 업데이트 (문서 외 일반 점검):**\n① 그래픽 드라이버와 Windows를 최신 버전으로 업데이트"
+      "**3단계 - 드라이버·Windows 업데이트 (문서 외 일반 점검):**\n① 그래픽 드라이버와 Windows를 최신 버전으로 업데이트",
+      "**4단계 - Avast·AVG를 쓰고 있다면 (Riot 공식 안내):**\n① 바이러스 검사 프로그램을 일시적으로 수동 모드(passive mode)로 바꾼 뒤 발로란트를 업데이트하고, 끝나면 수동 모드를 다시 끕니다\n② 수동 모드에서는 위협에 노출될 수 있으니 업데이트하는 동안만 사용합니다\n③ Avast·AVG를 쓰지 않는데도 같은 증상이면 Riot 고객지원에 문의합니다"
     ],
+    officialSource: { title: "Riot 고객지원: 발로란트 업데이트 및 실행 불가", url: "https://support.riotgames.com/ko-kr/valorant/performance/cannot-update-and-launch-valorant" },
     communityReports: [
       { summary: "오류 메시지 없이 실행되지 않을 때의 종합 해결 가이드(bo3.gg 기사, 공식 문서 아님).", url: "https://bo3.gg/ko/valorant/articles/valorant-wont-launch-and-doesnt-show-an-error-message-a-comprehensive-troubleshooting-guide" }
     ],
@@ -1381,7 +1383,7 @@ const gameErrors = [
       "무반응",
       "오류 메시지 없음"
     ],
-    lastUpdated: "2026-12-03"
+    lastUpdated: "2026-12-15"
   },
   {
     id: "valorant-account-appeal",
