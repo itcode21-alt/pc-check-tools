@@ -32,7 +32,7 @@
       <header class="game-hero"><span class="tile-icon game-hero-tile"><img src="assets/icons/tools/game.svg" alt="" width="56" height="56" loading="lazy"></span><div class="game-hero-body">
         <p class="eyebrow">게임 오류 해결 · 블리자드</p>
         <div class="game-hero-titlerow"><h2>스타크래프트·스타크래프트2 오류 모음 — 원인과 해결 방법</h2><span class="game-genre-badge genre-aos">RTS</span></div>
-        <p class="game-hero-meta">대표 오류 9개 · 원인과 점검 순서</p>
+        <p class="game-hero-meta">대표 오류 10개 · 원인과 점검 순서</p>
       </div></header>
       <nav class="hub-quick" aria-label="대표 증상 바로가기"><strong>대표 증상 바로가기</strong><ul><li><a href="#starcraft-maintenance-check">접속이 안 될 때 점검 확인</a></li><li><a href="#starcraft-remastered-error-4-2">Error 4:2</a></li><li><a href="#starcraft2-battlenet-connect-fail">배틀넷 로그인·접속 불가</a></li></ul></nav>
       <details class="hub-check"><summary>서버 문제일까, 내 PC 문제일까? 30초 확인</summary><ol><li><a href="https://kr.support.blizzard.com/" target="_blank" rel="noopener noreferrer">블리자드 고객지원</a>에 점검·장애 공지가 있는지 봅니다. 있으면 PC 설정을 바꾸지 말고 기다립니다.</li><li>같은 시간에 다른 사람이나 다른 PC도 같은 증상이면 서버 쪽 문제일 수 있습니다.</li><li>내 PC에서만 반복되고 인터넷·다른 게임은 정상이면 위의 증상 항목부터 점검합니다.</li></ol><p class="hub-check-note">공식 공지 확인 외의 구분은 문서 외 일반 점검입니다.</p></details>
@@ -44,6 +44,7 @@
           <li><a href="#starcraft2-battlenet-connect-fail"><span class="jump-item-title">배틀넷 로그인 또는 게임 접속이 안 되는 문제 (배틀넷 접속 불가)</span><span class="jump-tag">접속/서버</span></a></li>
           <li><a href="#starcraft2-arcade-crash"><span class="jump-item-title">KR 서버에서 사용자지정 아케이드 맵에 입장하면 게임이 튕기는 문제 (사용자지정 아케이드 입장 시 튕김)</span><span class="jump-tag">접속/서버</span></a></li>
           <li><a href="#starcraft2-error-2-5-server-connect"><span class="jump-item-title">게임 서버에 처음 접속하는 단계에서 실패하는 오류(Error 2:5) (Failed to make initial server connection (Error 2:5))</span><span class="jump-tag">접속/네트워크</span></a></li>
+          <li><a href="#starcraft2-error-3-13-connect"><span class="jump-item-title">서버에 연결하는 데 문제가 있다며 나오는 스타크래프트 오류 3:13 (Error 3:13)</span><span class="jump-tag">접속/네트워크</span></a></li>
           <li><a href="#starcraft-maintenance-check"><span class="jump-item-title">접속이 안 될 때 서버 점검부터 확인 (스타크래프트 점검)</span><span class="jump-tag">접속/서버</span></a></li>
           <li><a href="#starcraft-remastered-error-4-2"><span class="jump-item-title">스타크래프트(리마스터) 배틀넷 접속·로그인 시 Error 4:2</span><span class="jump-tag">접속/서버</span></a></li>
         </ul></section>
@@ -185,6 +186,21 @@
       <h4>참고 자료</h4>
       <div class="link-list"><a href="https://kr.support.blizzard.com/ko/article/116109" target="_blank" rel="noopener noreferrer">블리자드 고객지원: 스타크래프트 II 접속 불가</a></div>
       </section>
+      <section class="game-err-card" data-group="net">
+      <header class="game-err-head"><h3 id="starcraft2-error-3-13-connect">서버에 연결하는 데 문제가 있다며 나오는 스타크래프트 오류 3:13 · Error 3:13</h3><div class="game-err-badges"><span class="game-err-chip">접속/네트워크</span><span class="game-err-chip game-err-chip--ref">참고 자료 있음</span></div></header>
+      <p>'지금 서버에 연결하는 데 문제가 있습니다. 잠시 기다렸다가 다시 시도해 주십시오. (오류 3:13)'가 표시되는 오류입니다. Blizzard 지원 문서는 오류 3:13을 연결 문제를 나타내는 것으로 설명하고 '연결 문제 해결' 문서의 단계를 시도하라고만 안내합니다. 원인이나 추가 해결법은 해당 문서에 없습니다.</p>
+      <h4>가능한 원인</h4>
+      <ul class="mini-list">
+          <li>연결 문제 (Blizzard 공식 문서의 설명). 구체적인 원인은 문서에 나와 있지 않습니다.</li>
+      </ul>
+      <h4>점검 순서</h4>
+      <ol class="mini-list">
+          <li><strong>1단계 - 연결 문제 해결 (Blizzard 공식 안내):</strong><br>① Blizzard 지원센터의 '연결 문제 해결' 문서에 나온 단계를 순서대로 시도</li>
+          <li><strong>2단계 - 문서 외 일반 점검:</strong><br>① Battle.net 앱과 게임을 모두 종료한 뒤 다시 실행<br>② 공유기·모뎀을 껐다 켜고, 가능하면 유선 연결이나 다른 네트워크와 비교<br>③ 위의 '접속이 안 될 때 서버 점검부터 확인' 항목으로 서버 점검 여부 확인</li>
+      </ol>
+      <h4>참고 자료</h4>
+      <div class="link-list"><a href="https://kr.support.blizzard.com/ko/help/article/000377511" target="_blank" rel="noopener noreferrer">블리자드 고객지원: 스타크래프트 오류 3:13</a></div>
+      </section>
       <section class="game-err-card" data-group="info">
       <header class="game-err-head"><h3 id="starcraft2-unexpected-error-crash">플레이 도중 '응용 프로그램에 예기치 않은 오류' 메시지와 함께 게임이 튕기는 문제 · 응용 프로그램에 예기치 않은 오류가 발생했습니다</h3><div class="game-err-badges"><span class="game-err-chip">실행/크래시</span><span class="game-err-chip game-err-chip--ref">참고 자료 있음</span></div></header>
       <p>'응용 프로그램에 예기치 않은 오류가 발생했습니다' 메시지와 함께 게임이 켜지지 않거나 멈추거나 꺼지는 문제입니다. 이 카드의 출처는 블리자드 공식 문서가 아니라 블리자드 포럼의 한 이용자(2023년)가 올린 정리 글입니다. 그 글은 원인을 윈도우에 자동 설치된 OneDrive의 문서 폴더 백업으로 설명하며, 공식 확인된 내용은 아닙니다.</p>
@@ -262,7 +278,7 @@
     <p class="footer-links"><a href="about.html">소개</a> · <a href="editorial-policy.html">작성 기준</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="terms.html">이용약관</a> · <a href="games-diagnostic.html">게임</a> · <a href="nas-diagnostic.html">NAS</a> · <a href="community-cases.html">해결 사례</a> · <a href="remote-support.html">원격지원</a> · <a href="contact.html">문의</a> · <a href="https://blog.naver.com/itcode21" target="_blank" rel="noopener">블로그</a></p>
   </footer>
   <script defer src="site.js?v=nav-lang-20261129a"></script>
-  <script defer src="search-index.js?v=poe2-titles-20261216"></script><script defer src="ui-init.js?v=init-cmd-20261120d"></script><script defer src="search-core.js"></script>
+  <script defer src="search-index.js?v=sc2-313-20261216"></script><script defer src="ui-init.js?v=init-cmd-20261120d"></script><script defer src="search-core.js"></script>
   <script defer src="search.js"></script>
   <script defer src="repair-cta.js?v=cta-tool-20261215a"></script>
   <script defer src="game-status.js?v=gstatus-20261117dx"></script>

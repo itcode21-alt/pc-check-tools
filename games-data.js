@@ -7071,6 +7071,23 @@ const gameErrors = [
     lastUpdated: "2026-11-28"
   },
   {
+    id: "starcraft2-error-3-13-connect",
+    game: "스타크래프트2",
+    category: "접속/네트워크",
+    errorCode: "Error 3:13",
+    title: "서버에 연결하는 데 문제가 있다며 나오는 스타크래프트 오류 3:13",
+    overview: "'지금 서버에 연결하는 데 문제가 있습니다. 잠시 기다렸다가 다시 시도해 주십시오. (오류 3:13)'가 표시되는 오류입니다. Blizzard 지원 문서는 오류 3:13을 연결 문제를 나타내는 것으로 설명하고 '연결 문제 해결' 문서의 단계를 시도하라고만 안내합니다. 원인이나 추가 해결법은 해당 문서에 없습니다.",
+    causes: ["연결 문제 (Blizzard 공식 문서의 설명). 구체적인 원인은 문서에 나와 있지 않습니다."],
+    solutions: [
+      "**1단계 - 연결 문제 해결 (Blizzard 공식 안내):**\n① Blizzard 지원센터의 '연결 문제 해결' 문서에 나온 단계를 순서대로 시도",
+      "**2단계 - 문서 외 일반 점검:**\n① Battle.net 앱과 게임을 모두 종료한 뒤 다시 실행\n② 공유기·모뎀을 껐다 켜고, 가능하면 유선 연결이나 다른 네트워크와 비교\n③ 위의 '접속이 안 될 때 서버 점검부터 확인' 항목으로 서버 점검 여부 확인"
+    ],
+    officialSource: { title: "블리자드 고객지원: 스타크래프트 오류 3:13", url: "https://kr.support.blizzard.com/ko/help/article/000377511" },
+    communityReports: [],
+    keywords: ["스타크래프트", "스타크래프트2", "Error 3:13", "3:13", "서버 연결 문제", "배틀넷"],
+    lastUpdated: "2026-12-16"
+  },
+  {
     id: "starcraft2-unexpected-error-crash",
     game: "스타크래프트2",
     category: "실행/크래시",
