@@ -421,7 +421,27 @@ https://itsvc.co.kr/windows-update-errors-guide.html
 https://itsvc.co.kr/windows-update-fail-loop.html
 ```
 
+## 26순위: 새 페이지·12/14 이후 본문 변경·검색 수요 페이지 (15개, 2026-12-16 제출 완료)
+```
+https://itsvc.co.kr/case-ram-one-stick-boot-bsod.html
+https://itsvc.co.kr/windows-update-tracker.html
+https://itsvc.co.kr/hardware-game-lag-fps-drop.html
+https://itsvc.co.kr/game-lol.html
+https://itsvc.co.kr/game-common.html
+https://itsvc.co.kr/hardware-gaming-reboot.html
+https://itsvc.co.kr/hardware-screen-flicker.html
+https://itsvc.co.kr/windows-disk-usage-100.html
+https://itsvc.co.kr/error-code-0x00000154.html
+https://itsvc.co.kr/error-code-0x000000ef.html
+https://itsvc.co.kr/game-valorant.html
+https://itsvc.co.kr/hardware-laptop-battery-drains-fast.html
+https://itsvc.co.kr/error-code-c0000005.html
+https://itsvc.co.kr/windows-activation-error.html
+https://itsvc.co.kr/graphics-driver-guide.html
+```
+
 ## 요청 기록
+- 2026-12-16: 26순위 15개(`case-ram-one-stick-boot-bsod`·`windows-update-tracker` 등 1묶음 11개, 2묶음 4개)를 사용자가 제출 완료.
 - 2026-12-16: 25순위 20개(가이드, 12/6 이후 본문 변경분)를 사용자가 제출 완료.
 - 2026-12-14: 급한 묶음 9개(`cpu-temperature-limits`·`game-fconline`·`game-poe2` 등)를 사용자가 제출 완료.
 - 2026-12-11: 22순위 5개(게임 허브)를 사용자가 제출 완료.
