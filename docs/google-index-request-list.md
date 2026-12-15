@@ -172,6 +172,7 @@ https://itsvc.co.kr/event-info-security-vbs.html
 4. 새 페이지를 만들면 1단계에, 본문을 크게 고치면 2단계에 전체 주소를 한 줄씩 적습니다.
 
 ## 최근 접수
+- 12/16 맥북(이어서): 3단계 1일차를 시도했으나 `event-distributedcom-10016`·`event-service-7000` 모두 "할당량 초과"로 0건 접수. 같은 날 앞서 3건(`game-valorant`·`game-lol`·`game-common`)과 12/16 새벽 2건을 접수한 뒤라 한도에 닿은 것으로 보임. 다음 첫 번째는 `event-distributedcom-10016`.
 - 12/16 맥북: 2건 접수(`windows-login-screen-freeze`·`windows-network-drive-error`), 대기 목록 완료, "할당량 초과" 없음. `windows-pc-slow`는 마지막 크롤링(12/15 03:36)이 수정(12/15 03:01) 뒤라 건너뜀. `windows-remote-desktop-not-connecting`·`windows-sleep-resume-fail`·`hardware-keyboard-specific-keys-not-working`은 이미 등록되어 있음.
 - 12/15 맥북(이어서): 디스플레이 드라이버 1건 접수, `windows-login-screen-freeze`에서 "할당량 초과"로 멈춤. 같은 날 접수한 14건이 일일 한도에 닿은 것으로 보임.
 - 12/15 2차 사례분 13개 접수(램 사례·0x9F·0xEF·0x154·듀얼 모니터·프레임 드랍·게임 재부팅·그래픽 고주파·화면 안 나옴·화면 찢어짐·USB·Windows 11 업그레이드·로그인 후 검은 화면). 그래픽 고주파 페이지는 구글에 등록되지 않은 상태였음.
