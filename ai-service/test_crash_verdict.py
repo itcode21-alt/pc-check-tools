@@ -418,3 +418,35 @@ if __name__ == "__main__":
             print("FAIL", name, "->", repr(exc))
     print(f"{len(tests) - failed}/{len(tests)} passed")
     raise SystemExit(1 if failed else 0)
+
+
+def test_tracker_keeps_back_to_back_cuts_but_pairs_41_with_6008():
+    # 부팅 직후 연달아 꺼진 두 번(5분 간격)은 서로 다른 종료다. 41과 6008은 같은 종료의 한 쌍이다.
+    boots = [_m(0), _m(7), _m(20)]
+    all_times = [_m(1), _m(2), _m(7.1), _m(12), _m(20.1)]
+    u = [{"t": _m(7), "code": None, "power_button": False, "source": "kp41"},
+         {"t": _m(7.05), "code": None, "power_button": False, "source": "6008"},
+         {"t": _m(20), "code": None, "power_button": False, "source": "kp41"},
+         {"t": _m(20.05), "code": None, "power_button": False, "source": "6008"}]
+    assert len(ST.derive(u, boots, all_times, [])) == 2
+    same = [{"t": _m(7), "code": None, "power_button": False, "source": "kp41"},
+            {"t": _m(12), "code": None, "power_button": False, "source": "kp41"}]
+    assert len(ST.derive(same, boots, all_times, [])) == 2          # 같은 종류는 아무리 가까워도 합치지 않는다
+
+
+def test_summary_rate_uses_crashing_period_and_reports_quiet_days():
+    sd = [{"time": T0 + timedelta(hours=h), "loggedAt": T0 + timedelta(hours=h, minutes=2), "kind": "power-cut", "code": None,
+           "uptimeMinutes": 30.0, "precursors": {}, "approximate": False} for h in range(0, 49, 4)]      # 13회, 2일간
+    s = ST.summarize(sd, 9.0, T0, T0 + timedelta(days=9))
+    assert s["count"] == 13 and s["activeDays"] == 2.0 and s["perDay"] == 6.5
+    assert s["spanDays"] == 9.0 and 6.9 <= s["quietDays"] <= 7.1
+    assert ST.summarize(sd, 9.0)["perDay"] == round(13 / 9.0, 1)     # first가 없으면 예전 계산 그대로
+
+
+def test_verdict_states_quiet_period_and_off_gap():
+    e = _sd_evtx(13, none=13, storms=False)
+    e["shutdownSummary"].update({"activeDays": 2.0, "quietDays": 6.5, "perDay": 6.5})
+    e["offGaps"] = [{"start": "2026-11-02T01:00:00+00:00", "end": "2026-11-05T08:00:00+00:00", "hours": 79.0}]
+    out = V.build([], e, None, None)
+    txt = " ".join(out["evidence"])
+    assert "꺼지던 기간 2.0일" in txt and "6.5일 동안 예기치 않은 종료가 없습니다" in txt and "79시간" in txt

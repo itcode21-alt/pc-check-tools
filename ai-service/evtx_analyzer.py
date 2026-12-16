@@ -7,6 +7,7 @@ from collections import Counter
 from datetime import datetime, timedelta
 
 import evtx_reader
+from bisect import bisect_right
 import shutdown_tracker
 
 WHEA = "microsoft-windows-whea-logger"
@@ -69,6 +70,8 @@ EVENT_CATEGORY = {
 }
 # 종료 직전(전조) 기록으로 셀 범주. power는 종료 자체라 제외한다.
 PRECURSOR_CATEGORIES = {"display", "storage", "memory", "thermal", "cpu_hw"}
+CLOCK_STEP_MIN_MS = 60_000      # 시스템 시계가 이 이상 갑자기 바뀐 경우만 기록(NTP 미세 보정은 제외)
+OFF_GAP_MIN_HOURS = 12          # 정상 종료 뒤 이만큼 꺼져 있다 켜지면 '수리·부품 교체 등으로 쉰 구간'으로 본다
 BOOT_EVENTS = {("microsoft-windows-kernel-general", 12), ("eventlog", 6005)}
 PROVIDER_CATEGORY = {"nvlddmkm": "display", "amdkmdag": "display", "amdkmdap": "display", "atikmpag": "display"}
 
@@ -267,7 +270,22 @@ def _want(provider: str, event_id: int) -> bool:
     p = provider.lower()
     return (p == WHEA
             or (p == "microsoft-windows-wer-systemerrorreporting" and event_id == 1001)
-            or (p == "microsoft-windows-kernel-power" and event_id == 41))
+            or (p == "microsoft-windows-kernel-power" and event_id == 41)
+            or (p == "microsoft-windows-kernel-general" and event_id == 1))
+
+
+def _off_gaps(clean_stops, boots) -> list:
+    """정상 종료(EventLog 6006) 뒤 OFF_GAP_MIN_HOURS 이상 꺼져 있다가 켜진 구간. 부품 교체·수리·장기 미사용 후보."""
+    boots = sorted(boots)
+    out = []
+    for t in sorted(clean_stops):
+        i = bisect_right(boots, t)
+        if i >= len(boots):
+            continue
+        hours = (boots[i] - t).total_seconds() / 3600.0
+        if hours >= OFF_GAP_MIN_HOURS:
+            out.append({"start": t.isoformat(), "end": boots[i].isoformat(), "hours": round(hours, 1)})
+    return out[:10]
 
 
 def _quality(total, first, last, skipped, truncated, distinct, levels, whea_total, whea_located) -> dict:
@@ -327,6 +345,8 @@ def analyze(data: bytes) -> dict:
     precursors: list = []
     tl_buckets: dict = {}
     tl_names: dict = {}
+    clean_stops: list = []
+    clock_steps: list = []
 
     for r in evtx_reader.iter_records(data, want_data=_want, stats=stats):
         total += 1
@@ -349,6 +369,8 @@ def analyze(data: bytes) -> dict:
                 boots.append(r.time)
             if cat in PRECURSOR_CATEGORIES:
                 precursors.append((r.time, cat))
+            if prov == "eventlog" and r.event_id == 6006:
+                clean_stops.append(r.time)
             if prov == "eventlog" and r.event_id == 6008:
                 unexpected.append({"t": r.time, "code": None, "power_button": False, "source": "6008"})
 
@@ -385,6 +407,10 @@ def analyze(data: bytes) -> dict:
                 if m:
                     bugchecks.append({"time": r.time.isoformat() if r.time else None, "code": "0x" + m.group(1).upper().lstrip("0").rjust(1, "0")})
                     break
+        elif prov == "microsoft-windows-kernel-general" and r.event_id == 1 and r.data and r.time is not None:
+            delta = _int(r.data.get("TimeDeltaInMs"), None)
+            if delta is not None and abs(delta) >= CLOCK_STEP_MIN_MS:
+                clock_steps.append({"time": r.time.isoformat(), "deltaSec": round(delta / 1000.0, 1)})
         elif prov == "microsoft-windows-kernel-power" and r.event_id == 41 and r.data:
             code = r.data.get("BugcheckCode")
             if r.time is not None:
@@ -475,7 +501,9 @@ def analyze(data: bytes) -> dict:
     return {
         "analysisQuality": quality,
         "shutdowns": shutdown_tracker.to_json(shutdowns),
-        "shutdownSummary": shutdown_tracker.summarize(shutdowns, span_days),
+        "shutdownSummary": shutdown_tracker.summarize(shutdowns, span_days, first, last),
+        "offGaps": _off_gaps(clean_stops, boots),
+        "clockSteps": sorted(clock_steps, key=lambda c: -abs(c["deltaSec"]))[:10],
         "totalEvents": total,
         "skippedRecords": stats.get("skipped", 0),
         "truncated": bool(stats.get("truncated")),

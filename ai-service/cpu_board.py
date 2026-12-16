@@ -12,6 +12,8 @@ CPU와 메인보드는 소켓·칩셋 세대가 맞아야 해서 다른 부품�
 """
 from typing import Optional
 
+import part_swaps
+
 LEAN_GAP = 1.0      # 두 점수 차이가 이보다 작으면 '가리기 어려움'
 
 TESTS = [
@@ -77,6 +79,7 @@ def assess(dumps: list, evtx: Optional[dict], swaps: list, known: dict, hwinfo: 
             rc.append(f"알려진 문제가 있는 모델: {it['title']}(CPU·소켓 모두 손상될 수 있음)")
 
     by = {s["part"]: s for s in swaps}
+    skip = part_swaps.superseded(swaps, evtx, dumps)      # 앞선 교체 뒤에 이미 멎었다면 뒤의 교체는 원인 근거로 세지 않는다
     t = by.get("cputest")
     if t:
         if t["result"] == "error":
@@ -87,7 +90,7 @@ def assess(dumps: list, evtx: Optional[dict], swaps: list, known: dict, hwinfo: 
             rb.append("CPU 진단 도구 통과(CPU 완전 배제는 아님)")
     for part, if_rep, if_res in (("cpu", "board", "cpu"), ("board", "cpu", "board")):
         s = by.get(part)
-        if not s:
+        if not s or part in skip:
             continue
         name = "CPU" if part == "cpu" else "메인보드"
         if s["result"] == "repeated":

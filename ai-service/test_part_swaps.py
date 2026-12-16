@@ -239,3 +239,74 @@ def test_shutdown_counts_explain_the_difference_between_total_and_power_cuts():
     assert "24회(예기치 않은 종료 25회 중 전원 버튼 강제 종료 1회는 제외)" in v["powerOffFollowup"]["reason"]
     lines = v["serviceAdvice"].get("handoff") or []
     assert any("예기치 않은 종료 25회(블루스크린 없이 전원 차단 23회" in h and "전원 버튼 강제 종료 1회" in h for h in lines)
+
+
+# ── 여러 부품을 연달아 바꾼 경우: 앞선 교체에서 이미 멎었다면 뒤의 교체는 원인으로 세지 않는다 ──
+def _swaps(*items):
+    return P.normalize([{"part": p, "result": "resolved", "date": d} for p, d in items])
+
+
+def test_later_swap_is_not_credited_when_symptom_already_stopped_after_earlier_swap():
+    ev = _evtx_cuts(CUTS)                       # 12/07~12/08 크래시, 이후 없음
+    sw = _swaps(("board", "2026-12-12"), ("cpu", "2026-12-14"))
+    sup = P.superseded(sw, ev, [])
+    assert set(sup) == {"cpu"} and sup["cpu"]["part"] == "board"
+    cb = cpu_board.assess([], ev, sw, {}, None, ["cpu_hw"])
+    assert cb["lean"] == "board"                # 보드 교체만 점수에 들어감(4.0 vs 0)
+    assert cb["cpu"] == 0 and cb["board"] >= 4
+
+
+def test_swap_after_a_crash_is_still_credited():
+    ev = _evtx_cuts(CUTS + [datetime(2026, 12, 13, 9)])          # 보드 교체 뒤에도 크래시가 있었다
+    sw = _swaps(("board", "2026-12-12"), ("cpu", "2026-12-14"))
+    assert P.superseded(sw, ev, []) == {}
+
+
+def test_short_gap_between_swaps_is_not_enough_to_decide():
+    ev = _evtx_cuts(CUTS)
+    sw = _swaps(("board", "2026-12-12T10:00"), ("cpu", "2026-12-12T20:00"))   # 10시간 차이
+    assert P.superseded(sw, ev, []) == {}
+
+
+def test_no_crashes_in_log_means_no_judgement():
+    ev = {"shutdowns": [], "timeRange": {}}
+    assert P.superseded(_swaps(("board", "2026-12-12"), ("cpu", "2026-12-14")), ev, []) == {}
+
+
+def test_recurrence_rate_uses_the_period_it_was_actually_crashing():
+    # 1.5일간 9번 꺼지고(하루 6회), 그 뒤 5일 쉬었다가 교체: 쉰 기간까지 나누면 빈도가 1.4회/일로 낮게 잡힌다.
+    when = datetime(2026, 12, 14, tzinfo=KST)
+    before = sorted(t.replace(tzinfo=KST) for t in CUTS)
+    txt = P._no_recurrence_chance(before, when, before[0] - timedelta(hours=1), when + timedelta(days=2))
+    assert "하루 약 6.0회" in txt
+
+
+# ── 보드 +12V와 그래픽카드 12V 입력의 격차 ──
+def _hw(end, mean12, gpu12, **kw):
+    d = {"end": end, "abrupt": False, "last": {}, "min12": mean12 - 0.2, "mean12": mean12, "gpu12": gpu12}
+    d.update(kw)
+    return d
+
+
+def test_board_only_low_12v_points_to_board_not_psu_and_notes_it_resolved_later():
+    ev = _evtx_cuts(CUTS)
+    logs = [_hw("2026-12-08T10:00:00", 11.6, 12.3), _hw("2026-12-14T10:00:00", 12.0, 11.95)]
+    v = V.build([], ev, None, {"types": ["power-off"], "hwinfo": logs})
+    text = " ".join(v["evidence"])
+    assert "보드 +12V가 같은 PC의 그래픽카드 12V 입력보다 평균 0.7~0.7V 낮게" in text
+    assert "파워 출력 저하보다 보드의" in text and "이후 기록 1개에서는 격차가" in text and "단일 PC 관찰" in text
+    assert v["hwinfoSummary"]["v12Gap"]["bigFiles"] == 1 and v["hwinfoSummary"]["v12Gap"]["resolvedLater"] is True
+
+
+def test_both_rails_low_is_not_read_as_board_gap():
+    # 보드와 그래픽카드가 함께 낮으면 파워 출력 저하이므로 격차(보드 쪽) 근거로 쓰지 않는다.
+    v = V.build([], _evtx_cuts(CUTS), None, {"types": ["power-off"], "hwinfo": [_hw("2026-12-08T10:00:00", 11.0, 11.3)]})
+    assert "그래픽카드 12V 입력보다" not in " ".join(v["evidence"])
+    v2 = V.build([], _evtx_cuts(CUTS), None, {"types": ["power-off"], "hwinfo": [dict(_hw("2026-12-08T10:00:00", 11.5, 12.3), mean12=None)]})
+    assert v2["hwinfoSummary"]["v12Gap"] is None             # 평균을 못 읽은 기록은 비교하지 않는다
+
+
+def test_small_gap_adds_no_evidence():
+    v = V.build([], _evtx_cuts(CUTS), None, {"types": ["power-off"], "hwinfo": [_hw("2026-12-08T10:00:00", 12.0, 11.95)]})
+    assert "그래픽카드 12V 입력보다" not in " ".join(v["evidence"])
+    assert v["hwinfoSummary"]["v12Gap"]["bigFiles"] == 0

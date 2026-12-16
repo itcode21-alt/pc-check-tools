@@ -567,7 +567,18 @@ def build(dumps: list, evtx: Optional[dict], hardware: Optional[dict] = None, sy
         kind_ko = {"bsod": "블루스크린 후 재시작", "power-cut": "블루스크린 없이 전원 차단", "power-button": "전원 버튼 강제 종료", "unknown": "원인 미상"}
         kinds = ", ".join(f"{kind_ko.get(k, k)} {v}회" for k, v in (ss.get("kinds") or {}).items())
         per_day = f", 하루 평균 {ss['perDay']}회" if ss.get("perDay") else ""
-        evidence.append(f"이벤트 로그의 예기치 않은 종료 {n_sd}회(기간 {ss.get('spanDays')}일{per_day}): {kinds}")
+        span_txt = f"꺼지던 기간 {ss['activeDays']}일" if ss.get("activeDays") and ss.get("quietDays", 0) >= 1 else f"기간 {ss.get('spanDays')}일"
+        evidence.append(f"이벤트 로그의 예기치 않은 종료 {n_sd}회({span_txt}{per_day}): {kinds}")
+        if ss.get("quietDays", 0) >= 1:
+            gaps = (evtx or {}).get("offGaps") or []
+            gap_txt = ""
+            if gaps:
+                g0 = gaps[-1]
+                g_end = _dt(g0.get("end"))
+                gap_txt = (f" 마지막 종료 뒤 정상 종료 상태로 {g0['hours']:g}시간 꺼져 있다가 "
+                           f"{g_end.astimezone(timezone(timedelta(hours=9))).strftime('%m/%d %H:%M') if g_end else ''}에 다시 켜졌습니다(수리·부품 교체 구간일 수 있음).")
+            evidence.append(f"마지막 예기치 않은 종료 이후 로그 끝까지 {ss['quietDays']:g}일 동안 예기치 않은 종료가 없습니다.{gap_txt}"
+                            " 이 기간 동안 PC를 켜 둔 시간이 충분한지(켜진 부팅 횟수·사용 시간)는 로그의 부팅 기록으로 함께 확인하세요.")
         wp = ss.get("withPrecursor") or {}
         if n_sd >= 2:
             g = wp.get("pcie_gpu", 0)

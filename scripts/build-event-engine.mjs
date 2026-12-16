@@ -5,8 +5,8 @@ import fs from "node:fs";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 
-const root = fileURLToPath(new URL("..", import.meta.url));
-const src = fs.readFileSync(root + "app-diagnostic-tool.js", "utf8").split("\n");
+const root = fileURLToPath(new URL("..", import.meta.url));     // Windows에서 pathname은 "/C:/…"라 경로가 깨진다
+const src = fs.readFileSync(root + "app-diagnostic-tool.js", "utf8").replace(/\r\n/g, "\n").split("\n");
 const lineOf = (re, from = 0) => {
   const i = src.findIndex((line, n) => n >= from && re.test(line));
   if (i < 0) throw new Error(`앵커를 찾지 못함: ${re}`);
@@ -57,7 +57,7 @@ ${parts.join("\n\n")}
 `;
 const target = root + "event-engine.js";
 if (process.argv.includes("--check")) {
-  const current = fs.existsSync(target) ? fs.readFileSync(target, "utf8") : "";
+  const current = fs.existsSync(target) ? fs.readFileSync(target, "utf8").replace(/\r\n/g, "\n") : "";   // Windows 체크아웃(CRLF)에서도 비교되게
   if (current !== out) { console.error("❌ event-engine.js가 app-diagnostic-tool.js와 다릅니다. node scripts/build-event-engine.mjs 를 실행하세요."); process.exit(1); }
   console.log("✓ event-engine.js 최신");
 } else {

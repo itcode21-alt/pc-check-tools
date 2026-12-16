@@ -12,7 +12,9 @@ from statistics import median, pstdev
 
 PRECURSOR_WINDOW = timedelta(minutes=10)
 BOOT_LOOKBACK = timedelta(minutes=30)
-DEDUPE_WINDOW = timedelta(minutes=15)
+# Kernel-Power 41과 EventLog 6008은 같은 부팅에서 몇 초 간격으로 한 쌍씩 기록된다(실측 최대 약 5초).
+# 같은 종류끼리는 절대 합치지 않는다: 부팅 직후 연달아 꺼진 두 번은 서로 다른 종료다.
+DEDUPE_WINDOW = timedelta(seconds=120)
 _KST = timezone(timedelta(hours=9))
 
 
@@ -29,9 +31,11 @@ def derive(unexpected, boots, all_times, precursors):
 
     merged = []
     for u in sorted(unexpected, key=lambda x: x["t"]):
-        if merged and (u["t"] - merged[-1]["t"]) <= DEDUPE_WINDOW:
-            if merged[-1]["source"] != "kp41" and u["source"] == "kp41":
-                merged[-1] = u
+        last = merged[-1] if merged else None
+        if (last is not None and not last.get("_paired") and last["source"] != u["source"]
+                and (u["t"] - last["t"]) <= DEDUPE_WINDOW):
+            keep = u if (last["source"] != "kp41" and u["source"] == "kp41") else last
+            merged[-1] = dict(keep, _paired=True)
             continue
         merged.append(u)
 
@@ -70,7 +74,13 @@ def derive(unexpected, boots, all_times, precursors):
     return out
 
 
-def summarize(shutdowns, span_days):
+def summarize(shutdowns, span_days, first=None, last=None):
+    """종료 요약. first/last는 로그의 첫·끝 이벤트 시각.
+
+    perDay는 '꺼지던 기간'(첫 기록~마지막 예기치 않은 종료)으로 나눈다. 부품을 바꾼 뒤 며칠 멀쩡히 켜져 있던
+    기간까지 나누면 하루 평균이 실제보다 훨씬 낮게 나와 증상이 약했던 것처럼 보이기 때문이다.
+    quietDays는 마지막 종료 이후 로그 끝까지 예기치 않은 종료 없이 지난 기간이다.
+    """
     n = len(shutdowns)
     if not n:
         return {"count": 0}
@@ -88,10 +98,16 @@ def summarize(shutdowns, span_days):
     for s in shutdowns:
         for cat in s["precursors"]:
             with_pre[cat] += 1
+    last_t = max(s["loggedAt"] for s in shutdowns)
+    active_days = (max(s["time"] for s in shutdowns) - first).total_seconds() / 86400.0 if first else span_days
+    quiet_days = (last - last_t).total_seconds() / 86400.0 if last and last > last_t else 0.0
     return {
         "count": n,
-        "perDay": round(n / span_days, 1) if span_days >= 1 else None,
+        "perDay": round(n / active_days, 1) if active_days >= 1 else None,
         "spanDays": round(span_days, 1),
+        "activeDays": round(active_days, 1),
+        "lastLoggedAt": last_t.isoformat(),
+        "quietDays": round(quiet_days, 1),
         "kinds": dict(kinds),
         "medianUptimeMin": med,
         "uptimeConsistent": consistent,

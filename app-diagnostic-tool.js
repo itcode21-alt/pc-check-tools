@@ -1755,6 +1755,13 @@ const analyzeHardwareLog = (rawValue, forcedFormat) => {
         addItem(steps, "전압 처짐 시각과 재부팅·다운 시각을 대조");
         addItem(steps, "가능하다면 여유 있는 다른 PSU로 교차 테스트");
         addItem(focus, "PSU 12V/5V 전압 안정성");
+        // 같은 파워의 12V를 보드는 낮게, 그래픽카드 입력은 정상으로 읽으면 파워 출력보다 보드 쪽(센서·12V 경로)일 수 있다.
+        const boardRail = railMetrics.find((metric) => metric.key === "psuMain12v");
+        const gpuRail = railMetrics.find((metric) => metric.key === "gpu12vInput");
+        if (boardRail && gpuRail && gpuRail.status === "normal" && Number.isFinite(boardRail.average) && Number.isFinite(gpuRail.average) && gpuRail.average - boardRail.average >= 0.5) {
+          addDiagnosis("info", "보드 +12V만 낮게 읽힙니다 — 파워보다 보드 쪽을 먼저 보세요", `같은 파워에서 나온 12V인데 그래픽카드 입력은 평균 ${gpuRail.average.toFixed(2)}V로 정상이고 보드 +12V는 평균 ${boardRail.average.toFixed(2)}V로 ${(gpuRail.average - boardRail.average).toFixed(1)}V 낮습니다. 파워 출력이 처진 것이라면 두 값이 함께 낮아야 하므로, 보드의 12V 경로(24핀·CPU 전원 커넥터 접촉, 보드 전원부)나 보드 센서 쪽일 가능성이 있습니다. 보드 센서는 오차가 커서 단독 근거로 쓰지 말고, 다른 부품에서도 증상이 반복되는지와 함께 판단하세요(단일 PC 관찰 기반).`);
+          addItem(parts, "메인보드 전원부·24핀/CPU 전원 커넥터");
+        }
       }
       const powerMetrics = hwinMetrics.filter((metric) => ["cpuPower", "gpuPower"].includes(metric.key));
       if (powerMetrics.length) {
@@ -1813,7 +1820,7 @@ const analyzeHardwareLog = (rawValue, forcedFormat) => {
         addDiagnosis("medium", "센서 구성이 기록 중에 바뀌었습니다", `${cc.atText ? `${cc.atText}부터 ` : ""}행의 열 수가 ${cc.from}개에서 ${cc.to}개로 바뀌었습니다(${cc.changedRows.toLocaleString()}개 행). ${more ? `새로 잡힌 센서 ${cc.to - cc.from}개는 헤더에 이름이 없어 분석에서 제외했습니다.` : "일부 센서 값이 빠진 행입니다."} 기존 센서 값은 그대로 분석했지만, 기록 중 장치가 연결·분리됐을 수 있으니 이 시각 전후의 결과는 주의해서 보세요. HWiNFO 기록을 새로 시작하면 헤더가 다시 만들어집니다.`);
       }
       if (hwinQuality?.gapCount) {
-        addDiagnosis("medium", "센서 기록에 시간 공백이 있습니다", `기록 간격이 평소보다 크게 벌어진 구간이 ${hwinQuality.gapCount}개 있습니다. 화면 꺼짐이나 재부팅 시각이 이 공백과 겹치면 로그만으로는 원인을 확정하기 어렵습니다.`);
+        addDiagnosis("medium", "센서 기록에 시간 공백이 있습니다", `기록 간격이 평소보다 크게 벌어진 구간이 ${hwinQuality.gapCount}개 있습니다. 화면 꺼짐이나 재부팅 시각이 이 공백과 겹치면 로그만으로는 원인을 확정하기 어렵습니다. 공백이 꺼짐이 아니라 Windows가 시계를 갑자기 맞춘 것(NTP 시간 동기화, 이벤트 로그 Kernel-General 1)일 수도 있으니, 이벤트 로그를 함께 올려 같은 시각에 시계 변경 기록이 있는지 확인하세요.`);
       }
       const sustainedHot = otherThermal.filter((metric) => metric.sustainedSeconds >= 30 && !metric.limit);
       if (sustainedHot.length) {

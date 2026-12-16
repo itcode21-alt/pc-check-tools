@@ -1792,6 +1792,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\
       gpuW: [/^(GPU Power|GPU 전력 소비) \[W\]$/i],
       gpuTemp: [/^(GPU Temperature|GPU 온도) \[°C\]$/i],
       v12: [/^\+12V \[V\]$/i], v5: [/^\+5V \[V\]$/i],
+      g12: [/^GPU PCIe \+?12V (Input Voltage|입력 전압) \[V\]$/i],
       whea: [/^(Total Errors|총 오류) \[\]$/i],
     };
     const hwCell = (s) => (s || '').replace(/^"|"$/g, '').trim();
@@ -1821,8 +1822,15 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\
       const rows = lines.filter((l) => /^\d{1,2}\.\d{1,2}\.\d{4},/.test(l));
       if (!rows.length) throw new Error('측정 기록 줄을 찾지 못했습니다.');
       const num = (cells, k) => { if (col[k] == null) return null; const v = parseFloat(cells[col[k]]); return Number.isFinite(v) ? v : null; };
-      let min12 = null;
-      if (col.v12 != null) for (const r of rows) { const v = parseFloat(r.split(',')[col.v12]); if (v > 5 && (min12 === null || v < min12)) min12 = v; }
+      let min12 = null, sum12 = 0, sumG = 0, nBoth = 0;
+      if (col.v12 != null) for (const r of rows) {
+        const cells = r.split(',');
+        const v = parseFloat(cells[col.v12]);
+        if (v > 5 && (min12 === null || v < min12)) min12 = v;
+        // 같은 파워에서 나온 12V를 보드와 그래픽카드가 각각 잰 값의 평균 격차(보드 센서·12V 경로 점검용)
+        const g = col.g12 != null ? parseFloat(cells[col.g12]) : NaN;
+        if (v > 5 && g > 5) { sum12 += v; sumG += g; nBoth += 1; }
+      }
       const first = rows[0].split(','), last = rows[rows.length - 1].split(',');
       const groupLine = lines[lines.length - 1].startsWith(',') ? lines[lines.length - 1].split(',').map(hwCell) : null;
       let cpuModel = '', boardModel = '', gpuModel = '';
@@ -1837,6 +1845,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\
       return {
         fileName: file.name, start: hwTime(first[0], first[1]), end: hwTime(last[0], last[1]), abrupt: !groupLine,
         cpuModel, boardModel, gpuModel, min12, wheaErrors: num(last, 'whea'),
+        mean12: nBoth >= 30 ? Math.round(sum12 / nBoth * 1000) / 1000 : null, gpu12: nBoth >= 30 ? Math.round(sumG / nBoth * 1000) / 1000 : null,
         last: { cpuW: num(last, 'cpuW'), cpuTemp: num(last, 'cpuTemp'), gpuW: num(last, 'gpuW'), gpuTemp: num(last, 'gpuTemp'), v12: num(last, 'v12'), v5: num(last, 'v5') },
       };
     }

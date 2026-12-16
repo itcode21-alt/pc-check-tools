@@ -125,6 +125,29 @@ def _fmt(t: datetime) -> str:
     return t.astimezone(_KST).strftime("%m/%d %H:%M")
 
 
+MIN_STABLE_BEFORE_NEXT_SWAP = timedelta(hours=24)
+
+
+def superseded(swaps: list, evtx: Optional[dict], dumps: list) -> dict:
+    """'바꾼 뒤 사라짐'이 여러 개일 때, 앞선 교체 뒤에 이미 멈춘 경우 뒤의 교체를 공으로 치지 않기 위한 대조.
+
+    로그에 앞선 교체(E) 전의 크래시가 있고, E 이후 다음 교체(S)까지 최소 24시간 동안 크래시가 하나도 없으면
+    증상은 E에서 멎은 것이다. 그러면 S의 'resolved'는 원인 지목 근거로 쓰지 않는다. {S.part: E 교체} 를 돌려준다.
+    교체 시각이 없거나 로그에 크래시가 없으면 판단하지 않는다(빈 dict).
+    """
+    crashes = _crash_times(evtx, dumps)
+    out = {}
+    done = sorted((x for x in swaps if x["part"] in PARTS and x["result"] == "resolved" and x["date"]), key=lambda x: x["date"])
+    for i, later in enumerate(done):
+        for earlier in done[:i]:
+            if later["date"] - earlier["date"] < MIN_STABLE_BEFORE_NEXT_SWAP:
+                continue
+            if any(t < earlier["date"] for t in crashes) and not any(earlier["date"] <= t < later["date"] for t in crashes):
+                out[later["part"]] = earlier
+                break
+    return out
+
+
 def apply(sc, swaps: list, evtx: Optional[dict], dumps: list, evidence: list, next_evidence: list) -> list:
     """점수를 조정하고 근거 문장을 더한다. 화면 한계 문구에 덧붙일 문장 목록을 돌려준다."""
     if not swaps:
@@ -172,6 +195,15 @@ def apply(sc, swaps: list, evtx: Optional[dict], dumps: list, evidence: list, ne
                     sc.add("cpu_hw", power_before * CPU_BOARD_SHARE, "swap",
                            "파워를 바꿔도 전원이 끊기는 종료가 반복돼, 같은 모양으로 기록되는 CPU·메인보드 쪽 가능성이 상대적으로 커졌습니다.")
         else:   # resolved
+            pre = superseded(swaps, evtx, dumps).get(part)
+            if pre is not None:
+                pname = PARTS[pre["part"]][0]
+                chance = _no_recurrence_chance([t for t in crashes if t < pre["date"]], pre["date"], log_start, when)
+                evidence.append(f"부품 교체: {josa(name, '을', '를')} 바꾸기 전({_fmt(when)})에 이미 {pname} 교체({_fmt(pre['date'])}) 뒤 "
+                                f"{(when - pre['date']).total_seconds() / 3600:.0f}시간 동안 크래시가 없었습니다 → 증상은 {pname} 교체 때 멎은 것으로 보고, "
+                                f"{name} 교체는 원인 지목 근거로 쓰지 않았습니다." + (chance or ""))
+                limits.append(f"{name} 교체 전에 이미 증상이 멎어 있어서, {name}이(가) 원인이라는 근거는 이 로그에서 나오지 않습니다(교체 자체는 해가 없지만 필요했다는 증거도 없음).")
+                continue
             if when and after:
                 evidence.append(f"부품 교체: {josa(name, '을', '를')} 바꾼 뒤 증상이 사라졌다고 입력했지만, 교체 시각({_fmt(when)}) 뒤에도 로그·덤프에 크래시 {len(after)}회가 있습니다. "
                                 "교체 시각이나 재발 여부를 다시 확인해 주세요.")
@@ -210,6 +242,11 @@ def _no_recurrence_chance(before: list, when: Optional[datetime], log_start, log
     if not when or not before or not log_start or not log_end or log_end <= when:
         return None
     days_before = (when - max(log_start, before[0] - timedelta(hours=1))).total_seconds() / 86400
+    # 교체 전 마지막 크래시 뒤로 쉬었던 기간(예: 며칠 꺼 둠)까지 나누면 빈도가 낮게 잡혀 '우연히 안 났을 확률'이 부풀려진다.
+    # 크래시가 충분히 많으면 '꺼지던 기간'(첫~마지막 크래시)으로 계산한다.
+    active = (before[-1] - before[0]).total_seconds() / 86400 + 1 / 24
+    if len(before) >= 5 and active >= 0.5:
+        days_before = min(days_before, active)
     days_after = (log_end - when).total_seconds() / 86400
     if days_before <= 0 or days_after <= 0:
         return None
