@@ -15,6 +15,7 @@ import cpu_board
 import cpu_known_issues
 import crash_insights
 import hwinfo_logs
+import case_library
 import part_swaps
 import power_off_checks
 import service_advice
@@ -685,6 +686,9 @@ def build(dumps: list, evtx: Optional[dict], hardware: Optional[dict] = None, sy
     swaps = part_swaps.normalize(sym_d.get("swaps"))
     extra_limits = part_swaps.apply(sc, swaps, evtx, dumps, evidence, next_evidence)
     hwinfo = hwinfo_logs.apply(sc, hwinfo_logs.normalize(sym_d.get("hwinfo")), evtx, evidence, extra_limits)
+    similar_cases = case_library.match(evtx, hwinfo, swaps)
+    for m in similar_cases:
+        evidence.append(case_library.evidence_line(m))
     cpu_model, board_model = cpu_known_issues.models(hardware, symptoms)
     known = cpu_known_issues.check(cpu_model, board_model) if (cpu_model or board_model) else None
     for it in (known or {}).get("issues", []):
@@ -697,7 +701,7 @@ def build(dumps: list, evtx: Optional[dict], hardware: Optional[dict] = None, sy
         extra_limits.append("블루스크린 없이 전원이 끊기면 직전 기록이 디스크에 남지 않습니다. 이벤트 로그의 종료 시각과 부팅 후 경과 시간은 추정값이며 실제보다 이를(짧을) 수 있습니다.")
     swap_view = {
         "swaps": [{"part": x["part"], "result": x["result"], "date": x["date"].isoformat() if x["date"] else None} for x in swaps],
-        "knownIssues": known, "hwinfoSummary": hwinfo,
+        "knownIssues": known, "hwinfoSummary": hwinfo, "similarCases": similar_cases,
         "powerOffFollowup": power_off_checks.followup(evtx, symptoms, po_ans),
     }
     bios_warn = power_off_checks.bios_risk(evtx, symptoms, po_ans)

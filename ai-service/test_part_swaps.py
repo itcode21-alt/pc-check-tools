@@ -310,3 +310,82 @@ def test_small_gap_adds_no_evidence():
     v = V.build([], _evtx_cuts(CUTS), None, {"types": ["power-off"], "hwinfo": [_hw("2026-12-08T10:00:00", 12.0, 11.95)]})
     assert "그래픽카드 12V 입력보다" not in " ".join(v["evidence"])
     assert v["hwinfoSummary"]["v12Gap"]["bigFiles"] == 0
+
+
+# ── 사내 사례 라이브러리(엔진만 저장소에 있고 사례 데이터는 서버 전용 파일) ──
+import json
+
+import case_library
+
+SYN_SPEC = {"cases": [{
+    "id": "syn-1", "n": 1, "title": "합성 사례", "tried": "(비공개)", "outcome": "합성 결과", "next": ["합성 확인 순서"],
+    "lessons": ["합성 교훈"], "minHits": 4,
+    "features": [
+        {"id": "cuts", "required": True, "text": "종료 {value}회", "test": {"path": "evtx.shutdownSummary.count", "op": ">=", "value": 10}},
+        {"id": "share", "required": True, "text": "전원 차단 비율 {value}",
+         "ratio": {"num": ["evtx.shutdownSummary.kinds.power-cut", "evtx.shutdownSummary.kinds.power-button"], "den": "evtx.shutdownSummary.count", "op": ">=", "value": 0.9}},
+        {"id": "nopre", "required": True, "text": "오류 기록 없음 {value}",
+         "ratio": {"num": ["evtx.shutdownSummary.noPrecursor"], "den": "evtx.shutdownSummary.count", "op": ">=", "value": 0.9}},
+        {"id": "up", "text": "가동 {value}분", "test": {"path": "evtx.shutdownSummary.medianUptimeMin", "op": "<=", "value": 30}},
+        {"id": "gap", "text": "격차 기록 {value}개", "test": {"path": "hwinfo.v12Gap.bigFiles", "op": ">=", "value": 1}},
+    ]}]}
+
+
+def _use_library(monkeypatch, tmp_path, spec=SYN_SPEC):
+    p = tmp_path / "lib.json"
+    p.write_text(json.dumps(spec, ensure_ascii=False), encoding="utf-8")
+    monkeypatch.setenv("CASE_LIBRARY_PATH", str(p))
+
+
+def _shape_evtx(n=20, none=20, per_day=8.0, med=10.0, kinds=None):
+    e = _evtx_cuts(CUTS)
+    e["shutdownSummary"] = {"count": n, "kinds": kinds or {"power-cut": n}, "noPrecursor": none, "withPrecursor": {},
+                            "spanDays": 9, "perDay": per_day, "medianUptimeMin": med, "activeDays": 2.0, "quietDays": 0}
+    return e
+
+
+def test_similar_case_is_shown_but_does_not_change_scores(monkeypatch, tmp_path):
+    sym = {"types": ["power-off"], "hwinfo": [_hw("2026-12-08T10:00:00", 11.6, 12.3)]}
+    _use_library(monkeypatch, tmp_path)
+    with_case = V.build([], _shape_evtx(), None, sym)
+    assert with_case["similarCases"] and with_case["similarCases"][0]["id"] == "syn-1"
+    assert any("사내 사례 참고(같은 모양 1건)" in t and "1건뿐이라" in t for t in with_case["evidence"])
+    _use_library(monkeypatch, tmp_path, {"cases": []})
+    without = V.build([], _shape_evtx(), None, sym)
+    assert with_case["scores"] == without["scores"] and with_case["confidence"] == without["confidence"]
+    assert [c.get("title") for c in with_case["causes"]] == [c.get("title") for c in without["causes"]]
+
+
+def test_case_needs_the_required_shape(monkeypatch, tmp_path):
+    _use_library(monkeypatch, tmp_path)
+    assert case_library.match(_shape_evtx(none=5), None) == []                       # 전조 있는 종료
+    assert case_library.match(_shape_evtx(n=4, none=4), None) == []                  # 종료가 적음
+    assert case_library.match(_shape_evtx(kinds={"bsod": 20}), None) == []           # 전원 차단이 아님
+    assert case_library.match(_shape_evtx(med=90.0), None) == []                     # 필수 외 특징이 2개 미만
+    assert case_library.match(None, None) == []
+    assert len(case_library.match(_shape_evtx(), None)) == 1                          # 필수 3 + 가동시간 = 4 ≥ minHits
+
+
+def test_missing_or_broken_library_never_blocks_analysis(monkeypatch, tmp_path):
+    monkeypatch.setenv("CASE_LIBRARY_PATH", str(tmp_path / "nope.json"))
+    assert case_library.match(_shape_evtx(), None) == []
+    bad = tmp_path / "bad.json"
+    bad.write_text("{not json", encoding="utf-8")
+    monkeypatch.setenv("CASE_LIBRARY_PATH", str(bad))
+    assert case_library.match(_shape_evtx(), None) == []
+    assert V.build([], _shape_evtx(), None, {"types": ["power-off"]})["similarCases"] == []
+
+
+def test_api_response_does_not_expose_library_text(monkeypatch, tmp_path):
+    _use_library(monkeypatch, tmp_path)
+    m = case_library.match(_shape_evtx(), {"v12Gap": {"bigFiles": 1, "max": 0.7}})[0]
+    assert set(m) == {"id", "n", "title", "outcome", "matched", "next"}      # tried·lessons·전체 조건은 내보내지 않는다
+    assert "합성 교훈" not in json.dumps(m, ensure_ascii=False) and "(비공개)" not in json.dumps(m, ensure_ascii=False)
+
+
+def test_repository_ships_no_case_data():
+    # 사례 데이터는 저장소에 없어야 한다: 코드에 하드코딩된 사례 목록이 없고, 데이터 폴더는 .gitignore 대상이다.
+    import pathlib
+    root = pathlib.Path(__file__).resolve().parent.parent
+    assert "ai-service/data/" in (root / ".gitignore").read_text(encoding="utf-8")
+    assert not hasattr(case_library, "CASES")
