@@ -5912,3 +5912,5 @@ details.code-analysis-guide > summary { cursor: pointer; min-height: 44px; displ
 details.code-analysis-guide:not([open]) { padding-top: 0; padding-bottom: 0; }
 .code-nomatch-tips { margin: 8px 0 0; padding-left: 1.2em; line-height: 1.9; color: var(--text-secondary); }
 .code-nomatch-tips .btn { min-height: 44px; display: inline-flex; align-items: center; }
+/* 입력칸 포커스: 기존 `:focus{outline:none}`이 전역 포커스 링을 지워 연한 테두리 변화뿐이라 윤곽선을 복원 */
+:is(input, textarea, select):focus-visible { outline: 2px solid var(--accent-link) !important; outline-offset: 1px; }
