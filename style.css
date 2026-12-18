@@ -1271,6 +1271,8 @@ label {
 }
 
 .diagnostic-mode-panel {
+  /* 고정 헤더(최대 약 130px)에 제목이 가리지 않도록 앵커 이동 위치를 내린다 */
+  scroll-margin-top: 150px;
   padding: 20px;
   border: 1px solid var(--line);
   border-radius: 8px;
@@ -5855,3 +5857,14 @@ body .svc-page .svc-hero .svc-guarantee { color: #ffffff; font-weight: 800; font
 /* 로그 분석 완료 알림(결과가 화면 아래에 있을 때) */
 .analysis-done-toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: 88px; z-index: 1200; display: flex; align-items: center; gap: 12px; width: max-content; max-width: calc(100vw - 24px); padding: 10px 10px 10px 18px; border-radius: 999px; background: #14532d; color: #fff; font-weight: 700; font-size: .95rem; box-shadow: 0 8px 24px rgba(0,0,0,.28); }
 .analysis-done-toast button { flex: none; border: 0; border-radius: 999px; padding: 9px 14px; min-height: 40px; background: #fff; color: #14532d; font: inherit; font-weight: 800; cursor: pointer; }
+
+/* 종합진단 첫 화면: 파일 없이 시작하는 쉬운 선택지 */
+.diag-easy-start { margin: 0 0 1rem; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg-soft); }
+.diag-easy-start__title { margin: 0 0 4px; font-weight: 800; }
+.diag-easy-start__desc { margin: 0 0 10px; color: var(--text-secondary); line-height: 1.6; }
+.diag-easy-start__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+#diag-file-start { scroll-margin-top: 150px; }
+/* 무료 배지 */
+.badge-free { display: inline-block; margin-right: 6px; padding: 1px 7px; border-radius: 999px; background: #ecfdf5; color: #166534; font-size: .78em; font-weight: 800; vertical-align: 1px; }
+.hero-free-note { margin: 8px 0 0; font-size: .9rem; color: var(--text-secondary); line-height: 1.6; }
+.btn.primary .badge-free { background: rgba(255,255,255,.92); }

@@ -3747,7 +3747,15 @@ if (diagnosticRoot) {
         <div class="code-panel-head">
           <div><p class="eyebrow">종합진단</p><h3>로그 파일을 올려 진단하거나, 모아 둔 진단 결과를 한 번에 분석합니다</h3></div>
         </div>
-        <section class="timeline-report" data-timeline-report aria-labelledby="timeline-report-title" style="border:1px solid var(--line);border-radius:12px;padding:1rem;margin:0 0 1rem;background:var(--panel)">
+        <div class="diag-easy-start" data-diag-easy-start>
+          <p class="diag-easy-start__title">처음이세요? 파일이 없어도 시작할 수 있어요</p>
+          <p class="diag-easy-start__desc">증상만 골라도 원인 후보와 점검 순서를 볼 수 있습니다. 로그 파일은 있으면 더 정확해지는 선택 사항입니다.</p>
+          <div class="diag-easy-start__actions">
+            <button type="button" class="btn primary" data-diagnostic-goto="symptom">증상으로 시작하기 (파일 필요 없음)</button>
+            <a class="btn secondary" href="#diag-file-start" data-diag-skip-to-files>로그 파일이 있어요</a>
+          </div>
+        </div>
+        <section class="timeline-report" id="diag-file-start" data-timeline-report aria-labelledby="timeline-report-title" style="border:1px solid var(--line);border-radius:12px;padding:1rem;margin:0 0 1rem;background:var(--panel)">
           <details class="tl-collector" style="border:1px dashed var(--line);border-radius:10px;padding:.7rem .9rem;margin:0 0 .9rem;background:var(--bg-soft)">
             <summary style="cursor:pointer;font-weight:700">아직 파일이 없나요? 로그 수집 파일 내려받기 <span class="muted" style="font-weight:400">(더블클릭 한 번으로 이벤트 로그·덤프 모으기)</span></summary>
             <p class="muted" style="margin:.4rem 0">이벤트 로그를 손으로 내보내다 필터가 걸리거나 기간이 빠지는 실수를 막고, 시스템·응용 프로그램 로그와 미니덤프를 <strong>바탕화면 폴더 하나</strong>로 모읍니다.</p>
@@ -3906,6 +3914,12 @@ if (diagnosticRoot) {
       const modeButton = event.target.closest("[data-diagnostic-mode]");
       if (modeButton) {
         activateDiagnosticMode(modeButton.dataset.diagnosticMode);
+        return;
+      }
+      const skipToFiles = event.target.closest("[data-diag-skip-to-files]");
+      if (skipToFiles) {
+        event.preventDefault();
+        document.getElementById("diag-file-start")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
         return;
       }
       const gotoButton = event.target.closest("[data-diagnostic-goto]");
