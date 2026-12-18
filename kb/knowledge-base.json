@@ -1,7 +1,7 @@
 {
   "siteName": "PC 윈도우 진단 센터",
   "siteUrl": "https://itsvc.co.kr",
-  "generatedAt": "2026-12-18T08:04:26.617Z",
+  "generatedAt": "2026-12-18T17:34:45.598Z",
   "documents": [
     {
       "id": "errorcode-800f0983",
@@ -3000,8 +3000,12 @@
       "overview": "0x800F081F는 CBS_E_SOURCE_MISSING이며 Microsoft 문서에서 'The source for the package or file not found'로 정의됩니다. 업데이트가 구성 요소 손상 때문에 설치되지 않을 때 흔히 함께 나오는 코드 중 하나입니다.",
       "causes": [
         {
-          "text": "공식 문서가 설명하는 의미: CBS_E_SOURCE_MISSING — 패키지 또는 파일의 원본을 찾을 수 없습니다. 문서는 이 코드별 원인을 따로 적지 않고, 손상 오류나 손상된 시스템 파일이 있으면 업데이트가 설치되지 않을 수 있다고만 설명합니다",
+          "text": "공식 알려진 문제(2026-12-16 완화됨): 일부 Windows 11(24H2·25H2·26H2) PC에서 12월 보안 업데이트(KB5135566) 설치 중 이 오류가 나며, 경우에 따라 99%까지 진행된 뒤 실패합니다. Microsoft는 이런 PC가 10월 미리보기 업데이트(KB5127936)를 이미 설치했던 장치라고 밝혔습니다",
           "weight": 5
+        },
+        {
+          "text": "공식 문서가 설명하는 의미: CBS_E_SOURCE_MISSING — 패키지 또는 파일의 원본을 찾을 수 없습니다. 문서는 이 코드별 원인을 따로 적지 않고, 손상 오류나 손상된 시스템 파일이 있으면 업데이트가 설치되지 않을 수 있다고만 설명합니다",
+          "weight": 4
         },
         {
           "text": "문서 외 일반 가능성: Windows 구성 요소 저장소(WinSxS)의 해당 항목이 손상되었거나 누락된 경우",
@@ -3013,7 +3017,7 @@
         },
         {
           "text": "문서 외 일반 가능성: Windows Update를 통한 원본 파일 다운로드가 정책이나 네트워크 문제로 차단된 경우",
-          "weight": 3
+          "weight": 2
         },
         {
           "text": "문서 외 일반 가능성: 그룹 정책에서 Windows Update를 통한 복구가 금지되도록 설정된 경우",
@@ -3025,6 +3029,8 @@
         }
       ],
       "checks": [
+        "공식 문서가 알려 주는 것(12월 업데이트가 99%에서 실패할 때): 이 오류가 난 장치는 Windows 업데이트가 자동 복구를 시작해 업데이트가 설치되도록 했다고 합니다. 자동으로 복구되지 않으면 설정 > 시스템 > 복구의 'Windows 업데이트를 사용하여 문제 해결'에서 '지금 다시 설치'를 선택하세요. 현재 Windows 버전을 다시 설치해 시스템 파일과 구성 요소를 고치며 앱·파일·설정은 유지된다고 적혀 있습니다. 이 항목이 보이지 않으면 Microsoft의 '현재 버전의 Windows 다시 설치' 안내를 확인하세요.",
+        "문서 외 일반 점검: 다시 설치를 시작하기 전에 중요한 파일은 외장 저장장치에 백업해 두세요. 위 방법으로 해결되지 않거나 12월 업데이트와 무관한 0x800F081F라면 아래 DISM·SFC 점검으로 넘어가세요.",
         "공식 문서가 알려 주는 것: 관리자 권한 명령 프롬프트에서 DISM.exe /Online /Cleanup-image /Restorehealth를 실행하세요. 인터넷에 연결되어 있으면 DISM이 Windows Update에서 필요한 파일을 받아 복구합니다. 완료까지 몇 분이 걸립니다.",
         "공식 문서가 알려 주는 것: 이어서 sfc /scannow를 실행한 뒤 명령 프롬프트를 닫고 Windows Update를 다시 실행하세요. 업데이트가 설치되면 구성 요소 손상이 원인이었을 가능성이 있습니다.",
         "공식 문서가 알려 주는 것: Windows Update에 연결할 수 없다면 같은 Windows 버전이 설치된 정상 PC의 Windows 폴더, 네트워크 폴더, USB, DVD를 복구 원본으로 쓸 수 있습니다. 명령은 DISM.exe /Online /Cleanup-Image /RestoreHealth /Source:<원본 경로> /LimitAccess 형식이며 원본 컴퓨터는 같은 운영 체제 버전이어야 합니다.",
@@ -3039,7 +3045,10 @@
       },
       "aliases": [
         "800f081f",
-        "0x800f081f"
+        "0x800f081f",
+        "KB5135566",
+        "12월 업데이트 99% 실패",
+        "12월 보안 업데이트 설치 실패"
       ],
       "officialSource": {
         "title": "Microsoft Learn: Fix Windows Update corruptions and installation failures (DISM)",
