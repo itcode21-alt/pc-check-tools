@@ -5875,3 +5875,14 @@ body .svc-page .svc-hero .svc-guarantee { color: #ffffff; font-weight: 800; font
   .diagnostic-mode-panel, #diag-file-start { scroll-margin-top: 16px; }
   .diag-easy-start__actions .btn { width: 100%; white-space: normal; text-align: center; }
 }
+/* 모바일 터치 크기: 주요 버튼·입력·칩을 44px 이상으로(권장 기준) */
+@media (max-width: 680px) {
+  .cta-topbar__close { min-width: 44px; min-height: 44px; }
+  .cta-topbar__link { display: inline-flex; align-items: center; min-height: 44px; }
+  .nav-toggle, .site-search-input, .site-search-button, .theme-toggle, .share-btn, .symptom-group-filter, .code-input { min-height: 44px; }
+  .nav-toggle { min-width: 44px; }
+  .home-section-link, .home-symptom-chips a, .repair-cta__more { display: inline-flex; align-items: center; min-height: 44px; }
+  /* 진단 모드 탭: 4열은 글자가 붙어 보여 2열로 */
+  .diagnostic-mode-tabs { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .diagnostic-mode-tab { min-height: 48px; padding: 10px 12px; font-size: 13px; }
+}
