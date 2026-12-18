@@ -67,6 +67,15 @@ window.ANALYZER_CASES = (() => {
   add("hwinfo/real-gpu-core-and-hotspot", "실제 로그의 GPU 코어 온도와 핫스팟 열을 각각 사용한다", "log", "hw_ko_real_footer.csv", [
     ["has", /GPU 코어 온도\s*최대 36\.7°C/], ["has", /GPU 핫스팟\s+최대 44\.7°C/],
   ], "HWiNFO");
+  // 실제 정상 PC 로그(5900X·RTX 3060)에서 "성능 제한 - 전력 소비"가 대기 중 떨어진 1줄씩 3번 켜졌을 뿐인데
+  // "전력/온도 제한으로 인한 쓰로틀링"(높음)이 떠 파워 쪽 문제로 보였다. 같은 모양을 실제 로그 샘플에 넣어 재현한다.
+  add("hwinfo/real-power-cap-blip-not-throttle", "떨어진 한두 줄짜리 전력 제한 플래그(순간 튐)는 쓰로틀링 경고를 내지 않는다", "log", "hw_ko_real_power_blip.csv", [
+    ["not", /전력\/온도 제한으로 인한 쓰로틀링이 기록되었습니다/], ["has", /전력·온도 제한 플래그는 순간적으로만 켜졌습니다/],
+    ["has", /성능 제한 - 전력 소비 \[Yes\/No\] 3회\(최장 연속 1줄\)/], ["has", /쓰로틀링 기록: 성능 제한 - 전력 소비 \[Yes\/No\] 3회\(순간 튐\)/],
+  ], "HWiNFO");
+  add("hwinfo/real-power-cap-sustained-throttle", "연속으로 이어진 전력 제한 플래그는 그대로 쓰로틀링 경고를 낸다", "log", "hw_ko_real_power_sustained.csv", [
+    ["has", /전력\/온도 제한으로 인한 쓰로틀링이 기록되었습니다/], ["has", /성능 제한 - 전력 소비 \[Yes\/No\] 10회/], ["not", /순간적으로만 켜졌습니다/],
+  ], "HWiNFO");
   add("hwinfo/real-hdd-hidden-behind-ssd", "SSD 내부 온도가 더 높아도 HDD 기본 온도 경고를 놓치지 않는다", "log", "hw_ko_real_hdd_hot.csv", [
     ["not", /SSD 온도가 높게 기록되었습니다/], ["has", /\d순위 · HDD 온도가 높게 기록되었습니다/], ["has", /ST2000VN004-2E4164 \[D:\]/], ["has", /앞쪽 드라이브 베이/],
   ], "HWiNFO");
