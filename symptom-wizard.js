@@ -25,6 +25,10 @@
     linkSub: "다른 자가진단 페이지로 이동합니다",
     sumSymptom: "[증상]", sumResult: "[진단 결과]", sumDid: "[해본 것]", sumNone: "(아직 없음)",
     sumHard: "[직접 하기 어려운 단계]", sumRest: "[아직 확인하지 못한 원인 후보]", sumFinal: "[결과] 그대로입니다.",
+    sumHeader: "[itsvc 자가진단 결과]", sumPage: "[진단 페이지]", sumPartial: "[상태] 진단을 끝까지 하지 않고 지금까지의 내용만 정리했습니다.",
+    progBtn: "지금까지 요약 복사", kakaoCopyBtn: "요약 복사하고 카카오톡 열기",
+    copiedKakao: "진단 요약이 복사됐어요. 카카오톡 채팅창에 붙여넣어 주세요.",
+    sumPrivacy: "요약에는 개인정보가 들어가지 않습니다. 보내기 전에 내용을 확인해 주세요.",
     limitCause: "분해·부품 교체가 필요한 원인(부품 불량 등)",
     causeTag: { cur: "지금 확인 중", next: "다음에 확인", lowered: "가능성 낮아짐" },
     causeHard: "직접 확인이 어려움",
@@ -235,6 +239,7 @@
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   let history = [];
+  let lastSummary = "";
   let current = "start";
 
   // 결과 화면 상태
@@ -277,12 +282,14 @@
     });
   }
 
-  function summaryText(node, remaining) {
+  function summaryText(node, remaining, partial) {
     const symptom = history.map((h) => h.a).join(" → ");
     const done = doneSteps.map((t, i) => `${i + 1}. ${t}`);
     const hard = hardStep ? `\n${UI.sumHard} ${hardStep}` : "";
     const rest = remaining && remaining.length ? `\n${UI.sumRest} ${remaining.join(", ")}` : "";
-    return `${UI.sumSymptom} ${symptom}\n${UI.sumResult} ${node.title}\n${UI.sumDid}\n${done.length ? done.join("\n") : UI.sumNone}${hard}${rest}\n${UI.sumFinal}`;
+    const head = UI.sumHeader ? `${UI.sumHeader}\n` : "";
+    const page = UI.sumPage ? `\n${UI.sumPage} ${location.origin}${location.pathname}` : "";
+    return `${head}${UI.sumSymptom} ${symptom}\n${UI.sumResult} ${node.title}\n${UI.sumDid}\n${done.length ? done.join("\n") : UI.sumNone}${hard}${rest}${page}\n${partial && UI.sumPartial ? UI.sumPartial : UI.sumFinal}`;
   }
 
   // 원인 후보: 퍼센트나 가능성 등급 없이 "확인 순서"로만 보여 준다(쉽고 빠르게 확인할 수 있는 것부터).
@@ -441,11 +448,13 @@
           ${cta.price ? `<p class="bc-result-price">${esc(cta.price)}</p>` : ""}
           <p class="bc-result-copyhint">${esc(UI.contactCopyHint)}</p>
           <pre class="bc-summary" data-summary>${esc(summaryText(node, remaining))}</pre>
-          <div class="bc-result-actions"><button class="bc-btn bc-btn--ghost" type="button" data-copy>${esc(UI.copyBtn)}</button><span class="bc-copy-msg" data-copy-msg aria-live="polite"></span></div>
+          <div class="bc-result-actions"><button class="bc-btn bc-btn--ghost" type="button" data-copy>${esc(UI.copyBtn)}</button>${UI.noContact || !UI.kakaoCopyBtn ? "" : `<button class="bc-btn bc-btn--kakao" type="button" data-sum-kakao data-place="result">${esc(UI.kakaoCopyBtn)}</button>`}<span class="bc-copy-msg" data-copy-msg aria-live="polite"></span></div>
+          ${UI.noContact || !UI.sumPrivacy ? "" : `<p class="bc-hint">${esc(UI.sumPrivacy)}</p>`}
           ${contactBtns}
         </article>
         ${warn}
         ${guidesHtml(node)}`;
+      lastSummary = summaryText(node, remaining);
       stage.querySelector("[data-copy]").addEventListener("click", async () => {
         const msg = stage.querySelector("[data-copy-msg]");
         try {
@@ -466,7 +475,13 @@
       renderResult(node);
       focusHead();
     };
-    const wrap = (main) => `${head}${warn}<div class="bc-layout">${railHtml(steps, stepIdx)}<div class="bc-main">${causePanelHtml(cands)}${main}</div></div>`;
+    // 진행 중에도 지금까지의 요약을 복사해 문의할 수 있게 한다(끝까지 하지 않아도 됨).
+    const sumBar = () => {
+      if (UI.noContact || !UI.progBtn) return "";
+      lastSummary = summaryText(node, cands.filter((c) => c.state !== "lowered").map((c) => c.name), true);
+      return `<div class="bc-sumbar"><div class="bc-result-actions"><button class="bc-btn bc-btn--ghost" type="button" data-sum-copy data-place="step">${esc(UI.progBtn)}</button><button class="bc-btn bc-btn--kakao" type="button" data-sum-kakao data-place="step">${esc(UI.kakaoCopyBtn)}</button><span class="bc-copy-msg" data-sum-msg aria-live="polite"></span></div><p class="bc-hint">${esc(UI.sumPrivacy)}</p></div>`;
+    };
+    const wrap = (main) => `${head}${warn}<div class="bc-layout">${railHtml(steps, stepIdx)}<div class="bc-main">${causePanelHtml(cands)}${main}</div></div>${sumBar()}`;
 
     // 한계 단계: 직접 하기보다 맡기는 단계
     if (cur.limit) {
@@ -564,6 +579,21 @@
     history = [];
     current = "start";
     render();
+  });
+
+  // 진행 중 요약 복사 / 요약 복사 후 카카오톡 열기. 카카오톡 채널은 문구를 미리 채울 수 없어 복사 후 붙여넣기 방식이다.
+  stage.addEventListener("click", async (event) => {
+    const btn = event.target && event.target.closest ? event.target.closest("[data-sum-copy], [data-sum-kakao]") : null;
+    if (!btn) return;
+    const kakao = btn.hasAttribute("data-sum-kakao");
+    const place = btn.getAttribute("data-place") || "step";
+    const msg = stage.querySelector("[data-sum-msg], [data-copy-msg]");
+    track("wizard_contact_click", { node: current, action: kakao ? "kakao_copy" : "copy", place });
+    // 팝업 차단을 피하려고 클릭 직후 같은 동작 안에서 창을 먼저 연다.
+    const win = kakao ? window.open(KAKAO_URL, "_blank", "noopener,noreferrer") : null;
+    let ok = false;
+    try { await navigator.clipboard.writeText(lastSummary); ok = true; } catch { ok = false; }
+    if (msg) msg.textContent = ok ? (kakao ? UI.copiedKakao : UI.copied) : UI.copyFail;
   });
 
   // 문의·가이드 링크 클릭 측정(결과 화면 안의 링크와 복사 버튼)
