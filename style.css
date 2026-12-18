@@ -5870,3 +5870,8 @@ body .svc-page .svc-hero .svc-guarantee { color: #ffffff; font-weight: 800; font
 .btn.primary .badge-free { background: rgba(255,255,255,.92); }
 .badge-paid { display: inline-block; margin-right: 6px; padding: 1px 7px; border-radius: 999px; background: #fff7ed; color: #9a3412; font-size: .78em; font-weight: 800; vertical-align: 1px; }
 .free-paid-note { margin: 8px 0 14px; line-height: 1.6; color: var(--text-secondary); }
+/* 모바일(헤더가 고정되지 않음): 앵커 여백을 줄이고 쉬운 시작 버튼을 꽉 차게 */
+@media (max-width: 680px) {
+  .diagnostic-mode-panel, #diag-file-start { scroll-margin-top: 16px; }
+  .diag-easy-start__actions .btn { width: 100%; white-space: normal; text-align: center; }
+}
