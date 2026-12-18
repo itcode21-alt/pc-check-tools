@@ -5230,6 +5230,7 @@ if (diagnosticRoot) {
     let swapState = {};   // 부품 교체·정상 여부 확인 답: { psu: { result: "repeated", date: "2026-12-08T21:00" }, ... }
     let basketAnalysisText = "";
     let finalAnalysisText = "";   // 체크를 마치고 받은 최종 종합 결과(AI 부분)
+    let lastVerdictHeadline = ""; // 분석 서버 판정의 한 줄 결론(요약 복사용, 저장된 세션을 불러오면 비어 있음)
     // 맥미니의 AI는 한 번에 한 질문만 처리한다. 종합 분석이 끝나기 전에 최종 결과를 요청하면 줄을 서서 기다리다
     // 서버 제한 시간(110초)을 넘겨 빈 답이 왔다. 종합 분석·최종 분석이 도는 동안에는 최종 결과 버튼을 잠근다.
     let combinedPending = false;
@@ -5825,6 +5826,7 @@ if (diagnosticRoot) {
         setFinalRunState();
         box.innerHTML = `<section class="final-result">${head}<p class="muted">답을 분석 서버 판정에 반영하는 중입니다…</p></section>`;
         try { verdict = await tlVerdictBridge.run(true); } catch { verdict = null; }
+        lastVerdictHeadline = verdict?.headline ? String(verdict.headline) : "";
       }
       const rule = renderFinalRuleSummary(verdict);
       const verdictSection = verdict ? [
@@ -6005,6 +6007,50 @@ if (diagnosticRoot) {
         },
       });
     };
+    // 종합진단 요약: AI 문장은 넣지 않고, 담은 자료의 종류·코드와 점검·답·서버 판정 한 줄만 정리한다.
+    // 파일명·경로·이메일 형태의 제목은 종류 이름으로 바꿔 개인정보가 섞이지 않게 한다.
+    const SUM_TYPE = { symptom: "증상", code: "오류코드", event: "이벤트", log: "센서 로그", minidump: "덤프", ai: "AI 질문" };
+    const riskyText = (t) => /[A-Za-z]:\\|\\\\|\/Users\/|\.(dmp|evtx|csv|txt|xml|log)\b|@/i.test(t);
+    const buildBasketSummary = () => {
+      const groups = {};
+      basketItems.forEach((item) => {
+        const label = SUM_TYPE[item.type] || "자료";
+        const raw = String((item.type === "code" ? String(item.key || "").replace(/^code:/, "") : item.title) || "").replace(/\s+/g, " ").trim();
+        const text = !raw || riskyText(raw) ? "" : (raw.length > 40 ? raw.slice(0, 39) + "…" : raw);
+        (groups[label] = groups[label] || []).push(text);
+      });
+      const material = Object.entries(groups).map(([label, texts]) => {
+        const named = texts.filter(Boolean);
+        const shown = named.slice(0, 2).join(", ");
+        const rest = texts.length - Math.min(named.length, 2);
+        return `${label}: ${shown}${rest > 0 ? `${shown ? " 외 " : ""}${rest}건` : ""}`;
+      }).join(" / ");
+      const items = getChecklistItems();
+      const done = items.filter((item) => checklistState[item.id]).length;
+      const answers = getSwapAnswers();
+      const swapLine = answers.slice(0, 3).map((a) => `${a.q} → ${swapAnswerLabel(a, a.result)}`).join(" / ") + (answers.length > 3 ? ` 외 ${answers.length - 3}개` : "");
+      const finished = !!finalAnalysisText || !!lastVerdictHeadline;
+      return [
+        "[itsvc 종합진단 결과]",
+        `[담은 자료] ${material || "(없음)"}`,
+        items.length ? `[권장 점검] ${done}/${items.length} 완료` : "",
+        answers.length ? `[교체·검사 답] ${swapLine}` : "",
+        lastVerdictHeadline ? `[분석 서버 판정] ${lastVerdictHeadline.replace(/\s+/g, " ").trim().slice(0, 120)}` : "",
+        `[진단 페이지] ${location.origin}${location.pathname}`,
+        finished ? "[상태] 3단계 최종 결과까지 확인했습니다." : "[상태] 진단을 끝까지 하지 않고 지금까지의 내용만 정리했습니다."
+      ].filter(Boolean).join("\n");
+    };
+    basketRoot.addEventListener("click", async (event) => {
+      const btn = event.target.closest("[data-basket-sum-copy], [data-basket-sum-kakao]");
+      if (!btn) return;
+      const kakao = btn.hasAttribute("data-basket-sum-kakao");
+      // 팝업 차단을 피하려고 클릭 직후 같은 동작 안에서 창을 먼저 연다(카카오 채널은 문구를 미리 채울 수 없어 복사 후 붙여넣기).
+      if (kakao) window.open("https://pf.kakao.com/_xgExbWX/chat", "_blank", "noopener,noreferrer");
+      let ok = false;
+      try { await navigator.clipboard.writeText(buildBasketSummary()); ok = true; } catch (error) { ok = false; console.warn("요약 복사 실패", error); }
+      const msg = basketRoot.querySelector("[data-basket-sum-msg]");
+      if (msg) msg.textContent = ok ? (kakao ? "진단 요약이 복사됐어요. 카카오톡 채팅창에 붙여넣어 주세요." : "복사했습니다.") : "복사하지 못했습니다. 내용을 직접 선택해 복사해 주세요.";
+    });
     const renderBasket = () => {
       if (basketTabBadge) {
         basketTabBadge.textContent = String(basketItems.length);
@@ -6053,6 +6099,7 @@ if (diagnosticRoot) {
           <button type="button" class="btn ${basketAnalysisText ? "secondary" : "primary"} code-button" data-basket-analyze>${basketAnalysisText ? "자료를 바꿨다면 다시 분석" : "1단계 종합 분석 시작"}</button>
         </div>
         <div class="basket-chip-list">${chips}</div>
+  <div class="basket-sumbar"><div class="result-card-actions"><button type="button" class="btn secondary" data-basket-sum-copy>${finalAnalysisText ? "요약 복사" : "지금까지 요약 복사"}</button><button type="button" class="btn secondary" data-basket-sum-kakao>요약 복사하고 카카오톡 열기</button><span class="muted" data-basket-sum-msg aria-live="polite"></span></div><p class="log-privacy-note">요약에는 개인정보가 들어가지 않습니다. 보내기 전에 내용을 확인해 주세요.</p></div>
         ${details ? `<section aria-label="자료별 분석 근거">${details}</section>` : ""}
         ${renderTimeAnalysis()}
         <div class="basket-analysis-result" data-basket-analysis-result></div>
