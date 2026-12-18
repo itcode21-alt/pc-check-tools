@@ -3992,6 +3992,18 @@ if (diagnosticRoot) {
       `;
       historyBox.hidden = false;
     };
+    let lastCodeSummary = "";
+    codeResult.addEventListener("click", async (event) => {
+      const btn = event.target.closest("[data-code-sum-copy], [data-code-sum-kakao]");
+      if (!btn) return;
+      const kakao = btn.hasAttribute("data-code-sum-kakao");
+      // 팝업 차단을 피하려고 클릭 직후 같은 동작 안에서 창을 먼저 연다(카카오 채널은 문구를 미리 채울 수 없어 복사 후 붙여넣기).
+      if (kakao) window.open("https://pf.kakao.com/_xgExbWX/chat", "_blank", "noopener,noreferrer");
+      let ok = false;
+      try { await navigator.clipboard.writeText(lastCodeSummary); ok = true; } catch (error) { ok = false; }
+      const msg = codeResult.querySelector("[data-code-sum-msg]");
+      if (msg) msg.textContent = ok ? (kakao ? "진단 요약이 복사됐어요. 카카오톡 채팅창에 붙여넣어 주세요." : "복사했습니다.") : "복사하지 못했습니다. 내용을 직접 선택해 복사해 주세요.";
+    });
     const renderCodeResult = (rawValue) => {
       const code = findErrorCode(rawValue);
       if (!code) {
@@ -4040,7 +4052,26 @@ if (diagnosticRoot) {
           })}
           <p class="log-privacy-note">서버 전송 없이 브라우저에서 이미지가 만들어집니다.</p>
         </div>
+        <div class="result-card-actions code-sum-actions">
+          <button type="button" class="btn secondary" data-code-sum-copy>요약 복사</button>
+          <button type="button" class="btn secondary" data-code-sum-kakao>요약 복사하고 카카오톡 열기</button>
+          <span class="muted" data-code-sum-msg aria-live="polite"></span>
+          <p class="log-privacy-note">요약에는 개인정보가 들어가지 않습니다. 보내기 전에 내용을 확인해 주세요.</p>
+        </div>
       `;
+      const plain = (v) => { const d = document.createElement("div"); d.innerHTML = String(v); return d.textContent.replace(/\s+/g, " ").trim(); };
+      // 요약은 짧게: 항목마다 첫 문장만 쓰고 길면 줄임표로 자른다(전체 설명은 상담 중 화면에서 확인).
+      const brief = (v, max) => { const t = plain(v); const first = t.split(/(?<=[.다요])\s/)[0] || t; return first.length > max ? first.slice(0, max - 1) + "…" : first; };
+      const checks = [...code.checks, ...getSupplementalChecks(code)].slice(0, 2).map((v) => brief(v, 80));
+      lastCodeSummary = [
+        "[itsvc 오류 코드 진단]",
+        `[오류 코드] ${code.code} · ${plain(code.title)}`,
+        `[의미] ${brief(code.summary, 100)}`,
+        `[흔한 원인] ${code.causes.slice(0, 2).map((v) => brief(v, 70)).join(" / ")}`,
+        `[먼저 할 일] ${checks.join(" → ")}`,
+        `[진단 페이지] ${location.origin}${location.pathname}`,
+        "[상태] 아직 해결되지 않았고, 코드 정보만 정리했습니다."
+      ].join("\n");
     };
     const clearSearch = () => {
       codeInput.value = "";
