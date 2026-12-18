@@ -1,6 +1,6 @@
 # 구글 서치 콘솔 색인 요청 목록
 
-마지막 갱신: 2026-12-18 · 1단계 1개(새 사례), 2단계 대기 없음, 3단계(이벤트 해설) 75개를 10일차로 나눔
+마지막 갱신: 2026-12-19 · 1단계 1개(새 사례), 2단계 1개(업데이트 트래커), 3단계(이벤트 해설) 75개를 10일차로 나눔
 
 이 파일 하나로 어느 PC에서든 이어서 할 수 있게 정리했습니다. 지난 기록은 [google-index-request-history.md](google-index-request-history.md)에 있습니다.
 
@@ -35,6 +35,13 @@ git pull 한 뒤 docs/google-index-request-list.md 를 읽고, 대기 목록을 
 
 ```
 https://itsvc.co.kr/case-5600x-no-power-motherboard.html
+```
+
+### 2단계 · 등록된 뒤 본문이 바뀐 페이지 (1개)
+12/19에 0x800f081f 항목을 "조사 중"에서 "완화됨"으로 고쳤습니다(커밋 21348a926). 요청 전에 마지막 크롤링이 12/19 이전인지 확인합니다.
+
+```
+https://itsvc.co.kr/windows-update-tracker.html
 ```
 
 ### 3단계 · 한국어 이벤트 해설 (발견됨, 급하지 않음) — 하루 8개씩
