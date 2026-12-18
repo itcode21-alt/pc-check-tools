@@ -3516,8 +3516,18 @@ if (diagnosticRoot) {
           <div><p class="eyebrow">오류 코드 입력</p><h3>오류 코드를 단서로 원인을 좁혀 보세요</h3></div>
           <p class="muted">예: 0xC000021A, 0x0000007B, 0x80070002</p>
         </div>
-        <section class="code-analysis-guide" aria-labelledby="code-analysis-guide-title">
-          <h4 id="code-analysis-guide-title">오류 코드는 이렇게 분석하세요</h4>
+        <div class="code-search">
+          <label class="sr-only" for="error-code-input">에러 코드</label>
+          <input id="error-code-input" class="code-input" type="text" placeholder="에러 코드 입력" inputmode="text" autocomplete="off">
+          <div class="code-actions">
+            <button class="btn primary code-button" type="button" data-code-search>확인</button>
+            <button class="btn secondary code-button" type="button" data-code-clear>지우기</button>
+          </div>
+        </div>
+        <p class="code-input-hint">화면에 뜬 코드를 그대로 넣어 주세요. <code>0x</code> 뒤 숫자만(예: 800f081f)도 찾습니다.</p>
+        ${renderKindFilters()}
+        <details class="code-analysis-guide" aria-labelledby="code-analysis-guide-title">
+          <summary id="code-analysis-guide-title">오류 코드는 이렇게 분석하세요 (펼쳐 보기)</summary>
           <p>코드 하나만으로 고장 부품을 확정하지 않습니다. <strong>발생 시점, 직전에 한 작업, 반복 여부</strong>를 코드와 함께 비교해야 원인 범위를 줄일 수 있습니다.</p>
           <ol class="code-analysis-steps">
             <li><strong>코드를 원문 그대로 기록</strong><span>앞의 <code>0x</code>와 숫자·문자를 포함해 블루스크린, 이벤트 뷰어, 설치 화면에 표시된 값을 입력합니다.</span></li>
@@ -3527,16 +3537,7 @@ if (diagnosticRoot) {
           </ol>
           <div class="code-analysis-note"><strong>입력 전에 같이 적어 두면 좋은 정보</strong><span>발생 시각 · 최근 설치·업데이트 · 온도·전원 상태 · 이벤트 ID · 덤프 파일 생성 여부</span></div>
           <p class="code-analysis-links"><a href="event-viewer-guide.html">이벤트 뷰어 기록 확인 방법</a><a href="common-error-codes.html">오류 코드 해석 기준 보기</a></p>
-        </section>
-        ${renderKindFilters()}
-        <div class="code-search">
-          <label class="sr-only" for="error-code-input">에러 코드</label>
-          <input id="error-code-input" class="code-input" type="text" placeholder="에러 코드 입력" inputmode="text" autocomplete="off">
-          <div class="code-actions">
-            <button class="btn primary code-button" type="button" data-code-search>확인</button>
-            <button class="btn secondary code-button" type="button" data-code-clear>지우기</button>
-          </div>
-        </div>
+        </details>
         <div class="code-suggestions" data-code-suggestions hidden></div>
         <div class="code-history" data-code-history hidden></div>
         <div class="code-result result-box" data-code-result>
@@ -3995,8 +3996,13 @@ if (diagnosticRoot) {
       const code = findErrorCode(rawValue);
       if (!code) {
         codeResult.innerHTML = `
-          <p><strong>일치하는 코드가 없습니다.</strong></p>
-          <p class="muted">입력 형식을 다시 확인하거나 증상 선택 진단을 이용해 주세요.</p>
+          <p><strong>입력한 코드의 결과를 찾지 못했어요</strong></p>
+          <ul class="code-nomatch-tips">
+            <li><code>0x</code> 뒤 숫자만 넣어 보세요. 예: 800f081f</li>
+            <li>숫자 0과 영문 O, 숫자 1과 영문 I를 헷갈리지 않았는지 확인해 보세요.</li>
+            <li>코드가 아니라 증상으로 찾으려면 <button type="button" class="btn secondary" data-diagnostic-goto="symptom">증상으로 찾기</button></li>
+            <li>그래도 모르겠으면 코드를 적어 <a href="https://pf.kakao.com/_xgExbWX/chat" target="_blank" rel="noopener">카카오톡으로 문의</a>해 주세요.</li>
+          </ul>
         `;
         return;
       }
