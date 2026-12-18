@@ -41,9 +41,9 @@
     helpStuck: "따라 하다 막혔나요?",
     helpKakao: "카카오톡 문의",
     railLimit: "맡기는 단계", railDone: "해 봤지만 그대로", railCur: "지금 단계", railPro: "전문 점검",
-    railNext: "다음 단계", railNextWith: (m) => `다음 단계 · ${m}`,
+    railNext: "다음 단계", railNextWith: (m, l) => `다음 단계 · ${l ? l + " · " : ""}${m}`,
     railAria: "단계 목록", railHead: "진행 상황",
-    railTotal: (txt, long) => `단계를 전부 하면 ${txt}입니다${long ? "(오래 걸리는 단계 포함)" : ""}. 필요한 단계만 골라 하거나 중간에 멈춰도 돼요.`,
+    railTotal: (txt, long, lv) => `${lv ? "난이도: " + lv + ". " : ""}전부 하면 ${txt}입니다${long ? "(오래 걸리는 단계 포함)" : ""}. 시간은 대략의 추정이에요. 필요한 단계만 골라 하거나 중간에 멈춰도 돼요.`,
     railNote: "막히면 언제든 '도움이 필요해요'를 눌러 문의로 넘어갈 수 있어요.",
     resultNo: "진단 결과",
     memAsk: "메모리(RAM)가 몇 개 꽂혀 있나요?",
@@ -350,6 +350,7 @@
   // 단계별 예상 시간(wizard-meta의 m, 실측이 아닌 작업 성격 기준 추정)을 합산한다. "30분 이상"은 30분으로 더하고 이상 표시를 붙인다.
   function totalMinutes(steps) {
     let sum = 0, plus = false;
+    const lv = {};
     steps.forEach((st) => {
       if (st.limit) return;
       const m = metaOf(st);
@@ -358,8 +359,10 @@
       const n = /(\d+)\s*분/.exec(m.m);
       sum += h ? Number(h[1]) * 60 : n ? Number(n[1]) : 0;
       if (/이상/.test(m.m)) plus = true;
+      if (m.l) lv[m.l] = (lv[m.l] || 0) + 1;
     });
-    return { sum, plus };
+    const lvTxt = ["쉬움", "보통", "주의"].filter((k) => lv[k]).map((k) => `${k} ${lv[k]}개`).join(" · ");
+    return { sum, plus, lvTxt };
   }
   function formatMinutes(min, plus) {
     const h = Math.floor(min / 60), r = min % 60;
@@ -373,13 +376,13 @@
       const cur = i === curIdx;
       const label = st.limit ? UI.railLimit : st.t;
       const mm = metaOf(st);
-      const meta = done ? UI.railDone : cur ? UI.railCur : st.limit ? UI.railPro : mm ? UI.railNextWith(mm.m) : UI.railNext;
+      const meta = done ? UI.railDone : cur ? UI.railCur : st.limit ? UI.railPro : mm ? UI.railNextWith(mm.m, mm.l) : UI.railNext;
       const mark = done ? "✓" : st.limit ? "!" : String(i + 1);
       return `<li class="bc-rail-item${done ? " is-done" : ""}${cur ? " is-cur" : ""}${st.limit ? " is-limit" : ""}"${cur ? ' aria-current="step"' : ""}><span class="bc-rail-mark" aria-hidden="true">${mark}</span><span class="bc-rail-text"><span class="bc-rail-title">${esc(label)}</span><span class="bc-rail-meta">${meta}</span></span></li>`;
     }).join("");
     const pct = steps.length ? Math.round((doneSteps.length / steps.length) * 100) : 0;
-    const tot = UI.railTotal ? totalMinutes(steps) : { sum: 0, plus: false };
-    const totalHtml = tot.sum ? `<p class="bc-rail-total">${esc(UI.railTotal(formatMinutes(tot.sum, tot.plus), tot.plus))}</p>` : "";
+    const tot = UI.railTotal ? totalMinutes(steps) : { sum: 0, plus: false, lvTxt: "" };
+    const totalHtml = tot.sum ? `<p class="bc-rail-total">${esc(UI.railTotal(formatMinutes(tot.sum, tot.plus), tot.plus, tot.lvTxt))}</p>` : "";
     return `<aside class="bc-rail" aria-label="${esc(UI.railAria)}"><div class="bc-rail-card"><div class="bc-rail-head"><span>${esc(UI.railHead)}</span><b>${doneSteps.length} / ${steps.length}</b></div><div class="bc-progress" role="progressbar" aria-label="${esc(UI.railHead)}" aria-valuemin="0" aria-valuemax="${steps.length}" aria-valuenow="${doneSteps.length}"><div style="width:${pct}%"></div></div>${totalHtml}<ol class="bc-rail-list">${items}</ol></div><div class="bc-rail-note"><img src="/assets/brand/logo-head.webp" width="40" height="40" alt="" loading="lazy"><span>${esc(UI.railNote)}</span></div></aside>`;
   }
 
