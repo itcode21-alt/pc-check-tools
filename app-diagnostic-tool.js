@@ -3446,6 +3446,32 @@ if (diagnosticRoot) {
 
     document.querySelector('.diagnostic-static')?.setAttribute('hidden', '');
     diagnosticRoot.innerHTML = `
+      <section class="diag-start" aria-labelledby="diag-start-title">
+        <h3 id="diag-start-title" class="diag-start__title">어디서 시작할까요? <span>파일이 없어도 괜찮아요</span></h3>
+        <div class="diag-start__cards">
+          <article class="diag-start__card">
+            <span class="diag-start__badge diag-start__badge--easy">추천 · 쉬움</span>
+            <h4>증상만 고르기</h4>
+            <p>"컴퓨터가 느려요", "켜지지 않아요"처럼 보이는 문제를 고르면 원인 후보와 점검 순서가 나옵니다.</p>
+            <button type="button" class="btn primary" data-diagnostic-goto="symptom">증상으로 시작</button>
+            <p class="diag-start__note">내용은 브라우저에서 처리합니다.</p>
+          </article>
+          <article class="diag-start__card">
+            <span class="diag-start__badge">빠름</span>
+            <h4>오류 코드 입력</h4>
+            <p>화면에 뜬 코드를 그대로 넣어 주세요. 일부만 알아도 찾을 수 있습니다. 예: 0x800f081f</p>
+            <button type="button" class="btn secondary" data-diagnostic-goto="code">코드로 찾기</button>
+            <p class="diag-start__note">내용은 브라우저에서 처리합니다.</p>
+          </article>
+          <article class="diag-start__card">
+            <span class="diag-start__badge diag-start__badge--adv">고급</span>
+            <h4>로그 파일 올리기</h4>
+            <p>이벤트 로그·덤프(블루스크린 기록 파일)·센서 기록이 있을 때만 쓰세요. 없어도 진단할 수 있습니다.</p>
+            <a class="btn secondary" href="#diag-file-start" data-diag-skip-to-files>파일 선택으로 이동</a>
+            <p class="diag-start__note">덤프 파일은 분석 서버로 보내지고, 나머지는 브라우저에서만 처리합니다.</p>
+          </article>
+        </div>
+      </section>
       <div class="diagnostic-mode-tabs" role="tablist" aria-label="진단 방법 선택">
         <button type="button" class="diagnostic-mode-tab active" role="tab" aria-selected="true" aria-controls="diagnostic-symptom" data-diagnostic-mode="symptom"><strong>증상</strong><span>보이는 문제로 찾기</span></button>
         <button type="button" class="diagnostic-mode-tab" role="tab" aria-selected="false" aria-controls="diagnostic-code" data-diagnostic-mode="code"><strong>오류 코드</strong><span>코드 직접 입력</span></button>
@@ -3919,6 +3945,7 @@ if (diagnosticRoot) {
       const skipToFiles = event.target.closest("[data-diag-skip-to-files]");
       if (skipToFiles) {
         event.preventDefault();
+        if (document.getElementById("diagnostic-combined")?.hidden) activateDiagnosticMode("combined");
         document.getElementById("diag-file-start")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
         return;
       }
