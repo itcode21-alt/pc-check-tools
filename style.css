@@ -5868,3 +5868,5 @@ body .svc-page .svc-hero .svc-guarantee { color: #ffffff; font-weight: 800; font
 .badge-free { display: inline-block; margin-right: 6px; padding: 1px 7px; border-radius: 999px; background: #ecfdf5; color: #166534; font-size: .78em; font-weight: 800; vertical-align: 1px; }
 .hero-free-note { margin: 8px 0 0; font-size: .9rem; color: var(--text-secondary); line-height: 1.6; }
 .btn.primary .badge-free { background: rgba(255,255,255,.92); }
+.badge-paid { display: inline-block; margin-right: 6px; padding: 1px 7px; border-radius: 999px; background: #fff7ed; color: #9a3412; font-size: .78em; font-weight: 800; vertical-align: 1px; }
+.free-paid-note { margin: 8px 0 14px; line-height: 1.6; color: var(--text-secondary); }
