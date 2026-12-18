@@ -241,3 +241,5 @@
 .bc-toolbox-label { font-size: 13px; font-weight: 700; color: var(--brand-text, #6d28d9); }
 .bc-toolbox .bc-btn { min-height: 44px; font-size: 15px; }
 .bc-toolbox-d { font-size: 13px; color: var(--text-secondary, #4b5563); line-height: 1.6; }
+
+.bc-rail-total { margin: 8px 0 10px; font-size: 13px; line-height: 1.55; color: var(--text-secondary, #5f6368); }
