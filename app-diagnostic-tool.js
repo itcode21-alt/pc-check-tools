@@ -653,19 +653,36 @@ const parseHWiNFOCsv = (text) => {
       if (/sli|gpuboost\s*sync/i.test(header)) return "sync";
       return "other";
     };
+    // 플래그가 서로 떨어진 한두 줄에서만 켜진 것은 센서가 상태가 바뀌는 순간에 잠깐 찍는 값(순간 튐)이다.
+    // 실제 로그(5900X·RTX 3060, 19,079줄)에서 "성능 제한 - 전력 소비"가 GPU 22W(TDP 14%)·45°C 대기 중에
+    // 떨어진 1줄씩 3번 켜졌는데, 1번만 켜져도 "높음"을 내던 탓에 정상 PC에 전력 제한 쓰로틀링 경고가 떴다.
+    // 그래서 연속으로 THROTTLE_MIN_RUN줄 이상 켜진 적이 없으면 transient로 표시하고 경고·사건 판정에서 뺀다.
+    // 로그 마지막 줄까지 이어진 구간은 기록이 끊겨 짧게 보일 수 있으므로(크래시 직전) 짧아도 지속으로 본다.
+    const THROTTLE_MIN_RUN = 3;
     const throttleEvents = throttleColumns.map(({ header, index }) => {
       const activePoints = rows.map((row, rowIndex) => ({ active: throttleFlagActive(row[index]), rowIndex })).filter((point) => point.active);
       const kind = classifyThrottleKind(header);
-      if (!activePoints.length) return { header, kind, activeCount: 0, ratio: 0, firstTime: null };
+      if (!activePoints.length) return { header, index, kind, activeCount: 0, ratio: 0, firstTime: null };
+      let longestRun = 0;
+      let run = 0;
+      activePoints.forEach((point, i) => {
+        run = i && point.rowIndex === activePoints[i - 1].rowIndex + 1 ? run + 1 : 1;
+        longestRun = Math.max(longestRun, run);
+      });
+      const reachesLogEnd = activePoints[activePoints.length - 1].rowIndex === rows.length - 1;
       return {
         header,
+        index,
         kind,
         activeCount: activePoints.length,
         ratio: rows.length ? activePoints.length / rows.length : 0,
         firstTime: formatPeakTime(activePoints[0].rowIndex),
         sustainedSeconds: medianInterval ? activePoints.length * medianInterval : 0,
+        longestRun,
+        transient: longestRun < THROTTLE_MIN_RUN && !reachesLogEnd,
       };
     }).filter((event) => event.activeCount > 0);
+    const sustainedThrottleColumns = throttleColumns.filter(({ index }) => throttleEvents.some((event) => event.index === index && !event.transient));
 
     // PMIC(메모리 전원부) 과전압/저전압 플래그. 거의 항상 "아니요"로 찍히지만
     // 켜진 적이 있다면 RAM 전원부·메인보드 VRM 고장의 강한 물증이라 별도로 뽑는다.
@@ -791,7 +808,7 @@ const parseHWiNFOCsv = (text) => {
         });
       });
       const tailFlags = (columns, filterKind) => tailRows.map(({ i }) => (columns.some(({ header, index }) => (!filterKind || filterKind.includes(classifyThrottleKind(header))) && throttleFlagActive(rows[i][index])) ? 1 : 0));
-      tail.throttle = tailFlags(throttleColumns, ["power", "thermal"]);
+      tail.throttle = tailFlags(sustainedThrottleColumns, ["power", "thermal"]);
       tail.pmic = tailFlags(pmicColumns, null);
       // 전력·온도 제한(쓰로틀링)과 메모리 전원부(PMIC) 이상 플래그가 켜진 구간
       const flagBuckets = (columns, filterKind) => {
@@ -802,7 +819,7 @@ const parseHWiNFOCsv = (text) => {
         });
         return flags;
       };
-      return { startMs, endMs, bucketMs, count, series, tail, absoluteTime: itsvcUtcIndex >= 0, throttle: flagBuckets(throttleColumns, ["power", "thermal"]), pmic: flagBuckets(pmicColumns, null) };
+      return { startMs, endMs, bucketMs, count, series, tail, absoluteTime: itsvcUtcIndex >= 0, throttle: flagBuckets(sustainedThrottleColumns, ["power", "thermal"]), pmic: flagBuckets(pmicColumns, null) };
     })();
 
     return { metrics, sampleCount: rows.length, quality, throttleEvents, throttleInferences, pmicEvents, devices, wheaMax, wheaColumns, hardwareSignals, timeline };
@@ -1771,7 +1788,9 @@ const analyzeHardwareLog = (rawValue, forcedFormat) => {
       // 한계는 정상 부스트 동작 중에도 거의 항상 걸려 있어 그 자체로는 고장의
       // 증거가 아니다 — 이걸 구분하지 않으면 정상적인 로그에도 매번 "높음"
       // 경고가 떠서 실제 이상 신호와 구별이 안 된다.
-      const meaningfulThrottle = hwinThrottleEvents.filter((event) => event.kind === "power" || event.kind === "thermal");
+      const limitThrottle = hwinThrottleEvents.filter((event) => event.kind === "power" || event.kind === "thermal");
+      const meaningfulThrottle = limitThrottle.filter((event) => !event.transient);
+      const transientThrottle = limitThrottle.filter((event) => event.transient);
       const benignThrottle = hwinThrottleEvents.filter((event) => event.kind === "benign-voltage-cap");
       if (meaningfulThrottle.length) {
         addDiagnosis("high", "전력/온도 제한으로 인한 쓰로틀링이 기록되었습니다", `${meaningfulThrottle.map((event) => `${event.header} ${event.activeCount}회(${Math.round(event.ratio * 100)}%)${event.firstTime ? `, 최초 ${event.firstTime}` : ""}`).join(" · ")}. 로그 자체가 전력/온도 제한에 걸렸다고 기록한 구간입니다 — 발열·전력 여유를 최우선으로 확인하세요.`, "high");
@@ -1786,6 +1805,9 @@ const analyzeHardwareLog = (rawValue, forcedFormat) => {
         addItem(software, "오버클럭/튜닝 프로그램 확인 후 제거하고 재현");
         addItem(steps, "같은 부하로 HWiNFO 로깅을 다시 켜고 쓰로틀링 플래그가 뜨는지 재확인");
         addItem(focus, "쓰로틀링과 전력 제한");
+      }
+      if (transientThrottle.length && !meaningfulThrottle.length) {
+        addDiagnosis("info", "전력·온도 제한 플래그는 순간적으로만 켜졌습니다", `${transientThrottle.map((event) => `${event.header} ${event.activeCount}회(최장 연속 ${event.longestRun}줄)${event.firstTime ? `, 최초 ${event.firstTime}` : ""}`).join(" · ")}. 기록 내내 이어진 구간 없이 떨어진 한두 줄에서만 켜졌습니다. 센서가 상태가 바뀌는 순간에 잠깐 찍는 값일 가능성이 높아 쓰로틀링이나 파워(PSU) 문제의 근거로 보지 않습니다.`, "low");
       }
       if (benignThrottle.length && !meaningfulThrottle.length) {
         addDiagnosis("info", "GPU 전압 상한은 정상 부스트 동작일 가능성이 높습니다", `${benignThrottle.map((event) => `${event.header} ${Math.round(event.ratio * 100)}%`).join(" · ")} 구간에서 활성화되었습니다. 이는 NVIDIA/AMD 부스트 알고리즘이 신뢰성 전압·최대 작동 전압 상한에 걸어두는 정상적인 동작으로, 대부분의 정상 카드에서도 항상 관측됩니다. 전력 소비·온도 제한 사유가 함께 뜨지 않는 한 단독으로는 고장 근거로 보기 어렵습니다.`, "low");
@@ -2164,7 +2186,7 @@ const renderLogAnalysis = (report, keySuffix = "") => {
       </div>
       ${report.sampleCount ? `<p class="log-metric-note">HWiNFO 시간별 샘플 ${report.sampleCount}개를 집계했습니다. 최대값은 부하 순간, 평균값은 전체 기록의 경향을 보여줍니다.</p>` : ""}
       ${report.quality ? `<p class="log-quality-note">데이터 품질: ${report.quality.acceptedRows}/${report.quality.dataRows}개 행 분석 · ${report.quality.timestampCount ? `기록 ${Math.max(0, Math.round(report.quality.durationSeconds / 60))}분 · 중앙 간격 ${report.quality.medianInterval ? `${report.quality.medianInterval.toFixed(1)}초` : "확인 불가"}` : "시간 열 확인 불가"}${report.quality.droppedRows ? ` · 제외 ${report.quality.droppedRows}행` : ""}${report.quality.gapCount ? ` · 큰 공백 ${report.quality.gapCount}회` : ""}</p>` : ""}
-      ${report.throttleEvents?.length ? `<p class="log-metric-note log-metric-note--warn">쓰로틀링 기록: ${report.throttleEvents.map((event) => `${escapeEventText(event.header)} ${event.activeCount}회(${Math.round(event.ratio * 100)}%)`).join(", ")}</p>` : ""}
+      ${report.throttleEvents?.length ? `<p class="log-metric-note log-metric-note--warn">쓰로틀링 기록: ${report.throttleEvents.map((event) => `${escapeEventText(event.header)} ${event.activeCount}회(${event.transient ? "순간 튐" : `${Math.round(event.ratio * 100)}%`})`).join(", ")}</p>` : ""}
     ` : "";
     const prioritizedDiagnoses = rankDiagnosticFindings(report.diagnoses);
     const diagnosticRanks = new Map(prioritizedDiagnoses.map((item, index) => [item, index + 1]));
