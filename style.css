@@ -5899,4 +5899,9 @@ body .svc-page .svc-hero .svc-guarantee { color: #ffffff; font-weight: 800; font
 .diag-start__badge { align-self: flex-start; padding: 2px 9px; border-radius: 999px; background: #ecfdf5; color: #166534; font-size: .78rem; font-weight: 800; }
 .diag-start__badge--adv { background: #fff7ed; color: #9a3412; }
 .diag-start__note { font-size: .82rem; }
-@media (max-width: 860px) { .diag-start__cards { grid-template-columns: 1fr; } .diag-start__card .btn { align-self: stretch; justify-content: center; } }
+@media (max-width: 860px) {
+  .diag-start__cards { grid-template-columns: 1fr; gap: 8px; }
+  .diag-start__card { gap: 6px; padding: 12px 14px; }
+  .diag-start__card .btn { align-self: stretch; justify-content: center; }
+  .diag-start__title span { display: block; margin: 2px 0 0; }
+}
