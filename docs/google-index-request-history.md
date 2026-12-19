@@ -3,6 +3,8 @@
 지금 할 일은 [google-index-request-list.md](google-index-request-list.md)만 보면 됩니다. 이 파일은 지난 접수 기록 보관용입니다. 아래 옛 메모의 "대기 목록"·"다음 순서"는 더 이상 유효하지 않습니다.
 
 ## 접수 기록(최신 위)
+**12/20 추가 진행(맥북 크롬, 12건 접수, 할당량 초과 없음, 이날 합계 22건)**: 대기 목록에서 빠져 있던 수정 페이지 4개 `error-code-0x800f081f`(크롤링 12/4)·`game-starcraft2`(12/11)·`game-poe2`(12/15)·홈(12/19 04:03, 홈 개편은 14:24부터). 3단계 2일차 8개 `event-disk-52`·`event-ntfs-55`·`event-ntfs-137`·`event-ntfs-98`·`event-volmgr-161`·`event-volmgr-162`·`event-whea-logger-47`·`event-stornvme-11`(모두 미등록).
+
 **12/20 진행(맥북 크롬, 10건 접수, 할당량 초과 없음)**: 미등록 5개 `nvidia-driver-ssd-write-guide`·`used-pc-parts-check-guide`·`windows-11-without-tpm-problems`(신규), `event-tpm-wmi-1801`(발견됨)·`hardware-ddr5-dual-channel-xmp-issue`(알려지지 않은 URL). 등록됐지만 수정 전 크롤링이라 재요청 5개 `game-battlenet`(12/10)·`game-valorant`(12/16)·`windows-display-driver-crash`(12/15)·`windows-11-upgrade-blocked`(12/15)·`error-code-vanguard-error`(11/29). 시작할 때 권한 없는 프로필이 잡혀 `select_browser`로 바꿨다.
 
 **12/14 밤 진행(맥북 크롬, 2건 접수 후 "할당량 초과")**: `hardware-webcam-not-detected`·`windows-printer-add-freeze`(미등록). `windows-remote-desktop-not-connecting`에서 중단(다음 첫 번째).

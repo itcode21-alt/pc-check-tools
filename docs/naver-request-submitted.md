@@ -478,7 +478,52 @@ https://itsvc.co.kr/hardware-laptop-battery-not-charging.html
 - https://itsvc.co.kr/game-poe2.html
 - https://itsvc.co.kr/index.html
 
+## 29순위: 제출 기록이 없던 가이드 29·오류 코드 12 (41개, 2026-12-20 제출 완료)
+
+- https://itsvc.co.kr/hardware-laptop-touchpad-not-working.html
+- https://itsvc.co.kr/hardware-microphone-not-detected.html
+- https://itsvc.co.kr/hardware-monitor-refresh-rate-stuck.html
+- https://itsvc.co.kr/hardware-no-display.html
+- https://itsvc.co.kr/hardware-print-spooler-stuck.html
+- https://itsvc.co.kr/hardware-rtx-50-driver-issues.html
+- https://itsvc.co.kr/hardware-screen-tearing.html
+- https://itsvc.co.kr/hardware-webcam-not-detected.html
+- https://itsvc.co.kr/laptop-bios-entry-guide.html
+- https://itsvc.co.kr/laptop-external-monitor-flicker.html
+- https://itsvc.co.kr/laptop-upgrade-guide.html
+- https://itsvc.co.kr/windows-10-support-ended-guide.html
+- https://itsvc.co.kr/windows-11-24h2-update-fail.html
+- https://itsvc.co.kr/windows-auto-repair-loop.html
+- https://itsvc.co.kr/windows-black-screen-after-login.html
+- https://itsvc.co.kr/windows-browser-not-responding.html
+- https://itsvc.co.kr/windows-c-drive-storage-full.html
+- https://itsvc.co.kr/windows-clean-boot-guide.html
+- https://itsvc.co.kr/windows-click-unresponsive.html
+- https://itsvc.co.kr/windows-file-in-use-cannot-delete.html
+- https://itsvc.co.kr/windows-install-failure.html
+- https://itsvc.co.kr/windows-kakaotalk-pc-not-launching.html
+- https://itsvc.co.kr/windows-keyboard-mouse-not-detected.html
+- https://itsvc.co.kr/windows-printer-add-freeze.html
+- https://itsvc.co.kr/windows-remote-desktop-not-connecting.html
+- https://itsvc.co.kr/windows-repair-tools-guide.html
+- https://itsvc.co.kr/windows-screen-off-despite-settings.html
+- https://itsvc.co.kr/windows-search-not-working.html
+- https://itsvc.co.kr/windows-storage-space-leak.html
+- https://itsvc.co.kr/error-code-0xc000021a.html
+- https://itsvc.co.kr/error-code-0x00000124.html
+- https://itsvc.co.kr/error-code-0xc000000e.html
+- https://itsvc.co.kr/error-code-0x8007007b.html
+- https://itsvc.co.kr/error-code-0x800704cf.html
+- https://itsvc.co.kr/error-code-app-cant-run-on-pc.html
+- https://itsvc.co.kr/error-code-0x8007274c.html
+- https://itsvc.co.kr/error-code-0xc0000225.html
+- https://itsvc.co.kr/error-code-c000007b.html
+- https://itsvc.co.kr/error-code-0x80004005.html
+- https://itsvc.co.kr/error-code-0x00000019.html
+- https://itsvc.co.kr/error-code-0x0000005c.html
+
 ## 요청 기록
+- 2026-12-20: 29순위 41개를 사용자가 제출, `error-code-0x00000079`에서 한도 초과로 중단.
 - 2026-12-20: 28순위 16개(신규 4·수정 12)를 사용자가 제출 완료.
 - 2026-12-16: 27순위 가이드 15개를 사용자가 제출, `hardware-laptop-touchpad-not-working`에서 한도 초과로 중단.
 - 2026-12-16: 26순위 15개(`case-ram-one-stick-boot-bsod`·`windows-update-tracker` 등 1묶음 11개, 2묶음 4개)를 사용자가 제출 완료.

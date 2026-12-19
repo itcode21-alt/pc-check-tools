@@ -4,62 +4,15 @@
 
 | 묶음 | 내용 | 개수 | 급한 정도 |
 |---|---|---|---|
-| 4 | 제출 기록이 없는 나머지 가이드(터치패드부터 이어서) | 29 | 급하지 않음 |
-| 5 | 제출 기록이 없는 오류 코드 | 50 | 급하지 않음 |
+| 5 | 제출 기록이 없는 오류 코드(`0x00000079`부터 이어서) | 38 | 급하지 않음 |
 
-합계 79개. 하루에 들어가는 수는 일정하지 않았다(11/17 8개에서 한도, 11/19 하루 50개). 4번(29개), 5번(50개) 순으로 하루씩 나누면 된다.
+합계 38개. 하루에 들어가는 수는 일정하지 않았다(11/17 8개에서 한도, 11/19 하루 50개).
 
 ## 대기 목록
 
-**4. 제출 기록이 없는 나머지 가이드 (29개)** — `hardware-laptop-touchpad-not-working`부터 이어서(12/16 한도 초과로 중단)
+**5. 제출 기록이 없는 오류 코드 (38개)** — `error-code-0x00000079`부터 이어서(12/20 한도 초과로 중단)
 
 ```
-https://itsvc.co.kr/hardware-laptop-touchpad-not-working.html
-https://itsvc.co.kr/hardware-microphone-not-detected.html
-https://itsvc.co.kr/hardware-monitor-refresh-rate-stuck.html
-https://itsvc.co.kr/hardware-no-display.html
-https://itsvc.co.kr/hardware-print-spooler-stuck.html
-https://itsvc.co.kr/hardware-rtx-50-driver-issues.html
-https://itsvc.co.kr/hardware-screen-tearing.html
-https://itsvc.co.kr/hardware-webcam-not-detected.html
-https://itsvc.co.kr/laptop-bios-entry-guide.html
-https://itsvc.co.kr/laptop-external-monitor-flicker.html
-https://itsvc.co.kr/laptop-upgrade-guide.html
-https://itsvc.co.kr/windows-10-support-ended-guide.html
-https://itsvc.co.kr/windows-11-24h2-update-fail.html
-https://itsvc.co.kr/windows-auto-repair-loop.html
-https://itsvc.co.kr/windows-black-screen-after-login.html
-https://itsvc.co.kr/windows-browser-not-responding.html
-https://itsvc.co.kr/windows-c-drive-storage-full.html
-https://itsvc.co.kr/windows-clean-boot-guide.html
-https://itsvc.co.kr/windows-click-unresponsive.html
-https://itsvc.co.kr/windows-file-in-use-cannot-delete.html
-https://itsvc.co.kr/windows-install-failure.html
-https://itsvc.co.kr/windows-kakaotalk-pc-not-launching.html
-https://itsvc.co.kr/windows-keyboard-mouse-not-detected.html
-https://itsvc.co.kr/windows-printer-add-freeze.html
-https://itsvc.co.kr/windows-remote-desktop-not-connecting.html
-https://itsvc.co.kr/windows-repair-tools-guide.html
-https://itsvc.co.kr/windows-screen-off-despite-settings.html
-https://itsvc.co.kr/windows-search-not-working.html
-https://itsvc.co.kr/windows-storage-space-leak.html
-```
-
-**5. 제출 기록이 없는 오류 코드 (50개)**
-
-```
-https://itsvc.co.kr/error-code-0xc000021a.html
-https://itsvc.co.kr/error-code-0x00000124.html
-https://itsvc.co.kr/error-code-0xc000000e.html
-https://itsvc.co.kr/error-code-0x8007007b.html
-https://itsvc.co.kr/error-code-0x800704cf.html
-https://itsvc.co.kr/error-code-app-cant-run-on-pc.html
-https://itsvc.co.kr/error-code-0x8007274c.html
-https://itsvc.co.kr/error-code-0xc0000225.html
-https://itsvc.co.kr/error-code-c000007b.html
-https://itsvc.co.kr/error-code-0x80004005.html
-https://itsvc.co.kr/error-code-0x00000019.html
-https://itsvc.co.kr/error-code-0x0000005c.html
 https://itsvc.co.kr/error-code-0x00000079.html
 https://itsvc.co.kr/error-code-0x0000008e.html
 https://itsvc.co.kr/error-code-0x0000009e.html
@@ -100,7 +53,7 @@ https://itsvc.co.kr/error-code-tiworker-disk-100.html
 https://itsvc.co.kr/error-code-windows-audio-service-stopped.html
 ```
 
-"제출 기록 없음"은 네이버가 수집하지 않았다는 뜻이 아니다(사이트맵·RSS로 이미 수집됐을 수 있다). 4·5번을 넣기 전에 서치어드바이저에서 한두 개의 수집 상태를 확인해, 이미 수집돼 있으면 건너뛰어도 된다.
+"제출 기록 없음"은 네이버가 수집하지 않았다는 뜻이 아니다(사이트맵·RSS로 이미 수집됐을 수 있다). 5번을 넣기 전에 서치어드바이저에서 한두 개의 수집 상태를 확인해, 이미 수집돼 있으면 건너뛰어도 된다.
 
 **넣지 않은 것**: 12/19 자가진단·진단 화면 개편(`diagnostic`·`pc-*-check` 등, 화면 동작 위주)·`minidump-analyzer`(푸터 교체)·`tools`(카드 3줄)·`community-cases`·`privacy`(문구 소폭), 링크 삭제·개수 표시만 바뀐 게임 허브 7개(12/13 `game-diablo4` 등), 카드 1개만 늘어난 `tools`, 화면 동작만 바뀐 `diagnostic`·`minidump-analyzer`, 제출 기록이 없는 이벤트 해설·NAS·계산기·소개 페이지.
 
@@ -112,6 +65,7 @@ https://itsvc.co.kr/error-code-windows-audio-service-stopped.html
 - 제외: `error-code-80070643`(noindex 리다이렉트), 캐시 토큰만 바뀐 페이지, `en/`, 관리자 페이지.
 
 ## 요청 기록 (최근)
+- 2026-12-20: 4묶음 29개와 5묶음 앞 12개(`0xc000021a`~`0x0000005c`) 제출 완료(사용자 확인). `error-code-0x00000079`에서 한도 초과로 중단(다음 첫 번째). 대기 합계 38개. 이날 제출은 6묶음 16개를 더해 57개.
 - 2026-12-20: 6묶음 16개 제출 완료(사용자 확인). 대기 합계 79개(4·5묶음, 급하지 않음).
 - 2026-12-20: 6묶음에 12/20 신규 3개·수정 7개 추가(6→16개), 4묶음에 있던 2개는 6묶음으로 옮김(31→29개). 대기 합계 95개.
 - 2026-12-16: 4묶음 앞 15개(`hardware-amd-cpu-cooler-pressure-no-post`~`hardware-laptop-battery-not-charging`)를 제출 완료. `hardware-laptop-touchpad-not-working`에서 한도 초과로 중단(다음 첫 번째). 대기 합계 81개(4묶음 31 + 5묶음 50).

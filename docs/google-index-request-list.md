@@ -1,6 +1,6 @@
 # 구글 서치 콘솔 색인 요청 목록
 
-마지막 갱신: 2026-12-20 · 1·2단계 대기 없음, 3단계(이벤트 해설) 2일차(8개)부터 이어서 진행(남은 66개, 10일차까지)
+마지막 갱신: 2026-12-20 · 1·2단계 대기 없음, 3단계(이벤트 해설) 3일차(8개)부터 이어서 진행(남은 58개, 10일차까지)
 
 이 파일 하나로 어느 PC에서든 이어서 할 수 있게 정리했습니다. 지난 기록은 [google-index-request-history.md](google-index-request-history.md)에 있습니다.
 
@@ -38,19 +38,6 @@ git pull 한 뒤 docs/google-index-request-list.md 를 읽고, 대기 목록을 
 
 ### 3단계 · 한국어 이벤트 해설 (발견됨, 급하지 않음) — 하루 8개씩
 12/16 서치콘솔 "발견됨" 보고서에서 한국어 이벤트 해설만 뽑아 검색 수요가 큰 순서로 나눴습니다. 영문 `en/` 86개는 요청하지 않습니다. 이미 등록돼 있으면 건너뛰고, "할당량 초과"가 뜨면 그날은 멈춥니다. 이 단계는 1·2단계를 모두 끝낸 뒤에 합니다.
-
-**2일차 (8개)**
-
-```
-https://itsvc.co.kr/event-disk-52.html
-https://itsvc.co.kr/event-ntfs-55.html
-https://itsvc.co.kr/event-ntfs-137.html
-https://itsvc.co.kr/event-ntfs-98.html
-https://itsvc.co.kr/event-volmgr-161.html
-https://itsvc.co.kr/event-volmgr-162.html
-https://itsvc.co.kr/event-whea-logger-47.html
-https://itsvc.co.kr/event-stornvme-11.html
-```
 
 **3일차 (8개)**
 
