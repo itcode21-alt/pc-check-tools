@@ -1,7 +1,7 @@
 {
   "siteName": "PC 윈도우 진단 센터",
   "siteUrl": "https://itsvc.co.kr",
-  "generatedAt": "2026-12-19T16:29:24.055Z",
+  "generatedAt": "2026-12-19T20:41:51.701Z",
   "documents": [
     {
       "id": "errorcode-800f0983",
@@ -8497,6 +8497,7 @@
       ],
       "checks": [
         "문서 외 일반 점검: 호스트(프린터를 공유하는 PC)와 클라이언트(연결하는 PC) 양쪽에서 Win+R → winver를 실행해 Windows 버전과 OS 빌드를 적어 두세요. 아래 점검은 두 PC의 버전 조합에 따라 달라지며, 같은 오류가 한 대에서만 나는지 모든 클라이언트에서 나는지도 함께 확인하세요.",
+        "공식 문서가 알려 주는 것(연결부터 확인, Microsoft 지원): 설정을 바꾸기 전에 클라이언트에서 파일 탐색기 주소창에 \\\\컴퓨터이름(프린터가 연결된 PC의 이름)을 입력해 보세요. Microsoft는 여기서 호스트가 열리지 않으면 네트워크나 이름 확인 문제를 먼저 해결하라고 안내합니다. 열리면 공유 이름과 계정, 인쇄 통신 설정을 이어서 봅니다. Microsoft Q&A의 Microsoft 직원 답변은 클라이언트 PowerShell에서 Test-NetConnection -ComputerName 컴퓨터이름 -Port 135를 실행해 TcpTestSucceeded가 False이면 프린터를 다시 설치하기 전에 네트워크와 방화벽부터 확인하라고 안내합니다.",
         "문서 외 일반 점검: 연결에 쓴 주소 형태를 확인하세요. \\\\컴퓨터이름\\프린터이름 형태인지, IP 주소인지, DNS 별칭(CNAME) 주소인지 봅니다. 별칭이라면 호스트의 실제 컴퓨터 이름으로 다시 연결해 보세요. 실제 이름으로 연결되면 별칭 처리가 원인일 가능성이 있습니다.",
         "공식 문서가 알려 주는 것(별칭·CNAME 접속): 호스트가 Windows Server 2008 R2 또는 Windows 7일 때 별칭 주소로 접속하면 \"Operation could not be completed (error 0x00000709). Double-check the printer name and make sure that the printer is connected to the network.\"(한국어 Windows에서는 \"작업을 완료할 수 없습니다(오류 0x00000709). 프린터 이름을 다시 확인하고 프린터가 네트워크에 연결되어 있는지 확인하십시오.\")가 나타납니다. Microsoft는 호스트에서 관리자 권한으로 reg add hklm\\system\\currentcontrolset\\control\\print /v DnsOnWire /t REG_DWORD /d 1 과 reg add hklm\\system\\currentcontrolset\\services\\lanmanserver\\parameters /v DisableStrictNameChecking /t REG_DWORD /d 1 을 실행하고, 같은 경로에 별칭 이름으로 OptionalNames(REG_SZ) 값을 추가하라고 안내합니다. 타사 DNS를 쓰면 DWORD 대신 QWORD가 필요할 수 있고, 적용한 뒤 Print Spooler 서비스를 다시 시작해야 합니다. DnsOnWire는 성능을 떨어뜨리므로 별칭 접속이 필요한 서버에만 적용하세요. 적용한 뒤에도 같은 오류가 나면 호스트의 hosts 파일에 별칭을 FQDN이 아닌 NetBIOS 이름으로 추가하고 스풀러를 다시 시작하라고 문서(KB 2546625)가 안내하며, 실제 호스트 이름으로 접속하면 연결됩니다. 두 OS 모두 일반 지원이 끝났으므로 가능하면 최신 Windows로 옮기는 것이 안전합니다.",
         "공식 문서가 알려 주는 것(Windows 11 22H2 이상, 방화벽): Windows 11 22H2부터 인쇄 통신의 기본은 RPC over TCP이고 이름 있는 파이프는 기본으로 꺼져 있습니다. Microsoft는 가장 흔한 문제를 방화벽이 PC 간 통신을 막는 것으로 설명하며, 호스트에서 RPC Endpoint Mapper 포트(135)와 동적 포트 범위(49152–65535)가 막히지 않았는지 확인하라고 안내합니다. 포트 범위를 좁히는 netsh 방법도 있지만 너무 좁히면 다른 서비스가 정상 통신하지 못할 수 있다고 경고합니다.",
@@ -8510,6 +8511,7 @@
         "문서 외 일반 점검: 인쇄 스풀러 서비스를 재시작(services.msc)한 뒤 다시 시도하세요. 재시작 후 정상이면 일시적 멈춤이 원인이었을 가능성이 있습니다.",
         "문서 외 일반 점검: 호스트 PC에서 프린터 이름과 공유 상태가 그대로인지, 접근 계정에 공유 권한이 있는지 확인하세요. 공유 상태가 바뀌었다면 그것이 원인일 가능성이 있고, 같다면 드라이버를 제조사 최신 버전으로 다시 설치해 보세요.",
         "문서 외 일반 점검: 기본 프린터로 지정할 때만 오류가 난다면 설정 → Bluetooth 및 장치(Windows 10은 장치) → 프린터 및 스캐너에서 \"Windows에서 기본 프린터를 관리하도록 허용\"을 끄고 프린터를 직접 기본으로 지정해 보세요. 여러 안내 글이 소개하는 방법이지만 Microsoft 문서에서는 확인하지 못했습니다.",
+        "문서 외 일반 점검(Microsoft Q&A 답변): 기본 프린터로 지정할 때 나는 오류라면 레지스트리 HKEY_CURRENT_USER\\Software\\Microsoft\\Windows NT\\CurrentVersion\\Windows의 Device 값(기본 프린터 정보)을 정리하는 방법이 여러 답변에 나옵니다. 먼저 Windows 키를 내보내 백업한 뒤 Device 값을 지우고 PC를 다시 시작해 기본 프린터를 다시 지정합니다. 공식 문서에서 이 코드의 해결 방법으로 확인한 것은 아니며, 공유 프린터 연결이 안 되는 경우에는 위의 연결·공유 확인이 먼저입니다.",
         "문서 외 일반 점검(Microsoft Q&A 이용자 답변): 호스트 컴퓨터 이름이 15자를 넘으면 이 오류가 나는 것이 설계라는 답변이 있습니다. Microsoft 공식 문서에서는 확인하지 못했으므로 호스트 이름이 길다면 참고만 하세요. 이름을 바꾸면 다른 공유·원격 접속 설정에 영향이 있을 수 있습니다."
       ],
       "warnings": [],
