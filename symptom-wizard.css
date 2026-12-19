@@ -278,3 +278,7 @@ details.bc-causes > .bc-causes-list, details.bc-causes > .bc-causes-note { margi
   .bc-layout > .bc-rail { order: 2; }
   .bc-layout > .bc-main { order: 1; }
 }
+
+/* 원인 후보 아래 '확인하는 이유' 한 줄(앞쪽 3개) */
+.bc-cause-why { display: block; margin-top: 3px; font-size: 13px; font-weight: 400; line-height: 1.5; color: var(--text-secondary, #4b5563); }
+.bc-cause-why b { font-weight: 700; color: var(--text); }

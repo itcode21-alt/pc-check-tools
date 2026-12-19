@@ -24,7 +24,7 @@
     qNo: (n) => `확인 질문 ${n}`,
     linkSub: "다른 자가진단 페이지로 이동합니다",
     sumSymptom: "[증상]", sumResult: "[진단 결과]", sumDid: "[해본 것]", sumNone: "(아직 없음)",
-    sumHard: "[직접 하기 어려운 단계]", sumSkip: "[해당 없어 건너뜀]", skipBtn: "해당 없음 · 건너뛰기", railSkipped: "해당 없어 건너뜀", sumRest: "[아직 확인하지 못한 원인 후보]", sumFinal: "[결과] 그대로입니다.",
+    sumHard: "[직접 하기 어려운 단계]", causeWhy: "확인하는 이유:", sumSkip: "[해당 없어 건너뜀]", skipBtn: "해당 없음 · 건너뛰기", railSkipped: "해당 없어 건너뜀", sumRest: "[아직 확인하지 못한 원인 후보]", sumFinal: "[결과] 그대로입니다.",
     sumHeader: "[itsvc 자가진단 결과]", sumPage: "[진단 페이지]", sumPartial: "[상태] 진단을 끝까지 하지 않고 지금까지의 내용만 정리했습니다.",
     progBtn: "지금까지 요약 복사", kakaoCopyBtn: "요약 복사하고 카카오톡 열기",
     copiedKakao: "진단 요약이 복사됐어요. 카카오톡 채팅창에 붙여넣어 주세요.",
@@ -306,7 +306,7 @@
       const m = metaOf(st);
       if (!m || !m.c) return;
       if (byName[m.c]) byName[m.c].idxs.push(i);
-      else { const c = { name: m.c, idxs: [i] }; byName[m.c] = c; list.push(c); }
+      else { const c = { name: m.c, idxs: [i], why: m.w || "" }; byName[m.c] = c; list.push(c); }
     });
     list.forEach((c) => {
       c.state = c.idxs.every((i) => i < stepIdx && !isSkipped(i)) ? "lowered" : c.idxs.includes(stepIdx) ? "cur" : "next";
@@ -318,7 +318,8 @@
     if (cands.length < 2) return "";
     const open = cands.filter((c) => c.state !== "lowered").length;
     const TAG = UI.causeTag;
-    const rows = cands.map((c, i) => `<li class="bc-cause is-${c.state}${c.limit ? " is-limit" : ""}"><span class="bc-cause-no" aria-hidden="true">${i + 1}</span><span class="bc-cause-name">${esc(c.name)}</span><span class="bc-cause-tag">${c.limit && c.state !== "lowered" ? UI.causeHard : TAG[c.state]}</span></li>`).join("");
+    // 앞쪽 3개 원인 후보에는 그 원인을 확인하는 단계의 '왜 확인하나요?' 설명(wizard-meta.js의 w)을 한 줄로 덧붙인다.
+    const rows = cands.map((c, i) => `<li class="bc-cause is-${c.state}${c.limit ? " is-limit" : ""}"><span class="bc-cause-no" aria-hidden="true">${i + 1}</span><span class="bc-cause-name">${esc(c.name)}${UI.causeWhy && c.why && i < 3 && !c.limit && c.state !== "lowered" ? `<small class="bc-cause-why"><b>${esc(UI.causeWhy)}</b> ${esc(c.why)}</small>` : ""}</span><span class="bc-cause-tag">${c.limit && c.state !== "lowered" ? UI.causeHard : TAG[c.state]}</span></li>`).join("");
     // 좁은 화면에서는 접어 두어 '지금 해 볼 단계'가 먼저 보이게 하고, 넓은 화면에서는 펼쳐 둔다.
     const openAttr = window.matchMedia && window.matchMedia("(min-width: 681px)").matches ? " open" : "";
     return `<details class="bc-causes" data-causes aria-label="${esc(UI.causesTitle)}"${openAttr}><summary class="bc-causes-head"><h4>${esc(UI.causesTitle)} <span>${esc(UI.causesLeft(open))}</span></h4><span class="bc-hint">${esc(UI.causesHint)}</span></summary><ol class="bc-causes-list">${rows}</ol><p class="bc-causes-note">${esc(UI.causesNote)}</p></details>`;
