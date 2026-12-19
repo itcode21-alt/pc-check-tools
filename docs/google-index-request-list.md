@@ -107,7 +107,6 @@ https://itsvc.co.kr/event-time-service-158.html
 **6일차 (8개)**
 
 ```
-https://itsvc.co.kr/event-tpm-wmi-1801.html
 https://itsvc.co.kr/event-tpm-wmi-1040.html
 https://itsvc.co.kr/event-tpm-30.html
 https://itsvc.co.kr/event-user-profile-service-1530.html
