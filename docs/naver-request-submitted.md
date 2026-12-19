@@ -459,7 +459,27 @@ https://itsvc.co.kr/hardware-keyboard-specific-keys-not-working.html
 https://itsvc.co.kr/hardware-laptop-battery-not-charging.html
 ```
 
+## 28순위: 12/16~12/20 신규 4·수정 12 (16개, 2026-12-20 제출 완료)
+
+- https://itsvc.co.kr/nvidia-driver-ssd-write-guide.html
+- https://itsvc.co.kr/used-pc-parts-check-guide.html
+- https://itsvc.co.kr/windows-11-without-tpm-problems.html
+- https://itsvc.co.kr/case-5600x-no-power-motherboard.html
+- https://itsvc.co.kr/game-valorant.html
+- https://itsvc.co.kr/game-battlenet.html
+- https://itsvc.co.kr/error-code-vanguard-error.html
+- https://itsvc.co.kr/windows-11-upgrade-blocked.html
+- https://itsvc.co.kr/event-tpm-wmi-1801.html
+- https://itsvc.co.kr/hardware-ddr5-dual-channel-xmp-issue.html
+- https://itsvc.co.kr/windows-display-driver-crash.html
+- https://itsvc.co.kr/error-code-0x800f081f.html
+- https://itsvc.co.kr/windows-update-tracker.html
+- https://itsvc.co.kr/game-starcraft2.html
+- https://itsvc.co.kr/game-poe2.html
+- https://itsvc.co.kr/index.html
+
 ## 요청 기록
+- 2026-12-20: 28순위 16개(신규 4·수정 12)를 사용자가 제출 완료.
 - 2026-12-16: 27순위 가이드 15개를 사용자가 제출, `hardware-laptop-touchpad-not-working`에서 한도 초과로 중단.
 - 2026-12-16: 26순위 15개(`case-ram-one-stick-boot-bsod`·`windows-update-tracker` 등 1묶음 11개, 2묶음 4개)를 사용자가 제출 완료.
 - 2026-12-16: 25순위 20개(가이드, 12/6 이후 본문 변경분)를 사용자가 제출 완료.
