@@ -157,6 +157,7 @@
 - **색인·수집 요청 후보(신규 페이지)**: `remote-support`, `device-test`, `inspection-report`, `as-center-finder`, `parts-support`, `hardware-pawnio-driver-guide` — 구글·네이버·Bing 요청 여부 미확인. 다른 장치에서 이미 요청했다면 알려 주세요.
 
 ## 작업 이력 (최신순)
+- 12/20 BitLocker 쇼츠 **고급 버전 44초 전체** 제작(3D·60fps, 사용자 결정: 설명 멘트 없음). 사용자 확인 전, 아직 올리지 않음. 게시 추천은 유튜브 12/25 20:00, 네이버 클립 12/26 08:30이며, 공개 뒤 `windows-bitlocker-recovery-key.html`에 삽입.
 - 12/20 BitLocker 쇼츠의 **고급 버전 시험본**(앞 12초, 3D·60fps) 제작. 사용자가 마음에 들어 하면 나머지도 같은 방식으로 바꿈. 44초 기존 초안은 그대로 보관.
 - 12/20 세 번째 쇼츠 **BitLocker 복구 키 찾기**(44초) 초안 제작(`windows-bitlocker-recovery-key.html` 내용 그대로, 새 주장 없음). 사용자 확인 전이며 아직 올리지 않음. 올린 뒤 같은 가이드에 삽입 예정.
 - 12/20 사용자: 두 번째 쇼츠(안 켜지는 PC, 메인보드 냉납 사례) 업로드·예약 완료 — **유튜브 12/22(화) 20:00, 네이버 클립 12/23(수) 08:30**.
