@@ -108,6 +108,7 @@
 - [x] 12/4 완료: GA4 맞춤 측정기준(이벤트 범위) 14개 등록 — wizard, node, reason, action, place, entry, from_path, step_index, steps_done, target_path, mode, run_kind, cta_action, top_category. `wizard_solved`·`wizard_contact_click`은 주요 이벤트로 지정. 등록 이후 데이터부터 보고서에서 값별로 나눌 수 있음. 폼 상호작용은 끔. `remote_click` 이벤트는 GA4 UI로 생성 불가(작업 이력 참고).
 - [x] 12/4 완료: GA4에서 `tool_click`, `outbound_official`, `affiliate_click`, `game_status_report`를 주요 이벤트로 지정(`next_page_click`은 일반 유지). 효과 비교는 12/4 이후 데이터부터 1~2주 뒤.
 - [x] 12/10 확인: Daum 검색등록은 이미 등록돼 있음(등록조회: 제목 'PC 윈도우 진단 센터', URL http://itsvc.co.kr, 상태 '신청자 등록'). 신규 제출 불필요. 선택 사항: 등록 URL이 http라 https로 바꾸거나 설명 문구 갱신하려면 '사이트 정보 수정'(Daum 로그인 필요).
+- [ ] 12/25(금) 20시 이후: 세 번째 쇼츠를 `windows-bitlocker-recovery-key.html`에 삽입(**맥북에 자동 작업 예약됨: 12/25 20:30**, 다른 장치에서 먼저 넣지 말 것) → 구글 2단계·네이버 요청 목록에 추가.
 - [ ] 12/22(화) 20시 이후: 유튜브 `@itpanda_kr`에 공개된 두 번째 쇼츠를 `case-5600x-no-power-motherboard.html`에 삽입(**맥북에 자동 작업 예약됨: 12/22 20:30**, 다른 장치에서 먼저 넣지 말 것. TPM 가이드의 `.yt-short` 재생 칸과 같은 방식, 비공개 상태에서는 재생되지 않으므로 공개 확인 뒤) → 구글 2단계·네이버 요청 목록에 이 글을 추가.
 - [ ] 사용자: 네이버 서치어드바이저 수집 요청 제출(12/13 정리, 5묶음 121개 — 1~3번 25개 먼저, `docs/naver-request-list.md`).
 - [ ] 12/17 전후: Daum 변경신청(12/10 제출) 심사 결과·등록조회 반영 확인.
@@ -157,6 +158,7 @@
 - **색인·수집 요청 후보(신규 페이지)**: `remote-support`, `device-test`, `inspection-report`, `as-center-finder`, `parts-support`, `hardware-pawnio-driver-guide` — 구글·네이버·Bing 요청 여부 미확인. 다른 장치에서 이미 요청했다면 알려 주세요.
 
 ## 작업 이력 (최신순)
+- 12/20 사용자: 세 번째 쇼츠(BitLocker 복구 키, 고급 버전) 확정·업로드 예약 완료(추천 일정 **유튜브 12/25(금) 20:00, 네이버 클립 12/26(토) 08:30** 기준). 증상 가이드는 본문을 `app.js`가 다시 그리므로 영상 칸은 본문 section **밖**(바로 앞)에 넣어야 함.
 - 12/20 BitLocker 쇼츠 **고급 버전 44초 전체** 제작(3D·60fps, 사용자 결정: 설명 멘트 없음). 사용자 확인 전, 아직 올리지 않음. 게시 추천은 유튜브 12/25 20:00, 네이버 클립 12/26 08:30이며, 공개 뒤 `windows-bitlocker-recovery-key.html`에 삽입.
 - 12/20 BitLocker 쇼츠의 **고급 버전 시험본**(앞 12초, 3D·60fps) 제작. 사용자가 마음에 들어 하면 나머지도 같은 방식으로 바꿈. 44초 기존 초안은 그대로 보관.
 - 12/20 세 번째 쇼츠 **BitLocker 복구 키 찾기**(44초) 초안 제작(`windows-bitlocker-recovery-key.html` 내용 그대로, 새 주장 없음). 사용자 확인 전이며 아직 올리지 않음. 올린 뒤 같은 가이드에 삽입 예정.
