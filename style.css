@@ -5979,3 +5979,11 @@ details.code-analysis-guide:not([open]) { padding-top: 0; padding-bottom: 0; }
 .result-back-wrap { display: none; margin: 0 0 8px; }
 .result-back { min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: var(--accent-link); font: inherit; font-weight: 600; cursor: pointer; }
 @media (max-width: 900px) { .result-back-wrap { display: block; } }
+
+/* 홈 길이 줄이기: 게임 안내 상자를 넓은 화면에서 한 줄(글 왼쪽, 버튼 오른쪽)로 */
+@media (min-width: 681px) {
+  .home-games .games-cta { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "title btn" "desc btn"; column-gap: 24px; align-items: center; margin-top: 18px; padding: 18px 24px; }
+  .home-games .games-cta h3 { grid-area: title; margin: 0 0 4px; }
+  .home-games .games-cta p { grid-area: desc; margin: 0; }
+  .home-games .games-cta .btn { grid-area: btn; white-space: nowrap; }
+}
