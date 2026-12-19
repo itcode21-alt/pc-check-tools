@@ -1,6 +1,6 @@
 # 구글 서치 콘솔 색인 요청 목록
 
-마지막 갱신: 2026-12-19 · 1단계 1개(새 사례), 2단계 1개(업데이트 트래커), 3단계(이벤트 해설) 75개를 10일차로 나눔
+마지막 갱신: 2026-12-19 · 1·2단계 대기 없음, 3단계(이벤트 해설) 2일차(8개)부터 이어서 진행(총 67개, 9일차까지)
 
 이 파일 하나로 어느 PC에서든 이어서 할 수 있게 정리했습니다. 지난 기록은 [google-index-request-history.md](google-index-request-history.md)에 있습니다.
 
@@ -31,34 +31,13 @@ git pull 한 뒤 docs/google-index-request-list.md 를 읽고, 대기 목록을 
 ## 대기 목록
 
 ### 1단계 · 미등록 새 페이지
-12/16에 이전 대기 목록을 모두 처리했고, 12/18에 새 사례 페이지 1개를 추가했습니다.
+12/19에 대기 목록을 모두 처리했습니다. 새 페이지를 만들면 여기에 전체 주소를 적습니다.
 
-```
-https://itsvc.co.kr/case-5600x-no-power-motherboard.html
-```
-
-### 2단계 · 등록된 뒤 본문이 바뀐 페이지 (1개)
-12/19에 0x800f081f 항목을 "조사 중"에서 "완화됨"으로 고쳤습니다(커밋 21348a926). 요청 전에 마지막 크롤링이 12/19 이전인지 확인합니다.
-
-```
-https://itsvc.co.kr/windows-update-tracker.html
-```
+### 2단계 · 등록된 뒤 본문이 바뀐 페이지
+12/19에 대기 목록을 모두 처리했습니다. 본문을 크게 고치면 여기에 전체 주소를 적습니다.
 
 ### 3단계 · 한국어 이벤트 해설 (발견됨, 급하지 않음) — 하루 8개씩
 12/16 서치콘솔 "발견됨" 보고서에서 한국어 이벤트 해설만 뽑아 검색 수요가 큰 순서로 나눴습니다. 영문 `en/` 86개는 요청하지 않습니다. 이미 등록돼 있으면 건너뛰고, "할당량 초과"가 뜨면 그날은 멈춥니다. 이 단계는 1·2단계를 모두 끝낸 뒤에 합니다.
-
-**1일차 (8개)**
-
-```
-https://itsvc.co.kr/event-distributedcom-10016.html
-https://itsvc.co.kr/event-service-7000.html
-https://itsvc.co.kr/event-service-7009.html
-https://itsvc.co.kr/event-service-7031.html
-https://itsvc.co.kr/event-service-7023.html
-https://itsvc.co.kr/event-service-7026.html
-https://itsvc.co.kr/event-disk-9.html
-https://itsvc.co.kr/event-disk-15.html
-```
 
 **2일차 (8개)**
 
@@ -179,6 +158,7 @@ https://itsvc.co.kr/event-info-security-vbs.html
 4. 새 페이지를 만들면 1단계에, 본문을 크게 고치면 2단계에 전체 주소를 한 줄씩 적습니다.
 
 ## 최근 접수
+- 12/19 맥북: 1단계 `case-5600x-no-power-motherboard`, 2단계 `windows-update-tracker`(마지막 크롤링 12/15 < 수정 12/19), 3단계 1일차 중 `event-service-7000`·`7009`·`7031`·`7023`·`7026`·`event-disk-9`·`event-disk-15` 7건 — 총 9건 접수. `event-distributedcom-10016`은 이미 등록돼 건너뜀. 할당량 초과 없음. 서치 콘솔은 두 번째 MacBook Air Chrome 프로필(`select_browser`)에서만 속성 권한이 있었음.
 - 12/16 맥북(이어서): 3단계 1일차를 시도했으나 `event-distributedcom-10016`·`event-service-7000` 모두 "할당량 초과"로 0건 접수. 같은 날 앞서 3건(`game-valorant`·`game-lol`·`game-common`)과 12/16 새벽 2건을 접수한 뒤라 한도에 닿은 것으로 보임. 다음 첫 번째는 `event-distributedcom-10016`.
 - 12/16 맥북: 2건 접수(`windows-login-screen-freeze`·`windows-network-drive-error`), 대기 목록 완료, "할당량 초과" 없음. `windows-pc-slow`는 마지막 크롤링(12/15 03:36)이 수정(12/15 03:01) 뒤라 건너뜀. `windows-remote-desktop-not-connecting`·`windows-sleep-resume-fail`·`hardware-keyboard-specific-keys-not-working`은 이미 등록되어 있음.
 - 12/15 맥북(이어서): 디스플레이 드라이버 1건 접수, `windows-login-screen-freeze`에서 "할당량 초과"로 멈춤. 같은 날 접수한 14건이 일일 한도에 닿은 것으로 보임.
