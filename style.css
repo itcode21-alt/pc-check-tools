@@ -5987,3 +5987,25 @@ details.code-analysis-guide:not([open]) { padding-top: 0; padding-bottom: 0; }
   .home-games .games-cta p { grid-area: desc; margin: 0; }
   .home-games .games-cta .btn { grid-area: btn; white-space: nowrap; }
 }
+
+/* 홈 히어로 줄이기: 버튼 3개를 한 줄에, 증상 칩을 더 작게(마우스 화면). 모바일은 버튼 2열·칩 가로 스크롤 */
+@media (hover: hover) and (pointer: fine) {
+  .hero-home .result-card-actions .btn { padding-left: 14px; padding-right: 14px; font-size: 15px; }
+  .hero-home .home-symptom-chips { gap: 6px; margin-top: 12px; }
+  .hero-home .home-symptom-chips a { min-height: 36px; padding: 4px 12px; font-size: .92rem; }
+}
+@media (max-width: 680px) {
+  .hero-home .result-card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .hero-home .result-card-actions .btn:first-child { grid-column: 1 / -1; }
+  .hero-home .result-card-actions .btn { width: 100%; padding-left: 8px; padding-right: 8px; text-align: center; }
+  .hero-home .home-symptom-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); }
+  .hero-home .home-symptom-chips::-webkit-scrollbar { display: none; }
+  .hero-home .home-symptom-chips a { flex: 0 0 auto; }
+  .hero-home .hero-copy { min-width: 0; }
+  .hero-home .home-symptom-chips { max-width: 100%; }
+}
+
+/* 홈 히어로(넓은 화면): 글 칸을 넓혀 버튼 3개가 한 줄에 들어가게 한다(이미지는 최대 360px라 칸이 넓을 필요 없음) */
+@media (min-width: 921px) {
+  body:has(.hero-home) .hero-home { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); }
+}
