@@ -108,7 +108,7 @@
 - [x] 12/4 완료: GA4 맞춤 측정기준(이벤트 범위) 14개 등록 — wizard, node, reason, action, place, entry, from_path, step_index, steps_done, target_path, mode, run_kind, cta_action, top_category. `wizard_solved`·`wizard_contact_click`은 주요 이벤트로 지정. 등록 이후 데이터부터 보고서에서 값별로 나눌 수 있음. 폼 상호작용은 끔. `remote_click` 이벤트는 GA4 UI로 생성 불가(작업 이력 참고).
 - [x] 12/4 완료: GA4에서 `tool_click`, `outbound_official`, `affiliate_click`, `game_status_report`를 주요 이벤트로 지정(`next_page_click`은 일반 유지). 효과 비교는 12/4 이후 데이터부터 1~2주 뒤.
 - [x] 12/10 확인: Daum 검색등록은 이미 등록돼 있음(등록조회: 제목 'PC 윈도우 진단 센터', URL http://itsvc.co.kr, 상태 '신청자 등록'). 신규 제출 불필요. 선택 사항: 등록 URL이 http라 https로 바꾸거나 설명 문구 갱신하려면 '사이트 정보 수정'(Daum 로그인 필요).
-- [ ] 12/22(화) 20시 이후: 유튜브 `@itpanda_kr`에 공개된 두 번째 쇼츠를 `case-5600x-no-power-motherboard.html`에 삽입(TPM 가이드의 `.yt-short` 재생 칸과 같은 방식, 비공개 상태에서는 재생되지 않으므로 공개 확인 뒤) → 구글 2단계·네이버 요청 목록에 이 글을 추가.
+- [ ] 12/22(화) 20시 이후: 유튜브 `@itpanda_kr`에 공개된 두 번째 쇼츠를 `case-5600x-no-power-motherboard.html`에 삽입(**맥북에 자동 작업 예약됨: 12/22 20:30**, 다른 장치에서 먼저 넣지 말 것. TPM 가이드의 `.yt-short` 재생 칸과 같은 방식, 비공개 상태에서는 재생되지 않으므로 공개 확인 뒤) → 구글 2단계·네이버 요청 목록에 이 글을 추가.
 - [ ] 사용자: 네이버 서치어드바이저 수집 요청 제출(12/13 정리, 5묶음 121개 — 1~3번 25개 먼저, `docs/naver-request-list.md`).
 - [ ] 12/17 전후: Daum 변경신청(12/10 제출) 심사 결과·등록조회 반영 확인.
 - [ ] 12/12 이후(사용자 요청 시): `game-poe2.html` '얼리 액세스' 기준 문장 마무리(lead의 '정식 출시가 예정', '지금 얼리 액세스로 플레이 중이라면', '서버 오픈 시각과 사전 다운로드').
