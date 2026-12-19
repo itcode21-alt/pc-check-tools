@@ -265,3 +265,16 @@ details.bc-read > span { margin-top: 6px; }
 /* 해당 없어 건너뛴 단계: 완료(✓)와 구분해 흐리게 표시 */
 .bc-rail-item.is-skipped { opacity: .72; }
 .bc-rail-item.is-skipped .bc-rail-mark { background: transparent; border: 1px dashed var(--line, #9ca3af); color: var(--text-secondary, #4b5563); }
+
+/* 결과 화면(4-C): 원인 후보 패널을 접이식으로, 좁은 화면에서는 '지금 해 볼 단계'를 먼저 보이고 원인 후보·진행 목록은 그 아래로 */
+details.bc-causes { display: block; }
+details.bc-causes > summary { cursor: pointer; list-style: none; position: relative; padding-right: 28px; }
+details.bc-causes > summary::-webkit-details-marker { display: none; }
+details.bc-causes > summary::after { content: "▾"; position: absolute; right: 2px; top: 2px; font-size: 14px; color: var(--text-secondary, #4b5563); }
+details.bc-causes:not([open]) > summary::after { content: "▸"; }
+details.bc-causes > .bc-causes-list, details.bc-causes > .bc-causes-note { margin-top: 10px; }
+@media (max-width: 680px) {
+  .bc-main > .bc-causes { order: 2; }
+  .bc-layout > .bc-rail { order: 2; }
+  .bc-layout > .bc-main { order: 1; }
+}

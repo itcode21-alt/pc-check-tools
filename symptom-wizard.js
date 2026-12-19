@@ -319,7 +319,9 @@
     const open = cands.filter((c) => c.state !== "lowered").length;
     const TAG = UI.causeTag;
     const rows = cands.map((c, i) => `<li class="bc-cause is-${c.state}${c.limit ? " is-limit" : ""}"><span class="bc-cause-no" aria-hidden="true">${i + 1}</span><span class="bc-cause-name">${esc(c.name)}</span><span class="bc-cause-tag">${c.limit && c.state !== "lowered" ? UI.causeHard : TAG[c.state]}</span></li>`).join("");
-    return `<section class="bc-causes" aria-label="${esc(UI.causesTitle)}"><div class="bc-causes-head"><h4>${esc(UI.causesTitle)} <span>${esc(UI.causesLeft(open))}</span></h4><span class="bc-hint">${esc(UI.causesHint)}</span></div><ol class="bc-causes-list">${rows}</ol><p class="bc-causes-note">${esc(UI.causesNote)}</p></section>`;
+    // 좁은 화면에서는 접어 두어 '지금 해 볼 단계'가 먼저 보이게 하고, 넓은 화면에서는 펼쳐 둔다.
+    const openAttr = window.matchMedia && window.matchMedia("(min-width: 681px)").matches ? " open" : "";
+    return `<details class="bc-causes" data-causes aria-label="${esc(UI.causesTitle)}"${openAttr}><summary class="bc-causes-head"><h4>${esc(UI.causesTitle)} <span>${esc(UI.causesLeft(open))}</span></h4><span class="bc-hint">${esc(UI.causesHint)}</span></summary><ol class="bc-causes-list">${rows}</ol><p class="bc-causes-note">${esc(UI.causesNote)}</p></details>`;
   }
 
   // 단계 글에 나온 낯선 용어를 찾아 쉬운 풀이를 보여 준다(최대 5개).
