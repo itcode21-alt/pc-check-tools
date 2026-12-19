@@ -6018,3 +6018,6 @@ details.code-analysis-guide:not([open]) { padding-top: 0; padding-bottom: 0; }
   .home-guides .home-feature-grid, .home-tools .home-feature-grid { gap: 10px; margin-top: 18px; margin-bottom: 18px; }
   .home-guides .home-feature-grid .card, .home-tools .home-feature-grid .card { padding: 12px 14px; }
 }
+
+/* 홈 '나머지 게임 보기' 버튼: 흰 배경 고정 때문에 다크 모드에서 글자가 안 보이던 문제 */
+.home-games-more > summary { background: var(--panel, #fff); }
