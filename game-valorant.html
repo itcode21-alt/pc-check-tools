@@ -20,6 +20,18 @@
   <meta property="og:image:alt" content="PC 윈도우 진단 센터 아이티판다 마스코트">
   <link rel="stylesheet" href="style.css?v=toc-title-20261220">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9907102461716567" crossorigin="anonymous"></script>
+  <style>
+    .yt-short{display:flex;align-items:center;gap:18px;margin:16px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--bg-soft)}
+    .yt-short__play{position:relative;flex:0 0 auto;width:150px;aspect-ratio:9/16;border-radius:10px;overflow:hidden;display:block}
+    .yt-short__play img{width:100%;height:100%;object-fit:cover;display:block}
+    .yt-short__play span{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(17,24,39,.82)}
+    .yt-short__play span::after{content:"";position:absolute;left:22px;top:17px;border-left:17px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent}
+    .yt-short figcaption{min-width:0;line-height:1.6;word-break:keep-all}
+    .yt-short figcaption b{display:block}
+    .yt-short figcaption small{color:var(--text-secondary);font-size:14px}
+    .yt-short iframe{flex:0 0 auto;width:min(300px,100%);aspect-ratio:9/16;border:0;border-radius:10px}
+    @media (max-width:560px){.yt-short__play{width:124px}.yt-short.is-playing{flex-direction:column}}
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#content">본문 바로가기</a>
@@ -680,6 +692,10 @@
       <section class="game-err-card" data-group="login">
       <header class="game-err-head"><h3 id="valorant-van-9001">VAN 9001 오류 · 뱅가드가 TPM 2.0 활성화를 요구하는 문제 · VAN 9001</h3><div class="game-err-badges"><span class="game-err-chip">보안/안티치트</span><span class="game-err-chip game-err-chip--ref">참고 자료 있음</span></div></header>
       <p>발로란트 로그인·실행 시 "VAN 9001. 이 뱅가드 버전으로 플레이하려면 TPM 2.0이 활성화되어야 합니다."가 표시되는 오류입니다. Riot 지원 문서는 뱅가드 실행에 TPM 2.0이 필요한데 PC에서 TPM 2.0이 활성화된 상태로 감지되지 않는다는 뜻이라고 설명합니다.</p>
+      <figure class="yt-short">
+        <a class="yt-short__play" href="https://www.youtube.com/shorts/SOffSkSFDFE" target="_blank" rel="noopener" data-yt="SOffSkSFDFE" aria-label="영상 재생: 윈도우에서 TPM 켜져 있는지 확인하는 방법"><img src="assets/video/tpm-check-poster.jpg" alt="" width="540" height="960" loading="lazy"><span aria-hidden="true"></span></a>
+        <figcaption><b>28초 영상으로 보기</b><small>누르면 유튜브 영상이 여기서 재생됩니다.</small></figcaption>
+      </figure>
       <h4>가능한 원인</h4>
       <ul class="mini-list">
           <li>PC에서 TPM 2.0이 활성화된 상태로 감지되지 않는 경우 (Riot 안내)</li>
@@ -735,5 +751,15 @@
   <script defer src="game-status.js?v=gstatus-20261117dx"></script>
   <script defer src="hub-steps.js?v=hubsteps-20261211a"></script>
   <script defer src="admin-cmd-note.js?v=adminnote-20261029"></script>
+  <script>
+    document.querySelectorAll('.yt-short__play').forEach(function(a){a.addEventListener('click',function(e){
+      if(e.ctrlKey||e.metaKey||e.shiftKey)return;
+      e.preventDefault();
+      var f=document.createElement('iframe');
+      f.src='https://www.youtube-nocookie.com/embed/'+a.dataset.yt+'?autoplay=1&playsinline=1&rel=0';
+      f.title='윈도우에서 TPM 켜져 있는지 확인하는 방법';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
+      a.parentNode.classList.add('is-playing');a.replaceWith(f);f.focus();
+    });});
+  </script>
 </body>
 </html>

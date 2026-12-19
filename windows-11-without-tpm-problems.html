@@ -14,7 +14,21 @@
   <meta property="og:title" content="TPM 없이 설치한 윈도우 11, 확인 방법과 생기는 문제"><meta property="og:description" content="윈도우에서 TPM 2.0이 켜져 있는지 확인하는 방법과, TPM 검사를 건너뛰고 설치한 윈도우 11에서 생기는 업데이트·보안·게임(VAN 9001) 문제를 정리했습니다."><meta property="og:type" content="article"><meta property="og:url" content="https://itsvc.co.kr/windows-11-without-tpm-problems.html"><meta property="og:image" content="https://itsvc.co.kr/assets/og-share.jpg">
   <meta property="og:image:alt" content="PC 윈도우 진단 센터 아이티판다 마스코트">
 <link rel="stylesheet" href="style.css?v=toc-title-20261220">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9907102461716567" crossorigin="anonymous"></script></head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9907102461716567" crossorigin="anonymous"></script>
+  <style>
+    .yt-short{display:flex;align-items:center;gap:18px;margin:16px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--bg-soft)}
+    .yt-short__play{position:relative;flex:0 0 auto;width:150px;aspect-ratio:9/16;border-radius:10px;overflow:hidden;display:block}
+    .yt-short__play img{width:100%;height:100%;object-fit:cover;display:block}
+    .yt-short__play span{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(17,24,39,.82)}
+    .yt-short__play span::after{content:"";position:absolute;left:22px;top:17px;border-left:17px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent}
+    .yt-short figcaption{min-width:0;line-height:1.6;word-break:keep-all}
+    .yt-short figcaption b{display:block}
+    .yt-short figcaption small{color:var(--text-secondary);font-size:14px}
+    .yt-short iframe{flex:0 0 auto;width:min(300px,100%);aspect-ratio:9/16;border:0;border-radius:10px}
+    @media (max-width:560px){.yt-short__play{width:124px}.yt-short.is-playing{flex-direction:column}}
+  </style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "윈도우에서 TPM 켜져 있는지 확인하는 방법", "description": "Win+R에서 tpm.msc를 실행해 TPM 사양 버전을 확인하고, 찾을 수 없을 때 BIOS에서 볼 항목을 안내하는 28초 영상입니다.", "thumbnailUrl": "https://itsvc.co.kr/assets/video/tpm-check-poster.jpg", "uploadDate": "2026-12-20T03:55:27+09:00", "duration": "PT28S", "embedUrl": "https://www.youtube.com/embed/SOffSkSFDFE"}</script>
+</head>
 <body>
   <a class="skip-link" href="#content">본문 바로가기</a>
   <header class="site-header compact"><div class="brand"><a class="brand-mark" href="./" aria-label="홈으로 이동">PC</a><div><p class="eyebrow">WINDOWS 11 · TPM</p><h1>TPM 없이 설치한 윈도우 11</h1></div></div><nav class="nav" aria-label="주요 메뉴"><a href="./">홈</a><a href="diagnostic.html">진단</a><a href="guides.html" aria-current="page">가이드</a><a href="pc-recommendation.html">PC 추천</a></nav><div class="site-search" data-site-search><input type="search" class="site-search-input" placeholder="증상, 오류코드, 게임 오류 검색" aria-label="사이트 검색" data-site-search-input autocomplete="off"><div class="site-search-results" data-site-search-results hidden></div></div></header>
@@ -39,6 +53,10 @@
     </ol></div>
     <h3 id="check-tpm" style="scroll-margin-top:min(250px,30vh)">윈도우에서 TPM 확인하는 방법</h3>
     <p>발로란트 VAN 9001이나 콜 오브 듀티의 TPM 안내 때문에 들어왔다면 여기부터 보세요. BIOS에 들어가지 않고 윈도우 안에서 확인할 수 있습니다. 순서는 <a href="https://support.riotgames.com/ko-kr/riot/client/tpm-20-guide" target="_blank" rel="noopener noreferrer">Riot의 TPM 2.0 안내</a>와 <a href="https://support.microsoft.com/ko-kr/windows/device-security-in-the-windows-security-app-afa11526-de57-b1c5-599f-3a4c6a61c5e2" target="_blank" rel="noopener noreferrer">Microsoft의 장치 보안 안내</a>를 따랐습니다.</p>
+    <figure class="yt-short">
+      <a class="yt-short__play" href="https://www.youtube.com/shorts/SOffSkSFDFE" target="_blank" rel="noopener" data-yt="SOffSkSFDFE" aria-label="영상 재생: 윈도우에서 TPM 켜져 있는지 확인하는 방법"><img src="assets/video/tpm-check-poster.jpg" alt="" width="540" height="960" loading="lazy"><span aria-hidden="true"></span></a>
+      <figcaption><b>28초 영상으로 보기</b><small>누르면 유튜브 영상이 여기서 재생됩니다.</small></figcaption>
+    </figure>
     <ol class="mini-list">
       <li><kbd>Win</kbd>+<kbd>R</kbd>을 누르고 <code>tpm.msc</code>를 입력합니다. 'TPM을 사용할 준비가 되었습니다'가 나오는지, 사양 버전이 <b>2.0</b>인지 봅니다.</li>
       <li>'호환되는 TPM을 찾을 수 없습니다'가 나오면 Windows 보안 → 장치 보안을 열어 <b>보안 프로세서</b> 항목이 있는지 봅니다.</li>
@@ -157,4 +175,14 @@
   <script defer src="search.js"></script>
   <script defer src="repair-cta.js?v=cta-tool-20261215a"></script>
   <script defer src="admin-cmd-note.js?v=adminnote-20261029"></script>
+  <script>
+    document.querySelectorAll('.yt-short__play').forEach(function(a){a.addEventListener('click',function(e){
+      if(e.ctrlKey||e.metaKey||e.shiftKey)return;
+      e.preventDefault();
+      var f=document.createElement('iframe');
+      f.src='https://www.youtube-nocookie.com/embed/'+a.dataset.yt+'?autoplay=1&playsinline=1&rel=0';
+      f.title='윈도우에서 TPM 켜져 있는지 확인하는 방법';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
+      a.parentNode.classList.add('is-playing');a.replaceWith(f);f.focus();
+    });});
+  </script>
 </body></html>
