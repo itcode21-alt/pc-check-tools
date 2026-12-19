@@ -24,7 +24,7 @@
     qNo: (n) => `확인 질문 ${n}`,
     linkSub: "다른 자가진단 페이지로 이동합니다",
     sumSymptom: "[증상]", sumResult: "[진단 결과]", sumDid: "[해본 것]", sumNone: "(아직 없음)",
-    sumHard: "[직접 하기 어려운 단계]", sumRest: "[아직 확인하지 못한 원인 후보]", sumFinal: "[결과] 그대로입니다.",
+    sumHard: "[직접 하기 어려운 단계]", sumSkip: "[해당 없어 건너뜀]", skipBtn: "해당 없음 · 건너뛰기", railSkipped: "해당 없어 건너뜀", sumRest: "[아직 확인하지 못한 원인 후보]", sumFinal: "[결과] 그대로입니다.",
     sumHeader: "[itsvc 자가진단 결과]", sumPage: "[진단 페이지]", sumPartial: "[상태] 진단을 끝까지 하지 않고 지금까지의 내용만 정리했습니다.",
     progBtn: "지금까지 요약 복사", kakaoCopyBtn: "요약 복사하고 카카오톡 열기",
     copiedKakao: "진단 요약이 복사됐어요. 카카오톡 채팅창에 붙여넣어 주세요.",
@@ -121,6 +121,7 @@
   //   wizard_result        : 결과 화면에 도달(node)
   //   wizard_step_try      : "직접 해볼게요" 선택(node, step_index, step_total)
   //   wizard_step_same     : "해봤는데 그대로예요" 선택
+  //   wizard_step_skip     : "해당 없음 · 건너뛰기" 선택(node, step_index, step_total)
   //   wizard_solved        : "해결됐어요" 선택(steps_done = 그대로였던 단계 수)
   //   wizard_contact       : 문의 안내 화면 도달(reason=hard|notools|hard_doing|limit|exhausted)
   //   wizard_contact_click : 문의 관련 클릭(action=kakao|copy|remote|pricing, place=result|step)
@@ -246,7 +247,9 @@
   let stepIdx = 0;
   let phase = "ask"; // ask(해보시겠어요?) | doing(자세한 방법)
   let outcome = null; // null | solved | contact
-  let doneSteps = []; // 해본 단계 제목
+  let doneSteps = []; // 해본 단계 제목(해 봤지만 그대로였던 단계)
+  let skipped = []; // 해당 없어 건너뛴 단계 {i: 단계 번호(0부터), t: 제목}
+  const isSkipped = (i) => skipped.some((s) => s.i === i);
   let hardStep = null; // 어렵다고 한 단계
   let memCount = null; // multi | single (메모리가 걸린 결과에서만 묻는다)
   let gpuKind = null; // igpu | noigpu | unknown (그래픽이 걸린 결과에서만 묻는다)
@@ -286,10 +289,11 @@
     const symptom = history.map((h) => h.a).join(" → ");
     const done = doneSteps.map((t, i) => `${i + 1}. ${t}`);
     const hard = hardStep ? `\n${UI.sumHard} ${hardStep}` : "";
+    const skip = skipped.length && UI.sumSkip ? `\n${UI.sumSkip}\n${skipped.map((s) => `- ${s.t}`).join("\n")}` : "";
     const rest = remaining && remaining.length ? `\n${UI.sumRest} ${remaining.join(", ")}` : "";
     const head = UI.sumHeader ? `${UI.sumHeader}\n` : "";
     const page = UI.sumPage ? `\n${UI.sumPage} ${location.origin}${location.pathname}` : "";
-    return `${head}${UI.sumSymptom} ${symptom}\n${UI.sumResult} ${node.title}\n${UI.sumDid}\n${done.length ? done.join("\n") : UI.sumNone}${hard}${rest}${page}\n${partial && UI.sumPartial ? UI.sumPartial : UI.sumFinal}`;
+    return `${head}${UI.sumSymptom} ${symptom}\n${UI.sumResult} ${node.title}\n${UI.sumDid}\n${done.length ? done.join("\n") : UI.sumNone}${hard}${skip}${rest}${page}\n${partial && UI.sumPartial ? UI.sumPartial : UI.sumFinal}`;
   }
 
   // 원인 후보: 퍼센트나 가능성 등급 없이 "확인 순서"로만 보여 준다(쉽고 빠르게 확인할 수 있는 것부터).
@@ -304,9 +308,8 @@
       if (byName[m.c]) byName[m.c].idxs.push(i);
       else { const c = { name: m.c, idxs: [i] }; byName[m.c] = c; list.push(c); }
     });
-    const doneCount = doneSteps.length;
     list.forEach((c) => {
-      c.state = c.idxs.every((i) => i < doneCount) ? "lowered" : c.idxs.includes(stepIdx) ? "cur" : "next";
+      c.state = c.idxs.every((i) => i < stepIdx && !isSkipped(i)) ? "lowered" : c.idxs.includes(stepIdx) ? "cur" : "next";
     });
     return list;
   }
@@ -379,18 +382,19 @@
 
   function railHtml(steps, curIdx) {
     const items = steps.map((st, i) => {
-      const done = i < doneSteps.length;
+      const skip = i < curIdx && isSkipped(i);
+      const done = i < curIdx && !skip;
       const cur = i === curIdx;
       const label = st.limit ? UI.railLimit : st.t;
       const mm = metaOf(st);
-      const meta = done ? UI.railDone : cur ? UI.railCur : st.limit ? UI.railPro : mm ? UI.railNextWith(mm.m, mm.l) : UI.railNext;
-      const mark = done ? "✓" : st.limit ? "!" : String(i + 1);
-      return `<li class="bc-rail-item${done ? " is-done" : ""}${cur ? " is-cur" : ""}${st.limit ? " is-limit" : ""}"${cur ? ' aria-current="step"' : ""}><span class="bc-rail-mark" aria-hidden="true">${mark}</span><span class="bc-rail-text"><span class="bc-rail-title">${esc(label)}</span><span class="bc-rail-meta">${meta}</span></span></li>`;
+      const meta = skip ? UI.railSkipped : done ? UI.railDone : cur ? UI.railCur : st.limit ? UI.railPro : mm ? UI.railNextWith(mm.m, mm.l) : UI.railNext;
+      const mark = skip ? "–" : done ? "✓" : st.limit ? "!" : String(i + 1);
+      return `<li class="bc-rail-item${done ? " is-done" : ""}${skip ? " is-skipped" : ""}${cur ? " is-cur" : ""}${st.limit ? " is-limit" : ""}"${cur ? ' aria-current="step"' : ""}><span class="bc-rail-mark" aria-hidden="true">${mark}</span><span class="bc-rail-text"><span class="bc-rail-title">${esc(label)}</span><span class="bc-rail-meta">${meta}</span></span></li>`;
     }).join("");
-    const pct = steps.length ? Math.round((doneSteps.length / steps.length) * 100) : 0;
+    const pct = steps.length ? Math.round((Math.min(curIdx, steps.length) / steps.length) * 100) : 0;
     const tot = UI.railTotal ? totalMinutes(steps) : { sum: 0, plus: false, lvTxt: "" };
     const totalHtml = tot.sum ? `<p class="bc-rail-total">${esc(UI.railTotal(formatMinutes(tot.sum, tot.plus), tot.plus, tot.lvTxt))}</p>` : "";
-    return `<aside class="bc-rail" aria-label="${esc(UI.railAria)}"><div class="bc-rail-card"><div class="bc-rail-head"><span>${esc(UI.railHead)}</span><b>${doneSteps.length} / ${steps.length}</b></div><div class="bc-progress" role="progressbar" aria-label="${esc(UI.railHead)}" aria-valuemin="0" aria-valuemax="${steps.length}" aria-valuenow="${doneSteps.length}"><div style="width:${pct}%"></div></div>${totalHtml}<ol class="bc-rail-list">${items}</ol></div><div class="bc-rail-note"><img src="/assets/brand/logo-head.webp" width="40" height="40" alt="" loading="lazy"><span>${esc(UI.railNote)}</span></div></aside>`;
+    return `<aside class="bc-rail" aria-label="${esc(UI.railAria)}"><div class="bc-rail-card"><div class="bc-rail-head"><span>${esc(UI.railHead)}</span><b>${Math.min(curIdx, steps.length)} / ${steps.length}</b></div><div class="bc-progress" role="progressbar" aria-label="${esc(UI.railHead)}" aria-valuemin="0" aria-valuemax="${steps.length}" aria-valuenow="${doneSteps.length}"><div style="width:${pct}%"></div></div>${totalHtml}<ol class="bc-rail-list">${items}</ol></div><div class="bc-rail-note"><img src="/assets/brand/logo-head.webp" width="40" height="40" alt="" loading="lazy"><span>${esc(UI.railNote)}</span></div></aside>`;
   }
 
   function renderResult(node) {
@@ -475,6 +479,15 @@
       renderResult(node);
       focusHead();
     };
+    // 해당 없는 단계는 '해 본 단계'로 세지 않고 건너뛴 단계로만 기록한 뒤 다음 단계로 넘어간다.
+    const skipStep = () => {
+      track("wizard_step_skip", { node: current, step_index: stepIdx + 1, step_total: steps.length });
+      skipped.push({ i: stepIdx, t: cur.t });
+      stepIdx += 1;
+      phase = "ask";
+      if (stepIdx >= steps.length) go("contact", "exhausted");
+      else { renderResult(node); const f = stage.querySelector(".bc-step"); if (f) f.scrollIntoView({ block: "nearest" }); }
+    };
     // 진행 중에도 지금까지의 요약을 복사해 문의할 수 있게 한다(끝까지 하지 않아도 됨).
     const sumBar = () => {
       if (UI.noContact || !UI.progBtn) return "";
@@ -511,11 +524,12 @@
       const noTools = hasTools ? `<button class="bc-btn bc-btn--ghost" type="button" data-notools>${esc(UI.noTools)}</button>` : "";
       stage.innerHTML = wrap(`<article class="bc-step">${stepHead}${toolsHtml}${toolHtml(cur)}
           <p class="bc-ask">${esc(question)}</p>
-          <div class="bc-actions"><button class="bc-btn bc-btn--brand" type="button" data-try>${esc(yes)}</button>${noTools}<button class="bc-btn bc-btn--ghost" type="button" data-hard>${esc(UI.hardBtn)}</button></div>
+          <div class="bc-actions"><button class="bc-btn bc-btn--brand" type="button" data-try>${esc(yes)}</button>${noTools}<button class="bc-btn bc-btn--ghost" type="button" data-hard>${esc(UI.hardBtn)}</button>${UI.skipBtn ? `<button class="bc-btn bc-btn--ghost" type="button" data-skip>${esc(UI.skipBtn)}</button>` : ""}</div>
           <p class="bc-hint">${esc(UI.askFoot)}</p></article>
         ${guidesHtml(node)}${helpHtml(node)}`);
       stage.querySelector("[data-try]").addEventListener("click", () => { track("wizard_step_try", { node: current, step_index: stepIdx + 1, step_total: steps.length }); phase = "doing"; renderResult(node); const f = stage.querySelector(".bc-step"); if (f) f.scrollIntoView({ block: "nearest" }); });
       stage.querySelector("[data-hard]").addEventListener("click", () => { hardStep = cur.t; go("contact", "hard"); });
+      stage.querySelector("[data-skip]")?.addEventListener("click", skipStep);
       const nt = stage.querySelector("[data-notools]");
       if (nt) nt.addEventListener("click", () => { hardStep = UI.hardNoTools(cur.t, cur.tools.join(", ")); go("contact", "notools"); });
       return;
@@ -529,7 +543,7 @@
         <div class="bc-how-head"><h5>${esc(UI.howTitle)}</h5><span class="bc-how-count" data-sub-count>${esc(UI.howCount(0, cur.how.length))}</span></div>
         <ol class="bc-how">${how}</ol>${note}${readHtml}${termsHtml(cur)}
         <p class="bc-ask">${esc(UI.askDone)}</p>
-        <div class="bc-actions"><button class="bc-btn bc-btn--green" type="button" data-solved>${esc(UI.solvedBtn)}</button><button class="bc-btn bc-btn--brand" type="button" data-same>${esc(UI.sameBtn)}</button><button class="bc-btn bc-btn--ghost" type="button" data-hard>${esc(UI.hardBtn2)}</button></div></article>
+        <div class="bc-actions"><button class="bc-btn bc-btn--green" type="button" data-solved>${esc(UI.solvedBtn)}</button><button class="bc-btn bc-btn--brand" type="button" data-same>${esc(UI.sameBtn)}</button><button class="bc-btn bc-btn--ghost" type="button" data-hard>${esc(UI.hardBtn2)}</button>${UI.skipBtn ? `<button class="bc-btn bc-btn--ghost" type="button" data-skip>${esc(UI.skipBtn)}</button>` : ""}</div></article>
       ${guidesHtml(node)}${helpHtml(node)}`);
     stage.querySelectorAll("[data-sub]").forEach((b) => b.addEventListener("click", () => {
       b.setAttribute("aria-checked", b.getAttribute("aria-checked") === "true" ? "false" : "true");
@@ -550,6 +564,7 @@
     });
     stage.querySelector("[data-solved]").addEventListener("click", () => go("solved"));
     stage.querySelector("[data-hard]").addEventListener("click", () => { hardStep = UI.hardDoing(cur.t); go("contact", "hard_doing"); });
+    stage.querySelector("[data-skip]")?.addEventListener("click", skipStep);
   }
 
   function render() {
@@ -558,6 +573,7 @@
     phase = "ask";
     outcome = null;
     doneSteps = [];
+    skipped = [];
     hardStep = null;
     memCount = null;
     gpuKind = null;

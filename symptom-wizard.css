@@ -261,3 +261,7 @@ details.bc-read > span { margin-top: 6px; }
   .section:has(.bc-step) { padding-left: 12px; padding-right: 12px; }
   .bc-step { padding-left: 4px; padding-right: 4px; }
 }
+
+/* 해당 없어 건너뛴 단계: 완료(✓)와 구분해 흐리게 표시 */
+.bc-rail-item.is-skipped { opacity: .72; }
+.bc-rail-item.is-skipped .bc-rail-mark { background: transparent; border: 1px dashed var(--line, #9ca3af); color: var(--text-secondary, #4b5563); }
