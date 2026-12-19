@@ -13,7 +13,7 @@
     qNo: (n) => `Question ${n}`,
     linkSub: "Opens another self-check page",
     sumSymptom: "[Symptom]", sumResult: "[Result]", sumDid: "[What I tried]", sumNone: "(nothing yet)",
-    sumHard: "[Step I found hard]", causeWhy: "Why check this:", sumSkip: "[Skipped: does not apply to me]", sumHeader: "[itsvc self-check result]", sumPage: "[Self-check page]", sumPartial: "[Status] I did not finish the self-check; this is a summary of what I did so far.", skipBtn: "Not applicable · skip", railSkipped: "Skipped (not applicable)", sumRest: "[Causes not yet checked]", sumFinal: "[Outcome] The problem is still there.",
+    sumHard: "[Step I found hard]", causeWhy: "Why check this:", resumeText: "You have a self-check in progress.", resumeBtn: "Continue", resumeNew: "Start over", resumeNote: "Saved only in this browser on this device; erased after 7 days.", sumSkip: "[Skipped: does not apply to me]", sumHeader: "[itsvc self-check result]", sumPage: "[Self-check page]", sumPartial: "[Status] I did not finish the self-check; this is a summary of what I did so far.", skipBtn: "Not applicable · skip", railSkipped: "Skipped (not applicable)", sumRest: "[Causes not yet checked]", sumFinal: "[Outcome] The problem is still there.",
     limitCause: "Causes that need the case opened or parts swapped (for example a faulty part)",
     causeTag: { cur: "Checking now", next: "Check next", lowered: "Less likely now" },
     causeHard: "Hard to check yourself",

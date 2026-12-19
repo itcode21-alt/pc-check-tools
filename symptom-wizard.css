@@ -282,3 +282,9 @@ details.bc-causes > .bc-causes-list, details.bc-causes > .bc-causes-note { margi
 /* 원인 후보 아래 '확인하는 이유' 한 줄(앞쪽 3개) */
 .bc-cause-why { display: block; margin-top: 3px; font-size: 13px; font-weight: 400; line-height: 1.5; color: var(--text-secondary, #4b5563); }
 .bc-cause-why b { font-weight: 700; color: var(--text); }
+
+/* 이어서 하기 안내 */
+.bc-resume { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin: 0 0 14px; padding: 12px 16px; border: 1px solid var(--brand-lilac, #c4b5fd); border-radius: 14px; background: var(--brand-soft, #f3efff); }
+.bc-resume p { margin: 0; font-size: 15px; line-height: 1.5; }
+.bc-resume p span { display: block; font-size: 13px; color: var(--text-secondary, #4b5563); }
+.bc-resume-btns { display: flex; flex-wrap: wrap; gap: 8px; }

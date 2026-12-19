@@ -24,7 +24,7 @@
     qNo: (n) => `확인 질문 ${n}`,
     linkSub: "다른 자가진단 페이지로 이동합니다",
     sumSymptom: "[증상]", sumResult: "[진단 결과]", sumDid: "[해본 것]", sumNone: "(아직 없음)",
-    sumHard: "[직접 하기 어려운 단계]", causeWhy: "확인하는 이유:", sumSkip: "[해당 없어 건너뜀]", skipBtn: "해당 없음 · 건너뛰기", railSkipped: "해당 없어 건너뜀", sumRest: "[아직 확인하지 못한 원인 후보]", sumFinal: "[결과] 그대로입니다.",
+    sumHard: "[직접 하기 어려운 단계]", causeWhy: "확인하는 이유:", resumeText: "이전에 하던 자가진단이 있어요.", resumeBtn: "이어서 하기", resumeNew: "처음부터 다시", resumeNote: "이 기기 브라우저에만 저장되며 7일 뒤 지워져요.", sumSkip: "[해당 없어 건너뜀]", skipBtn: "해당 없음 · 건너뛰기", railSkipped: "해당 없어 건너뜀", sumRest: "[아직 확인하지 못한 원인 후보]", sumFinal: "[결과] 그대로입니다.",
     sumHeader: "[itsvc 자가진단 결과]", sumPage: "[진단 페이지]", sumPartial: "[상태] 진단을 끝까지 하지 않고 지금까지의 내용만 정리했습니다.",
     progBtn: "지금까지 요약 복사", kakaoCopyBtn: "요약 복사하고 카카오톡 열기",
     copiedKakao: "진단 요약이 복사됐어요. 카카오톡 채팅창에 붙여넣어 주세요.",
@@ -254,6 +254,28 @@
   let memCount = null; // multi | single (메모리가 걸린 결과에서만 묻는다)
   let gpuKind = null; // igpu | noigpu | unknown (그래픽이 걸린 결과에서만 묻는다)
 
+  // 나중에 이어서 하기: 진행 상태를 이 기기 브라우저(localStorage)에만 7일 저장한다. 서버로 보내지 않는다.
+  const SAVE_KEY = "itsvc_wizard_" + window.location.pathname;
+  const SAVE_DAYS = 7;
+  let restore = null;
+  const clearSaved = () => { try { localStorage.removeItem(SAVE_KEY); } catch (e) { /* 무시 */ } };
+  const saveProgress = () => {
+    try {
+      if (outcome) { clearSaved(); return; }
+      if (!history.length) return; // 처음 화면(안내 배너가 떠 있는 동안)에서는 저장본을 건드리지 않는다
+      localStorage.setItem(SAVE_KEY, JSON.stringify({ t: Date.now(), history, current, stepIdx, doneSteps, skipped, memCount, gpuKind }));
+    } catch (e) { /* 저장 공간이 막혀 있어도 진단은 계속된다 */ }
+  };
+  const loadSaved = () => {
+    try {
+      const d = JSON.parse(localStorage.getItem(SAVE_KEY) || "null");
+      if (!d || !Array.isArray(d.history) || !d.history.length || !NODES[d.current]) return null;
+      if (Date.now() - d.t > SAVE_DAYS * 86400000) { clearSaved(); return null; }
+      if (!d.history.every((h) => h && NODES[h.id])) return null;
+      return d;
+    } catch (e) { return null; }
+  };
+
   function renderTrail() {
     if (!history.length) {
       trail.hidden = true;
@@ -402,6 +424,7 @@
 
   function renderResult(node) {
     updateStages(outcome ? 3 : 2);
+    saveProgress();
     const head = `<header class="bc-result-head"><p class="bc-qno">${esc(UI.resultNo)}</p><h3 class="bc-q" tabindex="-1" data-focus>${esc(node.title)}</h3><p class="bc-lead">${esc(node.lead)}</p></header>`;
 
     if (node.memory && memCount === null) {
@@ -580,12 +603,18 @@
     hardStep = null;
     memCount = null;
     gpuKind = null;
+    if (restore && restore.current === current) {
+      stepIdx = restore.stepIdx; doneSteps = restore.doneSteps; skipped = restore.skipped;
+      memCount = restore.memCount; gpuKind = restore.gpuKind;
+    }
+    restore = null;
     if (node.options) renderQuestion(node);
     else {
       track("wizard_result", { node: current });
       renderResult(node);
     }
     renderTrail();
+    saveProgress();
     backBtn.disabled = history.length === 0;
     resetBtn.hidden = history.length === 0;
     const focusEl = stage.querySelector("[data-focus]");
@@ -650,5 +679,21 @@
   } catch (error) { /* 무시 */ }
   track("wizard_start", { entry: history.length ? "guide" : "direct", start_node: current, from_path: fromPath });
 
+  const saved = history.length ? null : loadSaved();
+  if (saved) {
+    const bar = document.createElement("div");
+    bar.className = "bc-resume";
+    bar.setAttribute("role", "region");
+    bar.setAttribute("aria-label", UI.resumeText);
+    bar.innerHTML = `<p><strong>${esc(UI.resumeText)}</strong> <span>${esc(UI.resumeNote)}</span></p><div class="bc-resume-btns"><button class="bc-btn bc-btn--brand" type="button" data-resume>${esc(UI.resumeBtn)}</button><button class="bc-btn bc-btn--ghost" type="button" data-resume-new>${esc(UI.resumeNew)}</button></div>`;
+    stage.parentNode.insertBefore(bar, stage);
+    bar.querySelector("[data-resume]").addEventListener("click", () => {
+      track("wizard_resume", { node: saved.current, step_index: (saved.stepIdx || 0) + 1 });
+      history = saved.history; current = saved.current; restore = saved;
+      bar.remove(); render();
+      const f = stage.querySelector("[data-focus]"); if (f) f.focus();
+    });
+    bar.querySelector("[data-resume-new]").addEventListener("click", () => { clearSaved(); bar.remove(); });
+  }
   render();
 })();
