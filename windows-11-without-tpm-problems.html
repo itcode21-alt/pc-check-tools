@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ko">
+<head><script async src="https://www.googletagmanager.com/gtag/js?id=G-EQK19KNQR6"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EQK19KNQR6');</script>
+  <meta charset="utf-8">
+  <link rel="icon" href="favicon.ico" sizes="32x32"><link rel="icon" type="image/svg+xml" href="assets/favicon.svg"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="manifest" href="manifest.json">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#1f2937">
+  <title>TPM 없이 설치한 윈도우 11, 확인 방법과 생기는 문제 | PC 윈도우 진단 센터</title>
+  <meta name="description" content="윈도우에서 TPM 2.0이 켜져 있는지 확인하는 방법과, TPM 검사를 건너뛰고 설치한 윈도우 11에서 생기는 업데이트·보안·게임(VAN 9001) 문제를 정리했습니다.">
+  <meta name="author" content="아이티에스">
+  <link rel="canonical" href="https://itsvc.co.kr/windows-11-without-tpm-problems.html">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"TPM 없이 설치한 윈도우 11, 확인 방법과 생기는 문제","description":"윈도우에서 TPM 2.0이 켜져 있는지 확인하는 방법과, TPM 검사를 건너뛰고 설치한 윈도우 11에서 생기는 업데이트·보안·게임(VAN 9001) 문제를 정리했습니다.","url":"https://itsvc.co.kr/windows-11-without-tpm-problems.html","mainEntityOfPage":"https://itsvc.co.kr/windows-11-without-tpm-problems.html","inLanguage":"ko-KR","datePublished":"2026-12-20","dateModified":"2026-12-20","author":{"@type":"Organization","name":"PC 윈도우 진단 센터","url":"https://itsvc.co.kr/about.html"},"publisher":{"@type":"Organization","name":"PC 윈도우 진단 센터","url":"https://itsvc.co.kr/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://itsvc.co.kr/"},{"@type":"ListItem","position":2,"name":"가이드","item":"https://itsvc.co.kr/guides.html"},{"@type":"ListItem","position":3,"name":"TPM 없이 설치한 윈도우 11","item":"https://itsvc.co.kr/windows-11-without-tpm-problems.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"지금 잘 되는데 꼭 바꿔야 하나요?","acceptedAnswer":{"@type":"Answer","text":"당장 고장 나는 것은 아닙니다. 다만 winver에 24H2 이하가 나오면 홈·프로는 새 보안 업데이트를 받지 못하므로, 그대로 오래 쓰는 것은 권하지 않습니다."}},{"@type":"Question","name":"TPM을 켜면 저장된 파일이 지워지나요?","acceptedAnswer":{"@type":"Answer","text":"PTT나 fTPM을 켜는 것은 파일을 지우는 작업이 아닙니다. 반대로 이미 쓰던 TPM을 지우거나(Clear TPM) BIOS를 초기화하면 BitLocker 복구 키를 요구할 수 있으니, 복구 키를 먼저 확인하세요."}},{"@type":"Question","name":"수리점이나 판매자가 이렇게 설치해 줬는지 알 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"tpm.msc에서 TPM이 없거나 1.2로 나오는데 윈도우 11이 설치돼 있다면 조건에 맞지 않는 PC입니다. 중고 PC를 살 때는 winver, tpm.msc, PC 상태 확인 앱 화면을 미리 받아 보세요."}}]}</script>
+  <meta property="og:title" content="TPM 없이 설치한 윈도우 11, 확인 방법과 생기는 문제"><meta property="og:description" content="윈도우에서 TPM 2.0이 켜져 있는지 확인하는 방법과, TPM 검사를 건너뛰고 설치한 윈도우 11에서 생기는 업데이트·보안·게임(VAN 9001) 문제를 정리했습니다."><meta property="og:type" content="article"><meta property="og:url" content="https://itsvc.co.kr/windows-11-without-tpm-problems.html"><meta property="og:image" content="https://itsvc.co.kr/assets/og-share.jpg">
+  <meta property="og:image:alt" content="PC 윈도우 진단 센터 아이티판다 마스코트">
+<link rel="stylesheet" href="style.css?v=home-dark-20261219">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9907102461716567" crossorigin="anonymous"></script></head>
+<body>
+  <a class="skip-link" href="#content">본문 바로가기</a>
+  <header class="site-header compact"><div class="brand"><a class="brand-mark" href="./" aria-label="홈으로 이동">PC</a><div><p class="eyebrow">WINDOWS 11 · TPM</p><h1>TPM 없이 설치한 윈도우 11</h1></div></div><nav class="nav" aria-label="주요 메뉴"><a href="./">홈</a><a href="diagnostic.html">진단</a><a href="guides.html" aria-current="page">가이드</a><a href="pc-recommendation.html">PC 추천</a></nav><div class="site-search" data-site-search><input type="search" class="site-search-input" placeholder="증상, 오류코드, 게임 오류 검색" aria-label="사이트 검색" data-site-search-input autocomplete="off"><div class="site-search-results" data-site-search-results hidden></div></div></header>
+<nav class="breadcrumb" aria-label="현재 위치"><div class="breadcrumb-inner"><a href="./">홈</a><span class="bc-sep" aria-hidden="true">/</span><a href="guides.html">가이드</a><span class="bc-sep" aria-hidden="true">/</span><span aria-current="page">TPM 없이 설치한 윈도우 11</span></div></nav>
+  <main id="content" class="page article article-cols">
+    <!-- 좌측 고정 목차 -->
+    <div class="toc" id="page-toc">
+      <h4>📑 목차</h4>
+      <ul id="toc-list"><!-- ui-init.js가 동적으로 채움 --></ul>
+      <div class="toc-progress">
+        <div class="toc-progress-bar">
+          <div class="toc-progress-fill"></div>
+        </div>
+      </div>
+    </div><article class="section">
+    <p class="eyebrow">WINDOWS 11 · TPM</p>
+<h2>TPM 없이 설치한 윈도우 11, 확인 방법과 생기는 문제</h2>
+    <p class="lead">TPM 2.0 없이 설치한 윈도우 11도 켜지고 평소처럼 쓸 수 있는 경우가 많습니다. 문제는 나중에 생깁니다. <b>업데이트를 받는다는 보장이 없고</b>, 새 버전으로 자동으로 올라가지 않아 지원이 끝난 버전에 머물기 쉽습니다. 이미 설치했다면 아래 두 가지부터 확인하세요.</p>
+    <div class="callout"><strong>먼저 확인할 두 가지</strong><ol class="mini-list">
+      <li><kbd>Win</kbd>+<kbd>R</kbd> → <code>winver</code>: 윈도우 버전이 <b>24H2 이하</b>이면 홈·프로는 이미 업데이트가 끝났습니다.</li>
+      <li><kbd>Win</kbd>+<kbd>R</kbd> → <code>tpm.msc</code>: '호환되는 TPM을 찾을 수 없음'이 나와도 TPM이 없는 것이 아니라 <b>BIOS에서 꺼져 있을</b> 수 있습니다. <a href="#check-tpm">확인 방법과 결과 읽기</a></li>
+    </ol></div>
+    <h3 id="check-tpm" style="scroll-margin-top:min(250px,30vh)">윈도우에서 TPM 확인하는 방법</h3>
+    <p>발로란트 VAN 9001이나 콜 오브 듀티의 TPM 안내 때문에 들어왔다면 여기부터 보세요. BIOS에 들어가지 않고 윈도우 안에서 확인할 수 있습니다. 순서는 <a href="https://support.riotgames.com/ko-kr/riot/client/tpm-20-guide" target="_blank" rel="noopener noreferrer">Riot의 TPM 2.0 안내</a>와 <a href="https://support.microsoft.com/ko-kr/windows/device-security-in-the-windows-security-app-afa11526-de57-b1c5-599f-3a4c6a61c5e2" target="_blank" rel="noopener noreferrer">Microsoft의 장치 보안 안내</a>를 따랐습니다.</p>
+    <ol class="mini-list">
+      <li><kbd>Win</kbd>+<kbd>R</kbd>을 누르고 <code>tpm.msc</code>를 입력합니다. 'TPM을 사용할 준비가 되었습니다'가 나오는지, 사양 버전이 <b>2.0</b>인지 봅니다.</li>
+      <li>'호환되는 TPM을 찾을 수 없습니다'가 나오면 Windows 보안 → 장치 보안을 열어 <b>보안 프로세서</b> 항목이 있는지 봅니다.</li>
+      <li><kbd>Win</kbd>+<kbd>R</kbd> → <code>msinfo32</code>에서 'BIOS 모드'가 UEFI인지, '보안 부팅 상태'가 켜짐인지도 적어 둡니다. 게임은 보안 부팅까지 요구하는 경우가 많습니다.</li>
+    </ol>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">확인 결과</th><th scope="col">뜻</th><th scope="col">다음에 할 일</th></tr></thead>
+      <tbody>
+        <tr><td>준비됨 · 사양 버전 2.0</td><td>TPM은 정상입니다</td><td>게임이 계속 막히면 보안 부팅을 확인합니다</td></tr>
+        <tr><td>사양 버전 1.2</td><td>윈도우 11과 뱅가드가 요구하는 버전이 아닙니다</td><td>제조사 페이지에서 2.0으로 바꿀 수 있는 모델인지 확인합니다. 바꾸면 TPM 키가 지워지므로 BitLocker 복구 키가 먼저입니다</td></tr>
+        <tr><td>TPM을 찾을 수 없음 · 보안 프로세서도 없음</td><td>BIOS에서 꺼져 있거나 TPM이 없습니다</td><td>아래 '지금 할 일' 2번에서 PTT·fTPM 항목을 찾습니다</td></tr>
+      </tbody>
+    </table></div>
+    <h3 id="bypass-check" style="scroll-margin-top:min(250px,30vh)">내 PC가 TPM 검사를 건너뛰고 설치된 걸까</h3>
+    <p>윈도우 11을 쓰는데 TPM 2.0이 보이지 않는다면 의심해 볼 만합니다. 다만 화면 하나로 단정할 수는 없어서, 아래처럼 나눠 봅니다(문서 외 일반 점검).</p>
+    <ul class="mini-list">
+      <li><strong>건너뛰고 설치했을 가능성이 큰 경우</strong> BIOS에 PTT·fTPM 항목이 아예 없거나 TPM이 1.2뿐인데 윈도우 11이 설치돼 있습니다. 바탕 화면에 요구 사항을 충족하지 않는다는 워터마크가 보이기도 합니다.</li>
+      <li><strong>나중에 꺼졌을 수도 있는 경우</strong> BIOS에 PTT·fTPM 항목은 있는데 꺼져 있습니다. 설치할 때는 켜져 있었지만 BIOS 업데이트나 초기화 뒤에 꺼졌을 수 있습니다. 어느 쪽이든 켜면 됩니다.</li>
+      <li><strong>해당하지 않는 경우</strong> 윈도우 10입니다. 윈도우 10은 TPM 없이도 정상적으로 설치되므로, VAN 9001이 나와도 검사를 건너뛴 PC라는 뜻이 아닙니다.</li>
+    </ul>
+    <h3>윈도우 버전별로 지금 상태</h3>
+    <p>Microsoft <a href="https://learn.microsoft.com/ko-kr/windows/release-health/windows11-release-information" target="_blank" rel="noopener noreferrer">릴리스 정보</a>(2026-12-12 갱신)의 홈·프로 기준입니다.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">winver에 나온 버전</th><th scope="col">업데이트 종료일</th><th scope="col">TPM 없이 설치했다면</th></tr></thead>
+      <tbody>
+        <tr><td>23H2 이하</td><td>이미 끝남</td><td>새 보안 업데이트가 나오지 않습니다. 아래 '지금 할 일'을 먼저 하세요.</td></tr>
+        <tr><td>24H2</td><td>2026년 10월 13일에 끝남</td><td>위와 같습니다. 윈도우 업데이트에 오류가 없어 보여도 최신 상태가 아닙니다.</td></tr>
+        <tr><td>25H2</td><td>2027년 10월 12일</td><td>아직 지원 기간입니다. 다음 버전이 자동으로 오지 않을 수 있으니 날짜를 적어 두세요.</td></tr>
+        <tr><td>26H2</td><td>2028년 10월 10일</td><td>지원 기간은 가장 길지만, 조건에 맞지 않는 PC에 업데이트를 보장하지 않는 점은 같습니다.</td></tr>
+      </tbody>
+    </table></div>
+    <h3>Microsoft가 밝힌 불이익</h3>
+    <p>최소 사양에 맞지 않는 PC에 설치하는 것을 Microsoft는 권장하지 않습니다. <a href="https://support.microsoft.com/ko-kr/windows/installing-windows-11-on-devices-that-don-t-meet-minimum-system-requirements-0b2dc4a2-5933-4ad4-9c09-ef0a331518f1" target="_blank" rel="noopener noreferrer">안내 문서</a>에 적힌 내용은 다음과 같습니다.</p>
+    <ul class="mini-list">
+      <li><strong>업데이트</strong> 보안 업데이트를 포함해 받을 수 있다고 보장하지 않습니다.</li>
+      <li><strong>기술 지원</strong> Microsoft의 지원 대상에서 빠지고, 호환성 문제로 제대로 작동하지 않을 수 있습니다.</li>
+      <li><strong>제조사 보증</strong> 호환되지 않아서 생긴 손상은 제조사 보증을 받지 못합니다.</li>
+      <li><strong>화면 표시</strong> 바탕 화면에 워터마크가 생기고, 설정에도 요구 사항을 충족하지 않는다는 알림이 나올 수 있습니다.</li>
+    </ul>
+    <h3>업데이트가 정말 안 오나요</h3>
+    <p>"업데이트가 완전히 막힌다"는 말은 정확하지 않습니다. 두 종류를 나눠서 봐야 합니다.</p>
+    <ul class="mini-list">
+      <li><strong>매달 나오는 보안 업데이트</strong> 조건에 맞지 않는 PC에서도 계속 받고 있다는 보고가 많습니다. 다만 Microsoft가 약속한 것이 아니어서 언제든 달라질 수 있습니다.</li>
+      <li><strong>1년에 한 번 나오는 새 버전</strong> 25H2나 26H2가 윈도우 업데이트에 나타나지 않아 직접 설치해야 했다는 보고가 이어집니다(<a href="https://www.makeuseof.com/upgrade-unsupported-pc-windows-11-26h2/" target="_blank" rel="noopener noreferrer">MakeUseOf</a>). 그대로 두면 쓰던 버전의 지원이 끝나고, 매달 오던 보안 업데이트도 함께 멈춥니다.</li>
+    </ul>
+    <p>아주 오래된 PC는 한 가지가 더 있습니다. CPU가 SSE4.2 명령을 지원하지 않으면 24H2부터는 설치하더라도 부팅되지 않습니다(<a href="https://www.tomshardware.com/software/windows/microsoft-updates-windows-11-24h2-requirements-cpu-must-support-sse42-or-the-os-will-not-boot" target="_blank" rel="noopener noreferrer">Tom’s Hardware</a>). TPM 검사와는 다른 문제라 설정으로 해결할 수 없습니다.</p>
+    <h3>TPM이 없으면 못 쓰는 보안 기능</h3>
+    <p><a href="https://learn.microsoft.com/ko-kr/windows/security/hardware-security/tpm/tpm-recommendations" target="_blank" rel="noopener noreferrer">Microsoft Learn의 TPM 권장 사항</a>(2026-10-08)을 기준으로 나눴습니다.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">기능</th><th scope="col">TPM 없이</th><th scope="col">하는 일</th></tr></thead>
+      <tbody>
+        <tr><td>장치 암호화</td><td>사용할 수 없음</td><td>PC를 잃어버려도 저장된 자료를 읽지 못하게 막습니다</td></tr>
+        <tr><td>측정된 부팅, 시스템 가드</td><td>사용할 수 없음</td><td>부팅 과정이 바뀌지 않았는지 확인합니다</td></tr>
+        <tr><td>BitLocker (프로 이상)</td><td>가능하지만 불편함</td><td>켤 때마다 USB 시작 키나 암호가 필요합니다</td></tr>
+        <tr><td>Windows Hello</td><td>사용할 수 있음</td><td>PIN·지문·얼굴 로그인. Microsoft는 TPM 2.0을 권장합니다</td></tr>
+      </tbody>
+    </table></div>
+    <p>BitLocker는 TPM이 없어도 드라이브를 암호화하지만, 부팅 전에 시스템이 바뀌었는지 검사하지는 못합니다(<a href="https://learn.microsoft.com/ko-kr/windows/security/operating-system-security/data-protection/bitlocker/" target="_blank" rel="noopener noreferrer">BitLocker 개요</a>). 시작 키가 든 USB나 암호를 잃어버릴 때를 대비해 <a href="windows-bitlocker-recovery-key.html">복구 키</a>를 따로 보관하세요.</p>
+    <h3>실행이 막히는 게임</h3>
+    <ul class="mini-list">
+      <li><strong>발로란트</strong> 뱅가드가 TPM 2.0을 요구하는 PC에서는 <a href="game-valorant.html">VAN 9001</a>이 나옵니다. Riot은 TPM 2.0을 켠 뒤 다시 실행하라고 안내합니다(<a href="https://support.riotgames.com/ko-kr/riot/client/error-van-9001" target="_blank" rel="noopener noreferrer">Riot 지원</a>).</li>
+      <li><strong>콜 오브 듀티</strong> 모던 워페어 4와 워존은 TPM 2.0과 보안 부팅이 없으면 온라인 모드를 모두 할 수 없습니다. 블랙 옵스 7은 경쟁전을 포함한 일부 모드가 막힙니다. <a href="game-battlenet.html#cod-tpm-secure-boot-required">확인 순서</a></li>
+    </ul>
+    <p>윈도우 설치 때 검사를 건너뛰었더라도 게임은 TPM을 따로 확인합니다. 그래서 윈도우는 잘 되는데 게임만 막힐 수 있습니다. <a href="#check-tpm">TPM 확인 방법</a>부터 해 보세요.</p>
+    <h3>지금 할 일</h3>
+    <h4>1. 자료부터 백업하기</h4>
+    <p>아래 단계에는 BIOS를 바꾸거나 윈도우를 다시 설치하는 일이 포함됩니다. 중요한 파일을 다른 디스크로 옮기고, BitLocker를 켰다면 복구 키도 확인합니다.</p>
+    <h4>2. TPM이 꺼져 있는지 확인하고 켜기</h4>
+    <ol class="mini-list">
+      <li>설정 → 시스템 → 복구 → 고급 시작 옵션의 '지금 다시 시작'을 누릅니다.</li>
+      <li>문제 해결 → 고급 옵션 → UEFI 펌웨어 설정 → 다시 시작으로 들어갑니다. UEFI 항목이 없다면 <a href="laptop-bios-entry-guide.html">제조사별 BIOS 진입 키</a>를 쓰세요.</li>
+      <li>Advanced, Security, Trusted Computing 메뉴에서 <b>Intel PTT</b>, <b>AMD fTPM</b>, Security Device Support 같은 이름을 찾아 켭니다(<a href="https://support.microsoft.com/ko-kr/windows/enable-tpm-2-0-on-your-pc-1fd5a332-360d-4f46-a1e7-ae6b0c90645c" target="_blank" rel="noopener noreferrer">Microsoft 안내</a>).</li>
+      <li>윈도우로 돌아와 <code>tpm.msc</code>의 사양 버전이 2.0인지 봅니다.</li>
+    </ol>
+    <p>초기 AMD 라이젠 PC는 fTPM을 켠 뒤 화면이 잠깐씩 끊길 수 있습니다. Riot은 이때 fTPM을 끄지 말고 메인보드 BIOS를 업데이트하라고 안내합니다.</p>
+    <div class="callout"><strong>BIOS 모드를 함부로 바꾸지 마세요</strong><p>TPM 2.0은 레거시(CSM) 모드에서 지원되지 않습니다. 그런데 레거시로 설치한 윈도우는 BIOS를 UEFI로 바꾸는 순간 부팅되지 않습니다. <code>msinfo32</code>의 'BIOS 모드'가 레거시라면 디스크를 GPT로 변환하는 작업이 먼저입니다. 자신이 없다면 원래 설정으로 되돌리고 도움을 받으세요.</p></div>
+    <h4>3. 켰다면 나머지 조건 확인하기</h4>
+    <p>TPM만 켠다고 모든 조건이 맞는 것은 아닙니다. Microsoft의 PC 상태 확인 앱으로 CPU와 보안 부팅도 통과하는지 봅니다. 모두 통과하면 정상적인 방법으로 새 버전을 받을 수 있습니다. 막히는 항목이 남으면 <a href="windows-11-upgrade-blocked.html">업그레이드가 안 되는 원인</a>에서 이어서 확인하세요.</p>
+    <h4>4. TPM이 정말 없다면 하나를 고르기</h4>
+    <ul class="mini-list">
+      <li><strong>업그레이드한 지 10일이 안 됐을 때</strong> 설정 → 시스템 → 복구의 '돌아가기'로 이전 윈도우로 되돌립니다. 10일이 지나면 필요한 파일이 지워져 쓸 수 없습니다.</li>
+      <li><strong>10일이 지났을 때</strong> 윈도우 10으로 돌아가려면 자료를 백업하고 새로 설치해야 합니다. 윈도우 10 22H2는 개인용 확장 보안 업데이트(ESU)에 등록하면 2027년 10월 12일까지 보안 업데이트를 받습니다. <a href="windows-10-support-ended-guide.html">ESU 등록 방법</a></li>
+      <li><strong>계속 윈도우 11을 쓸 때</strong> 인터넷 뱅킹이나 업무에는 쓰지 않는 편이 안전합니다. 백업을 자주 하고, winver로 버전의 지원 종료일을 확인하세요.</li>
+      <li><strong>PC를 바꿀 때가 됐을 때</strong> 메인보드와 CPU를 함께 바꿔야 하는 경우가 많으니 <a href="upgrade.html">업그레이드 진단</a>으로 비용을 먼저 비교해 보세요.</li>
+    </ul>
+    <h3>자주 묻는 질문</h3>
+    <ul class="mini-list">
+      <li><strong>지금 잘 되는데 꼭 바꿔야 하나요?</strong> 당장 고장 나는 것은 아닙니다. 다만 winver에 24H2 이하가 나오면 홈·프로는 새 보안 업데이트를 받지 못하므로, 그대로 오래 쓰는 것은 권하지 않습니다.</li>
+      <li><strong>TPM을 켜면 저장된 파일이 지워지나요?</strong> PTT나 fTPM을 켜는 것은 파일을 지우는 작업이 아닙니다. 반대로 이미 쓰던 TPM을 지우거나(Clear TPM) BIOS를 초기화하면 BitLocker 복구 키를 요구할 수 있으니, 복구 키를 먼저 확인하세요.</li>
+      <li><strong>수리점이나 판매자가 이렇게 설치해 줬는지 알 수 있나요?</strong> tpm.msc에서 TPM이 없거나 1.2로 나오는데 윈도우 11이 설치돼 있다면 조건에 맞지 않는 PC입니다. 중고 PC를 살 때는 winver, tpm.msc, PC 상태 확인 앱 화면을 미리 받아 보세요.</li>
+    </ul>
+    <h3>참고한 자료</h3>
+    <div class="link-list"><a href="https://support.microsoft.com/ko-kr/windows/installing-windows-11-on-devices-that-don-t-meet-minimum-system-requirements-0b2dc4a2-5933-4ad4-9c09-ef0a331518f1" target="_blank" rel="noopener noreferrer">Microsoft: 최소 사양 미달 PC에 설치</a><a href="https://learn.microsoft.com/ko-kr/windows/release-health/windows11-release-information" target="_blank" rel="noopener noreferrer">Microsoft Learn: 릴리스 정보</a><a href="https://learn.microsoft.com/ko-kr/windows/security/hardware-security/tpm/tpm-recommendations" target="_blank" rel="noopener noreferrer">Microsoft Learn: TPM 권장 사항</a><a href="https://learn.microsoft.com/ko-kr/windows/security/operating-system-security/data-protection/bitlocker/" target="_blank" rel="noopener noreferrer">Microsoft Learn: BitLocker 개요</a><a href="https://support.activision.com/articles/trusted-platform-module-and-secure-boot" target="_blank" rel="noopener noreferrer">Activision: TPM과 보안 부팅 (영어)</a><a href="https://support.riotgames.com/ko-kr/riot/client/tpm-20-guide" target="_blank" rel="noopener noreferrer">Riot: TPM 2.0 켜는 방법</a><a href="https://support.riotgames.com/ko-kr/riot/client/error-van-9001" target="_blank" rel="noopener noreferrer">Riot: VAN 9001</a></div>
+    <p class="muted">최종 검토일: 2026-12-20 · 불이익, 종료일, 보안 기능, 게임 조건은 각 회사의 문서를 따랐습니다. 새 버전이 자동으로 오지 않는다는 내용과 SSE4.2 조건은 언론과 사용자 보고입니다. 이 글은 검사를 건너뛰는 방법을 안내하지 않습니다.</p>
+    <div class="ad-unit" style="margin:20px 0"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9907102461716567" data-ad-slot="1101059097" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+</article>
+    <div class="sidebar" id="page-sidebar">
+      <h4>🔗 관련 가이드</h4>
+      <ul>
+        <li><a href="windows-11-upgrade-blocked.html">윈도우 11 업그레이드 안 될 때</a></li>
+        <li><a href="windows-10-support-ended-guide.html">윈도우 10 지원 종료와 ESU</a></li>
+        <li><a href="windows-11-26h2-update-guide.html">윈도우 11 26H2 업데이트</a></li>
+        <li><a href="windows-bitlocker-recovery-key.html">BitLocker 복구 키</a></li>
+      </ul>
+      <h4>🛠️ 도구</h4>
+      <ul>
+        <li><a href="laptop-bios-entry-guide.html">BIOS 진입 키</a></li>
+        <li><a href="upgrade.html">PC 업그레이드 진단</a></li>
+        <li><a href="windows-update-tracker.html">이번 달 업데이트 이슈</a></li>
+      </ul>
+    </div>
+  </main>
+  <footer class="site-footer"><p>© <span data-year>2026</span> PC 윈도우 진단 센터</p><p class="footer-links"><a href="about.html">소개</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="sitemap.html">사이트맵</a> · <a href="editorial-policy.html">작성 기준</a> · <a href="terms.html">이용약관</a> · <a href="community-cases.html">해결 사례</a> · <a href="remote-support.html">원격지원</a> · <a href="contact.html">문의</a> · <a href="https://blog.naver.com/itcode21" target="_blank" rel="noopener">블로그</a></p></footer>
+  <script defer src="ui-init.js?v=init-cmd-20261120d"></script>
+  <script defer src="site.js?v=nav-lang-20261129a"></script><script defer src="search-index.js?v=tpm-idx-20261220b"></script><script defer src="search-core.js"></script>
+  <script defer src="search.js"></script>
+  <script defer src="repair-cta.js?v=cta-tool-20261215a"></script>
+  <script defer src="admin-cmd-note.js?v=adminnote-20261029"></script>
+</body></html>

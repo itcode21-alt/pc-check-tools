@@ -5,7 +5,14 @@
   <link>https://itsvc.co.kr/</link>
   <description>부팅·블루스크린·USB 미인식 등 PC 증상 자가진단 가이드. 오류 코드·이벤트 로그·게임 오류·Windows 업데이트 문제를 실제 사례와 공식 자료로 확인하세요.</description>
   <language>ko-KR</language>
-  <lastBuildDate>Sat, 19 Dec 2026 16:10:24 GMT</lastBuildDate>
+  <lastBuildDate>Sat, 19 Dec 2026 16:27:33 GMT</lastBuildDate>
+  <item>
+    <title>라이엇 뱅가드 오류 해결방법 · 발로란트·롤이 실행되지 않을 때 | PC 윈도우 진단 센터</title>
+    <link>https://itsvc.co.kr/error-code-vanguard-error.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/error-code-vanguard-error.html</guid>
+    <description>라이엇 뱅가드 오류 해결방법 — 뱅가드가 시작되지 않아 발로란트·롤이 실행되지 않을 때 확인 순서와 Riot 공식 오류 번호(44·45·-81)를 정리했습니다.</description>
+    <pubDate>Sat, 19 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
   <item>
     <title>TPM-WMI 1801 Secure Boot 인증서 업데이트 필요 점검</title>
     <link>https://itsvc.co.kr/event-tpm-wmi-1801.html</link>
@@ -46,6 +53,34 @@
     <link>https://itsvc.co.kr/used-pc-parts-check-guide.html</link>
     <guid isPermaLink="true">https://itsvc.co.kr/used-pc-parts-check-guide.html</guid>
     <description>중고 램·SSD·그래픽카드를 사기 전에 판매자에게 받을 화면, 만나서 볼 것, 집에서 바로 할 검사를 부품별로 정리했습니다. 가짜 용량과 사기 번호 조회도 다룹니다.</description>
+    <pubDate>Sat, 19 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>윈도우10 지원 종료 이후 뭘 해야 하나요 · ESU 등록 방법 | PC 윈도우 진단 센터</title>
+    <link>https://itsvc.co.kr/windows-10-support-ended-guide.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/windows-10-support-ended-guide.html</guid>
+    <description>윈도우10 기술지원이 종료된 뒤 무료 ESU(확장 보안 업데이트)로 2027년 10월까지 연장하는 방법과, Windows 11 업그레이드·새 PC 구매 중 무엇을 선택해야 하는지 정리했습니다.</description>
+    <pubDate>Sat, 19 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>윈도우 11 26H2 업데이트 방법 · 안 뜰 때 확인할 것 | PC 윈도우 진단 센터</title>
+    <link>https://itsvc.co.kr/windows-11-26h2-update-guide.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/windows-11-26h2-update-guide.html</guid>
+    <description>Windows 11 26H2를 설정에서 직접 받는 방법, 11월 18일부터 넓어진 자동 배포, 안 뜰 때 확인할 것과 버전별 지원 종료일을 Microsoft 공식 문서 기준으로 정리했습니다.</description>
+    <pubDate>Sat, 19 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>윈도우11 업그레이드·설치 안 될 때 해결 가이드</title>
+    <link>https://itsvc.co.kr/windows-11-upgrade-blocked.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/windows-11-upgrade-blocked.html</guid>
+    <description>윈도우 10에서 11 업그레이드가 시작되지 않거나 설치 중 되돌아갈 때, TPM 2.0·보안 부팅·지원 CPU 요건과 저장공간·드라이버 호환성을 나눠 확인하는 순서입니다.</description>
+    <pubDate>Sat, 19 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>TPM 없이 설치한 윈도우 11, 확인 방법과 생기는 문제 | PC 윈도우 진단 센터</title>
+    <link>https://itsvc.co.kr/windows-11-without-tpm-problems.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/windows-11-without-tpm-problems.html</guid>
+    <description>윈도우에서 TPM 2.0이 켜져 있는지 확인하는 방법과, TPM 검사를 건너뛰고 설치한 윈도우 11에서 생기는 업데이트·보안·게임(VAN 9001) 문제를 정리했습니다.</description>
     <pubDate>Sat, 19 Dec 2026 15:00:00 GMT</pubDate>
   </item>
   <item>
@@ -172,13 +207,6 @@
     <link>https://itsvc.co.kr/memory-test-guide.html</link>
     <guid isPermaLink="true">https://itsvc.co.kr/memory-test-guide.html</guid>
     <description>블루스크린이나 게임 종료가 반복될 때 RAM 오류를 가려내는 방법입니다. Windows 메모리 진단을 먼저 하고, 반복되면 무료 MemTest86+ USB 검사로 확인합니다.</description>
-    <pubDate>Mon, 14 Dec 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>윈도우11 업그레이드·설치 안 될 때 해결 가이드</title>
-    <link>https://itsvc.co.kr/windows-11-upgrade-blocked.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/windows-11-upgrade-blocked.html</guid>
-    <description>윈도우 10에서 11 업그레이드가 시작되지 않거나 설치 중 되돌아갈 때, TPM 2.0·보안 부팅·지원 CPU 요건과 저장공간·드라이버 호환성을 나눠 확인하는 순서입니다.</description>
     <pubDate>Mon, 14 Dec 2026 15:00:00 GMT</pubDate>
   </item>
   <item>
@@ -536,34 +564,6 @@
     <link>https://itsvc.co.kr/error-code-0x000000c5.html</link>
     <guid isPermaLink="true">https://itsvc.co.kr/error-code-0x000000c5.html</guid>
     <description>0x000000C5 — 드라이버가 커널 메모리 풀을 손상시킨 상태를 가리키므로 최근 설치한 드라이버와 커널 수준 프로그램을 먼저 확인하세요. 점검 순서와 실제 해결 사례를 함께 확인하세요.</description>
-    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>0x000000D1 · DRIVER_IRQL_NOT_LESS_OR_EQUAL | PC 윈도우 진단 센터</title>
-    <link>https://itsvc.co.kr/error-code-0x000000d1.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/error-code-0x000000d1.html</guid>
-    <description>0x000000D1 — 드라이버가 자신에게 허용되지 않은 높은 인터럽트 수준에서 메모리에 접근하려 할 때 발생하는 코드로, 대부분 특정 드라이버 하나가 원인입니다. 점검 순서와 실제 해결 사례를 함께 확인하세요.</description>
-    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>0x000000D8 · DRIVER_USED_EXCESSIVE_PTES | PC 윈도우 진단 센터</title>
-    <link>https://itsvc.co.kr/error-code-0x000000d8.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/error-code-0x000000d8.html</guid>
-    <description>0x000000D8 — 유효하지 않은 참조 포인터를 사용해 객체 참조 카운트가 잘못되었을 때 나타나는 코드로, 드라이버 결함이나 커널 모드 충돌이 주요 원인일 수 있습니다. 점검 순서와 실제 해결 사례를 함께 확인하세요.</description>
-    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>0x000000EA · THREAD_STUCK_IN_DEVICE_DRIVER | PC 윈도우 진단 센터</title>
-    <link>https://itsvc.co.kr/error-code-0x000000ea.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/error-code-0x000000ea.html</guid>
-    <description>0x000000EA — 그래픽 드라이버나 특정 디바이스 드라이버가 응답 없이 무한 대기 상태에 빠졌을 때 나타나는 코드로, 고사양 그래픽 작업 중 자주 나타납니다. 점검 순서와 실제 해결 사례를 함께 확인하세요.</description>
-    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>0x000000ED · UNMOUNTABLE_BOOT_VOLUME | PC 윈도우 진단 센터</title>
-    <link>https://itsvc.co.kr/error-code-0x000000ed.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/error-code-0x000000ed.html</guid>
-    <description>0x000000ED — 윈도우가 부팅 볼륨을 마운트(연결)하는 데 실패했을 때 나타나는 코드로, 디스크 파일 시스템 손상이나 저장장치 연결 불안정이 주요 원인일 수 있습니다. 점검 순서와 실제 해결 사례를 함께 확인하세요.</description>
     <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
   </item>
 </channel>

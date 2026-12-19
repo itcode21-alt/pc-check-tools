@@ -4083,13 +4083,14 @@ const gameErrors = [
       "BIOS(UEFI)에서 TPM(Intel PTT·AMD fTPM)이 꺼져 있는 경우 (문서 외 일반 해석)"
     ],
     solutions: [
-      "**1단계 - TPM 2.0 활성화 (Riot 공식 안내):**\n① Riot 지원이 안내하는 TPM 2.0 활성화 가이드에 따라 TPM 2.0을 켠 뒤 게임을 다시 실행합니다.\n② 같은 증상에 Secure Boot 항목까지 함께 나오는 경우에는 아래 VAN 9003 항목의 BIOS 설정 순서도 참고하세요.",
-      "**2단계 - 현재 TPM 상태 확인 (문서 외 일반 점검):**\n① Win+R → tpm.msc를 실행해 'TPM을 사용할 준비가 되었습니다'와 사양 버전 2.0이 보이는지 확인합니다.\n② 설정을 바꾸기 전에 BitLocker를 쓰고 있다면 복구 키를 먼저 확보합니다."
+      "**1단계 - 윈도우에서 TPM 상태 확인 (Riot 공식 안내):**\n① Win+R → tpm.msc에서 'TPM을 사용할 준비가 되었습니다'와 사양 버전 2.0이 보이는지 확인합니다.\n② '호환되는 TPM을 찾을 수 없습니다'가 나오면 Windows 보안 → 장치 보안에서 보안 프로세서 항목이 있는지 봅니다. 여기에도 없으면 BIOS에서 꺼져 있을 가능성이 큽니다.",
+      "**2단계 - BIOS에서 TPM 2.0 켜기 (Riot 공식 안내):**\n① BitLocker를 쓰고 있다면 복구 키를 먼저 확보합니다.\n② 설정 → 시스템 → 복구 → 고급 시작 → 지금 다시 시작 → 문제 해결 → 고급 옵션 → UEFI 펌웨어 설정으로 들어갑니다.\n③ Intel은 Intel Platform Trust Technology(PTT), AMD는 AMD fTPM을 켜고 저장한 뒤 게임을 다시 실행합니다.\n④ 보안 부팅 안내까지 함께 나오면 VAN 9003 항목도 확인하세요.",
+      "**3단계 - 윈도우 11인데 TPM이 아예 없을 때 (문서 외 일반 점검):**\n① BIOS에 PTT·fTPM 항목이 없거나 사양 버전이 1.2라면, TPM 검사를 건너뛰고 윈도우 11을 설치한 PC일 수 있습니다.\n② 이런 PC는 게임만 막히는 것이 아니라 보안 패치와 새 버전도 받는다는 보장이 없습니다. 'TPM 없이 설치한 윈도우 11' 가이드에서 구분 방법과 할 일을 확인하세요.\n③ 윈도우 10은 TPM 없이도 정상 설치되므로 이 경우에 해당하지 않습니다."
     ],
     officialSource: { title: "Riot 지원: VAN 9001 오류", url: "https://support.riotgames.com/ko-kr/riot/client/error-van-9001" },
     communityReports: [],
-    keywords: ["발로란트 9001", "발로란트 오류코드 9001", "VAN 9001", "VAN9001", "발로란트 TPM 2.0"],
-    lastUpdated: "2026-11-26"
+    keywords: ["발로란트 9001", "발로란트 오류코드 9001", "VAN 9001", "VAN9001", "발로란트 TPM 2.0", "TPM 확인 방법", "tpm.msc"],
+    lastUpdated: "2026-12-20"
   },
   {
     id: "lol-error-004",
@@ -4523,7 +4524,7 @@ const gameErrors = [
       "Windows 10 22H2보다 낮은 버전을 쓰는 경우 (Activision 안내)"
     ],
     solutions: [
-      "**1단계 - 지금 상태 확인 (Activision 공식 안내):**\n① Win+R → tpm.msc에서 TPM을 사용할 준비가 됐는지, 사양 버전이 2.0인지 봅니다.\n② Win+R → msinfo32에서 BIOS 모드가 UEFI, 보안 부팅 상태가 켜짐인지 봅니다.\n③ 디스크 관리 → Windows 디스크 속성 → 볼륨 탭에서 파티션 스타일이 GPT인지 봅니다.",
+      "**1단계 - 지금 상태 확인 (Activision 공식 안내):**\n① Win+R → tpm.msc에서 TPM을 사용할 준비가 됐는지, 사양 버전이 2.0인지 봅니다.\n② Win+R → msinfo32에서 BIOS 모드가 UEFI, 보안 부팅 상태가 켜짐인지 봅니다.\n③ 디스크 관리 → Windows 디스크 속성 → 볼륨 탭에서 파티션 스타일이 GPT인지 봅니다.\n④ TPM을 찾을 수 없다고 나오는 윈도우 11은 TPM 검사를 건너뛰고 설치한 PC일 수도 있습니다(문서 외 일반 점검).",
       "**2단계 - 공식 점검 도구 쓰기 (Activision 공식 안내):**\n① Activision 문서에서 Secure Attestation Wizard를 받아 실행하면 부족한 항목을 알려 줍니다.\n② \"Boot Partition not set to GPT\"는 디스크 형식, \"BIOS Boot mode not set to UEFI\"는 부팅 모드 문제입니다.\n③ \"BIOS Firmware Update Required\"는 지금은 조건을 채웠지만 펌웨어 업데이트를 권장한다는 뜻입니다.",
       "**3단계 - MBR이면 BIOS보다 디스크 전환이 먼저:**\n① 디스크가 MBR인 상태에서 BIOS만 UEFI로 바꾸면 Windows가 부팅되지 않을 수 있습니다(문서 외 일반 점검).\n② 자료를 백업한 뒤 Microsoft의 MBR2GPT로 전환합니다. Activision은 파티션 3개 이하, BitLocker 꺼짐, 듀얼 부팅 아님을 조건으로 듭니다.\n③ 과정이 낯설면 여기서 멈추고 점검을 맡기는 편이 안전합니다(문서 외 일반 점검).",
       "**4단계 - BIOS에서 켜기 (Activision 공식 안내):**\n① 설정 → 시스템 → 복구 → 고급 시작 옵션 → UEFI 펌웨어 설정으로 들어갑니다.\n② Intel은 Intel PTT, AMD는 AMD CPU fTPM을 켜고 보안 부팅을 켠 뒤 저장합니다.\n③ BitLocker를 쓰고 있다면 바꾸기 전에 복구 키를 확인하세요(문서 외 일반 점검).",

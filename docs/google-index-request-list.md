@@ -1,6 +1,6 @@
 # 구글 서치 콘솔 색인 요청 목록
 
-마지막 갱신: 2026-12-20 · 1단계 2개, 2단계 5개 대기. 그다음 3단계(이벤트 해설) 2일차(8개)부터 이어서 진행(총 67개, 9일차까지)
+마지막 갱신: 2026-12-20 · 1단계 3개, 2단계 7개 대기. 그다음 3단계(이벤트 해설) 2일차(8개)부터 이어서 진행(총 67개, 9일차까지)
 
 이 파일 하나로 어느 PC에서든 이어서 할 수 있게 정리했습니다. 지난 기록은 [google-index-request-history.md](google-index-request-history.md)에 있습니다.
 
@@ -31,15 +31,16 @@ git pull 한 뒤 docs/google-index-request-list.md 를 읽고, 대기 목록을 
 ## 대기 목록
 
 ### 1단계 · 미등록 새 페이지
-12/20 신규 2개입니다. 새 페이지를 만들면 여기에 전체 주소를 적습니다.
+12/20 신규 3개입니다. 새 페이지를 만들면 여기에 전체 주소를 적습니다.
 
 ```
 https://itsvc.co.kr/nvidia-driver-ssd-write-guide.html
 https://itsvc.co.kr/used-pc-parts-check-guide.html
+https://itsvc.co.kr/windows-11-without-tpm-problems.html
 ```
 
 ### 2단계 · 등록된 뒤 본문이 바뀐 페이지
-12/20 수정 5개입니다(마지막 크롤링이 12/20보다 앞설 때만 요청). 본문을 크게 고치면 여기에 전체 주소를 적습니다.
+12/20 수정 7개입니다(마지막 크롤링이 12/20보다 앞설 때만 요청). 본문을 크게 고치면 여기에 전체 주소를 적습니다.
 
 ```
 https://itsvc.co.kr/event-tpm-wmi-1801.html
@@ -47,6 +48,8 @@ https://itsvc.co.kr/hardware-ddr5-dual-channel-xmp-issue.html
 https://itsvc.co.kr/game-battlenet.html
 https://itsvc.co.kr/game-valorant.html
 https://itsvc.co.kr/windows-display-driver-crash.html
+https://itsvc.co.kr/windows-11-upgrade-blocked.html
+https://itsvc.co.kr/error-code-vanguard-error.html
 ```
 
 ### 3단계 · 한국어 이벤트 해설 (발견됨, 급하지 않음) — 하루 8개씩
