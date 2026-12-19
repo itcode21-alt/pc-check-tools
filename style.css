@@ -5925,3 +5925,19 @@ details.code-analysis-guide:not([open]) { padding-top: 0; padding-bottom: 0; }
 .code-quick__chip { min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
 .code-quick__chip:hover { border-color: var(--accent-link); }
 .suggestion-count { margin: 0 0 6px; padding: 0 4px; font-size: .88rem; font-weight: 700; color: var(--text-secondary); }
+
+/* 다크 모드: 홈 히어로가 밝은 보라 배경에 밝은 글자로 읽기 어렵던 문제, 밝은 보라 버튼의 흰 글자 */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body:has(.hero-home) .hero-home { background: linear-gradient(180deg, #241d3d 0%, var(--panel, #1e1e1e) 100%); }
+  :root:not([data-theme="light"]) body:has(.hero-home) .hero-home .eyebrow { background: #3a2f66; color: #ddd6fe; }
+  :root:not([data-theme="light"]) .site-search-button,
+:root:not([data-theme="light"]) .skip-link,
+:root:not([data-theme="light"]) .home-community-cta { color: #1b1230; }
+}
+:root[data-theme="dark"] body:has(.hero-home) .hero-home { background: linear-gradient(180deg, #241d3d 0%, var(--panel, #1e1e1e) 100%); }
+:root[data-theme="dark"] body:has(.hero-home) .hero-home .eyebrow { background: #3a2f66; color: #ddd6fe; }
+:root[data-theme="dark"] .site-search-button,
+:root[data-theme="dark"] .skip-link,
+:root[data-theme="dark"] .home-community-cta { color: #1b1230; }
+:root[data-theme="dark"] .site-search-button:hover { color: #fff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .site-search-button:hover { color: #fff; } }
