@@ -197,17 +197,6 @@
     </section>
 
     <!-- 자주 반복되는 SFC·DISM·CHKDSK 문의를 한 곳의 상세 가이드로 연결하는 홈 배너입니다. -->
-    <section class="section home-diagnostic-tools-banner" aria-labelledby="home-diagnostic-tools-title">
-      <a class="diagnostic-tools-banner" href="windows-repair-tools-guide.html">
-        <div class="diagnostic-tools-banner-copy">
-          <p class="eyebrow">진단 명령어</p>
-          <h3 id="home-diagnostic-tools-title">자주 사용하는 진단 명령어 알아보기</h3>
-          <p>SFC·DISM·CHKDSK를 언제 실행하고, 화면에 나온 결과를 어떻게 해석하는지 한 곳에서 확인하세요.</p>
-        </div>
-        <span class="diagnostic-tools-banner-cta">가이드 열기 <span aria-hidden="true">→</span></span>
-      </a>
-    </section>
-
     <!-- 인기 가이드 6개 카드 — guides.html의 대표 항목을 추려서 미리보기 -->
     <section class="section home-guides">
       <div class="home-section-head">
@@ -230,35 +219,11 @@
           <p>반복되는 코드인지, 드라이버와 파일 손상인지 먼저 나눠 봅니다.</p>
           <a href="windows-bsod-critical-process.html">가이드 열기</a>
         </article>
-        <article class="card tool-card"><span class="tile-icon"><img src="assets/icons/tools/ssd.svg" alt="" width="40" height="40" loading="lazy"></span>
-          <p class="eyebrow">저장장치</p>
-          <h3>NVMe 인식 지연</h3>
-          <p>슬롯 접촉, 펌웨어, BIOS 설정으로 나눠 확인합니다.</p>
-          <a href="hardware-nvme-delay.html">가이드 열기</a>
-        </article>
-        <article class="card tool-card"><span class="tile-icon"><img src="assets/icons/tools/device.svg" alt="" width="40" height="40" loading="lazy"></span>
-          <p class="eyebrow">장치</p>
-          <h3>USB 미인식</h3>
-          <p>포트, 허브, 절전 설정을 따로 구분해 점검합니다.</p>
-          <a href="hardware-usb-not-detected.html">가이드 열기</a>
-        </article>
         <article class="card tool-card"><span class="tile-icon"><img src="assets/icons/tools/psu.svg" alt="" width="40" height="40" loading="lazy"></span>
           <p class="eyebrow">전원</p>
           <h3>전원 반응 없음</h3>
           <p>PSU, 24핀, 8핀, 전면 패널 연결부터 봅니다.</p>
           <a href="hardware-no-power.html">가이드 열기</a>
-        </article>
-        <article class="card tool-card"><span class="tile-icon"><img src="assets/icons/tools/device.svg" alt="" width="40" height="40" loading="lazy"></span>
-          <p class="eyebrow">AMD CPU·조립</p>
-          <h3>쿨러 장착 후 POST 실패</h3>
-          <p>AM4·AM5 브래킷과 백플레이트, 균등한 조임 상태를 확인합니다.</p>
-          <a href="hardware-amd-cpu-cooler-pressure-no-post.html">가이드 열기</a>
-        </article>
-        <article class="card tool-card"><span class="tile-icon"><img src="assets/icons/tools/report.svg" alt="" width="40" height="40" loading="lazy"></span>
-          <p class="eyebrow">Windows 진단</p>
-          <h3>클린 부팅으로 충돌 찾기</h3>
-          <p>게임·설치 오류가 백그라운드 서비스 때문인지 단계적으로 분리합니다.</p>
-          <a href="windows-clean-boot-guide.html">가이드 열기</a>
         </article>
         <article class="card tool-card"><span class="tile-icon"><img src="assets/icons/tools/event.svg" alt="" width="40" height="40" loading="lazy"></span>
           <p class="eyebrow">이벤트 뷰어</p>
@@ -266,13 +231,8 @@
           <p>비정상 종료 결과와 전원·발열·드라이버 원인을 구분합니다.</p>
           <a href="event-kernel-power-41.html">가이드 열기</a>
         </article>
-        <article class="card tool-card"><span class="tile-icon"><img src="assets/icons/tools/bsod.svg" alt="" width="40" height="40" loading="lazy"></span>
-          <p class="eyebrow">그래픽·블루스크린</p>
-          <h3>0x116과 WHEA 17</h3>
-          <p>그래픽 정지 코드와 PCIe 오류가 함께 나올 때 카드를 바꾸기 전에 확인할 순서를 정리했습니다.</p>
-          <a href="hardware-gpu-tdr-pcie-whea-combination.html">가이드 열기</a>
-        </article>
       </div>
+      <nav class="home-symptom-chips" aria-label="그 밖의 점검 가이드"><a href="windows-repair-tools-guide.html">SFC·DISM·CHKDSK 명령어</a><a href="hardware-nvme-delay.html">NVMe 인식 지연</a><a href="hardware-usb-not-detected.html">USB 미인식</a><a href="hardware-amd-cpu-cooler-pressure-no-post.html">쿨러 장착 후 POST 실패</a><a href="windows-clean-boot-guide.html">클린 부팅</a><a href="hardware-gpu-tdr-pcie-whea-combination.html">0x116과 WHEA 17</a></nav>
     </section>
 
     <!-- PC 점검 도구 카드 — 홈은 PC 수리 주제만 둔다(12/19 사용자 지시). 연봉·퇴직금·대출 같은 생활 계산기는
@@ -304,25 +264,14 @@
           <p>상태·수명 소모율·오류 기록으로 지금 백업과 교체가 필요한지 판정합니다.</p>
           <a href="ssd-health-check.html">진단하기</a>
         </article>
-        <article class="card tool-card"><span class="tile-icon"><img src="assets/icons/tools/psu.svg" alt="" width="40" height="40" loading="lazy"></span>
-          <p class="eyebrow">전원</p>
-          <h3>파워 용량 계산기</h3>
-          <p>CPU·그래픽카드 구성과 지금 쓰는 파워 용량이 맞는지 비교합니다.</p>
-          <a href="psu-calculator.html">계산하기</a>
-        </article>
         <article class="card tool-card"><span class="tile-icon"><img src="assets/icons/tools/printer.svg" alt="" width="40" height="40" loading="lazy"></span>
           <p class="eyebrow">프린터</p>
           <h3>프린터 오류 해결 마법사</h3>
           <p>오프라인, 인쇄 대기열 걸림, 공유 프린터 오류를 증상별로 단계 안내합니다.</p>
           <a href="printer-troubleshooting-wizard.html">해결 시작</a>
         </article>
-        <article class="card tool-card"><span class="tile-icon"><img src="assets/icons/tools/device.svg" alt="" width="40" height="40" loading="lazy"></span>
-          <p class="eyebrow">전체 도구</p>
-          <h3>PC 계산·점검 도구 모음</h3>
-          <p>파워·RAID·UPS·SSD 계산기와 이벤트·덤프 분석기까지 한곳에서 확인하세요.</p>
-          <a href="tools.html">도구 모음 열기</a>
-        </article>
       </div>
+      <nav class="home-symptom-chips" aria-label="그 밖의 점검 도구"><a href="psu-calculator.html">파워 용량 계산기</a></nav>
       <p class="muted" style="margin-top:.8rem">연봉·퇴직금·대출·건강보험료 같은 생활 계산기는 <a href="tools.html#life-calculators">도구 &gt; 생활 계산기</a>에 따로 모아 두었습니다.</p>
     </section>
 
