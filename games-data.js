@@ -2198,6 +2198,31 @@ const gameErrors = [
     lastUpdated: "2026-11-28"
   },
   {
+    id: "valorant-vanguard-pre-check",
+    guide: true,
+    game: "발로란트",
+    category: "보안/안티치트",
+    errorCode: "Vanguard Pre-Check",
+    title: "뱅가드를 게임할 때만 켜는 방법과 조건",
+    overview: "뱅가드는 원래 Windows가 켜질 때부터 함께 실행됩니다. Riot 고객지원의 Vanguard Pre-Check 문서(2026-06-24)는 조건을 갖춘 PC라면 Riot 게임을 시작할 때 뱅가드가 켜지고 게임이 끝나면 꺼지게 할 수 있다고 설명합니다. 꼭 써야 하는 기능은 아니며, 조건이 안 되면 지금처럼 항상 켜 둔 상태로 게임하면 됩니다.",
+    causes: [
+      "Windows 11 버전 25H2 이상 (Riot 요구 조건)",
+      "보안 부팅과 TPM 2.0이 켜져 있을 것 (Riot 요구 조건)",
+      "IOMMU가 켜져 있을 것 — BIOS 설정이며 메인보드마다 이름과 위치가 다름 (Riot 요구 조건)",
+      "VBS(가상화 기반 보안)와 HVCI(메모리 무결성)가 켜져 있을 것 (Riot 요구 조건)"
+    ],
+    solutions: [
+      "**1단계 - 내 PC가 되는지 확인 (Riot 공식 안내):**\n① 작업 표시줄 오른쪽 시스템 트레이에서 뱅가드 아이콘(VGTray)을 엽니다.\n② Pre-Check 호환 여부와 아직 갖추지 못한 조건이 표시됩니다.",
+      "**2단계 - Windows에서 먼저 볼 것 (문서 외 일반 점검):**\n① Win+R → winver로 버전이 25H2 이상인지 봅니다.\n② Win+R → msinfo32에서 보안 부팅 상태가 켜짐인지, tpm.msc에서 사양 버전이 2.0인지 봅니다.\n③ Windows 보안 → 디바이스 보안 → 코어 격리에서 메모리 무결성 상태를 봅니다.",
+      "**3단계 - 부족한 조건 켜기:**\n① 보안 부팅은 이 페이지의 VAN 9003, TPM 2.0은 VAN 9001 항목을 따라 하세요.\n② IOMMU와 메모리 무결성은 Riot의 보안 요구 사항 문서에서 항목별 안내로 이동할 수 있습니다.\n③ BIOS를 바꾸기 전에 BitLocker 복구 키를 먼저 확인하세요(문서 외 일반 점검).",
+      "**4단계 - 서두르지 않아도 되는 경우 (문서 외 일반 점검):**\n① 게임이 잘 되고 있다면 이 기능 때문에 BIOS를 바꿀 필요는 없습니다.\n② 메모리 무결성을 켠 뒤 오래된 장치가 동작하지 않으면 그 장치의 드라이버 업데이트부터 확인하세요."
+    ],
+    officialSource: { title: "Riot 지원: Vanguard Pre-Check", url: "https://support.riotgames.com/ko-kr/riot/support-tools/vanguard-pre-check" },
+    communityReports: [],
+    keywords: ["뱅가드 사전 검사", "Vanguard Pre-Check", "뱅가드 끄기", "뱅가드 항상 실행", "뱅가드 부팅 시 실행", "IOMMU", "발로란트 뱅가드 게임할 때만"],
+    lastUpdated: "2026-12-20"
+  },
+  {
     id: "valorant-resolution-fullscreen-issue",
     game: "발로란트",
     category: "그래픽/성능",
@@ -4483,6 +4508,31 @@ const gameErrors = [
     communityReports: [],
     keywords: ["와우 에러 134", "와우 에러 #134", "와우 오류 134", "와우 실행 안됨", "World of Warcraft error 134", "0x85100086"],
     lastUpdated: "2026-11-26"
+  },
+  {
+    id: "cod-tpm-secure-boot-required",
+    game: "Battle.net",
+    category: "보안/안티치트",
+    errorCode: "TPM 2.0 · 보안 부팅 필요",
+    title: "콜 오브 듀티(모던 워페어 4·워존·블랙 옵스 7)가 TPM 2.0과 보안 부팅을 요구하는 문제",
+    overview: "Activision 지원 문서(2026-12-08 표시)는 PC에서 콜 오브 듀티를 하려면 TPM 2.0과 보안 부팅이 필요하다고 안내합니다. 모던 워페어 4와 워존은 조건이 안 되면 온라인 모드 전체가 막히고, 블랙 옵스 7은 경쟁전을 포함한 일부 모드가 제한됩니다. Steam으로 설치한 경우에도 확인할 내용은 같습니다.",
+    causes: [
+      "BIOS에서 TPM(Intel PTT·AMD fTPM)이나 보안 부팅이 꺼져 있는 경우 (Activision 안내)",
+      "BIOS 부팅 모드가 UEFI가 아니거나 Windows 디스크가 GPT가 아닌 MBR인 경우 (Activision 안내)",
+      "TPM은 켜져 있지만 메인보드 펌웨어가 오래된 경우 — 예: AMD TPM 제조업체 버전 3.*.0.* (Activision 안내)",
+      "Windows 10 22H2보다 낮은 버전을 쓰는 경우 (Activision 안내)"
+    ],
+    solutions: [
+      "**1단계 - 지금 상태 확인 (Activision 공식 안내):**\n① Win+R → tpm.msc에서 TPM을 사용할 준비가 됐는지, 사양 버전이 2.0인지 봅니다.\n② Win+R → msinfo32에서 BIOS 모드가 UEFI, 보안 부팅 상태가 켜짐인지 봅니다.\n③ 디스크 관리 → Windows 디스크 속성 → 볼륨 탭에서 파티션 스타일이 GPT인지 봅니다.",
+      "**2단계 - 공식 점검 도구 쓰기 (Activision 공식 안내):**\n① Activision 문서에서 Secure Attestation Wizard를 받아 실행하면 부족한 항목을 알려 줍니다.\n② \"Boot Partition not set to GPT\"는 디스크 형식, \"BIOS Boot mode not set to UEFI\"는 부팅 모드 문제입니다.\n③ \"BIOS Firmware Update Required\"는 지금은 조건을 채웠지만 펌웨어 업데이트를 권장한다는 뜻입니다.",
+      "**3단계 - MBR이면 BIOS보다 디스크 전환이 먼저:**\n① 디스크가 MBR인 상태에서 BIOS만 UEFI로 바꾸면 Windows가 부팅되지 않을 수 있습니다(문서 외 일반 점검).\n② 자료를 백업한 뒤 Microsoft의 MBR2GPT로 전환합니다. Activision은 파티션 3개 이하, BitLocker 꺼짐, 듀얼 부팅 아님을 조건으로 듭니다.\n③ 과정이 낯설면 여기서 멈추고 점검을 맡기는 편이 안전합니다(문서 외 일반 점검).",
+      "**4단계 - BIOS에서 켜기 (Activision 공식 안내):**\n① 설정 → 시스템 → 복구 → 고급 시작 옵션 → UEFI 펌웨어 설정으로 들어갑니다.\n② Intel은 Intel PTT, AMD는 AMD CPU fTPM을 켜고 보안 부팅을 켠 뒤 저장합니다.\n③ BitLocker를 쓰고 있다면 바꾸기 전에 복구 키를 확인하세요(문서 외 일반 점검).",
+      "**5단계 - 켰는데도 계속 안내가 뜰 때 (Activision 공식 안내):**\n① tpm.msc의 TPM 제조업체 정보에서 버전을 확인하고, 해당되면 메인보드 BIOS를 업데이트합니다.\n② 처음 실행할 때 CODBrokerInstaller.exe나 enrollaik.exe의 권한 요청이 뜨면 \"예\"를 눌러야 합니다.\n③ \"TCG Event Log Failed\"가 나오면 최신 Windows 업데이트를 설치하고 다시 시작합니다."
+    ],
+    officialSource: { title: "Activision 지원: 콜 오브 듀티의 TPM 2.0과 보안 부팅 (영어)", url: "https://support.activision.com/articles/trusted-platform-module-and-secure-boot" },
+    communityReports: [],
+    keywords: ["콜 오브 듀티 TPM", "콜오브듀티 보안 부팅", "워존 TPM 2.0", "워존 보안 부팅", "모던 워페어 4 TPM", "블랙 옵스 7 보안 부팅", "Secure Attestation Wizard", "Secure Boot", "Failed Attestation Status"],
+    lastUpdated: "2026-12-20"
   },
   {
     id: "battlenet-game-server-disconnected",

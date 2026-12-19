@@ -1,7 +1,7 @@
 {
   "siteName": "PC 윈도우 진단 센터",
   "siteUrl": "https://itsvc.co.kr",
-  "generatedAt": "2026-12-18T17:34:45.598Z",
+  "generatedAt": "2026-12-19T16:09:58.384Z",
   "documents": [
     {
       "id": "errorcode-800f0983",
@@ -16361,6 +16361,10 @@
             "text": "화면이 잠깐 깜빡이고 알림과 함께 정상으로 돌아온다면 TDR이 의도대로 동작한 것이라 큰 문제가 아닐 수 있습니다. 반면 화면이 신호없음으로 완전히 꺼지고 사운드 등 나머지는 정상 동작하는데 재부팅해야만 복구된다면, TDR 복구 자체가 실패한 것이거나 애초에 드라이버 문제가 아니라 케이블·포트·PCIe 전원 관리 쪽에서 출력이 끊긴 것일 가능성이 더 높습니다. 이 경우는 순서를 바꿔 케이블·포트·전원 관리부터 먼저 확인하는 것이 효율적입니다."
           },
           {
+            "heading": "화면이 꺼지면서 그래픽카드 팬만 최대로 돌 때 (문서 외 사용자 사례)",
+            "text": "게임 중 화면이 꺼지고 그래픽카드 팬이 갑자기 최대로 도는데 본체는 켜져 있는 증상입니다. 원인을 하나로 정한 공식 문서는 찾지 못했고, 해외 포럼에서도 결과가 갈립니다. <a href=\"https://forums.tomshardware.com/threads/rx-9070-xt-black-screen.3890420/\" target=\"_blank\" rel=\"noopener noreferrer\">RX 9070 XT 사용자</a>는 그래픽카드를 두 번 바꿔도 화면이 꺼졌지만 파워를 바꾼 뒤 멈췄다고 했습니다. 반면 <a href=\"https://forums.tomshardware.com/threads/random-black-screen-and-100-fans-with-an-rtx-5070.3889636/\" target=\"_blank\" rel=\"noopener noreferrer\">RTX 5070 사용자</a>는 DDU, 드라이버 되돌리기, PCIe 세대 낮추기, Windows 재설치까지 했지만 해결하지 못했습니다. 그래서 부품을 사기 전에 전원부터 나눠 보세요. ① PC를 끄고 그래픽카드 쪽과 파워 쪽 보조전원을 모두 다시 끼웁니다. ② 한 줄에서 갈라진 커넥터 대신 파워에서 따로 나온 케이블을 씁니다. ③ 커넥터가 녹았거나 탄 냄새가 나면 사용을 멈춥니다. ④ 그래도 같으면 다른 파워나 다른 PC에 카드를 꽂아 비교합니다."
+          },
+          {
             "heading": "RTX 5060·5060 Ti 재부팅 시 블랙스크린이라면 (펌웨어 업데이트)",
             "text": "RTX 5060·5060 Ti는 구형 메인보드 SBIOS와의 호환성 문제로 재부팅할 때 블랙스크린이 뜨는 사례가 NVIDIA에서 공식 확인됐고, 전용 펌웨어(vBIOS) 업데이트 도구가 배포돼 있습니다. 이 픽스는 '재부팅 시점'의 블랙스크린에 해당하는 것으로, 사용 중 갑자기 신호없음이 되는 경우와는 발생 시점이 다르니 참고용으로만 확인하세요. <a href=\"https://nvidia.custhelp.com/app/answers/detail/a_id/5665/~/nvidia-gpu-uefi-firmware-update-tool-for-rtx-5060-series\" target=\"_blank\" rel=\"noopener noreferrer\">NVIDIA 공식 안내 페이지</a>에서 설명을 확인하거나, <a href=\"https://www.nvidia.com/content/DriverDownloads/confirmation.php?url=/Windows/uefi/firmware/2.0/NVIDIA_UEFI_Firmware_Updater_2.0-x64.exe&firmware=1&lang=us&type=Other\" target=\"_blank\" rel=\"noopener noreferrer\">GPU UEFI Firmware Update Tool v2.0 바로 다운로드</a>로 바로 받을 수 있습니다. 도구를 실행하면 필요 없는 경우엔 그대로 종료되고 필요한 경우에만 업데이트를 제안하므로 실행 자체는 안전합니다. 적용 전 메인보드 최신 BIOS 설치와 UEFI 부팅 모드(Legacy/CSM 아님) 확인이 필요합니다."
           },
@@ -23573,7 +23577,7 @@
       "source": "TPM-WMI",
       "level": "error",
       "urgency": "driver",
-      "summary": "업데이트된 Secure Boot 인증서가 있지만 아직 펌웨어에 적용되지 않았다는 기록입니다. 마이크로소프트가 진행 중인 Secure Boot 인증서 갱신(2011년 인증서 만료 대응) 롤아웃과 관련이 있습니다.",
+      "summary": "새 보안 부팅(Secure Boot) 인증서가 아직 PC 펌웨어에 적용되지 않았다는 오류 기록입니다. 2011년 인증서는 2026년 10월까지 모두 만료됐지만, 부팅과 일반 업데이트는 계속됩니다.",
       "conditions": [
         "Windows Update 후 시스템 로그에 반복 기록",
         "부팅 시 눈에 띄는 증상 없이 조용히 쌓임",
@@ -23581,26 +23585,27 @@
       ],
       "causes": [
         {
-          "text": "2026년 진행 중인 Windows Secure Boot 인증서 갱신 롤아웃의 대상인 경우",
+          "text": "새 인증서가 순서대로 배포되는 중이라 이 PC 차례가 아직 오지 않은 경우",
           "weight": 5
         },
         {
-          "text": "메인보드·노트북 제조사의 펌웨어 업데이트가 아직 적용되지 않은 경우",
+          "text": "업데이트는 받았지만 재부팅이나 다음 적용 단계가 남은 경우",
           "weight": 3
         },
         {
-          "text": "인증서 배포는 됐지만 적용(펌웨어 반영) 단계가 완료되지 않은 경우",
+          "text": "메인보드·노트북 펌웨어가 오래됐거나 알려진 문제가 있어 적용이 막힌 경우(1795·1802·1803이 함께 기록됨)",
           "weight": 1
         }
       ],
       "checks": [
-        "설정 > Windows 업데이트에서 대기 중인 업데이트·재부팅이 있는지 확인하세요.",
-        "업데이트 기록에서 Secure Boot 관련 업데이트 적용 이력을 확인하세요.",
-        "메인보드·노트북 제조사 홈페이지에서 최신 BIOS·UEFI 펌웨어를 확인하고 적용하세요.",
+        "Windows 보안 → 디바이스 보안 → 보안 부팅에서 '완전히 업데이트됨'인지 확인하세요.",
+        "설정 > Windows 업데이트에서 남은 업데이트를 설치하고 재부팅하세요.",
+        "이벤트 뷰어에서 1801 뒤에 1808(적용 완료)이 남았는지 확인하세요.",
+        "1795·1802·1803이 반복되면 메인보드·노트북 제조사의 최신 BIOS·UEFI 펌웨어를 확인하세요.",
         "msinfo32를 실행해 보안 부팅 상태가 '켜짐'으로 유지되는지 확인하세요."
       ],
       "warnings": [
-        "Secure Boot을 임의로 끄지 마세요. 인증서 갱신은 자동으로 진행되는 정상적인 보안 유지보수입니다.",
+        "Secure Boot을 임의로 끄지 마세요. 1801 기록을 없애려고 끄면 부팅 보호가 사라집니다.",
         "펌웨어 업데이트 중 전원이 끊기면 메인보드가 손상될 수 있으니 노트북은 충전기를 연결한 채 진행하세요."
       ],
       "related": {
