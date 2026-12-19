@@ -3413,6 +3413,11 @@ if (diagnosticRoot) {
       { key: "power", label: "전원" },
       { key: "device", label: "장치" },
       { key: "performance", label: "성능" },
+      { key: "display", label: "화면·그래픽" },
+      { key: "storage", label: "저장장치" },
+      { key: "laptop", label: "노트북" },
+      { key: "print", label: "프린터·네트워크" },
+      { key: "nas", label: "NAS" },
     ];
     const symptomGroupMap = {
       boot: new Set(["auto-repair", "bsod-critical-process", "update-fail-loop", "startup-slow", "win11-upgrade-blocked"]),
@@ -3422,7 +3427,24 @@ if (diagnosticRoot) {
     };
     let selectedSymptomGroup = "all";
     let selectedSymptomId = "";
-    const symptomMatchesGroup = (item, group) => group === "all" || symptomGroupMap[group]?.has(item.id);
+    // 분야가 없던 증상 43개를 기존 4개 분야에 채운다(이전에는 '전체'에서만 보였음).
+    ["windows-11-24h2-update-fail", "bootmgr-missing-boot-device-not-found", "bitlocker-recovery-key-screen", "login-screen-freeze"].forEach((id) => symptomGroupMap.boot.add(id));
+    ["microphone-not-detected", "webcam-not-detected", "keyboard-specific-keys-not-working", "earphone-one-side-no-sound", "gamepad-controller-not-detected", "laptop-touchpad-not-working", "phone-link-not-working", "hdd-clicking-noise", "external-drive-not-detected"].forEach((id) => symptomGroupMap.device.add(id));
+    ["windows-click-unresponsive", "game-lag-fps-drop", "kakaotalk-pc-not-launching", "certificate-not-recognized", "c-drive-storage-full", "pc-overall-slow", "windows-search-not-working", "windows-shell-multiple-apps-not-opening", "file-in-use-cannot-delete", "cpu-usage-100", "dxgi-device-removed-game-crash", "display-driver-crash"].forEach((id) => symptomGroupMap.performance.add(id));
+    // 새 분야는 증상 id의 낱말로 묶는다. NAS 증상은 NAS에만 넣는다.
+    const symptomGroupPattern = {
+      display: /display|monitor|gpu|screen|dxgi|flicker|tearing/,
+      storage: /drive|hdd|disk|nvme|ssd|storage|bitlocker|file-in-use/,
+      laptop: /^laptop-/,
+      print: /print|network|wifi|shared/,
+    };
+    const symptomMatchesGroup = (item, group) => {
+      if (group === "all") return true;
+      const id = String(item.id);
+      if (group === "nas") return id.startsWith("nas-");
+      if (symptomGroupPattern[group]) return !id.startsWith("nas-") && symptomGroupPattern[group].test(id);
+      return Boolean(symptomGroupMap[group]?.has(id));
+    };
     // 전원 불안정 계열 증상: 원인이 겹치는 경우가 많아 다른 증상을 함께 담아
     // 종합진단하도록 유도하고, 이번 달 Windows 업데이트 이슈도 함께 안내한다.
     const POWER_INSTABILITY_SYMPTOM_IDS = new Set(["gaming-reboot", "overheat-shutdown", "sleep-resume-fail", "no-power", "no-display", "amd-cpu-cooler-pressure-no-post"]);
@@ -3774,14 +3796,6 @@ if (diagnosticRoot) {
       <section id="diagnostic-combined" class="diagnostic-mode-panel" role="tabpanel" data-diagnostic-panel="combined" hidden>
         <div class="code-panel-head">
           <div><p class="eyebrow">종합진단</p><h3>로그 파일을 올려 진단하거나, 모아 둔 진단 결과를 한 번에 분석합니다</h3></div>
-        </div>
-        <div class="diag-easy-start" data-diag-easy-start>
-          <p class="diag-easy-start__title">처음이세요? 파일이 없어도 시작할 수 있어요</p>
-          <p class="diag-easy-start__desc">증상만 골라도 원인 후보와 점검 순서를 볼 수 있습니다. 로그 파일은 있으면 더 정확해지는 선택 사항입니다.</p>
-          <div class="diag-easy-start__actions">
-            <button type="button" class="btn primary" data-diagnostic-goto="symptom">증상으로 시작하기 (파일 필요 없음)</button>
-            <a class="btn secondary" href="#diag-file-start" data-diag-skip-to-files>로그 파일이 있어요</a>
-          </div>
         </div>
         <section class="timeline-report" id="diag-file-start" data-timeline-report aria-labelledby="timeline-report-title" style="border:1px solid var(--line);border-radius:12px;padding:1rem;margin:0 0 1rem;background:var(--panel)">
           <details class="tl-collector" style="border:1px dashed var(--line);border-radius:10px;padding:.7rem .9rem;margin:0 0 .9rem;background:var(--bg-soft)">
@@ -4138,6 +4152,7 @@ if (diagnosticRoot) {
         clearTimeout(timeout);
         if (!res.ok) throw new Error(`status ${res.status}`);
         const data = await res.json();
+        if (data.answer) data.answer = cleanAiAnswer(data.answer);
         const answerHtml = data.answer
           ? renderMarkdownLite(data.answer)
           : `${renderAiMissingNotice("AI가 응답을 만들지 못했습니다.")}<p class="muted">위 점검 항목을 순서대로 확인해 주세요.</p>`;
@@ -5126,11 +5141,19 @@ if (diagnosticRoot) {
       const res = await postImprovement("feedback", { kind, helpful: button.dataset.feedbackVote === "up", rules, sample_id: improveState.sampleId[kind] || null });
       box.innerHTML = `<span style="font-size:.88rem">${res ? "의견 감사합니다." : "의견을 저장하지 못했습니다. 잠시 후 다시 시도해 주세요."}</span>`;
     });
+    // 서버가 title 자리에 설명 문장을 보내는 경우가 있어, 사이트 검색 색인의 페이지 제목을 우선 쓴다.
+    const aiSourceTitle = (s) => {
+      const hit = (window.SEARCH_INDEX || []).find((entry) => entry.u === s.detailPage);
+      if (hit && hit.t) return hit.t;
+      const raw = String(s.title || s.id || "");
+      return raw.length > 60 ? s.id : raw;
+    };
+    const cleanAiAnswer = (text) => String(text || "").replace(/^\s*제공된\s*\[?참고\s*자료\]?(?:와|과)\s*질문에\s*근거하여\s*답변합니다\.?\s*/, "");
     const renderAiSources = (sources) => {
       if (!sources || !sources.length) return "";
       const links = sources
         .filter((s) => s.detailPage)
-        .map((s) => `<a href="${s.detailPage}">${escapeEventText(s.title || s.id)}</a>`)
+        .map((s) => `<a href="${s.detailPage}">${escapeEventText(aiSourceTitle(s))}</a>`)
         .join("");
       return links ? `<p><strong>관련 문서</strong></p><div class="link-list">${links}</div>` : "";
     };
@@ -5156,6 +5179,7 @@ if (diagnosticRoot) {
         clearTimeout(timeout);
         if (!res.ok) throw new Error(`status ${res.status}`);
         const data = await res.json();
+        if (data.answer) data.answer = cleanAiAnswer(data.answer);
         const answerHtml = data.answer
           ? renderMarkdownLite(data.answer)
           : `${renderAiMissingNotice("AI가 답변을 만들지 못했습니다.")}<p class="muted">아래 관련 문서를 확인해 주세요.</p>`;
@@ -6382,6 +6406,7 @@ if (diagnosticRoot) {
         clearTimeout(timeout);
         if (!res.ok) throw new Error(`status ${res.status}`);
         const data = await res.json();
+        if (data.answer) data.answer = cleanAiAnswer(data.answer);
         const answerHtml = data.answer
           ? renderMarkdownLite(data.answer)
           : buildBasketFallback(analysisItems, "AI가 종합 분석 결과를 만들지 못했습니다.");
@@ -6998,6 +7023,7 @@ if (diagnosticRoot) {
       selectedSymptomId = symptom.id;
       const box = diagnosticRoot.querySelector("[data-result-box]");
       box.innerHTML = `
+        <p class="result-back-wrap"><button type="button" class="result-back" data-symptom-back>↑ 증상 목록으로</button></p>
         <h4>${symptom.title}</h4>
         ${symptom.overview ? `<p class="detail-overview">${symptom.overview}</p>` : ""}
         <p><strong>가능성 높은 원인</strong></p>
@@ -7018,6 +7044,18 @@ if (diagnosticRoot) {
         ${buildPowerInstabilityHints(symptom)}
       `;
       diagnosticRoot.querySelectorAll(".diag-card").forEach((card) => card.classList.toggle("active", card.dataset.symptom === symptom.id));
+      // 결과 패널이 목록 아래로 쌓이는 화면(모바일 등)에서는 결과로 바로 이동한다.
+      // 옆에 나란히 보이는 화면에서는 움직이지 않는다.
+      const panel = box.closest(".result-panel") || box;
+      const grid = diagnosticRoot.querySelector(".diag-grid");
+      if (grid && panel.getBoundingClientRect().top >= grid.getBoundingClientRect().bottom - 8) {
+        panel.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+      }
+    });
+    diagnosticRoot.addEventListener("click", (event) => {
+      if (!event.target.closest("[data-symptom-back]")) return;
+      const target = diagnosticRoot.querySelector(".symptom-toolbar") || diagnosticRoot.querySelector(".diag-grid");
+      target?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
     });
 
     // ── 미니덤프 분석 패널 ───────────────────────────────────────────
@@ -8376,6 +8414,8 @@ self.onmessage = async (event) => {
       }
     };
     applyHashMode();
+    // 특정 진단 방법 주소(#diagnostic-…)로 바로 들어온 방문자는 이미 고른 것이므로 시작 카드를 접어 본문이 위로 올라오게 한다.
+    if (/^#diagnostic-/.test(window.location.hash)) diagnosticRoot.querySelector(".diag-start")?.setAttribute("hidden", "");
     // 네비게이션의 "진단" 드롭다운 항목(증상으로 찾기 등)은 전부 이 페이지 안의
     // 해시 링크다. 같은 문서 안에서 해시만 바뀌는 이동은 브라우저가 페이지를 다시
     // 불러오지 않아 이 아래의 초기 실행(applyHashMode 첫 호출)이 다시 돌지 않고,
