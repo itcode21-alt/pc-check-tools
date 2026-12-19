@@ -4049,7 +4049,7 @@ details:not([open]) > summary .sum-caret {
    "아래에는 / 명령 프롬프트 / (cmd.exe, 또는 / Windows 터미널 / )라는..."처럼
    문장이 줄바꿈으로 끊겨 보였다(2026-08-07, 사용자 스크린샷으로 발견).
    제목 역할의 strong은 .callout의 직계 자식일 때만이므로 >로 한정한다. */
-.callout > strong { display: block; margin: 0 0 6px; color: #d98213; font-size: 14px; }
+.callout > strong { display: block; margin: 0 0 6px; color: #965600; font-size: 14px; }
 .callout p { margin: 0; color: var(--text); font-size: 14px; line-height: 1.6; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .callout { background: rgba(217, 130, 19, .12); }
@@ -5941,3 +5941,36 @@ details.code-analysis-guide:not([open]) { padding-top: 0; padding-bottom: 0; }
 :root[data-theme="dark"] .home-community-cta { color: #1b1230; }
 :root[data-theme="dark"] .site-search-button:hover { color: #fff; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .site-search-button:hover { color: #fff; } }
+
+/* 다크 모드 2차: 진단 활성 탭·필터 글자, 오류 코드 아이콘, 미니덤프 업로드 영역 */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .diagnostic-mode-tab.active,
+  :root:not([data-theme="light"]) .diagnostic-mode-tab.active strong,
+  :root:not([data-theme="light"]) .diagnostic-mode-tab.active span,
+  :root:not([data-theme="light"]) .symptom-group-filter.active { color: #1b1230; }
+  :root:not([data-theme="light"]) .code-heading .code-icon { background: var(--panel-strong, #2a2a2a); border-color: var(--line); }
+  :root:not([data-theme="light"]) .dmp-dropzone { background: var(--panel, #1e1e1e); border-color: #4a4a55; }
+  :root:not([data-theme="light"]) .dmp-dropzone.drag-over { background: color-mix(in srgb, var(--accent-link, #c4b5fd) 14%, var(--panel, #1e1e1e)); }
+}
+:root[data-theme="dark"] .diagnostic-mode-tab.active,
+:root[data-theme="dark"] .diagnostic-mode-tab.active strong,
+:root[data-theme="dark"] .diagnostic-mode-tab.active span,
+:root[data-theme="dark"] .symptom-group-filter.active { color: #1b1230; }
+:root[data-theme="dark"] .code-heading .code-icon { background: var(--panel-strong, #2a2a2a); border-color: var(--line); }
+:root[data-theme="dark"] .dmp-dropzone { background: var(--panel, #1e1e1e); border-color: #4a4a55; }
+:root[data-theme="dark"] .dmp-dropzone.drag-over { background: color-mix(in srgb, var(--accent-link, #c4b5fd) 14%, var(--panel, #1e1e1e)); }
+
+/* 다크 모드 3차: 수동 토글 시 빠져 있던 게임 증상 찾기 배경, 예시 번호, SSD 업로드 영역 */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .example-index { color: #1b1230; }
+  :root:not([data-theme="light"]) .shc-dropzone { background: var(--panel, #1e1e1e); border-color: #4a4a55; }
+}
+:root[data-theme="dark"] .symptom-finder { background: rgba(255,255,255,.05); }
+:root[data-theme="dark"] .symptom-chip { background: rgba(255,255,255,.06); }
+:root[data-theme="dark"] .symptom-chip.is-active { color: #fff; }
+:root[data-theme="dark"] .example-index { color: #1b1230; }
+:root[data-theme="dark"] .shc-dropzone { background: var(--panel, #1e1e1e); border-color: #4a4a55; }
+
+/* 주의 상자 제목: 밝은 모드에서 주황(#d98213)이 연한 배경 위 2.77:1이라 진하게(5.45:1), 다크 모드는 기존 주황 유지 */
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .callout > strong { color: #d98213; } }
+:root[data-theme="dark"] .callout > strong { color: #d98213; }
