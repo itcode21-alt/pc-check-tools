@@ -524,7 +524,7 @@
     // doing: 자세한 방법(체크리스트)
     const how = cur.how.map((h, i) => `<li><button type="button" role="checkbox" aria-checked="false" class="bc-sub" data-sub="${i}"><span class="bc-box" aria-hidden="true"></span><span class="bc-sub-text">${esc(h)}</span></button></li>`).join("");
     const note = cur.note ? `<div class="bc-note"><b>${esc(UI.noteLabel)}</b> ${esc(cur.note)}</div>` : "";
-    const readHtml = curMeta && curMeta.r ? `<div class="bc-read"><b>${esc(UI.readLabel)}</b><span>${esc(curMeta.r)}</span></div>` : "";
+    const readHtml = curMeta && curMeta.r ? `<details class="bc-read" data-read><summary><b>${esc(UI.readLabel)}</b></summary><span>${esc(curMeta.r)}</span></details>` : "";
     stage.innerHTML = wrap(`<article class="bc-step">${stepHead}${toolsHtml}${toolHtml(cur)}
         <div class="bc-how-head"><h5>${esc(UI.howTitle)}</h5><span class="bc-how-count" data-sub-count>${esc(UI.howCount(0, cur.how.length))}</span></div>
         <ol class="bc-how">${how}</ol>${note}${readHtml}${termsHtml(cur)}
@@ -536,6 +536,9 @@
       const total = stage.querySelectorAll("[data-sub]").length;
       const on = stage.querySelectorAll('[data-sub][aria-checked="true"]').length;
       stage.querySelector("[data-sub-count]").textContent = UI.howCount(on, total);
+      // 따라 하기를 모두 마치면 결과 읽는 법을 펼쳐 바로 비교할 수 있게 한다.
+      const readBox = stage.querySelector("[data-read]");
+      if (readBox && on === total) readBox.open = true;
     }));
     stage.querySelector("[data-same]").addEventListener("click", () => {
       track("wizard_step_same", { node: current, step_index: stepIdx + 1, step_total: steps.length });

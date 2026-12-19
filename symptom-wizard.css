@@ -248,3 +248,16 @@
 .bc-sumbar { margin-top: 16px; padding-top: 12px; border-top: 1px dashed var(--line, #dadce0); }
 .bc-sumbar .bc-hint { margin: 8px 0 0; }
 .bc-sumbar .bc-btn, .bc-result-actions .bc-btn { min-height: 44px; }
+
+/* 따라 하기 체크리스트: 좁은 화면에서 글줄이 너무 짧던 문제(390px에서 본문 폭 182px) — 바깥 여백·항목 안쪽 여백을 줄인다 */
+.bc-sub { padding: 10px 12px; gap: 10px; line-height: 1.55; }
+.bc-sub .bc-box { width: 22px; height: 22px; }
+details.bc-read > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 6px; min-height: 28px; }
+details.bc-read > summary::-webkit-details-marker { display: none; }
+details.bc-read > summary::before { content: "▸"; color: var(--bc-ok-ink); font-size: 13px; }
+details.bc-read[open] > summary::before { content: "▾"; }
+details.bc-read > span { margin-top: 6px; }
+@media (max-width: 680px) {
+  .section:has(.bc-step) { padding-left: 12px; padding-right: 12px; }
+  .bc-step { padding-left: 4px; padding-right: 4px; }
+}
