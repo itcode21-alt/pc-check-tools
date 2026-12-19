@@ -3518,13 +3518,14 @@ if (diagnosticRoot) {
         </div>
         <div class="code-search">
           <label class="sr-only" for="error-code-input">에러 코드</label>
-          <input id="error-code-input" class="code-input" type="text" placeholder="에러 코드 입력" inputmode="text" autocomplete="off">
+          <span class="code-input-wrap"><input id="error-code-input" class="code-input" type="text" placeholder="에러 코드 입력" inputmode="text" autocomplete="off"><button type="button" class="code-input-x" data-code-input-x aria-label="입력한 코드 지우기" hidden>×</button></span>
           <div class="code-actions">
             <button class="btn primary code-button" type="button" data-code-search>확인</button>
             <button class="btn secondary code-button" type="button" data-code-clear>지우기</button>
           </div>
         </div>
         <p class="code-input-hint">화면에 뜬 코드를 그대로 넣어 주세요. <code>0x</code> 뒤 숫자만(예: 800f081f)도 찾습니다.</p>
+        <div class="code-quick" aria-label="자주 찾는 코드"><span class="code-quick__label">자주 찾는 코드</span>${["0x800f081f", "0xC000021A", "0x80070002", "0x0000007B"].map((c) => `<button type="button" class="code-quick__chip" data-quick-code="${c}">${c}</button>`).join("")}</div>
         ${renderKindFilters()}
         <details class="code-analysis-guide" aria-labelledby="code-analysis-guide-title">
           <summary id="code-analysis-guide-title">오류 코드는 이렇게 분석하세요 (펼쳐 보기)</summary>
@@ -4781,7 +4782,7 @@ if (diagnosticRoot) {
         suggestionsBox.innerHTML = "";
         return;
       }
-      suggestionsBox.innerHTML = matches.map((item) => `
+      suggestionsBox.innerHTML = `<p class="suggestion-count" role="status">관련 코드 ${matches.length}건</p>` + matches.map((item) => `
         <button type="button" class="suggestion-item" data-code-value="${item.code}">
           <span class="code-icon code-icon--${getErrorCodeKind(item).className}">${getErrorCodeIcon(item)}</span>
           <strong>${getErrorCodeLabel(item)}</strong>
@@ -6597,9 +6598,25 @@ if (diagnosticRoot) {
         suggestionsBox.hidden = true;
       }
     });
+    const xBtn = diagnosticRoot.querySelector("[data-code-input-x]");
+    const syncX = () => { if (xBtn) xBtn.hidden = !codeInput.value; };
     codeInput.addEventListener("input", () => {
       renderSuggestions(codeInput.value);
+      syncX();
     });
+    xBtn?.addEventListener("click", () => {
+      codeInput.value = "";
+      suggestionsBox.hidden = true;
+      suggestionsBox.innerHTML = "";
+      syncX();
+      codeInput.focus();
+    });
+    diagnosticRoot.querySelectorAll("[data-quick-code]").forEach((chip) => chip.addEventListener("click", () => {
+      codeInput.value = chip.dataset.quickCode;
+      suggestionsBox.hidden = true;
+      renderCodeResult(codeInput.value);
+      syncX();
+    }));
     codeInput.addEventListener("focus", () => {
       renderSuggestions(codeInput.value);
     });
