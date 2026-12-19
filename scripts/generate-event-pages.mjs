@@ -1362,7 +1362,7 @@ ${NO_AD_FILES.has(copy.file) ? "" : '  <script async src="https://pagead2.google
   <main id="content" class="page article article-cols">
     <!-- 좌측 고정 목차 (section 밖에 배치) -->
     <div class="toc" id="page-toc">
-      <h4>📑 목차</h4>
+      <div class="toc-title">📑 목차</div>
       <ul id="toc-list"><!-- ui-init.js가 동적으로 채움 --></ul>
       <div class="toc-progress">
         <div class="toc-progress-bar">

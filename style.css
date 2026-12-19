@@ -874,7 +874,6 @@ li:last-child {
 }
 
 .link-list a:hover {
-  padding-right: 3px;
   color: #1557b0;
 }
 
@@ -2780,7 +2779,7 @@ pre code {
   font-size: 13px;
 }
 
-.toc h4 {
+.toc .toc-title {
   margin: 0 0 12px;
   font-size: 13px;
   font-weight: 700;
@@ -2805,7 +2804,7 @@ pre code {
   color: var(--text-secondary);
   font-size: 13px;
   line-height: 1.5;
-  transition: all 0.15s ease;
+  transition: color 0.15s ease, border-color 0.15s ease;
   border-left: 2px solid transparent;
   padding-left: 8px;
 }
@@ -2814,7 +2813,6 @@ pre code {
 .toc a.active {
   color: var(--accent-link);
   border-left-color: var(--accent-link);
-  padding-left: 12px;
 }
 
 .toc-progress {
@@ -2935,7 +2933,7 @@ pre code {
     margin-bottom: 20px;
   }
 
-  .toc h4 {
+  .toc .toc-title {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -2943,14 +2941,14 @@ pre code {
     user-select: none;
   }
 
-  .toc h4::after {
+  .toc .toc-title::after {
     content: "▾";
     font-size: 11px;
     color: var(--text-secondary);
     transition: transform 0.2s ease;
   }
 
-  .toc.toc-collapsed h4::after {
+  .toc.toc-collapsed .toc-title::after {
     transform: rotate(-90deg);
   }
 
@@ -5214,7 +5212,7 @@ main.page.article:has(> .game-side) > .game-side { grid-column: 2; }
 .game-side-cta { background: var(--brand-dark); color: #f9fafb; border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 6px; }
 .game-side-cta p { margin: 0; }
 .game-side-eyebrow { font-size: 13px; font-weight: 700; color: var(--brand-lilac); }
-.game-side-title { font-size: 20px; font-weight: 900; line-height: 1.35; letter-spacing: -0.02em; }
+.game-side-title { color: #fff; font-size: 20px; font-weight: 900; line-height: 1.35; letter-spacing: -0.02em; }
 .game-side-sub { font-size: 14px; color: #d1d5db; }
 .game-side-kakao { display: flex; align-items: center; justify-content: center; min-height: 48px; margin-top: 8px; border-radius: 12px; background: var(--kakao); color: #191919; font-weight: 700; text-decoration: none; }
 .game-side-kakao:hover { color: #191919; text-decoration: none; filter: brightness(.96); }
@@ -5865,10 +5863,10 @@ body .svc-page .svc-hero .svc-guarantee { color: #ffffff; font-weight: 800; font
 .diag-easy-start__actions { display: flex; flex-wrap: wrap; gap: 8px; }
 #diag-file-start { scroll-margin-top: 150px; }
 /* 무료 배지 */
-.badge-free { display: inline-block; margin-right: 6px; padding: 1px 7px; border-radius: 999px; background: #ecfdf5; color: #166534; font-size: .78em; font-weight: 800; vertical-align: 1px; }
+.badge-free { display: inline-block; margin-right: 6px; padding: 1px 7px; border-radius: 999px; background: #ecfdf5; color: #166534; font-size: max(12px, .78em); font-weight: 800; vertical-align: 1px; }
 .hero-free-note { margin: 8px 0 0; font-size: .9rem; color: var(--text-secondary); line-height: 1.6; }
 .btn.primary .badge-free { background: rgba(255,255,255,.92); }
-.badge-paid { display: inline-block; margin-right: 6px; padding: 1px 7px; border-radius: 999px; background: #fff7ed; color: #9a3412; font-size: .78em; font-weight: 800; vertical-align: 1px; }
+.badge-paid { display: inline-block; margin-right: 6px; padding: 1px 7px; border-radius: 999px; background: #fff7ed; color: #9a3412; font-size: max(12px, .78em); font-weight: 800; vertical-align: 1px; }
 .free-paid-note { margin: 8px 0 14px; line-height: 1.6; color: var(--text-secondary); }
 /* 모바일(헤더가 고정되지 않음): 앵커 여백을 줄이고 쉬운 시작 버튼을 꽉 차게 */
 @media (max-width: 680px) {

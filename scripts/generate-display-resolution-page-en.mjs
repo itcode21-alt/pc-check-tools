@@ -253,7 +253,7 @@ ${jsonLd}
     <p class="footer-links"><a href="/en/">Event ID guide</a> · <a href="/en/event-log-analyzer.html">Event log analyzer</a> · <a href="/en/ssd-health-check.html">SSD health check</a> · <a href="/en/display-resolution-check.html">Resolution check</a> · <a href="/about.html" lang="ko">About (Korean)</a> · <a href="/privacy.html" lang="ko">Privacy policy (Korean)</a></p>
   </footer>
   <script defer src="/display-resolution-check.js?v=${tokens.js}"></script>
-  <script defer src="/ui-init.js?v=init-cmd-20261120d"></script>
+  <script defer src="/ui-init.js?v=toc-title-20261220"></script>
   <script defer src="/en-chrome.js?v=en-chrome-20261124a"></script>
 </body>
 </html>

@@ -100,7 +100,7 @@ function renderGroup(g) {
 <nav class="breadcrumb" aria-label="현재 위치"><div class="breadcrumb-inner"><a href="./">홈</a><span class="bc-sep" aria-hidden="true">/</span><a href="guides.html">가이드</a><span class="bc-sep" aria-hidden="true">/</span><a href="event-codes-index.html">전체 이벤트 코드 목록</a><span class="bc-sep" aria-hidden="true">/</span><span aria-current="page">${esc(g.short)}</span></div></nav>
   <main id="content" class="page article article-cols">
     <div class="toc" id="page-toc">
-      <h4>📑 목차</h4>
+      <div class="toc-title">📑 목차</div>
       <ul id="toc-list"><!-- ui-init.js가 동적으로 채움 --></ul>
       <div class="toc-progress">
         <div class="toc-progress-bar">
@@ -157,7 +157,7 @@ ${siblings.map((s) => `        <li><a href="${s.file}">${esc(s.short)}</a></li>`
   </footer>
   <script defer src="${SITE_JS}"></script>
   <script defer src="${SEARCH_INDEX}"></script>
-  <script defer src="ui-init.js?v=init-cmd-20261120d"></script>
+  <script defer src="ui-init.js?v=toc-title-20261220"></script>
   <script defer src="search-core.js"></script>
   <script defer src="search.js"></script>
   <script defer src="repair-cta.js?v=cta-20261027"></script>

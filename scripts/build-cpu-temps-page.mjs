@@ -11,11 +11,25 @@ const file = root + "cpu-temperature-limits.html";
 const before = fs.readFileSync(file, "utf8");
 const esc = (value) => String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
+// 모델이 많은 행은 등급(i9·i7…, Ryzen 9·7…)마다 줄을 나누고, 모델명은 하이픈에서 끊기지 않게 감싼다.
+const tierOf = (m) => (m.match(/^(?:i|Core (?:Ultra )?X?|Ryzen (?:AI )?)(\d)(?=[ -])/) || [])[1] || "";
+const modelCell = (models) => {
+  const names = models.map((m) => m.replace(/^Core (?=i\d)|^Processor /, ""));
+  const tag = (list) => list.map((m) => `<span>${esc(m)}</span>`).join(", ");
+  if (names.length <= 10) return tag(names);
+  const tiers = [];
+  for (const name of names) {
+    const last = tiers[tiers.length - 1];
+    if (last && tierOf(last[0]) === tierOf(name)) last.push(name); else tiers.push([name]);
+  }
+  return tiers.map((list) => `<div>${tag(list)}</div>`).join("");
+};
+
 const table = (maker, kind) => {
   const rows = data.groups.filter((g) => g.maker === maker && g.kind === kind).map((g) => {
     const tcase = maker === "Intel" && kind === "d" && g.t === null;
     const temp = g.t ? `<strong>${g.t}℃</strong>` : tcase ? "비교 불가 (TCASE만 공개)" : "공식 표에 값 없음";
-    return `            <tr><td>${esc(g.series)}</td><td class="ct-temp">${temp}</td><td>${g.models.map((m) => esc(m.replace(/^Core (?=i\d)|^Processor /, ""))).join(", ")}</td></tr>`;
+    return `            <tr><td>${esc(g.series)}</td><td class="ct-temp">${temp}</td><td>${modelCell(g.models)}</td></tr>`;
   });
   return `        <div class="table-wrap"><table class="ct-table ct-models">
           <thead><tr><th>제품군</th><th>최대 작동 온도</th><th>모델</th></tr></thead>

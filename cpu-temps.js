@@ -42,7 +42,7 @@
     { v: "AMD", k: "m", s: "라이젠 Z1", t: null, m: "Ryzen Z1|Ryzen Z1 Extreme" },
     { v: "AMD", k: "m", s: "라이젠 9000", t: 100, m: "Ryzen 9 9955HX|Ryzen 9 9955HX3D|Ryzen 9 9850HX" },
     { v: "AMD", k: "m", s: "라이젠 8000", t: 100, m: "Ryzen 9 8945HS|Ryzen 9 8945HX|Ryzen 9 8940HX|Ryzen 7 8845HS|Ryzen 7 8840HS|Ryzen 7 8840HX|Ryzen 7 8840U|Ryzen 7 8745HS|Ryzen 7 8745HX|Ryzen 5 8645HS|Ryzen 5 8640HS|Ryzen 5 8640U|Ryzen 5 8540U|Ryzen 3 8440U" },
-    { v: "AMD", k: "m", s: "라이젠 7000", t: 100, m: "Ryzen 9 7945HX|Ryzen 9 7940HS|Ryzen 9 7940HX|Ryzen 9 7845HX|Ryzen 7 7840HS|Ryzen 7 7840HX|Ryzen 7 7840U|Ryzen 7 7745HX|Ryzen Ryzen 7 7445HS|Ryzen 5 7645HX|Ryzen 5 7640HS|Ryzen 5 7640U|Ryzen 5 7545U|Ryzen 5 7540U|Ryzen 3 7440U" },
+    { v: "AMD", k: "m", s: "라이젠 7000", t: 100, m: "Ryzen 9 7945HX|Ryzen 9 7940HS|Ryzen 9 7940HX|Ryzen 9 7845HX|Ryzen 7 7840HS|Ryzen 7 7840HX|Ryzen 7 7840U|Ryzen 7 7745HX|Ryzen 7 7445HS|Ryzen 5 7645HX|Ryzen 5 7640HS|Ryzen 5 7640U|Ryzen 5 7545U|Ryzen 5 7540U|Ryzen 3 7440U" },
     { v: "AMD", k: "m", s: "라이젠 7000", t: 95, m: "Ryzen 7 7736U|Ryzen 7 7735HS|Ryzen 7 7735U|Ryzen 7 7730U|Ryzen 7 7435HS|Ryzen 5 7535HS|Ryzen 5 7535U|Ryzen 5 7533HS|Ryzen 5 7530U|Ryzen 5 7430U|Ryzen 5 7235HS|Ryzen 3 7335U|Ryzen 3 7330U" },
     { v: "AMD", k: "m", s: "라이젠 7000", t: 89, m: "Ryzen 9 7945HX3D" },
     { v: "AMD", k: "m", s: "라이젠 7000", t: null, m: "Ryzen 5 7525U|Ryzen 5 7520C|Ryzen 5 7520U|Ryzen 3 7320C|Ryzen 3 7320U" },

@@ -16,7 +16,7 @@ function buildDynamicToc() {
 }
 function initTocCollapse() {
   const toc = document.querySelector('.toc');
-  const heading = toc && toc.querySelector('h4');
+  const heading = toc && toc.querySelector('.toc-title');
   if (!toc || !heading) return;
   toc.classList.add('toc-collapsed');
   heading.addEventListener('click', () => {
