@@ -1,6 +1,6 @@
 # 구글 서치 콘솔 색인 요청 목록
 
-마지막 갱신: 2026-12-23(2단계에 제목 변경 7개 추가) · 이전 갱신 2026-12-20(밤) · 3단계(이벤트 해설) 5일차(8개)부터 이어서 진행(남은 42개, 10일차까지)
+마지막 갱신: 2026-12-23(밤) · 1·2단계 대기 없음 · 3단계 5일차 `event-msiinstaller-1033`부터 이어서(남은 39개, 10일차까지)
 
 이 파일 하나로 어느 PC에서든 이어서 할 수 있게 정리했습니다. 지난 기록은 [google-index-request-history.md](google-index-request-history.md)에 있습니다.
 
@@ -34,36 +34,14 @@ git pull 한 뒤 docs/google-index-request-list.md 를 읽고, 대기 목록을 
 12/20에 대기 목록을 모두 처리했습니다. 새 페이지를 만들면 여기에 전체 주소를 적습니다.
 
 ### 2단계 · 등록된 뒤 본문이 바뀐 페이지
-12/23 사례 영상 삽입, 12/21 본문 보강(업데이트 제거 안내):
-
-```
-https://itsvc.co.kr/case-5600x-no-power-motherboard.html
-https://itsvc.co.kr/windows-update-errors-guide.html
-```
-
-12/23 제목·설명 변경(Search Console 저클릭률 페이지, 검색어 근거는 WORKLOG 12/23). 마지막 크롤링이 12/23보다 앞설 때만 요청:
-
-```
-https://itsvc.co.kr/game-starcraft2.html
-https://itsvc.co.kr/game-fconline.html
-https://itsvc.co.kr/game-overwatch2.html
-https://itsvc.co.kr/game-blackdesert.html
-https://itsvc.co.kr/game-lostark.html
-https://itsvc.co.kr/psu-tester-guide.html
-https://itsvc.co.kr/game-suddenattack.html
-```
-
-앞선 대기 목록은 12/20 저녁에 모두 처리했습니다. 본문을 크게 고치면 여기에 전체 주소를 적습니다.
+12/23 밤에 대기 목록 9개를 모두 접수했습니다. 본문을 크게 고치면 여기에 전체 주소를 적습니다.
 
 ### 3단계 · 한국어 이벤트 해설 (발견됨, 급하지 않음) — 하루 8개씩
 12/16 서치콘솔 "발견됨" 보고서에서 한국어 이벤트 해설만 뽑아 검색 수요가 큰 순서로 나눴습니다. 영문 `en/` 86개는 요청하지 않습니다. 이미 등록돼 있으면 건너뛰고, "할당량 초과"가 뜨면 그날은 멈춥니다. 이 단계는 1·2단계를 모두 끝낸 뒤에 합니다.
 
-**5일차 (8개)**
+**5일차 (남은 5개, `event-msiinstaller-1033`부터 — 12/23 할당량 초과로 중단)**
 
 ```
-https://itsvc.co.kr/event-schannel-36888.html
-https://itsvc.co.kr/event-schannel-36874.html
-https://itsvc.co.kr/event-wlan-autoconfig-10002.html
 https://itsvc.co.kr/event-msiinstaller-1033.html
 https://itsvc.co.kr/event-msiinstaller-11708.html
 https://itsvc.co.kr/event-dotnet-runtime-1026.html
