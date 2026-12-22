@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <link rel="icon" href="favicon.ico" sizes="32x32"><link rel="icon" type="image/svg+xml" href="assets/favicon.svg"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="manifest" href="manifest.json">
   <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#1f2937">
-  <title>파워서플라이 테스터기로 전압 불량 확인하는 방법 | PC 윈도우 진단 센터</title>
-  <meta name="description" content="파워서플라이 테스터기의 각 표시 전압이 무엇을 뜻하는지, ATX 표준 허용 오차 범위는 얼마인지, 각 전압이 불량일 때 어떤 증상이 나타나는지 정리했습니다.">
+  <title>파워 테스트 방법 · 파워서플라이 테스터기로 전압 불량 확인 | PC 윈도우 진단 센터</title>
+  <meta name="description" content="컴퓨터 파워(파워서플라이)를 테스터기로 테스트하는 방법입니다. 테스터기에 표시되는 전압의 뜻, ATX 표준 허용 오차 범위, 전압별 불량 증상을 정리했습니다.">
   <meta name="author" content="아이티에스">
   <link rel="canonical" href="https://itsvc.co.kr/psu-tester-guide.html">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"파워서플라이 테스터기로 전압 불량 확인하는 방법","description":"파워서플라이 테스터기의 각 표시 전압이 무엇을 뜻하는지, ATX 표준 허용 오차 범위는 얼마인지, 각 전압이 불량일 때 어떤 증상이 나타나는지 정리했습니다.","url":"https://itsvc.co.kr/psu-tester-guide.html","mainEntityOfPage":"https://itsvc.co.kr/psu-tester-guide.html","inLanguage":"ko-KR","datePublished":"2026-09-02","dateModified":"2026-09-02","author":{"@type":"Organization","name":"PC 윈도우 진단 센터","url":"https://itsvc.co.kr/about.html"},"publisher":{"@type":"Organization","name":"PC 윈도우 진단 센터","url":"https://itsvc.co.kr/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"파워 테스트 방법 · 파워서플라이 테스터기로 전압 불량 확인","description":"컴퓨터 파워(파워서플라이)를 테스터기로 테스트하는 방법입니다. 테스터기에 표시되는 전압의 뜻, ATX 표준 허용 오차 범위, 전압별 불량 증상을 정리했습니다.","url":"https://itsvc.co.kr/psu-tester-guide.html","mainEntityOfPage":"https://itsvc.co.kr/psu-tester-guide.html","inLanguage":"ko-KR","datePublished":"2026-09-02","dateModified":"2026-09-02","author":{"@type":"Organization","name":"PC 윈도우 진단 센터","url":"https://itsvc.co.kr/about.html"},"publisher":{"@type":"Organization","name":"PC 윈도우 진단 센터","url":"https://itsvc.co.kr/"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://itsvc.co.kr/"},{"@type":"ListItem","position":2,"name":"가이드","item":"https://itsvc.co.kr/guides.html"},{"@type":"ListItem","position":3,"name":"파워서플라이 테스터기 사용법","item":"https://itsvc.co.kr/psu-tester-guide.html"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"그린선 쇼트 테스트에서 팬이 잘 돌면 파워는 정상인가요?","acceptedAnswer":{"@type":"Answer","text":"기본적인 동작 여부만 확인된 것입니다. 팬이 정상적으로 돌아도 각 전압이 허용 범위 안인지, 안정적인지는 별개 문제라 가능하면 테스터기나 멀티미터로 실제 전압을 이어서 확인하는 것이 안전합니다."}},{"@type":"Question","name":"파워서플라이 테스터기에서 정상으로 나오면 파워는 확실히 정상인가요?","acceptedAnswer":{"@type":"Answer","text":"완전히 확신할 수는 없습니다. 테스터기는 무부하 또는 매우 가벼운 부하 상태에서 전압만 확인하는 도구라, 게임처럼 순간적으로 큰 부하가 걸릴 때만 전압이 흔들리는 간헐적 불량은 잡아내지 못할 수 있습니다. 테스터 결과가 정상인데도 증상이 반복된다면 다른 파워로 교차 테스트해보는 것이 가장 확실합니다."}},{"@type":"Question","name":"PG(Power Good) 시간이 정확히 몇 ms여야 정상인가요?","acceptedAnswer":{"@type":"Answer","text":"ATX 표준상 전원 인가 후 100ms~500ms 사이에 Power Good 신호가 떠야 정상으로 봅니다. 다만 저가형 테스터기의 PG 표시값은 정밀 계측기만큼 정확하지 않을 수 있어, 이 값 하나만으로 파워를 교체하기보다 다른 전압 이상이나 실제 증상과 함께 판단하는 것이 안전합니다."}},{"@type":"Question","name":"리플·노이즈는 집에서 확인할 방법이 없나요?","acceptedAnswer":{"@type":"Answer","text":"정확한 측정은 오실로스코프가 필요해 일반 가정에서는 어렵습니다. 다만 리플이 심한 파워는 보통 부하가 걸릴 때 GPU 드라이버 오류나 불안정 증상을 함께 동반하는 경우가 많으니, 테스터기 결과가 정상인데 고부하에서만 문제가 반복된다면 리플 문제 가능성을 열어두고 파워 교체나 전문가 점검을 고려하세요."}},{"@type":"Question","name":"전원 버튼을 여러 번 눌러야 켜지면 무조건 파워 문제인가요?","acceptedAnswer":{"@type":"Answer","text":"아닙니다. 케이스 전원 스위치나 배선 접촉 불량으로도 똑같은 증상이 나타나며, 실제 사례에서도 흔한 원인일 수 있습니다. 메인보드의 PWR SW 핀 헤더를 드라이버로 직접 쇼트했을 때 매번 한 번에 켜진다면 케이스 스위치·배선 문제이지 파워서플라이 문제가 아닙니다."}}]}</script>
-  <meta property="og:title" content="파워서플라이 테스터기로 전압 불량 확인하는 방법">
+  <meta property="og:title" content="파워 테스트 방법 · 파워서플라이 테스터기로 전압 불량 확인">
   <meta property="og:description" content="파워서플라이 테스터기의 각 표시 전압, ATX 허용 오차, 불량 시 증상을 정리했습니다.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://itsvc.co.kr/psu-tester-guide.html">
@@ -153,7 +153,7 @@
     <p class="footer-links"><a href="about.html">소개</a> · <a href="editorial-policy.html">작성 기준</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="terms.html">이용약관</a> · <a href="games-diagnostic.html">게임</a> · <a href="nas-diagnostic.html">NAS</a> · <a href="community-cases.html">해결 사례</a> · <a href="remote-support.html">원격지원</a> · <a href="contact.html">문의</a> · <a href="https://blog.naver.com/itcode21" target="_blank" rel="noopener">블로그</a></p>
   </footer>
   <script defer src="site.js?v=nav-lang-20261129a"></script>
-  <script defer src="search-index.js?v=tpm-idx-20261220b"></script>
+  <script defer src="search-index.js?v=ctr-idx-20261223a"></script>
   <script defer src="ui-init.js?v=toc-title-20261220"></script>
   <script defer src="search-core.js"></script>
   <script defer src="search.js"></script>

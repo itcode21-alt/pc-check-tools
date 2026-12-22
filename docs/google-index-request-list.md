@@ -1,6 +1,6 @@
 # 구글 서치 콘솔 색인 요청 목록
 
-마지막 갱신: 2026-12-20(밤) · 3단계(이벤트 해설) 5일차(8개)부터 이어서 진행(남은 42개, 10일차까지)
+마지막 갱신: 2026-12-23(2단계에 제목 변경 7개 추가) · 이전 갱신 2026-12-20(밤) · 3단계(이벤트 해설) 5일차(8개)부터 이어서 진행(남은 42개, 10일차까지)
 
 이 파일 하나로 어느 PC에서든 이어서 할 수 있게 정리했습니다. 지난 기록은 [google-index-request-history.md](google-index-request-history.md)에 있습니다.
 
@@ -39,6 +39,18 @@ git pull 한 뒤 docs/google-index-request-list.md 를 읽고, 대기 목록을 
 ```
 https://itsvc.co.kr/case-5600x-no-power-motherboard.html
 https://itsvc.co.kr/windows-update-errors-guide.html
+```
+
+12/23 제목·설명 변경(Search Console 저클릭률 페이지, 검색어 근거는 WORKLOG 12/23). 마지막 크롤링이 12/23보다 앞설 때만 요청:
+
+```
+https://itsvc.co.kr/game-starcraft2.html
+https://itsvc.co.kr/game-fconline.html
+https://itsvc.co.kr/game-overwatch2.html
+https://itsvc.co.kr/game-blackdesert.html
+https://itsvc.co.kr/game-lostark.html
+https://itsvc.co.kr/psu-tester-guide.html
+https://itsvc.co.kr/game-suddenattack.html
 ```
 
 앞선 대기 목록은 12/20 저녁에 모두 처리했습니다. 본문을 크게 고치면 여기에 전체 주소를 적습니다.

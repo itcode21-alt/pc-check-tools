@@ -5,9 +5,10 @@
 | 묶음 | 내용 | 개수 | 급한 정도 |
 |---|---|---|---|
 | 6 | 본문 보강(메인보드 냉납 사례 영상, 업데이트 제거 안내, 공유 프린터 0x00000709) | 3 | 먼저 |
+| 7 | 제목·설명 변경(스타·FC·오버워치·검은사막·로스트아크·파워 테스트·서든) | 7 | 6번 다음 |
 | 5 | 제출 기록이 없는 오류 코드(`0x00000079`부터 이어서) | 38 | 급하지 않음 |
 
-합계 41개. 하루에 들어가는 수는 일정하지 않았다(11/17 8개에서 한도, 11/19 하루 50개).
+합계 48개. 하루에 들어가는 수는 일정하지 않았다(11/17 8개에서 한도, 11/19 하루 50개).
 
 ## 대기 목록
 
@@ -17,6 +18,18 @@
 https://itsvc.co.kr/case-5600x-no-power-motherboard.html
 https://itsvc.co.kr/windows-update-errors-guide.html
 https://itsvc.co.kr/error-code-0x00000709.html
+```
+
+**7. 제목·설명 변경 (7개)** — 6번 다음에
+
+```
+https://itsvc.co.kr/game-starcraft2.html
+https://itsvc.co.kr/game-fconline.html
+https://itsvc.co.kr/game-overwatch2.html
+https://itsvc.co.kr/game-blackdesert.html
+https://itsvc.co.kr/game-lostark.html
+https://itsvc.co.kr/psu-tester-guide.html
+https://itsvc.co.kr/game-suddenattack.html
 ```
 
 **5. 제출 기록이 없는 오류 코드 (38개)** — `error-code-0x00000079`부터 이어서(12/20 한도 초과로 중단)
@@ -74,6 +87,7 @@ https://itsvc.co.kr/error-code-windows-audio-service-stopped.html
 - 제외: `error-code-80070643`(noindex 리다이렉트), 캐시 토큰만 바뀐 페이지, `en/`, 관리자 페이지.
 
 ## 요청 기록 (최근)
+- 2026-12-23: 7묶음(제목·설명 변경 7개) 추가. 대기 합계 48개.
 - 2026-12-20: 4묶음 29개와 5묶음 앞 12개(`0xc000021a`~`0x0000005c`) 제출 완료(사용자 확인). `error-code-0x00000079`에서 한도 초과로 중단(다음 첫 번째). 대기 합계 38개. 이날 제출은 6묶음 16개를 더해 57개.
 - 2026-12-20: 6묶음 16개 제출 완료(사용자 확인). 대기 합계 79개(4·5묶음, 급하지 않음).
 - 2026-12-20: 6묶음에 12/20 신규 3개·수정 7개 추가(6→16개), 4묶음에 있던 2개는 6묶음으로 옮김(31→29개). 대기 합계 95개.
