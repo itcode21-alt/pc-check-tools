@@ -1,6 +1,6 @@
 # 구글 서치 콘솔 색인 요청 목록
 
-마지막 갱신: 2026-12-20 · 2단계 1개(0x00000709) 먼저, 그다음 3단계(이벤트 해설) 3일차(8개)부터 이어서 진행(남은 58개, 10일차까지)
+마지막 갱신: 2026-12-20(밤) · 3단계(이벤트 해설) 5일차(8개)부터 이어서 진행(남은 42개, 10일차까지)
 
 이 파일 하나로 어느 PC에서든 이어서 할 수 있게 정리했습니다. 지난 기록은 [google-index-request-history.md](google-index-request-history.md)에 있습니다.
 
@@ -34,42 +34,16 @@ git pull 한 뒤 docs/google-index-request-list.md 를 읽고, 대기 목록을 
 12/20에 대기 목록을 모두 처리했습니다. 새 페이지를 만들면 여기에 전체 주소를 적습니다.
 
 ### 2단계 · 등록된 뒤 본문이 바뀐 페이지
-12/20 오전 5시대 수정(확인 단계·이용자 사례 추가):
+12/21 본문 보강(업데이트 제거 안내):
 
 ```
-https://itsvc.co.kr/error-code-0x00000709.html
+https://itsvc.co.kr/windows-update-errors-guide.html
 ```
 
-본문을 크게 고치면 여기에 전체 주소를 적습니다.
+앞선 대기 목록은 12/20 저녁에 모두 처리했습니다. 본문을 크게 고치면 여기에 전체 주소를 적습니다.
 
 ### 3단계 · 한국어 이벤트 해설 (발견됨, 급하지 않음) — 하루 8개씩
 12/16 서치콘솔 "발견됨" 보고서에서 한국어 이벤트 해설만 뽑아 검색 수요가 큰 순서로 나눴습니다. 영문 `en/` 86개는 요청하지 않습니다. 이미 등록돼 있으면 건너뛰고, "할당량 초과"가 뜨면 그날은 멈춥니다. 이 단계는 1·2단계를 모두 끝낸 뒤에 합니다.
-
-**3일차 (8개)**
-
-```
-https://itsvc.co.kr/event-stornvme-129.html
-https://itsvc.co.kr/event-nvlddmkm-153.html
-https://itsvc.co.kr/event-bugcheck-1001.html
-https://itsvc.co.kr/event-eventlog-6008.html
-https://itsvc.co.kr/event-eventlog-6005.html
-https://itsvc.co.kr/event-eventlog-6013.html
-https://itsvc.co.kr/event-security-4625.html
-https://itsvc.co.kr/event-security-4740.html
-```
-
-**4일차 (8개)**
-
-```
-https://itsvc.co.kr/event-defender-1116.html
-https://itsvc.co.kr/event-defender-5007.html
-https://itsvc.co.kr/event-kernel-power-109.html
-https://itsvc.co.kr/event-kernel-power-172.html
-https://itsvc.co.kr/event-kernel-power-577.html
-https://itsvc.co.kr/event-tcpip-4199.html
-https://itsvc.co.kr/event-dns-1014.html
-https://itsvc.co.kr/event-schannel-36887.html
-```
 
 **5일차 (8개)**
 

@@ -3,6 +3,10 @@
 지금 할 일은 [google-index-request-list.md](google-index-request-list.md)만 보면 됩니다. 이 파일은 지난 접수 기록 보관용입니다. 아래 옛 메모의 "대기 목록"·"다음 순서"는 더 이상 유효하지 않습니다.
 
 ## 접수 기록(최신 위)
+**12/20 밤 진행(맥북 크롬, 8건 접수, 할당량 초과 없음)**: 3단계 4일차 8개 `event-defender-1116`·`event-defender-5007`·`event-kernel-power-109`·`event-kernel-power-172`·`event-kernel-power-577`·`event-tcpip-4199`·`event-dns-1014`·`event-schannel-36887`(모두 미등록). 8개 모두 접수 확인 화면을 직접 봤다. `event-kernel-power-172`는 첫 클릭 뒤 확인 창이 뜨지 않아 버튼을 다시 눌러 접수했다. 다음은 5일차 `event-schannel-36888`부터.
+
+**12/20 저녁 진행(맥북 크롬, 9건 접수, 할당량 초과 없음)**: 2단계 `error-code-0x00000709`(마지막 크롤링 11/30)와 3단계 3일차 8개 `event-stornvme-129`·`event-nvlddmkm-153`·`event-bugcheck-1001`·`event-eventlog-6008`·`event-eventlog-6005`·`event-eventlog-6013`·`event-security-4625`·`event-security-4740`(모두 발견됨, 미등록). 6008·6005는 긴 배치 중 확인 화면을 직접 보지 못했고 6013 접수 화면에서 배치가 이어진 것만 확인했다. 목록 밖 후보 `game-starcraft2`·`game-poe2`·홈은 마지막 크롤링이 12/20이라 요청하지 않았다. 다음은 4일차 `event-defender-1116`부터.
+
 **12/20 추가 진행(맥북 크롬, 12건 접수, 할당량 초과 없음, 이날 합계 22건)**: 대기 목록에서 빠져 있던 수정 페이지 4개 `error-code-0x800f081f`(크롤링 12/4)·`game-starcraft2`(12/11)·`game-poe2`(12/15)·홈(12/19 04:03, 홈 개편은 14:24부터). 3단계 2일차 8개 `event-disk-52`·`event-ntfs-55`·`event-ntfs-137`·`event-ntfs-98`·`event-volmgr-161`·`event-volmgr-162`·`event-whea-logger-47`·`event-stornvme-11`(모두 미등록).
 
 **12/20 진행(맥북 크롬, 10건 접수, 할당량 초과 없음)**: 미등록 5개 `nvidia-driver-ssd-write-guide`·`used-pc-parts-check-guide`·`windows-11-without-tpm-problems`(신규), `event-tpm-wmi-1801`(발견됨)·`hardware-ddr5-dual-channel-xmp-issue`(알려지지 않은 URL). 등록됐지만 수정 전 크롤링이라 재요청 5개 `game-battlenet`(12/10)·`game-valorant`(12/16)·`windows-display-driver-crash`(12/15)·`windows-11-upgrade-blocked`(12/15)·`error-code-vanguard-error`(11/29). 시작할 때 권한 없는 프로필이 잡혀 `select_browser`로 바꿨다.
