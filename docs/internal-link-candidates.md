@@ -96,3 +96,8 @@
 - 이번 집계에는 이벤트 → 이벤트 링크도 포함된다. 게임 허브(`game-*`)는 건드리지 않았다.
 - 효과 확인: 12/25 전후 서치콘솔 "발견됨" 수(12/4 기준 239)와 비교.
 
+
+**12/23 게임 허브 ↔ 상위 가이드·오류 코드 연결(커밋 9edd2eca1)**: 12/6에 '별도 작업'으로 남긴 허브 쪽 연결을 적용했다. 게임 허브(`game-*.html`)는 정적 HTML이 원본이고(`generate-game-pages.mjs`는 실행 금지) 사이드바가 `<aside class="game-side">`라, 기존 '다른 게임 오류' 목록과 같은 `game-side-list` 형식의 '관련 해결 가이드' 목록을 하나 더 넣었다(새 CSS 없음).
+- 고른 기준: ① data.js `errorCodes[].gameHubs`가 그 허브를 가리키는 오류 상세(역방향: 스타·배틀넷→`error-code-battlenet-error`, FC→`error-code-fconline-error`, 메이플→`error-code-maplestory-error`, 발로란트·롤→`error-code-vanguard-error`, 롤→`error-code-lol-patch-error`, 에이펙스→`error-code-easyanticheat-error`, 스팀→`error-code-steam-connection-fail`, 서든·스페셜포스→`error-code-msvcp140`) ② 허브 카드 주제에 맞는 상위 가이드(실행 오류·서버 연결 오류·렉·그래픽 드라이버) ③ `game-common`. 본문에서 이미 거는 대상은 뺐다. `game-battlenet`에는 `game-starcraft2`도 넣었다(배틀넷 런처로 실행).
+- 반대 방향: `windows-game-launch-error`(공통·메이플·FC·서든·에뮬레이터), `windows-game-connection-error`(공통·스타·로스트아크·오버워치2), `hardware-game-lag-fps-drop`(공통·배틀그라운드·검은사막), `hardware-gaming-reboot`(공통) 사이드바에 '🎮 게임별 오류 모음'. 이 4개 페이지는 이전까지 게임 허브로 가는 정적 링크가 0개였다.
+- 남은 것: 맥락 링크 2개인 BSOD 정지 코드(0x0A·0x19·0x2E·0xBE·0xC2·0xC4·0xF7 등, 블루스크린 가이드에서만 링크)와 `game-dfo`·`game-diablo4`·`game-minecraft`·`game-poe2`(다른 게임 허브에서만 링크).
