@@ -34,9 +34,10 @@ git pull 한 뒤 docs/google-index-request-list.md 를 읽고, 대기 목록을 
 12/20에 대기 목록을 모두 처리했습니다. 새 페이지를 만들면 여기에 전체 주소를 적습니다.
 
 ### 2단계 · 등록된 뒤 본문이 바뀐 페이지
-12/21 본문 보강(업데이트 제거 안내):
+12/23 사례 영상 삽입, 12/21 본문 보강(업데이트 제거 안내):
 
 ```
+https://itsvc.co.kr/case-5600x-no-power-motherboard.html
 https://itsvc.co.kr/windows-update-errors-guide.html
 ```
 

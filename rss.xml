@@ -5,20 +5,20 @@
   <link>https://itsvc.co.kr/</link>
   <description>부팅·블루스크린·USB 미인식 등 PC 증상 자가진단 가이드. 오류 코드·이벤트 로그·게임 오류·Windows 업데이트 문제를 실제 사례와 공식 자료로 확인하세요.</description>
   <language>ko-KR</language>
-  <lastBuildDate>Mon, 21 Dec 2026 09:12:24 GMT</lastBuildDate>
+  <lastBuildDate>Tue, 22 Dec 2026 16:51:35 GMT</lastBuildDate>
+  <item>
+    <title>전원이 아예 안 들어오는 5600X PC, 파워는 정상일 때: 메인보드 교체 사례</title>
+    <link>https://itsvc.co.kr/case-5600x-no-power-motherboard.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/case-5600x-no-power-motherboard.html</guid>
+    <description>윈도우 초기화 99%에서 멈춘 뒤 전원이 아예 안 들어오던 라이젠 5600X PC 사례입니다. 본체를 기울이면 가끔 켜졌고 파워는 테스터로 정상이라 메인보드를 교체해 해결했습니다.</description>
+    <pubDate>Tue, 22 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
   <item>
     <title>윈도우 업데이트 오류 완벽 정리 · 코드 21개 총정리 | PC 윈도우 진단 센터</title>
     <link>https://itsvc.co.kr/windows-update-errors-guide.html</link>
     <guid isPermaLink="true">https://itsvc.co.kr/windows-update-errors-guide.html</guid>
     <description>Windows 업데이트가 반복 실패할 때 먼저 확인할 공통 절차부터, 자주 발생하는 오류 코드 21개를 네트워크·디스크·시스템 파일 손상 등 원인별로 정리해 각 코드의 상세 점검 페이지로 안내합니다.</description>
     <pubDate>Sun, 20 Dec 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>전원이 아예 안 들어오는 5600X PC, 파워는 정상일 때: 메인보드 교체 사례</title>
-    <link>https://itsvc.co.kr/case-5600x-no-power-motherboard.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/case-5600x-no-power-motherboard.html</guid>
-    <description>윈도우 초기화 99%에서 멈춘 뒤 전원이 아예 안 들어오던 라이젠 5600X PC 사례입니다. 본체를 기울이면 가끔 켜졌고 파워는 테스터로 정상이라 메인보드를 교체해 해결했습니다.</description>
-    <pubDate>Sat, 19 Dec 2026 15:00:00 GMT</pubDate>
   </item>
   <item>
     <title>0x00000709 네트워크 프린터 연결 안 됨 · OS 버전별 해결</title>
