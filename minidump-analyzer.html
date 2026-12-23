@@ -785,7 +785,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\
         <li id="md-disk"><strong>디스크 여유 공간 확보</strong> — 시스템 드라이브 여유 공간이 부족하면 기록에 실패합니다.</li>
         <li><strong>정리 도구 확인</strong> — 자동 청소 프로그램이 덤프 파일을 지우도록 설정돼 있는지 확인하세요.</li>
       </ol>
-      <p>덤프 생성 자체가 실패한 경우라면 <a href="event-volmgr-162.html">Volmgr 162</a> 기록이 남아 있을 수 있습니다.</p>
+      <p>덤프 생성 자체가 실패한 경우라면 <a href="event-volmgr-161.html">Volmgr 161</a> 기록이 남아 있을 수 있습니다.</p>
 
       <h3>분석 결과를 읽는 법</h3>
       <ul class="mini-list">
@@ -2345,8 +2345,21 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\
         extra.push(`<p class="sc-desc" style="opacity:.9">호출 스택${d.stackMethod === 'unwind' ? '(모듈 이미지로 복원)' : ''}에 남은 모듈(왼쪽일수록 최근 호출): ${chips}</p>`);
       }
       if (d.stackFrames && d.stackFrames.length) {
-        const rows = d.stackFrames.slice(0, 16).map((f) => `<li><code>${esc(f.symbol || (f.module + '+' + f.rva))}</code></li>`).join('');
+        const rows = d.stackFrames.slice(0, 40).map((f) => `<li><code>${esc(f.symbol || (f.module + '+' + f.rva))}</code>${f.guess ? ' (추정)' : ''}</li>`).join('');
         extra.push(`<details class="sc-desc"><summary>복원한 호출 체인 보기(최근 호출 먼저, 함수 이름은 Microsoft 공개 심볼 기준이며 없으면 모듈이 내보낸 함수만 표시)</summary><ol style="margin:.3rem 0 0;padding-left:1.4rem">${rows}</ol></details>`);
+      }
+      if (d.stackUnwind && d.stackUnwind.namesMissing) extra.push('<p class="sc-desc" style="opacity:.85">이번 분석에서는 Microsoft 심볼을 다 받지 못해 함수 이름이 빠져 있습니다. 잠시 뒤 다시 분석하면 채워질 수 있습니다.</p>');
+      if (d.faultContext) {
+        const fc = d.faultContext;
+        const line = (label, v) => (v ? `<li>${label}: <code>${esc(v)}</code></li>` : '');
+        const regs = Object.entries(fc.registers || {}).map(([k, v]) => `${k}=${v}`).join('  ');
+        extra.push(`<details class="sc-desc"><summary>오류가 난 순간의 명령과 레지스터 보기</summary><ul class="dl-notes">${line('명령 위치', fc.symbol || fc.ip)}${line('실행하던 명령', fc.instruction)}${line('접근한 주소', fc.accessAddress)}${(fc.notes || []).map((t) => `<li>${esc(t)}</li>`).join('')}</ul><p style="margin:.3rem 0 0;overflow-wrap:anywhere"><code>${esc(regs)}</code></p></details>`);
+      }
+      const drvDates = Object.entries(d.driverDates || {});
+      if (drvDates.length || (d.unloadedModules && d.unloadedModules.length)) {
+        const old = drvDates.length ? `<p style="margin:.3rem 0 0">주요 드라이버의 빌드 날짜(오래된 순): ${drvDates.map(([n, t]) => `<code>${esc(n)}</code> ${esc(t)}`).join(', ')}</p>` : '';
+        const gone = d.unloadedModules && d.unloadedModules.length ? `<p style="margin:.3rem 0 0">크래시 전에 이미 언로드된 드라이버(이름은 12자까지 저장됨): ${d.unloadedModules.map((n) => `<code>${esc(n)}</code>`).join(', ')}</p>` : '';
+        extra.push(`<details class="sc-desc"><summary>드라이버 빌드 날짜·언로드된 드라이버 보기</summary>${old}${gone}</details>`);
       }
       if (d.faultingModuleNote) extra.push(`<p class="sc-desc" style="opacity:.85">${esc(d.faultingModuleNote)}</p>`);
       if (extra.length) stopCard.insertAdjacentHTML('beforeend', `<div class="dl-extra">${extra.join('')}</div>`);
