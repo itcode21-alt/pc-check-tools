@@ -7538,7 +7538,8 @@ const gameErrors = [
     solutions: [
       "**1단계 - Roblox 서비스 상태 확인 (제3자 가이드 안내):**\n① status.roblox.com에서 현재 장애가 있는지 확인합니다.\n② 장애가 표시되면 PC 쪽에서 할 수 있는 것이 없으니 잠시 뒤 다시 접속합니다.",
       "**2단계 - 연결 환경 점검 (제3자 가이드 안내):**\n① 공유기·인터넷 연결을 다시 시작합니다. 가능하면 유선으로 연결하고 대용량 다운로드를 멈춥니다.\n② VPN을 쓰고 있다면 끄고 다시 접속합니다.",
-      "**3단계 - 클라이언트 업데이트·재설치 (제3자 가이드 안내):**\n① 위 방법으로 해결되지 않으면 Roblox를 최신 버전으로 업데이트하거나 제거 후 다시 설치합니다."
+      "**3단계 - 클라이언트 업데이트·재설치 (제3자 가이드 안내):**\n① 위 방법으로 해결되지 않으면 Roblox를 최신 버전으로 업데이트하거나 제거 후 다시 설치합니다.",
+      "**4단계 - Roblox 공통 점검 (Roblox 공식 오류 코드 안내):**\n① 이 코드는 2026-12-24 확인한 Roblox 공식 오류 코드 목록에 없습니다. 아래는 그 목록 글의 공통 안내입니다.\n② 인터넷 속도 4~8Mb/s 이상과 최소 사양을 확인합니다. 가상 머신·클라우드 PC는 지원하지 않습니다.\n③ 백신이나 다른 프로그램의 충돌을 확인하고, 계속되면 Roblox 지원팀에 문의합니다."
     ],
     communityReports: [
       { summary: "robloxdatabase.com의 Roblox 오류 코드 목록(제3자 사이트). 529를 서비스 영역의 흔한 오류로 분류하고 서버 상태 확인을 먼저 권합니다. 공식 문서는 아닙니다.", url: "https://robloxdatabase.com/guides/roblox-error-codes-list/" }
@@ -7562,7 +7563,8 @@ const gameErrors = [
     solutions: [
       "**1단계 - 다른 경험은 되는지 구분 (문서 외 일반 점검):**\n① 같은 경험에 다시 접속해 보고, 다른 경험은 정상적으로 이동되는지 확인합니다.\n② 특정 경험에서만 반복되면 PC 문제가 아니라 그 경험의 문제일 가능성이 큽니다.",
       "**2단계 - 경험 제작자 또는 Roblox 지원에 알리기 (문서 외 일반 점검):**\n① 경험 이름, 오류 코드 773, 이동하려던 위치를 적어 해당 경험의 제작자 또는 Roblox 고객지원에 알립니다.",
-      "**3단계 - 클라이언트 업데이트 (제3자 가이드 안내):**\n① 다른 경험에서도 반복되면 Roblox를 최신 버전으로 업데이트하거나 재설치합니다."
+      "**3단계 - 클라이언트 업데이트 (제3자 가이드 안내):**\n① 다른 경험에서도 반복되면 Roblox를 최신 버전으로 업데이트하거나 재설치합니다.",
+      "**4단계 - Roblox 공통 점검 (Roblox 공식 오류 코드 안내):**\n① 이 코드는 2026-12-24 확인한 Roblox 공식 오류 코드 목록에 없습니다. 아래는 그 목록 글의 공통 안내입니다.\n② 인터넷 속도 4~8Mb/s 이상과 최소 사양을 확인합니다. 가상 머신·클라우드 PC는 지원하지 않습니다.\n③ 백신이나 다른 프로그램의 충돌을 확인하고, 계속되면 Roblox 지원팀에 문의합니다."
     ],
     communityReports: [
       { summary: "robloxdatabase.com의 Roblox 오류 코드 목록(제3자 사이트). 773을 텔레포트 분류로 두고 이동 대상 장소가 존재하지 않아 실패한 것으로 설명합니다. 공식 문서는 아닙니다.", url: "https://robloxdatabase.com/guides/roblox-error-codes-list/" }
@@ -7589,7 +7591,8 @@ const gameErrors = [
       "**2단계 - 다른 경험에서도 나오는지 구분 (문서 외 일반 점검):**\n① 다른 경험에는 정상 접속되는데 한 경험에서만 반복되면, PC보다 그 경험의 문제일 수 있습니다. 경험 이름과 함께 제작자나 Roblox 고객지원에 알리세요.\n② 모든 경험에서 나오면 아래 3~5단계로 이어서 점검합니다.",
       "**3단계 - 연결 환경 점검 (제3자 가이드 안내):**\n① 공유기를 약 30초 껐다 켜고, 가능하면 유선으로 연결하며 다른 기기의 대용량 다운로드를 멈춥니다.\n② VPN·프록시를 끄고 다시 접속합니다.",
       "**4단계 - 방화벽·캐시 점검 (제3자 가이드 안내):**\n① Windows 보안 → 방화벽 및 네트워크 보호 → 앱 허용에서 Roblox가 개인·공용 네트워크에 허용되어 있는지 확인합니다.\n② Roblox를 종료한 뒤 Win+R에 %localappdata%\\Temp 를 입력하고, 그 안의 Roblox 폴더를 삭제한 다음 다시 실행합니다.",
-      "**5단계 - 클라이언트 정리와 재설치 (제3자 가이드 안내):**\n① 변형된 클라이언트나 Roblox 관련 브라우저 확장 프로그램을 쓰고 있다면 끄고, 웹사이트용 Player와 Microsoft Store판을 동시에 실행하지 않습니다.\n② 그래도 반복되면 Roblox를 제거한 뒤 roblox.com에서 최신 버전을 다시 설치합니다.\n③ 계속되면 Roblox 고객지원에 사용자 이름, 기기·OS, 정확한 오류 문구, 발생 직전 상황을 알려 문의합니다."
+      "**5단계 - 클라이언트 정리와 재설치 (제3자 가이드 안내):**\n① 변형된 클라이언트나 Roblox 관련 브라우저 확장 프로그램을 쓰고 있다면 끄고, 웹사이트용 Player와 Microsoft Store판을 동시에 실행하지 않습니다.\n② 그래도 반복되면 Roblox를 제거한 뒤 roblox.com에서 최신 버전을 다시 설치합니다.\n③ 계속되면 Roblox 고객지원에 사용자 이름, 기기·OS, 정확한 오류 문구, 발생 직전 상황을 알려 문의합니다.",
+      "**6단계 - Roblox 공통 점검 (Roblox 공식 오류 코드 안내):**\n① 이 코드는 2026-12-24 확인한 Roblox 공식 오류 코드 목록에 없습니다. 아래는 그 목록 글의 공통 안내입니다.\n② 인터넷 속도 4~8Mb/s 이상과 최소 사양을 확인합니다. 가상 머신·클라우드 PC는 지원하지 않습니다.\n③ 백신이나 다른 프로그램의 충돌을 확인하고, 계속되면 Roblox 지원팀에 문의합니다."
     ],
     communityReports: [
       { summary: "gHacks: Roblox Error Code 262 ('There Was a Problem Sending Data') 해결 방법(기술 매체, 공식 문서 아님). 262를 클라이언트가 게임 서버로 데이터를 보내지 못한 연결 오류로 설명하며 정지·해킹과는 무관하다고 안내합니다.", url: "https://www.ghacks.net/2023/08/07/what-is-roblox-error-262-there-was-a-problem-sending-data/" }
@@ -7711,6 +7714,357 @@ const gameErrors = [
     keywords: ["구글 플레이 게임즈 PC 설치 안됨", "Google Play Games PC 요구사항", "플레이 게임즈 PC 사양", "PC용 구글 플레이 게임즈 가상화"],
     lastUpdated: "2026-11-23"
   },
+  {
+    id: "genshin-error-9908",
+    game: "원신",
+    category: "설치/다운로드",
+    errorCode: "9908",
+    title: "오류 코드 9908 - 리소스 파일 다운로드 실패·네트워크 오류",
+    overview: "게임 파일을 내려받는 중에 네트워크 문제나 손상된 데이터 때문에 실패할 때의 코드라고 HoYoverse 고객센터가 설명합니다. 2020년 PC 공식 FAQ에는 같은 문구가 -9908로 적혀 있습니다.",
+    causes: ["네트워크 연결이 불안정한 경우", "내려받은 게임 데이터가 손상된 경우"],
+    solutions: ["**1단계 - 네트워크 확인 (HoYoverse 고객센터 문서):**\n① 공유기를 다시 시작합니다.\n② 모바일 기기라면 Wi-Fi와 모바일 데이터를 바꿔 가며 확인합니다.", "**2단계 - 런처에서 복구 (HoYoverse 고객센터 문서):**\n① 런처의 '게임 시작' 버튼 옆 버튼을 누릅니다.\n② 'Repair Now'(복구)를 실행하고 끝날 때까지 기다립니다.", "**3단계 - 게임 다시 설치 (HoYoverse 고객센터 문서):**\n① 복구로 해결되지 않으면 게임을 완전히 삭제한 뒤 다시 설치합니다.\n② 다시 내려받는 용량이 크므로 저장 공간을 먼저 확인합니다(문서 외)."],
+    officialSource: {"title": "HoYoverse 고객센터: 자주 발생하는 게임 오류와 오류 코드", "url": "https://support.hoyoverse.com/hc/en-us/articles/52089434317593-How-do-I-fix-common-game-errors-and-error-codes"},
+    keywords: ["원신 9908", "원신 오류코드 9908", "원신 -9908", "원신 리소스 다운로드 실패", "genshin 9908"],
+    lastUpdated: "2026-12-24"
+  },
+  {
+    id: "genshin-error-9041",
+    game: "원신",
+    category: "설치/다운로드",
+    errorCode: "9041",
+    title: "오류 코드 9041 - 다운로드가 중간에 끊김",
+    overview: "다운로드 과정이 중간에 끊겼을 때의 코드라고 HoYoverse 고객센터가 설명합니다.",
+    causes: ["VPN·프록시·네트워크 가속 프로그램이 끼어드는 경우", "내려받은 파일이 손상된 경우"],
+    solutions: ["**1단계 - VPN·프록시·가속 프로그램 끄기 (HoYoverse 고객센터 문서):**\n① VPN, 프록시, 네트워크 가속(부스터) 프로그램을 모두 끕니다.", "**2단계 - 파일 검사 (HoYoverse 고객센터 문서):**\n① 런처의 복구 또는 파일 무결성 검사 기능을 실행합니다.", "**3단계 - 다시 내려받기 (HoYoverse 고객센터 문서):**\n① 런처를 다시 시작하고 다운로드를 다시 시도합니다."],
+    officialSource: {"title": "HoYoverse 고객센터: 자주 발생하는 게임 오류와 오류 코드", "url": "https://support.hoyoverse.com/hc/en-us/articles/52089434317593-How-do-I-fix-common-game-errors-and-error-codes"},
+    keywords: ["원신 9041", "원신 오류코드 9041", "원신 다운로드 실패", "genshin 9041"],
+    lastUpdated: "2026-12-24"
+  },
+  {
+    id: "genshin-error-9001",
+    game: "원신",
+    category: "설치/다운로드",
+    errorCode: "9001",
+    title: "오류 코드 9001 - PC 런처 다운로드 실패",
+    overview: "PC에서 런처로 내려받는 중에 발생하는 코드라고 HoYoverse 고객센터가 설명합니다.",
+    causes: ["런처 상태 파일에 문제가 있는 경우(문서의 조치 방향 기준 해석)"],
+    solutions: ["**1단계 - 공식 복구 도구 실행 (HoYoverse 고객센터 문서):**\n① 런처를 종료합니다.\n② 공식 문서에 있는 런처 상태 복구 실행 파일을 내려받아 실행합니다. 파일은 아래 참고 자료의 공식 문서에서 직접 받으세요.\n③ 실행이 끝나면 런처를 다시 열어 확인합니다.", "**2단계 - Epic Games 런처로 설치한 경우 (HoYoverse 고객센터 문서):**\n① Win+R을 누르고 %appdata%\\Cognosphere\\HYP\\standalone\\1_3\\hk4e_global\\8fANlj5K7I 를 입력합니다.\n② 그 폴더 안의 파일을 모두 삭제합니다. 걱정되면 먼저 다른 곳에 복사해 둡니다(문서 외).\n③ 런처를 다시 시작합니다.", "**3단계 - 공식 런처를 쓰는 경우 (HoYoverse 고객센터 문서):**\n① 해결되지 않으면 고객센터에 문의합니다."],
+    officialSource: {"title": "HoYoverse 고객센터: 자주 발생하는 게임 오류와 오류 코드", "url": "https://support.hoyoverse.com/hc/en-us/articles/52089434317593-How-do-I-fix-common-game-errors-and-error-codes"},
+    keywords: ["원신 9001", "원신 오류코드 9001", "원신 런처 다운로드 오류", "genshin 9001"],
+    lastUpdated: "2026-12-24"
+  },
+  {
+    id: "genshin-error-4214",
+    game: "원신",
+    category: "접속/네트워크",
+    errorCode: "4214",
+    title: "오류 코드 4214 - 서버에 접속할 수 없음",
+    overview: "내 기기에서 서버로의 연결이 실패했을 때의 코드라고 HoYoverse 고객센터가 설명합니다.",
+    causes: ["공유기 상태나 설정 문제", "모바일 데이터 연결 문제"],
+    solutions: ["**1단계 - 공유기 다시 시작 (HoYoverse 고객센터 문서):**\n① Wi-Fi를 쓴다면 공유기를 다시 시작합니다.\n② 모바일 데이터라면 비행기 모드를 켰다 끄거나 기기를 다시 시작합니다.", "**2단계 - 공유기 초기화와 업데이트 (HoYoverse 고객센터 문서):**\n① 1단계로 안 되면 공유기 공장 초기화와 최신 펌웨어 업데이트를 검토합니다.\n② 초기화하면 와이파이 이름·비밀번호와 인터넷 설정이 지워지므로 먼저 적어 둡니다(문서 외)."],
+    officialSource: {"title": "HoYoverse 고객센터: 자주 발생하는 게임 오류와 오류 코드", "url": "https://support.hoyoverse.com/hc/en-us/articles/52089434317593-How-do-I-fix-common-game-errors-and-error-codes"},
+    keywords: ["원신 4214", "원신 오류코드 4214", "원신 서버 접속 불가", "genshin 4214"],
+    lastUpdated: "2026-12-24"
+  },
+  {
+    id: "genshin-error-6001",
+    game: "원신",
+    category: "접속/네트워크",
+    errorCode: "6001",
+    title: "오류 코드 6001 - PC 네트워크 설정이 접속을 방해",
+    overview: "PC의 로컬 네트워크 설정이 게임 접속을 방해할 때의 코드라고 HoYoverse 고객센터가 설명합니다.",
+    causes: ["VPN·프록시 사용", "공유기 연결 상태 문제"],
+    solutions: ["**1단계 - VPN·프록시 끄기 (HoYoverse 고객센터 문서):**\n① 사용 중인 VPN이나 프록시를 끕니다.", "**2단계 - 공유기 재시작 또는 유선 연결 (HoYoverse 고객센터 문서):**\n① 공유기·모뎀을 다시 시작합니다.\n② 가능하면 유선(LAN 케이블) 연결로 바꿔 확인합니다."],
+    officialSource: {"title": "HoYoverse 고객센터: 자주 발생하는 게임 오류와 오류 코드", "url": "https://support.hoyoverse.com/hc/en-us/articles/52089434317593-How-do-I-fix-common-game-errors-and-error-codes"},
+    keywords: ["원신 6001", "원신 오류코드 6001", "원신 네트워크 오류", "genshin 6001"],
+    lastUpdated: "2026-12-24"
+  },
+  {
+    id: "genshin-error-4001",
+    game: "원신",
+    category: "실행/크래시",
+    errorCode: "10251-4001 · 10151-4001",
+    title: "오류 코드 4001 - PC 클라이언트 구성 요소·네트워크 오류",
+    overview: "HoYoverse 고객센터는 10251-4001을 게임 클라이언트 구성 요소 문제로, 10151-4001을 일반적인 네트워크 연결 오류로 설명하며 같은 해결 단계를 안내합니다.",
+    causes: ["게임 클라이언트 구성 요소 문제(10251-4001)", "네트워크 연결 문제(10151-4001)"],
+    solutions: ["**1단계 - 백신 잠시 끄기 (HoYoverse 고객센터 문서):**\n① 사용 중인 백신의 실시간 감시를 잠시 끕니다.\n② 게임을 실행해 증상이 사라지는지 확인합니다.\n③ 점검이 끝나면 백신의 실시간 감시를 다시 켭니다.", "**2단계 - 그래픽 드라이버 깨끗이 설치 (HoYoverse 고객센터 문서):**\n① 그래픽 드라이버를 클린 설치합니다.", "**3단계 - 다시 시작 (HoYoverse 고객센터 문서):**\n① 게임 클라이언트를 종료하고 컴퓨터를 다시 시작한 뒤 실행합니다."],
+    officialSource: {"title": "HoYoverse 고객센터: 자주 발생하는 게임 오류와 오류 코드", "url": "https://support.hoyoverse.com/hc/en-us/articles/52089434317593-How-do-I-fix-common-game-errors-and-error-codes"},
+    keywords: ["원신 4001", "원신 10251-4001", "원신 10151-4001", "원신 오류코드 4001", "genshin 4001"],
+    lastUpdated: "2026-12-24"
+  },
+  {
+    id: "genshin-error-mhypbase",
+    game: "원신",
+    category: "실행/설치",
+    errorCode: "1,107,126 (mhypbase.dll)",
+    title: "mhypbase.dll 오류 - 필수 파일이 없거나 백신에 격리됨",
+    overview: "필요한 파일이 없거나 백신이 격리했을 때 나타난다고 HoYoverse 고객센터가 설명합니다.",
+    causes: ["백신이 mhypbase.dll을 격리한 경우", "설치 파일이 누락·손상된 경우"],
+    solutions: ["**1단계 - 런처에서 복구 (HoYoverse 고객센터 문서):**\n① HoYoPlay 런처에서 'Repair Now'(복구)를 실행합니다.", "**2단계 - 백신 격리 목록 확인 (HoYoverse 고객센터 문서):**\n① 백신의 격리(검역) 목록에서 mhypbase.dll을 찾습니다.\n② 있으면 복원하고 예외 등록(화이트리스트)을 합니다.\n③ 공식 런처로 설치한 게임일 때만 진행합니다(문서 외).", "**3단계 - 런처 재설치 (HoYoverse 고객센터 문서):**\n① 계속되면 HoYoPlay 런처를 다시 설치합니다."],
+    officialSource: {"title": "HoYoverse 고객센터: 자주 발생하는 게임 오류와 오류 코드", "url": "https://support.hoyoverse.com/hc/en-us/articles/52089434317593-How-do-I-fix-common-game-errors-and-error-codes"},
+    keywords: ["원신 mhypbase.dll", "원신 mhypbase 오류", "원신 1107 오류", "mhypbase.dll"],
+    lastUpdated: "2026-12-24"
+  },
+  {
+    id: "genshin-error-1-4-1114",
+    game: "원신",
+    category: "실행/크래시",
+    errorCode: "1 · 4 · 1114",
+    title: "오류 코드 1·4·1114 - PC에서 게임이 실행되지 않음",
+    overview: "클라이언트 구성 요소가 비정상적으로 동작할 때 나타나는 코드라고 HoYoverse 고객센터가 설명합니다.",
+    causes: ["백신 프로그램의 간섭", "Windows 시스템 파일 문제"],
+    solutions: ["**1단계 - 백신 끄고 확인 (HoYoverse 고객센터 문서):**\n① 백신의 실시간 감시를 잠시 끄고 게임을 실행합니다.\n② 확인이 끝나면 반드시 다시 켭니다(문서 외).", "**2단계 - Windows 기본 복구 도구 (HoYoverse 고객센터 문서):**\n① Windows에 들어 있는 기본 도구로 시스템 복구를 시도합니다.\n② 명령 프롬프트(관리자)에서 sfc /scannow 를 실행하는 방법이 대표적입니다(문서 외).", "**3단계 - 마지막 수단 (HoYoverse 고객센터 문서):**\n① 문서는 그래도 계속되면 PC 하드웨어에 맞춰 Windows를 새로 설치하라고 안내합니다.\n② 자료가 지워질 수 있으므로 먼저 백업하고, 그 전에 고객센터에 문의하는 것을 권합니다(문서 외)."],
+    officialSource: {"title": "HoYoverse 고객센터: 자주 발생하는 게임 오류와 오류 코드", "url": "https://support.hoyoverse.com/hc/en-us/articles/52089434317593-How-do-I-fix-common-game-errors-and-error-codes"},
+    keywords: ["원신 1114", "원신 오류코드 1114", "원신 실행 안됨 오류 4", "genshin error 1114"],
+    lastUpdated: "2026-12-24"
+  },
+  {
+    id: "genshin-error-vcredist",
+    game: "원신",
+    category: "실행/설치",
+    errorCode: "0xc000007b · MSVCP140.dll",
+    title: "0xc000007b·MSVCP140.dll 오류 - 실행 구성 요소 누락",
+    overview: "게임 실행 시 0xc000007b 또는 MSVCP140.dll을 찾을 수 없다는 메시지가 뜨는 경우입니다. 2020년에 게시된 PC 공식 FAQ의 안내라, 지금 런처에서는 파일 위치가 다를 수 있습니다.",
+    causes: ["Visual C++ 재배포 패키지가 없거나 손상된 경우"],
+    solutions: ["**1단계 - 설치 폴더의 구성 요소 설치 (원신 PC FAQ):**\n① 런처 설치 폴더에서 vcredist2013_x64.exe를 찾아 두 번 클릭해 설치합니다.\n② 파일이 없으면 2단계로 넘어갑니다(문서 외).", "**2단계 - 최신 Visual C++ 설치 (원신 PC FAQ):**\n① Microsoft 공식 사이트에서 최신 VC_redist.x64.exe를 내려받아 설치합니다.\n② 컴퓨터를 다시 시작하고 게임을 실행합니다."],
+    officialSource: {"title": "원신 공식 FAQ 요약(PC 버전, 2020년 게시)", "url": "https://genshin.hoyoverse.com/en/news/detail/103713"},
+    keywords: ["원신 0xc000007b", "원신 MSVCP140.dll", "원신 실행 오류 dll"],
+    lastUpdated: "2026-12-24"
+  },
+  {
+    id: "epic-is-0009",
+    game: "에픽게임즈 런처",
+    category: "설치/업데이트",
+    errorCode: "IS-0009",
+    title: "IS-0009 - 매니페스트를 불러오지 못해 설치·실행이 안 됨",
+    overview: "파일이 손상되었거나 잘못되어 런처에서 게임을 내려받을 수 없을 때 발생한다고 Epic Games 도움말이 설명합니다. 아래 순서는 설치한 게임을 모두 지우는 방법이므로, 시작하기 전에 저장 데이터를 백업하고 다시 내려받을 용량을 확인하세요(문서 외).",
+    causes: ["런처의 설치 정보(매니페스트)나 게임 파일이 손상된 경우"],
+    solutions: ["**1단계 - 설치 폴더 위치 열어 두기 (Epic Games 도움말):**\n① 런처의 라이브러리에서 오류가 나는 게임 옆 점 세 개를 누르고 '관리'를 선택합니다.\n② '제거' 옆 폴더 아이콘을 눌러 파일 탐색기를 연 뒤 최소화해 둡니다.", "**2단계 - 설치한 게임 모두 제거 (Epic Games 도움말):**\n① 라이브러리의 게임 타일을 마우스 오른쪽 버튼으로 눌러 '제거'를 선택해 모두 지웁니다.\n② IS-0009가 떠서 지워지지 않는 게임은 건너뛰고 나머지를 먼저 지웁니다.\n③ 화면 오른쪽 아래 트레이의 런처 아이콘을 오른쪽 클릭해 '종료'합니다.", "**3단계 - 남은 게임 폴더 삭제 (Epic Games 도움말):**\n① 열어 둔 파일 탐색기에서 위쪽 화살표를 눌러 상위 폴더로 이동합니다.\n② 그 안의 게임 폴더를 모두 삭제합니다. 에픽 게임 폴더가 맞는지 확인하고 지웁니다(문서 외).", "**4단계 - Manifests 폴더 삭제 후 다시 설치 (Epic Games 도움말):**\n① C:\\ProgramData\\Epic\\EpicGamesLauncher\\Data\\ 로 이동합니다. ProgramData가 안 보이면 '보기 > 표시 > 숨긴 항목'을 켭니다.\n② Manifests 폴더를 삭제합니다.\n③ 런처를 다시 시작하고 게임을 다시 설치합니다."],
+    officialSource: {"title": "Epic Games 도움말: IS-0009", "url": "https://www.epicgames.com/help/epic-games-store-c-32735058/error-messages-c-37477814/is-0009-manifest-failed-to-load-error-in-the-epic-games-launcher-a11960797"},
+    keywords: ["에픽게임즈 IS-0009", "에픽 IS-0009", "에픽 오류 IS-0009", "is-0009"],
+    lastUpdated: "2026-12-24"
+  },
+  {
+    id: "epic-is-0003",
+    game: "에픽게임즈 런처",
+    category: "설치/업데이트",
+    errorCode: "IS-0003",
+    title: "IS-0003 - 디렉터리를 만들 수 없어 설치 실패",
+    overview: "설치에 실패하며 디렉터리를 만들 수 없다고 표시되는 오류입니다.",
+    causes: ["공식 문서가 원인을 따로 밝히지 않았습니다. 문서의 점검 순서는 런처 캐시, 런처 설치 상태, 그래픽 드라이버, Windows 파일, 백신 쪽을 차례로 확인합니다."],
+    solutions: ["**1단계 - 관리자 권한으로 실행 (Epic Games 도움말):**\n① 런처를 관리자 권한으로 실행해 다시 시도합니다.", "**2단계 - 런처 캐시 삭제 (Epic Games 도움말):**\n① 에픽게임즈 런처를 완전히 종료합니다.\n② 런처의 캐시를 삭제합니다. 캐시 폴더 위치는 아래 공식 글에서 확인합니다.", "**3단계 - 런처 다시 설치 (Epic Games 도움말):**\n① 에픽게임즈 런처를 삭제한 뒤 공식 사이트에서 받아 다시 설치합니다.", "**4단계 - 그래픽 드라이버 업데이트 (Epic Games 도움말):**\n① 그래픽 드라이버를 최신 버전으로 업데이트합니다.", "**5단계 - Windows 파일 검사 (Epic Games 도움말):**\n① Windows 시스템 파일 검사를 실행합니다.", "**6단계 - 백신 확인 (Epic Games 도움말):**\n① 백신이 런처나 설치 파일을 막고 있지 않은지 확인합니다.", "**7단계 - Windows 업데이트 (Epic Games 도움말):**\n① Windows 업데이트를 모두 적용한 뒤 다시 시도합니다."],
+    officialSource: {"title": "Epic Games 도움말: IS-0003", "url": "https://www.epicgames.com/help/epic-games-store-c-32735058/error-messages-c-37477814/is-0003-a23206503"},
+    keywords: ["에픽게임즈 IS-0003", "에픽 IS-0003", "에픽 오류 IS-0003", "is-0003"],
+    lastUpdated: "2026-12-24"
+  },
+  {
+    id: "epic-ii-e1003",
+    game: "에픽게임즈 런처",
+    category: "설치/업데이트",
+    errorCode: "II-E1003",
+    title: "II-E1003 - 설치 실패",
+    overview: "설치에 실패할 때 표시되는 오류입니다.",
+    causes: ["공식 문서가 원인을 따로 밝히지 않았습니다. 문서의 점검 순서는 런처 캐시, 런처 설치 상태, 그래픽 드라이버, Windows 파일, 백신 쪽을 차례로 확인합니다."],
+    solutions: ["**1단계 - 저장 공간 확인 (Epic Games 도움말):**\n① 설치할 드라이브에 여유 공간이 충분한지 확인합니다.", "**2단계 - 관리자 권한으로 실행 (Epic Games 도움말):**\n① 런처를 관리자 권한으로 실행해 다시 시도합니다.", "**3단계 - 런처 캐시 삭제 (Epic Games 도움말):**\n① 에픽게임즈 런처를 완전히 종료합니다.\n② 런처의 캐시를 삭제합니다. 캐시 폴더 위치는 아래 공식 글에서 확인합니다.", "**4단계 - 런처 다시 설치 (Epic Games 도움말):**\n① 에픽게임즈 런처를 삭제한 뒤 공식 사이트에서 받아 다시 설치합니다.", "**5단계 - 그래픽 드라이버 업데이트 (Epic Games 도움말):**\n① 그래픽 드라이버를 최신 버전으로 업데이트합니다.", "**6단계 - Windows 파일 검사 (Epic Games 도움말):**\n① Windows 시스템 파일 검사를 실행합니다.", "**7단계 - 백신 확인 (Epic Games 도움말):**\n① 백신이 런처나 설치 파일을 막고 있지 않은지 확인합니다.", "**8단계 - Windows 업데이트 (Epic Games 도움말):**\n① Windows 업데이트를 모두 적용한 뒤 다시 시도합니다."],
+    officialSource: {"title": "Epic Games 도움말: II-E1003", "url": "https://www.epicgames.com/help/epic-games-store-c-32735058/error-messages-c-37477814/ii-e1003-a14658945"},
+    keywords: ["에픽게임즈 II-E1003", "에픽 II-E1003", "에픽 오류 II-E1003", "ii-e1003"],
+    lastUpdated: "2026-12-24"
+  },
+  {
+    id: "epic-ls-0006",
+    game: "에픽게임즈 런처",
+    category: "설치/업데이트",
+    errorCode: "LS-0006",
+    title: "LS-0006 - 설치 실패",
+    overview: "설치에 실패할 때 표시되는 오류입니다.",
+    causes: ["공식 문서가 원인을 따로 밝히지 않았습니다. 문서의 점검 순서는 런처 캐시, 런처 설치 상태, 그래픽 드라이버, Windows 파일, 백신 쪽을 차례로 확인합니다."],
+    solutions: ["**1단계 - 런처 캐시 삭제 (Epic Games 도움말):**\n① 에픽게임즈 런처를 완전히 종료합니다.\n② 런처의 캐시를 삭제합니다. 캐시 폴더 위치는 아래 공식 글에서 확인합니다.", "**2단계 - 런처 다시 설치 (Epic Games 도움말):**\n① 에픽게임즈 런처를 삭제한 뒤 공식 사이트에서 받아 다시 설치합니다.", "**3단계 - 관리자 권한으로 실행 (Epic Games 도움말):**\n① 런처를 관리자 권한으로 실행해 다시 시도합니다.", "**4단계 - 그래픽 드라이버 업데이트 (Epic Games 도움말):**\n① 그래픽 드라이버를 최신 버전으로 업데이트합니다.", "**5단계 - Windows 파일 검사 (Epic Games 도움말):**\n① Windows 시스템 파일 검사를 실행합니다.", "**6단계 - 백신 확인 (Epic Games 도움말):**\n① 백신이 런처나 설치 파일을 막고 있지 않은지 확인합니다.", "**7단계 - Windows 업데이트 (Epic Games 도움말):**\n① Windows 업데이트를 모두 적용한 뒤 다시 시도합니다."],
+    officialSource: {"title": "Epic Games 도움말: LS-0006", "url": "https://www.epicgames.com/help/epic-games-store-c-32735058/error-messages-c-37477814/ls-0006-a11300977"},
+    keywords: ["에픽게임즈 LS-0006", "에픽 LS-0006", "에픽 오류 LS-0006", "ls-0006"],
+    lastUpdated: "2026-12-24"
+  },
+  {
+    id: "epic-ii-e1004",
+    game: "에픽게임즈 런처",
+    category: "설치/업데이트",
+    errorCode: "II-E1004",
+    title: "II-E1004 - 지원되지 않는 운영체제",
+    overview: "지원되지 않는 운영체제라고 표시되는 오류입니다.",
+    causes: ["PC가 최소 사양에 못 미치거나 지원되지 않는 운영체제를 쓰는 경우"],
+    solutions: ["**1단계 - Windows 버전 확인 (Epic Games 도움말):**\n① Windows 10 64비트 이상인지 확인합니다.", "**2단계 - 운영체제 업그레이드 후 재시도 (Epic Games 도움말):**\n① 조건에 맞지 않으면 지원되는 운영체제로 업그레이드한 뒤 다시 시도합니다.", "**3단계 - 지원팀 문의 (Epic Games 도움말):**\n① 계속되면 Epic Games 지원팀에 문의합니다."],
+    officialSource: {"title": "Epic Games 도움말: II-E1004", "url": "https://www.epicgames.com/help/epic-games-store-c-32735058/error-messages-c-37477814/ii-e1004-a18109284"},
+    keywords: ["에픽게임즈 II-E1004", "에픽 II-E1004", "에픽 오류 II-E1004", "ii-e1004"],
+    lastUpdated: "2026-12-24"
+  },
+  {
+    id: "epic-ls-0009",
+    game: "에픽게임즈 런처",
+    category: "실행/런처",
+    errorCode: "LS-0009",
+    title: "LS-0009 - 게임이 설치되지 않았다고 나옴",
+    overview: "설치되지 않은 게임을 실행하려 할 때 나타난다고 Epic Games 도움말이 설명합니다.",
+    causes: ["런처가 게임이 설치되지 않은 것으로 인식하는 경우", "게임 파일을 직접 옮기거나 수정한 경우"],
+    solutions: ["**1단계 - 라이브러리 표시 확인 (Epic Games 도움말):**\n① 런처의 라이브러리에서 해당 게임에 '실행'이라고 표시되는지 확인합니다.", "**2단계 - '실행'인데 오류가 나면 (Epic Games 도움말):**\n① 게임 옆 점 세 개 메뉴에서 제거합니다.\n② 런처를 다시 시작한 뒤 게임을 다시 설치합니다.", "**3단계 - '실행'이 아닌 다른 문구라면 (Epic Games 도움말):**\n① 게임 옆 점 세 개 → '관리' → '검사'를 눌러 게임 파일을 검사합니다.\n② 검사가 끝나면 게임을 실행합니다.", "**4단계 - 파일을 직접 옮긴 경우 (Epic Games 도움말):**\n① 설치 후 직접 옮기거나 수정한 게임 파일을 삭제하고 런처에서 다시 내려받습니다."],
+    officialSource: {"title": "Epic Games 도움말: LS-0009", "url": "https://www.epicgames.com/help/epic-games-store-c-32735058/error-messages-c-37477814/ls-0009-a17871869"},
+    keywords: ["에픽게임즈 LS-0009", "에픽 LS-0009", "에픽 오류 LS-0009", "ls-0009"],
+    lastUpdated: "2026-12-24"
+  },
+  {
+    id: "epic-ls-0013",
+    game: "에픽게임즈 런처",
+    category: "실행/런처",
+    errorCode: "LS-0013",
+    title: "LS-0013 - 게임을 실행할 수 없음",
+    overview: "게임을 실행할 수 없다고 표시되는 오류입니다. Epic Games 도움말은 여러 원인 가능성을 함께 안내합니다.",
+    causes: ["게임 파일 손상·누락, 런처 캐시 문제", "백그라운드 프로그램이나 방화벽의 간섭", "지원되지 않는 Windows, 자녀 보호 설정"],
+    solutions: ["**1단계 - 게임 파일 검증 (Epic Games 도움말):**\n① 라이브러리에서 게임 옆 점 세 개 → '관리' → '검사'를 실행합니다.", "**2단계 - 런처 캐시 삭제 (Epic Games 도움말):**\n① 에픽게임즈 런처를 완전히 종료합니다.\n② 런처의 캐시를 삭제합니다. 캐시 폴더 위치는 아래 공식 글에서 확인합니다.", "**3단계 - 런처 업데이트 또는 재설치 (Epic Games 도움말):**\n① 런처를 최신 버전으로 업데이트합니다.\n② 그래도 같으면 런처를 삭제한 뒤 다시 설치합니다.", "**4단계 - 드라이버·방화벽·권한 (Epic Games 도움말):**\n① 그래픽 드라이버를 업데이트합니다.\n② 방화벽과 백신이 게임을 막는지 확인합니다.\n③ 런처를 관리자 권한으로 실행합니다.", "**5단계 - 실행 구성 요소와 Windows (Epic Games 도움말):**\n① DirectX와 Visual C++ 재배포 패키지를 다시 설치합니다.\n② Windows 업데이트를 적용합니다.", "**6단계 - 그래도 안 되면 (Epic Games 도움말):**\n① 백그라운드 프로그램을 종료합니다.\n② 자녀 보호 설정을 확인합니다.\n③ Windows 시스템 파일 검사 후 게임을 다시 설치합니다."],
+    officialSource: {"title": "Epic Games 도움말: LS-0013", "url": "https://www.epicgames.com/help/epic-games-store-c-32735058/error-messages-c-37477814/ls-0013-a10628872"},
+    keywords: ["에픽게임즈 LS-0013", "에픽 LS-0013", "에픽 오류 LS-0013", "ls-0013"],
+    lastUpdated: "2026-12-24"
+  },
+  {
+    id: "epic-ls-0026",
+    game: "에픽게임즈 런처",
+    category: "실행/런처",
+    errorCode: "LS-0026",
+    title: "LS-0026 - 에픽게임즈 런처 시작 실패",
+    overview: "런처 시작에 실패할 때 표시되는 오류입니다.",
+    causes: ["공식 문서가 원인을 따로 밝히지 않았습니다. 문서의 점검 순서는 런처 캐시, 런처 설치 상태, 그래픽 드라이버, Windows 파일, 백신 쪽을 차례로 확인합니다."],
+    solutions: ["**1단계 - 웹 캐시 삭제 (Epic Games 도움말):**\n① 런처를 완전히 종료합니다.\n② 런처의 웹 캐시를 삭제합니다. 폴더 위치는 아래 공식 글에서 확인합니다.", "**2단계 - 런처 다시 설치 (Epic Games 도움말):**\n① 에픽게임즈 런처를 삭제한 뒤 공식 사이트에서 받아 다시 설치합니다.", "**3단계 - 관리자 권한으로 실행 (Epic Games 도움말):**\n① 런처를 관리자 권한으로 실행해 다시 시도합니다.", "**4단계 - 그래픽 드라이버 업데이트 (Epic Games 도움말):**\n① 그래픽 드라이버를 최신 버전으로 업데이트합니다.", "**5단계 - Windows 파일 검사 (Epic Games 도움말):**\n① Windows 시스템 파일 검사를 실행합니다.", "**6단계 - 백신 확인 (Epic Games 도움말):**\n① 백신이 런처나 설치 파일을 막고 있지 않은지 확인합니다.", "**7단계 - Windows 업데이트 (Epic Games 도움말):**\n① Windows 업데이트를 모두 적용한 뒤 다시 시도합니다."],
+    officialSource: {"title": "Epic Games 도움말: LS-0026", "url": "https://www.epicgames.com/help/epic-games-store-c-32735058/error-messages-c-37477814/ls-0026-a15927911"},
+    keywords: ["에픽게임즈 LS-0026", "에픽 LS-0026", "에픽 오류 LS-0026", "ls-0026"],
+    lastUpdated: "2026-12-24"
+  },
+  {
+    id: "epic-ls-0002",
+    game: "에픽게임즈 런처",
+    category: "실행/런처",
+    errorCode: "LS-0002",
+    title: "LS-0002 - 잘못된 런처 버전 작동 중",
+    overview: "잘못된 버전의 런처가 실행 중일 때 표시되는 오류입니다.",
+    causes: ["이전 버전의 런처가 실행 중인 경우"],
+    solutions: ["**1단계 - 런처 다시 실행 (Epic Games 도움말):**\n① 런처를 완전히 종료한 뒤 다시 실행해 업데이트를 확인합니다.", "**2단계 - 업데이트 후 재시도 (Epic Games 도움말):**\n① 업데이트가 끝나면 게임을 다시 실행합니다.", "**3단계 - 지원팀 문의 (Epic Games 도움말):**\n① 계속되면 Epic Games 지원팀에 문의합니다."],
+    officialSource: {"title": "Epic Games 도움말: LS-0002", "url": "https://www.epicgames.com/help/epic-games-store-c-32735058/error-messages-c-37477814/ls-0002-a21411452"},
+    keywords: ["에픽게임즈 LS-0002", "에픽 LS-0002", "에픽 오류 LS-0002", "ls-0002"],
+    lastUpdated: "2026-12-24"
+  },
+  {
+    id: "epic-ls-0003",
+    game: "에픽게임즈 런처",
+    category: "계정/로그인",
+    errorCode: "LS-0003",
+    title: "LS-0003 - 런처에 로그인하지 않음",
+    overview: "에픽게임즈 런처에 로그인하지 않은 상태에서 게임을 실행할 때 나타나는 오류입니다.",
+    causes: ["게임 실행 전에 런처에 로그인하지 않은 경우"],
+    solutions: ["**1단계 - 런처에서 로그인 (Epic Games 도움말):**\n① 에픽게임즈 런처를 실행하고 로그인합니다.", "**2단계 - 라이브러리에서 실행 (Epic Games 도움말):**\n① 라이브러리에서 게임을 선택해 '실행'을 누릅니다. 바탕화면 바로가기 대신 런처에서 실행합니다(문서 외).", "**3단계 - 지원팀 문의 (Epic Games 도움말):**\n① 계속되면 Epic Games 지원팀에 문의합니다."],
+    officialSource: {"title": "Epic Games 도움말: LS-0003", "url": "https://www.epicgames.com/help/epic-games-store-c-32735058/error-messages-c-37477814/ls-0003-a11200324"},
+    keywords: ["에픽게임즈 LS-0003", "에픽 LS-0003", "에픽 오류 LS-0003", "ls-0003"],
+    lastUpdated: "2026-12-24"
+  },
+  {
+    id: "roblox-error-277",
+    game: "로블록스",
+    category: "접속/네트워크",
+    errorCode: "277",
+    title: "오류 코드 277 - 게임 서버와 연결이 끊김",
+    overview: "게임 서버와의 연결이 끊겼으니 다시 연결하고 인터넷을 확인하라고 안내하는 오류입니다.",
+    causes: ["공식 글에 원인 설명은 없고, 연결 점검 순서를 안내합니다."],
+    solutions: ["**1단계 - 연결 확인과 공유기 재시작 (Roblox 공식 도움말):**\n① 다른 사이트가 정상으로 열리는지 확인합니다.\n② 공유기를 다시 시작합니다.", "**2단계 - 방화벽·백신 확인 (Roblox 공식 도움말):**\n① 방화벽과 백신이 Roblox를 막고 있지 않은지 확인합니다.", "**3단계 - 포트 포워딩과 백그라운드 프로그램 (Roblox 공식 도움말):**\n① 필요하면 공유기의 포트 포워딩 설정을 확인합니다. 포트 번호는 아래 공식 글에서 확인합니다.\n② 인터넷을 많이 쓰는 백그라운드 프로그램을 종료합니다.", "**4단계 - 인터넷 업체 문의 (Roblox 공식 도움말):**\n① 계속되면 인터넷 서비스 업체에 문의합니다."],
+    officialSource: {"title": "Roblox 공식 도움말: 오류 코드 277", "url": "https://en.help.roblox.com/hc/en-us/articles/36795858515860"},
+    keywords: ["로블록스 오류코드 277", "로블록스 에러 277", "로블록스 277", "roblox error 277"],
+    lastUpdated: "2026-12-24"
+  },
+  {
+    id: "roblox-error-279",
+    game: "로블록스",
+    category: "접속/네트워크",
+    errorCode: "279 (ID 17)",
+    title: "오류 코드 279 - 게임에 연결하지 못함",
+    overview: "게임에 연결하지 못했을 때 표시되는 오류입니다.",
+    causes: ["공식 글에 원인 설명은 없고, 연결 점검 순서를 안내합니다."],
+    solutions: ["**1단계 - 연결 확인과 공유기 재시작 (Roblox 공식 도움말):**\n① 다른 사이트가 정상으로 열리는지 확인합니다.\n② 공유기를 다시 시작합니다.", "**2단계 - 방화벽·백신 확인 (Roblox 공식 도움말):**\n① 방화벽과 백신이 Roblox를 막고 있지 않은지 확인합니다.", "**3단계 - 포트 포워딩과 백그라운드 프로그램 (Roblox 공식 도움말):**\n① 필요하면 공유기의 포트 포워딩 설정을 확인합니다. 포트 번호는 아래 공식 글에서 확인합니다.\n② 인터넷을 많이 쓰는 백그라운드 프로그램을 종료합니다.", "**4단계 - 인터넷 업체 문의 (Roblox 공식 도움말):**\n① 계속되면 인터넷 서비스 업체에 문의합니다."],
+    officialSource: {"title": "Roblox 공식 도움말: 오류 코드 279 (ID 17)", "url": "https://en.help.roblox.com/hc/en-us/articles/36794291921684"},
+    keywords: ["로블록스 오류코드 279", "로블록스 에러 279", "로블록스 279", "roblox error 279"],
+    lastUpdated: "2026-12-24"
+  },
+  {
+    id: "roblox-error-266",
+    game: "로블록스",
+    category: "접속/네트워크",
+    errorCode: "266",
+    title: "오류 코드 266 - 연결 시간 초과",
+    overview: "연결 시간이 초과되었으니 인터넷을 확인하고 다시 시도하라는 오류입니다.",
+    causes: ["대역폭이 낮거나 인터넷 속도가 느린 경우"],
+    solutions: ["**1단계 - 인터넷 속도 확인 (Roblox 공식 도움말):**\n① 인터넷 속도가 4~8Mb/s 이상인지 확인합니다.", "**2단계 - 연결 확인과 공유기 재시작 (Roblox 공식 도움말):**\n① 다른 사이트가 정상으로 열리는지 확인합니다.\n② 공유기를 다시 시작합니다.", "**3단계 - 방화벽·백신 확인 (Roblox 공식 도움말):**\n① 방화벽과 백신이 Roblox를 막고 있지 않은지 확인합니다.", "**4단계 - 포트 포워딩과 백그라운드 프로그램 (Roblox 공식 도움말):**\n① 필요하면 공유기의 포트 포워딩 설정을 확인합니다. 포트 번호는 아래 공식 글에서 확인합니다.\n② 인터넷을 많이 쓰는 백그라운드 프로그램을 종료합니다.", "**5단계 - 인터넷 업체 문의 (Roblox 공식 도움말):**\n① 계속되면 인터넷 서비스 업체에 문의합니다."],
+    officialSource: {"title": "Roblox 공식 도움말: 오류 코드 266", "url": "https://en.help.roblox.com/hc/en-us/articles/36791931809812"},
+    keywords: ["로블록스 오류코드 266", "로블록스 에러 266", "로블록스 266", "roblox error 266"],
+    lastUpdated: "2026-12-24"
+  },
+  {
+    id: "roblox-error-264",
+    game: "로블록스",
+    category: "접속/네트워크",
+    errorCode: "264",
+    title: "오류 코드 264 - 같은 계정이 다른 기기에서 실행됨",
+    overview: "같은 계정으로 다른 기기에서 체험을 실행했을 때 나타나는 오류입니다.",
+    causes: ["같은 계정이 다른 기기에서 이미 체험을 실행 중인 경우"],
+    solutions: ["**1단계 - 다른 기기에서 종료 (문서 외 일반 점검):**\n① 휴대폰·태블릿·다른 PC에서 실행 중인 Roblox를 종료하고 다시 접속합니다.", "**2단계 - 모르는 접속이라면 (문서 외 일반 점검):**\n① 본인이 쓰지 않은 기기라면 비밀번호를 바꾸고 2단계 인증을 켭니다.", "**3단계 - 연결 확인과 공유기 재시작 (Roblox 공식 도움말):**\n① 다른 사이트가 정상으로 열리는지 확인합니다.\n② 공유기를 다시 시작합니다.", "**4단계 - 방화벽·백신 확인 (Roblox 공식 도움말):**\n① 방화벽과 백신이 Roblox를 막고 있지 않은지 확인합니다.", "**5단계 - 포트 포워딩과 백그라운드 프로그램 (Roblox 공식 도움말):**\n① 필요하면 공유기의 포트 포워딩 설정을 확인합니다. 포트 번호는 아래 공식 글에서 확인합니다.\n② 인터넷을 많이 쓰는 백그라운드 프로그램을 종료합니다.", "**6단계 - 인터넷 업체 문의 (Roblox 공식 도움말):**\n① 계속되면 인터넷 서비스 업체에 문의합니다."],
+    officialSource: {"title": "Roblox 공식 도움말: 오류 코드 264", "url": "https://en.help.roblox.com/hc/en-us/articles/36665660855700"},
+    keywords: ["로블록스 오류코드 264", "로블록스 에러 264", "로블록스 264", "roblox error 264"],
+    lastUpdated: "2026-12-24"
+  },
+  {
+    id: "roblox-error-270",
+    game: "로블록스",
+    category: "접속/네트워크",
+    errorCode: "270",
+    title: "오류 코드 270 - Team Create 연결이 끊김",
+    overview: "Roblox Studio의 Team Create(공동 작업) 연결이 끊겼을 때 나타나는 오류입니다.",
+    causes: ["공식 글에 원인 설명은 없고, 연결 점검 순서를 안내합니다."],
+    solutions: ["**1단계 - 연결 확인과 공유기 재시작 (Roblox 공식 도움말):**\n① 다른 사이트가 정상으로 열리는지 확인합니다.\n② 공유기를 다시 시작합니다.", "**2단계 - 방화벽·백신 확인 (Roblox 공식 도움말):**\n① 방화벽과 백신이 Roblox를 막고 있지 않은지 확인합니다.", "**3단계 - 포트 포워딩과 백그라운드 프로그램 (Roblox 공식 도움말):**\n① 필요하면 공유기의 포트 포워딩 설정을 확인합니다. 포트 번호는 아래 공식 글에서 확인합니다.\n② 인터넷을 많이 쓰는 백그라운드 프로그램을 종료합니다.", "**4단계 - 인터넷 업체 문의 (Roblox 공식 도움말):**\n① 계속되면 인터넷 서비스 업체에 문의합니다."],
+    officialSource: {"title": "Roblox 공식 도움말: 오류 코드 270", "url": "https://en.help.roblox.com/hc/en-us/articles/36674588848276"},
+    keywords: ["로블록스 오류코드 270", "로블록스 에러 270", "로블록스 270", "roblox error 270"],
+    lastUpdated: "2026-12-24"
+  },
+  {
+    id: "roblox-error-524",
+    game: "로블록스",
+    category: "계정/로그인",
+    errorCode: "524",
+    title: "오류 코드 524 - 이 게임에 참가할 권한이 없음",
+    overview: "체험에 참가할 권한이 없다고 표시되는 오류입니다.",
+    causes: ["비공개 서버 초대가 없는 경우", "비공개이거나 제한된 체험, 차단, 연령·지역 제한, 개발자가 정한 참가 조건"],
+    solutions: ["**1단계 - 초대 확인 (Roblox 공식 도움말):**\n① 비공개 서버라면 초대를 받았는지 확인합니다.", "**2단계 - 체험 공개 여부 확인 (Roblox 공식 도움말):**\n① 체험이 공개 상태인지 확인합니다.", "**3단계 - 차단 여부 확인 (Roblox 공식 도움말):**\n① 해당 체험이나 서버에서 차단되지 않았는지 확인합니다.", "**4단계 - 연령·지역 제한 확인 (Roblox 공식 도움말):**\n① 내 계정의 연령·지역 제한에 해당하는지 확인합니다.", "**5단계 - 개발자에게 문의 (Roblox 공식 도움말):**\n① 그래도 모르면 체험 개발자에게 문의합니다."],
+    officialSource: {"title": "Roblox 공식 도움말: 오류 코드 524", "url": "https://en.help.roblox.com/hc/en-us/articles/41933144508180"},
+    keywords: ["로블록스 오류코드 524", "로블록스 에러 524", "로블록스 524", "roblox error 524"],
+    lastUpdated: "2026-12-24"
+  },
+  {
+    id: "roblox-error-267-600",
+    game: "로블록스",
+    category: "계정/로그인",
+    errorCode: "267 · 600",
+    title: "오류 코드 267·600 - 체험에서 차단됨",
+    overview: "체험 개발자가 계정을 차단했을 때 나타나는 코드라고 Roblox 공식 도움말이 설명합니다.",
+    causes: ["체험 개발자가 내 계정을 차단한 경우"],
+    solutions: ["**1단계 - 개발자에게 해제 요청 (Roblox 공식 도움말):**\n① 해당 체험의 개발자에게 차단 해제를 요청합니다.", "**2단계 - Roblox 지원의 한계 (Roblox 공식 도움말):**\n① Roblox 지원은 개발자가 건 차단을 해제할 수 없다고 안내합니다. 차단을 우회하는 프로그램은 계정 제재 위험이 있으니 쓰지 마세요."],
+    officialSource: {"title": "Roblox 공식 도움말: 오류 코드 267", "url": "https://en.help.roblox.com/hc/en-us/articles/39673275045140"},
+    keywords: ["로블록스 오류코드 267", "로블록스 에러 267", "로블록스 267", "roblox error 267", "로블록스 오류코드 600", "로블록스 에러 600", "로블록스 600", "roblox error 600"],
+    lastUpdated: "2026-12-24"
+  },
+  {
+    id: "roblox-failed-to-load-library",
+    game: "로블록스",
+    category: "실행/설치",
+    errorCode: "Failed to Load Library",
+    title: "Failed to Load Library - 라이브러리를 불러오지 못함",
+    overview: "필요한 라이브러리를 불러오지 못해 Roblox가 실행되지 않는 오류입니다.",
+    causes: ["필요한 Windows 시스템 파일(DLL)이 없거나 손상·차단된 경우", "백신·방화벽 간섭", "오래된 드라이버·Windows, 손상된 Roblox 설치"],
+    solutions: ["**1단계 - Roblox 다시 설치 (Roblox 공식 도움말):**\n① 이전 설치 파일을 지우고 다시 설치합니다. 문서는 설치 방식을 바꿔 보는 방법도 안내합니다.", "**2단계 - 시스템 파일 복구 (Roblox 공식 도움말):**\n① 관리자 권한 명령 프롬프트에서 DISM과 SFC 검사를 실행하고 다시 시작합니다.", "**3단계 - Windows N·KN이라면 (Roblox 공식 도움말):**\n① Media Feature Pack을 설치합니다.", "**4단계 - 백신·방화벽 확인 (Roblox 공식 도움말):**\n① 격리 목록과 차단 기록을 확인하고, Roblox를 예외로 등록합니다.", "**5단계 - Windows·그래픽 드라이버 업데이트 (Roblox 공식 도움말):**\n① Windows 업데이트와 그래픽 드라이버를 최신으로 올립니다.", "**6단계 - 마지막 점검 (Roblox 공식 도움말):**\n① 캐시를 삭제하고, 새 로컬 사용자 계정에서 실행해 봅니다.\n② 그래도 같으면 시스템 복원을 검토합니다."],
+    officialSource: {"title": "Roblox 공식 도움말: Failed to Load Library", "url": "https://en.help.roblox.com/hc/en-us/articles/41932984382356"},
+    keywords: ["로블록스 라이브러리 로드 실패", "failed to load library", "roblox failed to load library"],
+    lastUpdated: "2026-12-24"
+  }
 ];
 
 const gameSymptoms = [
@@ -7763,5 +8117,7 @@ const gameBrands = [
   { id: "specialforce", name: "스페셜포스", developer: "드래곤플라이·넷마블", genre: "FPS" },
   { id: "lineageclassic", name: "리니지 클래식", developer: "엔씨소프트", genre: "MMORPG" },
   { id: "roblox", name: "로블록스", developer: "Roblox Corporation", genre: "샌드박스" },
-  { id: "emulator", name: "안드로이드 에뮬레이터", developer: "녹스·블루스택·LDPlayer·Google Play 게임즈", genre: "공통" }
+  { id: "emulator", name: "안드로이드 에뮬레이터", developer: "녹스·블루스택·LDPlayer·Google Play 게임즈", genre: "공통" },
+  { id: "genshin", name: "원신", developer: "HoYoverse", genre: "RPG" },
+  { id: "epic", name: "에픽게임즈 런처", developer: "Epic Games", genre: "런처" }
 ];

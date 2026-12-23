@@ -59,6 +59,8 @@
         ["스타크래프트2", "game-starcraft2.html"],
         ["스페셜포스", "game-specialforce.html"],
         ["로블록스", "game-roblox.html"],
+        ["원신", "game-genshin.html"],
+        ["에픽게임즈 런처", "game-epic.html"],
         ["안드로이드 에뮬레이터", "game-emulator.html"],
       ],
     },

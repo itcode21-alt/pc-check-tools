@@ -43,6 +43,8 @@ const GAME_SLUGS = {
   "스페셜포스": "specialforce",
   "리니지 클래식": "lineageclassic",
   "로블록스": "roblox",
+  "에픽게임즈 런처": "epic",
+  "원신": "genshin",
 };
 
 const entries = [];

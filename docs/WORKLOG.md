@@ -159,6 +159,7 @@
 - **색인·수집 요청 후보(신규 페이지)**: `remote-support`, `device-test`, `inspection-report`, `as-center-finder`, `parts-support`, `hardware-pawnio-driver-guide` — 구글·네이버·Bing 요청 여부 미확인. 다른 장치에서 이미 요청했다면 알려 주세요.
 
 ## 작업 이력 (최신순)
+- 12/24 맥북: **게임 허브 2개 신설 + 로블록스 보강(사용자 지시)**. 원신(`game-genshin.html` 9항목, HoYoverse 고객센터 글은 사용자가 본문 전달, 2020 PC FAQ는 직접 확인), 에픽게임즈 런처(`game-epic.html` 10항목), 로블록스 6→14항목. 에픽·로블록스 공식 글은 Muse 앱이 읽은 요약 기준이며 IS-0009만 원문 대조함. 앞으로 게임 오류 자료 수집은 Muse로 진행(사용자 지시). 원신 4201·4302, 529·262·773 공식 정의는 없음.
 - 12/24 맥북: **게임 오류 보완 2차(사용자 지시)**. Steam 카드에 0x800711C7 표기, 마인크래프트 0x89245111 카드 추가(8→9, Microsoft GDK 오류 코드 문서·Q&A), 로블록스 773에 개발자 문서 접근 제어 설명(문서에 코드 번호는 없음). 보류: 마인크래프트 0x80004003(일반 오류)·437·C-0010·U-000, 로블록스 529·262 공식 근거. 원신·에픽 새 페이지는 공식 지원 사이트(support.hoyoverse.com, www.epicgames.com)가 자동 접근 403이라 근거 확보 전까지 보류. genshin.hoyoverse.com 2020년 PC FAQ만 읽힘.
 - 12/24 맥북: **Steam 게임 오류에 0x11C7(앱 제어 차단) 항목 추가(사용자 지시 '사이트 데이터 보완')**. `games-data.js`·`game-steam.html` 9→10개, 사이드바 개수 3곳, 캐시 토큰. 근거: Microsoft 지원 Smart App Control FAQ, App Control 이벤트 ID 문서. 0x11C7(4551)과 앱 제어의 연결은 Microsoft Q&A 수준이고 Valve 공식 설명은 없음(본문에 그렇게 표기). 보류: 스팀 2104·2107·-379, 로블록스 9982·1092는 공식 근거를 못 찾음. Roblox 도움말(en.help.roblox.com)은 자동 접근 403. 실제 Windows에서 재현하지 않음.
 - 12/23 맥북: 구글 색인 요청 12건 접수(2단계 9개 전부 + 3단계 5일차 3개), `event-msiinstaller-1033`에서 할당량 초과. 게임 허브 5곳(FC·오버워치·검은사막·로스트아크·서든)이 검사 때 '등록되어 있지 않음'으로 나와 1월 재비교 때 색인 여부도 확인. 상세는 `docs/google-index-request-history.md`.
