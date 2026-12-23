@@ -4281,14 +4281,14 @@ const gameErrors = [
     id: "steam-app-control-0x11c7",
     game: "Steam",
     category: "실행/보안",
-    errorCode: "0x11C7",
+    errorCode: "0x11C7 · 0x800711C7",
     title: "0x11C7이 표시되며 게임 실행이 차단되는 문제",
-    overview: "Steam에서 게임을 실행할 때 0x11C7이 표시되며 시작되지 않는 경우입니다. 0x11C7은 10진수로 4551이며, 이 번호는 \"애플리케이션 제어 정책이 이 파일을 차단했다\"(An Application Control policy has blocked this file)는 오류로 보고됩니다. Windows 11의 Smart App Control 같은 앱 제어 기능이 원인으로 자주 언급됩니다. 다만 Valve의 공식 설명은 찾지 못했고, Microsoft의 시스템 오류 코드 목록에서도 4551 항목은 확인하지 못했습니다.",
+    overview: "Steam에서 게임을 실행할 때 0x11C7이 표시되며 시작되지 않는 경우입니다. 0x800711C7은 같은 값을 Windows HRESULT 형식으로 쓴 것입니다. 0x11C7은 10진수로 4551이며, 이 번호는 \"애플리케이션 제어 정책이 이 파일을 차단했다\"(An Application Control policy has blocked this file)는 오류로 보고됩니다. Windows 11의 Smart App Control 같은 앱 제어 기능이 원인으로 자주 언급됩니다. 다만 Valve의 공식 설명은 찾지 못했고, Microsoft의 시스템 오류 코드 목록에서도 4551 항목은 확인하지 못했습니다.",
     causes: ["Smart App Control이 서명이 없거나 서명이 유효하지 않은 앱을 신뢰할 수 없는 것으로 판단해 차단한 경우 (Microsoft 지원 문서의 차단 기준)", "문서 외 가능성: 회사·학교 PC에 관리자가 설정한 앱 제어 정책이 실행 파일을 막는 경우", "문서 외 가능성: 새로 나왔거나 업데이트된 게임의 실행 파일에 서명이 없는 경우"],
     solutions: ["**1단계 - 무엇이 막았는지 확인 (Microsoft App Control 문서 기준):**\n① 이벤트 뷰어에서 응용 프로그램 및 서비스 로그 → Microsoft → Windows → CodeIntegrity → Operational을 엽니다.\n② 이벤트 ID 3077은 적용 중인 정책이 파일을 차단한 기록, 3076은 감사 모드에서 차단 대상이었던 기록, 3089는 그 파일의 서명 정보입니다.\n③ 이 설명은 App Control for Business 문서의 것이고, 문서에 Smart App Control은 따로 언급되어 있지 않습니다.", "**2단계 - 게임 업데이트와 파일 무결성 확인 (Steam 공식 절차):**\n① 게임과 Steam을 최신 상태로 업데이트합니다.\n② 라이브러리에서 게임 우클릭 → 속성 → 설치된 파일 → 게임 파일 무결성 확인을 실행합니다. 파일 손상 여부를 먼저 배제하기 위한 단계이며, 앱 제어 차단 자체를 푸는 방법은 아닙니다.", "**3단계 - 게임 개발사에 알리기 (Microsoft 지원 문서):**\n① Microsoft는 개발사에 유효한 서명을 적용해 달라고 요청하는 방법을 안내합니다.\n② 게임 이름, 오류 화면, 이벤트 3077에 나온 파일 이름을 함께 보냅니다.", "**4단계 - Smart App Control 상태 확인 (Microsoft 지원 문서):**\n① Windows 보안 앱의 설정에서 Smart App Control 상태를 확인합니다.\n② Microsoft 문서에 따르면 앱 하나만 예외로 허용하는 방법은 없습니다. 백신 검사 제외를 추가해도 Smart App Control 예외가 되지는 않습니다.\n③ 끄면 다른 앱에 대한 보호도 함께 사라지므로 먼저 권하지 않습니다. 파일 출처를 믿을 수 있는지 확인하고 직접 판단하세요. 최근 업데이트가 적용된 PC에서는 Windows를 다시 설치하지 않고 다시 켤 수 있다고 안내합니다(기기에서 지원하는 경우).\n④ 회사·학교 PC라면 임의로 바꾸지 말고 관리자에게 문의합니다."],
     officialSource: {"title": "Microsoft 지원: Smart App Control 자주 묻는 질문", "url": "https://support.microsoft.com/en-us/windows/smart-app-control-frequently-asked-questions-285ea03d-fa88-4d56-882e-6698afdb7003"},
     communityReports: [{"summary": "서명 관련 설치 파일이 4551 오류로 차단됐다는 Microsoft Q&A 글. 공식 문서가 아닌 질문·답변입니다.", "url": "https://learn.microsoft.com/en-us/answers/questions/6086348/trusted-signing-validly-signed-installer-blocked-b"}],
-    keywords: ["스팀 오류코드 0x11c7", "스팀 에러코드 0x11c7", "스팀 오류 0x11c7", "error 0x11C7", "Smart App Control 게임 차단", "application control policy has blocked this file"],
+    keywords: ["스팀 오류코드 0x11c7", "스팀 에러코드 0x11c7", "스팀 오류 0x11c7", "error 0x11C7", "0x800711c7", "오류 0x800711c7", "Smart App Control 게임 차단", "application control policy has blocked this file"],
     lastUpdated: "2026-12-24"
   },
   {
@@ -6778,6 +6778,20 @@ const gameErrors = [
     lastUpdated: "2026-12-04"
   },
   {
+    id: "mc-signin-0x89245111",
+    game: "마인크래프트",
+    category: "계정/로그인",
+    errorCode: "0x89245111",
+    title: "0x89245111 오류로 로그인이 안 되는 문제",
+    overview: "Minecraft Launcher에서 로그인할 때 0x89245111 오류(Swamp라는 코드 이름이 함께 보고됨)가 표시되는 경우입니다. Microsoft의 게임 개발 문서는 이 코드를 E_GAMEUSER_FAILED_TO_GET_TOKEN, 즉 \"토큰 요청 실패\"(The token request failed)로 정의합니다. 게임 파일보다 Microsoft 계정 로그인 과정의 문제에 가깝습니다.",
+    causes: ["인증 서비스의 일시적인 문제 (Microsoft Q&A에 2026년 6월 런처 업데이트 뒤 발생한 사례가 있음, 공식 문서 아님)", "런처·Microsoft Store·Xbox 앱의 로그인 계정이 서로 다른 경우 (문서 외 가능성)", "저장된 로그인 정보나 앱 캐시 문제 (문서 외 가능성)"],
+    solutions: ["**1단계 - 잠시 뒤 다시 시도하기 (Microsoft Q&A 사례 기준):**\n① 최근 런처가 업데이트됐고 다른 사람도 같은 시기에 겪고 있다면 서비스 쪽 문제일 수 있습니다.\n② Q&A의 2026년 6월 사례에는 이후 해결됐다는 답글이 있습니다. 다만 그 뒤에도 같은 코드를 보고한 글이 있습니다.", "**2단계 - 같은 계정으로 다시 로그인 (Minecraft 도움말의 계정 안내 참고):**\n① Minecraft Launcher, Xbox 앱, Microsoft Store에서 모두 로그아웃합니다.\n② PC를 다시 시작합니다.\n③ Minecraft를 구매한 같은 Microsoft 계정으로 세 곳에 로그인합니다.", "**3단계 - 런처 복구 (문서 외 일반 점검):**\n① 설정 → 앱 → 설치된 앱에서 Minecraft Launcher의 고급 옵션을 엽니다.\n② '복구'를 먼저 실행합니다.\n③ '원래대로'는 앱 데이터가 지워질 수 있으므로, 월드 저장 파일을 백업한 뒤에만 사용합니다.", "**4단계 - 고객지원에 문의 (문서 외 일반 점검):**\n① 오류 코드 0x89245111, 발생 시각, 위에서 해 본 방법을 적어 Minecraft 고객지원에 보냅니다."],
+    officialSource: {"title": "Microsoft Learn: GDK 오류 코드 (개발자용 문서)", "url": "https://learn.microsoft.com/en-us/gaming/gdk/docs/reference/errorcodes?view=gdk-2604"},
+    communityReports: [{"summary": "Microsoft Q&A의 0x89245111(Swamp) 질문과 답글. 공식 문서가 아닌 질문·답변입니다.", "url": "https://learn.microsoft.com/en-us/answers/questions/5910030/error-code-0x89245111-code-swamp"}],
+    keywords: ["마인크래프트 0x89245111", "마인크래프트 오류코드 0x89245111", "마인크래프트 로그인 오류 swamp", "minecraft 0x89245111"],
+    lastUpdated: "2026-12-24"
+  },
+  {
     id: "mc-launcher-license-0x803f8001",
     game: "마인크래프트",
     category: "계정/로그인",
@@ -7542,7 +7556,8 @@ const gameErrors = [
     overview: "Roblox 공식 지원 문서에서 이 코드를 정의한 페이지는 확인되지 않았습니다. 제3자 가이드(robloxdatabase.com)는 이동하려는 장소가 존재하지 않아 텔레포트가 실패한 오류로 분류하고, 다른 가이드는 대상 장소의 접근 제한으로 설명해 설명이 엇갈립니다. 어느 쪽이든 PC보다 이동 대상 경험의 상태와 관련이 있는 것으로 보고됩니다.",
     causes: [
       "이동하려는 장소가 삭제되었거나 비공개이거나 접근이 제한된 경우 (제3자 설명, 가이드마다 다름)",
-      "경험 제작자의 이동 설정 문제 (문서 외 일반 해석)"
+      "경험 제작자의 이동 설정 문제 (문서 외 일반 해석)",
+      "게임 제작자가 시작 장소가 아닌 곳의 직접 입장을 제한해 둔 경우 (Roblox 개발자 문서에 접근 제어 설정이 있음. 단, 문서에 코드 773은 나오지 않음)"
     ],
     solutions: [
       "**1단계 - 다른 경험은 되는지 구분 (문서 외 일반 점검):**\n① 같은 경험에 다시 접속해 보고, 다른 경험은 정상적으로 이동되는지 확인합니다.\n② 특정 경험에서만 반복되면 PC 문제가 아니라 그 경험의 문제일 가능성이 큽니다.",

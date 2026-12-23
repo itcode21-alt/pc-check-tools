@@ -5,7 +5,21 @@
   <link>https://itsvc.co.kr/</link>
   <description>부팅·블루스크린·USB 미인식 등 PC 증상 자가진단 가이드. 오류 코드·이벤트 로그·게임 오류·Windows 업데이트 문제를 실제 사례와 공식 자료로 확인하세요.</description>
   <language>ko-KR</language>
-  <lastBuildDate>Wed, 23 Dec 2026 16:54:16 GMT</lastBuildDate>
+  <lastBuildDate>Wed, 23 Dec 2026 17:42:54 GMT</lastBuildDate>
+  <item>
+    <title>마인크래프트 오류 모음 · 종료 코드 1 · 크래시 해결 | PC 윈도우 진단 센터</title>
+    <link>https://itsvc.co.kr/game-minecraft.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/game-minecraft.html</guid>
+    <description>마인크래프트에서 자주 보고되는 오류 9가지의 원인과 해결 순서를 정리했습니다. 종료 코드 1, 런처 업데이트 실패, 포지 모드 크래시 등 실제 사례 기준입니다.</description>
+    <pubDate>Wed, 23 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>로블록스 오류 모음 · 오류 코드 262·268·280·403·529·773 | PC 윈도우 진단 센터</title>
+    <link>https://itsvc.co.kr/game-roblox.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/game-roblox.html</guid>
+    <description>로블록스 PC에서 자주 보고되는 오류 코드 6가지(262·268·280·403·529·773)의 원인과 해결 순서를 정리했습니다. 268·280·403은 Roblox 공식 지원 문서 기준이고, 262·529·773은 공식 정의가 없어 제3자 보고 기준입니다.</description>
+    <pubDate>Wed, 23 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
   <item>
     <title>Steam 오류 모음 · Disk Write Error · Content File Locked | PC 윈도우 진단 센터</title>
     <link>https://itsvc.co.kr/game-steam.html</link>
@@ -385,13 +399,6 @@
     <pubDate>Wed, 09 Dec 2026 15:00:00 GMT</pubDate>
   </item>
   <item>
-    <title>로블록스 오류 모음 · 오류 코드 262·268·280·403·529·773 | PC 윈도우 진단 센터</title>
-    <link>https://itsvc.co.kr/game-roblox.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/game-roblox.html</guid>
-    <description>로블록스 PC에서 자주 보고되는 오류 코드 6가지(262·268·280·403·529·773)의 원인과 해결 순서를 정리했습니다. 268·280·403은 Roblox 공식 지원 문서 기준이고, 262·529·773은 공식 정의가 없어 제3자 보고 기준입니다.</description>
-    <pubDate>Sun, 06 Dec 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
     <title>윈도우 업데이트 후 인터넷 안 될 때 해결 가이드</title>
     <link>https://itsvc.co.kr/windows-update-network-broken.html</link>
     <guid isPermaLink="true">https://itsvc.co.kr/windows-update-network-broken.html</guid>
@@ -557,13 +564,6 @@
     <link>https://itsvc.co.kr/error-code-0x000000b4.html</link>
     <guid isPermaLink="true">https://itsvc.co.kr/error-code-0x000000b4.html</guid>
     <description>0x000000B4 — 그래픽 드라이버(NVIDIA, AMD, Intel GPU 드라이버)가 초기화에 실패했을 때 발생하며, 주로 게임 실행 중에 나타납니다. 점검 순서와 실제 해결 사례를 함께 확인하세요.</description>
-    <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>0x000000BE · ATTEMPTED_WRITE_TO_READONLY_MEMORY | PC 윈도우 진단 센터</title>
-    <link>https://itsvc.co.kr/error-code-0x000000be.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/error-code-0x000000be.html</guid>
-    <description>0x000000BE — 드라이버나 커널 모드 코드가 읽기 전용으로 보호된 메모리 영역에 쓰기를 시도했을 때 나타나는 코드로, 드라이버 결함이 주요 원인일 수 있습니다. 점검 순서와 실제 해결 사례를 함께 확인하세요.</description>
     <pubDate>Wed, 02 Dec 2026 15:00:00 GMT</pubDate>
   </item>
 </channel>
