@@ -4052,7 +4052,7 @@ window.SITE_DATA = {
     },
     {
       id: "162", source: "Volmgr", level: "error", urgency: "repeat-check",
-      summary: "볼륨 관리자가 크래시 덤프 파일을 만드는 데 실패했다는 기록으로, 실제로는 예기치 않은 종료·재부팅과 함께 나타나는 경우가 많습니다.", conditions: ["갑작스러운 재부팅이나 강제 종료 뒤", "랜덤하게(며칠 간격으로) 전원이 꺼진 뒤"], causes: ["전원 공급(PSU) 불안정", "메인보드 칩셋 드라이버가 오래된 경우", "덤프 파일을 저장할 디스크 공간이나 페이지 파일 설정이 부족한 경우"], checks: ["같은 시각의 Kernel-Power(41)·WHEA 이벤트를 함께 확인하세요.", "메인보드 제조사 홈페이지에서 칩셋 드라이버를 최신 버전으로 업데이트하세요.", "설정 > 시스템 > 정보 > 고급 시스템 설정에서 가상 메모리(페이지 파일) 크기가 충분한지 확인하세요."], warnings: ["이 이벤트 자체가 원인을 확정하지는 않습니다 — 함께 나타난 다른 하드웨어 이벤트와 비교하세요."], relatedCodes: ["0x00000124"], relatedGuides: ["hardware-overheat-shutdown.html", "hardware-no-power.html"], detailPage: "event-volmgr-162.html"
+      summary: "볼륨 관리자가 크래시 덤프 파일을 생성했다는 기록으로(생성 실패는 161), 실제로는 예기치 않은 종료·재부팅과 함께 나타나는 경우가 많습니다.", conditions: ["갑작스러운 재부팅이나 강제 종료 뒤", "랜덤하게(며칠 간격으로) 전원이 꺼진 뒤"], causes: ["전원 공급(PSU) 불안정", "메인보드 칩셋 드라이버가 오래된 경우"], checks: ["같은 시각의 Kernel-Power(41)·WHEA 이벤트를 함께 확인하세요.", "메인보드 제조사 홈페이지에서 칩셋 드라이버를 최신 버전으로 업데이트하세요.", "설정 > 시스템 > 정보 > 고급 시스템 설정에서 가상 메모리(페이지 파일) 크기가 충분한지 확인하세요."], warnings: ["이 이벤트 자체가 원인을 확정하지는 않습니다 — 함께 나타난 다른 하드웨어 이벤트와 비교하세요."], relatedCodes: ["0x00000124"], relatedGuides: ["hardware-overheat-shutdown.html", "hardware-no-power.html"], detailPage: "event-volmgr-162.html"
     },
     {
       id: "161", source: "Volmgr", level: "error", urgency: "repeat-check",

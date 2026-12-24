@@ -229,20 +229,20 @@ export const eventEn4 = {
     ko: "event-volmgr-162.html",
     source: "Volmgr", id: "162", area: "Power & shutdown",
     title: "Volmgr Event 162: Random Shutdowns and Reboots",
-    desc: "Volmgr 162 is the volume manager's record of the result (success or failure) of creating a dump file after a crash. In practice it often appears with unexpected shutdowns and reboots.",
-    lead: "162 is the volume manager's record of the result of creating a crash dump file. Even when the message says the dump file was created successfully, the level is still shown as an error, because the real point of the record is that there was an abnormal shutdown just before.",
+    desc: "Volmgr 162 is the volume manager's record that a dump file was created after a crash (event 161 records a failure). In practice it often appears with unexpected shutdowns and reboots.",
+    lead: "162 is the volume manager's record that a crash dump file was created. The message says the dump file was created successfully, yet the level is shown as an error, because the real point of the record is that there was an abnormal shutdown just before.",
     body: [
       "In practice it often appears with an unexpected reboot or a random power-off, so it is used as a clue to narrow the cause of the shutdown. In most cases the event is not the cause but a by-product of the shutdown.",
-      "If the pattern is fine for several days and then reproduces in a cluster, suspect intermittent instability of the power supply itself before a dump-creation failure. Looking at it together with Kernel-Power 41 and WHEA events at the same time brings you closer to the real cause."
+      "If the pattern is fine for several days and then reproduces in a cluster, suspect intermittent instability of the power supply rather than the dump record. Looking at it together with Kernel-Power 41 and WHEA events at the same time brings you closer to the real cause."
     ],
     sections: [
       ["What happened with 162 matters more than 162 itself", [
-        "162 records the result of creating a crash dump file, whether it succeeded or failed. The fact that a dump was attempted means the system shut down abnormally just before, so what you really investigate is that event, not 162.",
+        "162 records that a crash dump file was created. The fact that a dump exists means the system shut down abnormally just before, so what you really investigate is that event, not 162.",
         "If no dump is left, analysing the cause becomes difficult, so a goal of this page is also to normalise the page file and dump settings so that a dump is kept next time."
       ]]
     ],
     conditions: ["After a sudden reboot or a forced shutdown", "After the power went off randomly, days apart"],
-    causes: ["Unstable power supply (PSU)", "An old motherboard chipset driver", "Too little disk space or too small a page-file setting to save the dump file"],
+    causes: ["Unstable power supply (PSU)", "An old motherboard chipset driver"],
     checks: [
       "Check the interruption event at the same time: look at Kernel-Power 41 and the WHEA records together. 162 is the result, and the event is what you investigate.",
       "Check the page-file setting: in Settings → System → About → Advanced system settings → Performance Settings → Advanced → Virtual memory, see whether automatic management is on. If there is no page file or it is too small, a dump cannot be created.",
@@ -251,7 +251,7 @@ export const eventEn4 = {
     ],
     caution: ["This event alone does not confirm the cause. Compare it with other hardware events that appeared together."],
     faqs: [
-      ["Does Volmgr 162 mean the storage device has failed?", "It is closer to a record that dump creation failed at the time of an unexpected shutdown than a storage problem. Instead of concluding it is a storage problem, check other events at the same time (Kernel-Power, WHEA)."],
+      ["Does Volmgr 162 mean the storage device has failed?", "It is not evidence of that. 162 records that a dump file was created after a system crash; a dump-creation failure is recorded as 161. Instead of concluding it is a storage problem, check other events at the same time (Kernel-Power, WHEA)."],
       ["It reproduces randomly every few days. Is this event related?", "Yes, it is a common combination. This event is often recorded together when the cause is hardware that shows up intermittently with temperature or vibration, such as the PSU or a power connector."]
     ],
     refs: [],

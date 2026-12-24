@@ -8,9 +8,9 @@
   <meta name="description" content="Volmgr 이벤트 162는 볼륨 관리자가 크래시 이후 덤프 파일을 만든 결과를 남기는 기록으로 예기치 않은 종료·재부팅과 함께 나타나는 경우가 많습니다. 162 자체보다 함께 난 사건을 중심으로 점검합니다.">
   <meta name="author" content="아이티에스">
   <link rel="canonical" href="https://itsvc.co.kr/event-volmgr-162.html">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Volmgr 162 랜덤 종료·재부팅 점검","description":"Volmgr 이벤트 162는 볼륨 관리자가 크래시 이후 덤프 파일을 만든 결과를 남기는 기록으로 예기치 않은 종료·재부팅과 함께 나타나는 경우가 많습니다. 162 자체보다 함께 난 사건을 중심으로 점검합니다.","url":"https://itsvc.co.kr/event-volmgr-162.html","mainEntityOfPage":"https://itsvc.co.kr/event-volmgr-162.html","inLanguage":"ko-KR","datePublished":"2026-07-19","dateModified":"2026-07-25","author":{"@type":"Organization","name":"PC 윈도우 진단 센터","url":"https://itsvc.co.kr/about.html"},"publisher":{"@type":"Organization","name":"PC 윈도우 진단 센터","url":"https://itsvc.co.kr/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Volmgr 162 랜덤 종료·재부팅 점검","description":"Volmgr 이벤트 162는 볼륨 관리자가 크래시 이후 덤프 파일을 만든 결과를 남기는 기록으로 예기치 않은 종료·재부팅과 함께 나타나는 경우가 많습니다. 162 자체보다 함께 난 사건을 중심으로 점검합니다.","url":"https://itsvc.co.kr/event-volmgr-162.html","mainEntityOfPage":"https://itsvc.co.kr/event-volmgr-162.html","inLanguage":"ko-KR","datePublished":"2026-07-19","dateModified":"2026-12-24","author":{"@type":"Organization","name":"PC 윈도우 진단 센터","url":"https://itsvc.co.kr/about.html"},"publisher":{"@type":"Organization","name":"PC 윈도우 진단 센터","url":"https://itsvc.co.kr/"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://itsvc.co.kr/"},{"@type":"ListItem","position":2,"name":"가이드","item":"https://itsvc.co.kr/guides.html"},{"@type":"ListItem","position":3,"name":"이벤트 코드 목록","item":"https://itsvc.co.kr/event-codes-index.html"},{"@type":"ListItem","position":4,"name":"Volmgr 162 랜덤 종료·재부팅 점검","item":"https://itsvc.co.kr/event-volmgr-162.html"}]}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Volmgr 162가 뜨면 저장장치가 고장난 건가요?","acceptedAnswer":{"@type":"Answer","text":"저장장치 자체보다는 예기치 않은 종료 시점에 덤프 파일 생성이 실패했다는 기록에 가깝습니다. 저장장치 문제로 단정하기보다 같은 시각의 다른 이벤트(Kernel-Power, WHEA)를 함께 확인하세요."}},{"@type":"Question","name":"랜덤하게 며칠 간격으로 재현되는데 이 이벤트와 관련이 있나요?","acceptedAnswer":{"@type":"Answer","text":"네, 흔한 조합입니다. PSU나 전원 커넥터처럼 온도·진동에 따라 간헐적으로 나타나는 하드웨어 원인일 때 이 이벤트가 함께 기록되는 경우가 많습니다."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Volmgr 162가 뜨면 저장장치가 고장난 건가요?","acceptedAnswer":{"@type":"Answer","text":"그렇게 볼 근거가 아닙니다. 162는 시스템 중단 뒤 덤프 파일이 만들어졌다는 기록이고, 덤프 생성 실패는 161로 남습니다. 저장장치 문제로 단정하기보다 같은 시각의 다른 이벤트(Kernel-Power, WHEA)를 함께 확인하세요."}},{"@type":"Question","name":"랜덤하게 며칠 간격으로 재현되는데 이 이벤트와 관련이 있나요?","acceptedAnswer":{"@type":"Answer","text":"네, 흔한 조합입니다. PSU나 전원 커넥터처럼 온도·진동에 따라 간헐적으로 나타나는 하드웨어 원인일 때 이 이벤트가 함께 기록되는 경우가 많습니다."}}]}</script>
   <meta property="og:title" content="Volmgr 162 랜덤 종료·재부팅 점검">
   <meta property="og:description" content="Volmgr 이벤트 162는 볼륨 관리자가 크래시 이후 덤프 파일을 만든 결과를 남기는 기록으로 예기치 않은 종료·재부팅과 함께 나타나는 경우가 많습니다. 162 자체보다 함께 난 사건을 중심으로 점검합니다.">
   <meta property="og:type" content="article">
@@ -49,14 +49,14 @@
     <article class="section">
       <p class="eyebrow">이벤트 ID 162</p>
 <h2>Volmgr 162 랜덤 종료·재부팅 점검</h2>
-      <p class="lead">볼륨 관리자가 크래시 이후 덤프 파일을 생성한 결과(성공 또는 실패)를 남기는 기록으로, 실제로는 예기치 않은 종료·재부팅과 함께 나타나는 경우가 많습니다.</p>
-      <p>162는 볼륨 관리자가 크래시 덤프 파일 생성 결과를 남기는 기록입니다. 메시지가 "덤프 파일 생성에 성공했습니다"로 남아 있어도 수준(Level)은 여전히 <strong>오류</strong>로 표시되는데, 이는 덤프 생성 자체의 성패보다 그 직전에 비정상 종료가 있었다는 사실이 기록의 핵심이기 때문입니다.
+      <p class="lead">볼륨 관리자가 크래시 이후 덤프 파일을 생성했다는 기록으로(생성 실패는 <a href="event-volmgr-161.html">161</a>), 실제로는 예기치 않은 종료·재부팅과 함께 나타나는 경우가 많습니다.</p>
+      <p>162는 볼륨 관리자가 크래시 덤프 파일을 생성했다는 기록입니다. 메시지는 "덤프 파일 생성에 성공했습니다"인데도 수준(Level)은 <strong>오류</strong>로 표시되는데, 이는 덤프 생성보다 그 직전에 비정상 종료가 있었다는 사실이 기록의 핵심이기 때문입니다.
         <a href="assets/evtx-volmgr-162-dumpsuccess.jpg" target="_blank" rel="noopener" class="guide-image-link"><img src="assets/evtx-volmgr-162-dumpsuccess.webp" alt="이벤트 뷰어에서 이벤트 162, volmgr 속성 창을 연 화면. 덤프 파일 생성에 성공했습니다 라는 메시지가 표시되어 있지만 수준은 오류로 기록되어 있다" loading="lazy" width="626" height="438" class="guide-image"></a>
       </p>
 <div class="ad-unit" style="margin:20px 0"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9907102461716567" data-ad-slot="5782540132" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
 
       <p>실제로는 예기치 않은 재부팅이나 랜덤한 전원 꺼짐과 함께 나타나는 경우가 많아 종료 원인을 좁히는 단서로 쓰입니다. 이벤트 자체가 원인이 아니라 종료 시점의 부산물인 경우가 대부분입니다.</p>
-      <p>며칠은 멀쩡하다가 한 번씩 몰아서 재현되는 패턴이라면, 덤프 생성 실패보다 전원 공급 자체의 간헐적 불안정을 먼저 의심하는 것이 낫습니다. 같은 시각의 Kernel-Power 41, WHEA 이벤트와 함께 놓고 봐야 정확한 원인에 가까워집니다.</p>
+      <p>며칠은 멀쩡하다가 한 번씩 몰아서 재현되는 패턴이라면, 덤프 기록보다 전원 공급 자체의 간헐적 불안정을 먼저 의심하는 것이 낫습니다. 같은 시각의 Kernel-Power 41, WHEA 이벤트와 함께 놓고 봐야 정확한 원인에 가까워집니다.</p>
       <h3>발생 조건</h3>
       <ul class="mini-list">
           <li>갑작스러운 재부팅이나 강제 종료 뒤</li>
@@ -66,10 +66,9 @@
       <ul class="mini-list">
           <li>전원 공급(PSU) 불안정</li>
           <li>메인보드 칩셋 드라이버가 오래된 경우</li>
-          <li>덤프 파일을 저장할 디스크 공간이나 페이지 파일 설정이 부족한 경우</li>
       </ul>
       <h3>162 자체보다 함께 난 사건이 중요합니다</h3>
-      <p>162는 <strong>크래시 덤프 파일 생성 결과</strong>를 담은 기록으로, 성공·실패 여부와 관계없이 남습니다. 덤프를 만들려 했다는 것 자체가 그 직전에 시스템이 비정상 종료됐다는 뜻이므로, 실제 조사 대상은 162가 아니라 <em>그 사건</em>입니다.</p><p>덤프가 남지 않으면 원인 분석이 어려워지므로, 페이지 파일과 덤프 설정을 정상화해 다음 발생 때는 덤프가 남도록 준비해 두는 것도 이 페이지의 목표입니다.</p>
+      <p>162는 <strong>크래시 덤프 파일이 생성됐다</strong>는 기록입니다. 덤프가 만들어졌다는 것 자체가 그 직전에 시스템이 비정상 종료됐다는 뜻이므로, 실제 조사 대상은 162가 아니라 <em>그 사건</em>입니다.</p><p>만들어진 덤프는 <a href="minidump-analyzer.html">미니덤프 분석기</a>로 확인할 수 있습니다. 덤프가 남지 않으면 원인 분석이 어려워지므로, 페이지 파일과 덤프 설정을 정상화해 다음 발생 때는 덤프가 남도록 준비해 두는 것도 이 페이지의 목표입니다.</p>
       <h3>점검 순서</h3>
       <ol class="mini-list">
           <li><strong>같은 시각의 중단 사건 확인</strong> — <a href="event-kernel-power-41.html">Kernel-Power 41</a>과 WHEA 기록을 함께 봅니다. 162는 결과이고 조사 대상은 그 사건입니다.</li>
@@ -86,11 +85,11 @@
       <div class="link-list"><a href="event-power-sleep-wake.html">이벤트 1·42 · 절전 복귀 원인 대조</a><a href="event-eventlog-6005.html">EventLog 6005 · 이벤트 로그 서비스 시작</a><a href="event-eventlog-6006.html">EventLog 6006 · 정상 종료로 중지</a><a href="event-eventlog-6013.html">EventLog 6013 · 시스템 가동 시간</a><a href="event-kernel-power-41.html">Kernel-Power 41 · 정상 종료 없이 재부팅</a><a href="event-codes-index.html">전체 이벤트 코드 목록</a></div>
       <h3>자주 묻는 질문</h3>
       <ul class="mini-list">
-          <li><strong>Volmgr 162가 뜨면 저장장치가 고장난 건가요?</strong> 저장장치 자체보다는 예기치 않은 종료 시점에 덤프 파일 생성이 실패했다는 기록에 가깝습니다. 저장장치 문제로 단정하기보다 같은 시각의 다른 이벤트(Kernel-Power, WHEA)를 함께 확인하세요.</li>
+          <li><strong>Volmgr 162가 뜨면 저장장치가 고장난 건가요?</strong> 그렇게 볼 근거가 아닙니다. 162는 시스템 중단 뒤 덤프 파일이 만들어졌다는 기록이고, 덤프 생성 실패는 161로 남습니다. 저장장치 문제로 단정하기보다 같은 시각의 다른 이벤트(Kernel-Power, WHEA)를 함께 확인하세요.</li>
           <li><strong>랜덤하게 며칠 간격으로 재현되는데 이 이벤트와 관련이 있나요?</strong> 네, 흔한 조합입니다. PSU나 전원 커넥터처럼 온도·진동에 따라 간헐적으로 나타나는 하드웨어 원인일 때 이 이벤트가 함께 기록되는 경우가 많습니다.</li>
       </ul>
       <p class="lang-switch"><a href="en/event-volmgr-162.html" hreflang="en" lang="en">English version</a></p>
-      <p class="muted">최종 검토일: 2026-07-25</p>
+      <p class="muted">최종 검토일: 2026-12-24</p>
       <p><a href="diagnostic.html#diagnostic-event">이벤트 뷰어 진단 도구에서 확인하기</a></p>
     <div class="ad-unit" style="margin:20px 0"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9907102461716567" data-ad-slot="1101059097" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
 </article>
@@ -128,7 +127,7 @@
     <p class="footer-links"><a href="about.html">소개</a> · <a href="editorial-policy.html">작성 기준</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="terms.html">이용약관</a> · <a href="games-diagnostic.html">게임</a> · <a href="nas-diagnostic.html">NAS</a> · <a href="community-cases.html">해결 사례</a> · <a href="remote-support.html">원격지원</a> · <a href="contact.html">문의</a> · <a href="https://blog.naver.com/itcode21" target="_blank" rel="noopener">블로그</a></p>
   </footer>
   <script defer src="site.js?v=hubs-20261224d"></script>
-  <script defer src="search-index.js?v=hubs-20261224d"></script>
+  <script defer src="search-index.js?v=volmgr162-20261224a"></script>
   <script defer src="event-detail.js?v=ed-20261119b"></script>
   <script defer src="ui-init.js?v=toc-title-20261220"></script>
   <script defer src="search-core.js"></script>
