@@ -2123,6 +2123,29 @@
         if (/(교체|분해|납땜|서비스\s*센터|A\/S)/.test(checksText)) level = "방문 권장";
         return { level, hint: levels[level], own: true };
       })();
+      // 정적 본문(STATIC_FALLBACK)에 손으로 적은 "최종 검토일"은 아래 덮어쓰기로 사라지므로 먼저 읽어 둔다.
+      const reviewedDate = ((detailRoot.textContent || "").match(/최종 검토일:\s*(\d{4}-\d{2}-\d{2})/) || [])[1] || "";
+      // 코드별 바로가기(data.js codeJump: { prefix: "VAN", note }): decisionSteps 조건 문장에 적힌 번호만 뽑아
+      // 각 단계에 고정 id(#van-9001, 음수는 #van-m104)를 붙이고, 본문 앞에 "내 코드 찾기" 목록을 만든다.
+      const jumpPrefix = code.codeJump && code.codeJump.prefix;
+      const stepCodeIds = (condition) => {
+        if (!jumpPrefix) return [];
+        const m = String(condition).match(new RegExp(`${jumpPrefix}\\s*(-?\\d+(?:·-?\\d+)*)`));
+        return m ? m[1].split("·").map((n) => ({ n, id: `${jumpPrefix.toLowerCase()}-${n.startsWith("-") ? `m${n.slice(1)}` : n}` })) : [];
+      };
+      const jumpCodes = (() => {
+        const seen = new Map();
+        (code.decisionSteps || []).forEach((item) => stepCodeIds(item.condition).forEach((c) => { if (!seen.has(c.id)) seen.set(c.id, c); }));
+        return [...seen.values()].sort((a, b) => Number(a.n) - Number(b.n));
+      })();
+      const renderCodeJump = () => jumpCodes.length ? `
+        <nav class="code-jump" aria-label="내 코드 찾기">
+          <details${window.matchMedia("(min-width: 768px)").matches ? " open" : ""}>
+            <summary><h3>내 코드 찾기 <span class="muted">(${jumpPrefix} 코드 ${jumpCodes.length}개)</span></h3></summary>
+            <p class="muted">화면에 뜬 ${jumpPrefix} 번호를 누르면 그 코드의 안내로 이동합니다.${code.codeJump.note ? ` ${code.codeJump.note}` : ""}</p>
+            <ul class="code-jump-list">${jumpCodes.map((c) => `<li><a href="#${c.id}">${jumpPrefix} ${c.n}</a></li>`).join("")}</ul>
+          </details>
+        </nav>` : "";
       detailRoot.innerHTML = `
         <p class="eyebrow">에러 코드 상세</p>
         <div class="code-heading">
@@ -2151,6 +2174,7 @@
         </section>`;
         })()}
         ${(code.gameHubs || []).length ? "" : renderQuickAnswer(code)}
+        ${renderCodeJump()}
         ${code.screenshot ? `<a href="${code.screenshot.src}" target="_blank" rel="noopener" class="guide-image-link"><img src="${code.screenshot.src}" alt="${code.screenshot.alt}" loading="lazy" width="${code.screenshot.width}" height="${code.screenshot.height}" class="guide-image"></a>` : ""}
         ${renderErrorCaptures(code.captures, "top")}
         ${overviewText ? `<p class="detail-overview">${overviewText}</p>` : ""}
@@ -2177,7 +2201,7 @@
         ${(code.decisionSteps && code.decisionSteps.length) ? `
         <section class="card">
           <h3>확인 결과에 따른 다음 단계</h3>
-          <ol class="decision-flow">${code.decisionSteps.map((item, index) => `<li><span class="flow-step">${index + 1}</span><div><strong>${item.condition}</strong><p>${item.action}</p></div></li>`).join("")}</ol>
+          <ol class="decision-flow">${code.decisionSteps.map((item, index) => { const ids = stepCodeIds(item.condition); return `<li${ids.length ? ` id="${ids[0].id}"` : ""}>${ids.slice(1).map((c) => `<span id="${c.id}" class="code-anchor"></span>`).join("")}<span class="flow-step">${index + 1}</span><div><strong>${item.condition}</strong><p>${item.action}</p>${item.more ? `<p class="decision-more"><a href="${item.more.href}">${item.more.label} →</a></p>` : ""}</div></li>`; }).join("")}</ol>
         </section>` : ""}
         ${renderGameHubs(code.gameHubs)}
         ${renderCommunityCases(code.communityCases)}
@@ -2245,6 +2269,7 @@
             </details>
           `).join("")}</div>
         </section>` : ""}
+        ${reviewedDate ? `<p class="muted review-date">최종 검토일: ${reviewedDate}</p>` : ""}
         <section class="card code-feedback" data-code-feedback>
           <h3>해결되셨나요?</h3>
           <div class="code-feedback-buttons">
@@ -2260,6 +2285,21 @@
       `;
       placeInContentAd(detailRoot, ".error-context-card");
       hydrateCategoryShopLink(detailRoot, kind);
+      // 본문을 스크립트로 그리므로 브라우저의 기본 #앵커 이동이 먼저 끝나 버린다. 그린 뒤에 한 번 더 이동한다.
+      const focusHashTarget = () => {
+        const id = decodeURIComponent(window.location.hash.slice(1));
+        const target = id && detailRoot.querySelector(`[id="${id.replace(/"/g, "")}"]`);
+        if (!target) return;
+        const li = target.closest("li") || target;
+        li.classList.add("is-target");
+        li.scrollIntoView({ block: "start" });
+      };
+      if (jumpCodes.length) {
+        requestAnimationFrame(focusHashTarget);
+        // 광고·이미지가 늦게 자리를 잡으면 위치가 밀리므로 다 불러온 뒤 한 번 더 맞춘다.
+        window.addEventListener("load", () => setTimeout(focusHashTarget, 300), { once: true });
+        window.addEventListener("hashchange", () => { detailRoot.querySelectorAll(".is-target").forEach((el) => el.classList.remove("is-target")); focusHashTarget(); });
+      }
       // 명령어 복사: 브라우저 클립보드에 해당 명령어만 복사한다(서버로 보내는 값 없음).
       // 점검 단계 버튼: 서버로 보내는 값 없이 화면의 열림 상태만 바꾼다.
       const stepsRoot = detailRoot.querySelector("#error-first-checks");

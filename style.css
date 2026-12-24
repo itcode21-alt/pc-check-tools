@@ -6019,3 +6019,18 @@ details.code-analysis-guide:not([open]) { padding-top: 0; padding-bottom: 0; }
 
 /* 홈 '나머지 게임 보기' 버튼: 흰 배경 고정 때문에 다크 모드에서 글자가 안 보이던 문제 */
 .home-games-more > summary { background: var(--panel, #fff); }
+
+/* 오류 코드 페이지: 코드별 바로가기(내 코드 찾기)와 최종 검토일 */
+.code-jump-list { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; padding: 0; list-style: none; }
+.code-jump { margin: 16px 0; }
+.code-jump-list li { margin: 0; padding: 0; line-height: 1.4; }
+.code-jump-list li::before { content: none; }
+@media (max-width: 560px) { .code-jump-list { gap: 5px; } .code-jump-list a { padding: 3px 8px; font-size: 13px; } }
+.code-jump-list a { display: inline-block; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.code-jump-list a:hover, .code-jump-list a:focus-visible { border-color: currentColor; }
+.decision-flow li, .code-anchor { scroll-margin-top: 160px; }
+.decision-flow li.is-target { outline: 2px solid var(--line-strong, #94a3b8); outline-offset: 4px; border-radius: 8px; }
+.review-date { margin: 8px 0 16px; }
+.code-jump summary { cursor: pointer; list-style: revert; }
+.code-jump summary h3 { display: inline; margin: 0; }
+.code-jump summary .muted { font-size: 14px; font-weight: 600; }
