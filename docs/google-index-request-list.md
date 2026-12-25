@@ -1,6 +1,6 @@
 # 구글 서치 콘솔 색인 요청 목록
 
-마지막 갱신: 2026-12-24 · 1·2단계 대기 없음 · 3단계 7일차 `event-service-7045`부터 이어서(남은 25개, 10일차까지)
+마지막 갱신: 2026-12-25 · 1단계 대기 없음 · 2단계 대기 2개 · 3단계 7일차 `event-service-7045`부터 이어서(남은 25개, 10일차까지)
 
 이 파일 하나로 어느 PC에서든 이어서 할 수 있게 정리했습니다. 지난 기록은 [google-index-request-history.md](google-index-request-history.md)에 있습니다.
 
@@ -36,9 +36,10 @@ git pull 한 뒤 docs/google-index-request-list.md 를 읽고, 대기 목록을 
 ### 2단계 · 등록된 뒤 본문이 바뀐 페이지
 12/24에 대기 목록을 모두 처리했습니다. 본문을 크게 고치면 여기에 전체 주소를 적습니다.
 
-12/25 제목·설명·코드 목록 변경(마지막 크롤링이 12/25보다 앞설 때만 요청):
+12/25 변경 2개(위: 44초 영상 삽입, 아래: 제목·설명·코드 목록 변경. 마지막 크롤링이 12/25보다 앞설 때만 요청):
 
 ```
+https://itsvc.co.kr/windows-bitlocker-recovery-key.html
 https://itsvc.co.kr/error-code-vanguard-error.html
 ```
 
