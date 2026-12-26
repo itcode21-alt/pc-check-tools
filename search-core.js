@@ -107,6 +107,9 @@ window.siteSearchQuery = (() => {
         }
         if (best < 0) {
           if (variants.optional) continue;
+          // 영문·숫자 토큰(dhcp, ip, 0x… 등)은 검색어의 핵심이라 빠진 단어로 허용하지 않는다
+          // ("dhcp 서버에 연결할 수 없습니다"가 dhcp 없는 롤 서버 오류로 가던 문제, 2026-12-27).
+          if (allowMissing && variants.required) { missing = allowMissing + 1; break; }
           missing += 1;
           if (missing > allowMissing) break;
           continue;
@@ -147,7 +150,13 @@ window.siteSearchQuery = (() => {
       if (byCode.length) return byCode;
     }
     // 2) 그래도 없으면 3단어 이상일 때 한 단어가 빠진 결과까지 허용한다("dhcp 서버를 찾을 수 없다").
-    if (tokens.length >= 3) return runSearch(tokens.map(toVariants), index, 1);
+    if (tokens.length >= 3) {
+      return runSearch(tokens.map((t) => {
+        const v = toVariants(t);
+        if (/[a-z0-9]/.test(t)) v.required = true;
+        return v;
+      }), index, 1);
+    }
     return [];
   };
 })();

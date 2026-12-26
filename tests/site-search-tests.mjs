@@ -52,6 +52,11 @@ const CASES = [
   ["VAN 135", "error-code-vanguard-error.html#van-133"],
   ["메이플 실행 오류", "error-code-maplestory-error.html"],
   ["세마포 제한시간", "error-code-0x80070079.html"],
+  ["dhcp 서버를 찾을 수 없다", "event-dhcp-client-1001.html"],
+  ["DHCP 서버를 찾을 수 없음", "event-dhcp-client-1001.html"],
+  ["ip 주소를 받지 못함", "event-dhcp-client-1001.html"],
+  ["169.254", "event-dhcp-client-1001.html"],
+  ["dhcp 서버에 연결할 수 없습니다", "event-dhcp-client-1001.html"],
   ["critical process died", "windows-bsod-critical-process.html"],
   ["윈도우 업데이트 후 인터넷 안됨", "windows-update-network-broken.html"],
 ];
