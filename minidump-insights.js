@@ -245,6 +245,9 @@
 
   const LIKE_CLASS = { '높음': 'hi', '중간': 'mid', '낮음': '' };
 
+  /** 후보가 하나뿐이거나 근거가 약하면 비중이 늘 크게 나와 확정처럼 보인다. 서버가 준 문구가 있으면 % 대신 보여 준다. */
+  const shareText = (c, pct) => c.shareLabel || `${pct}%`;
+
   function renderCandidates(v) {
     const list = v.candidates || [];
     if (!list.length) return '';
@@ -252,7 +255,7 @@
     const cards = list.map((c, idx) => `
       <details class="cand-card" ${idx === 0 ? 'open' : ''}>
         <summary><span class="vd-likelihood ${LIKE_CLASS[c.likelihood] || ''}">${esc(c.likelihood)}</span>
-          <b>${esc(c.title)}</b><span class="cand-share">${esc(c.sharePercent)}%</span></summary>
+          <b>${esc(c.title)}</b><span class="cand-share">${esc(shareText(c, c.sharePercent))}</span></summary>
         <div class="cand-body">
           <h5>판단 근거</h5>${ul(c.reasons)}
           <h5>반대 근거·불확실성</h5>${ul(c.counterEvidence)}
@@ -380,7 +383,7 @@
     ckVerdict = v;
     const list = mergedChecklists(v);
     const risks = (v && v.componentRisk) || [];
-    const riskRows = risks.slice(0, 5).map((r) => `<tr><td><b>${esc(r.title)}</b></td><td>${esc(r.level)}</td><td>${esc(r.evidenceLevel)}</td><td>${esc(r.relativeScore)}%</td></tr>`).join('');
+    const riskRows = risks.slice(0, 5).map((r) => `<tr><td><b>${esc(r.title)}</b></td><td>${esc(r.level)}</td><td>${esc(r.evidenceLevel)}</td><td>${esc(shareText(r, r.relativeScore))}</td></tr>`).join('');
     const riskSummary = riskRows ? `<div class="ev-table-wrap"><table class="ev-table"><thead><tr><th>부품·경로</th><th>상대 의심도</th><th>증거 수준</th><th>비중</th></tr></thead><tbody>${riskRows}</tbody></table></div><p class="vd-note">비중은 현재 입력된 증거 안에서의 상대 점수이며 실제 고장 확률이 아닙니다.</p>` : '';
     const hold = v && v.verdictOnHold && v.holdReason ? `<p class="ck-hold"><b>판정 보류</b> ${esc(v.holdReason)}</p>` : '';
     if (!list.length) return hold ? `<section class="in-card" data-ck-section><h3>부품별 확인 항목</h3>${hold}</section>` : '';
@@ -692,7 +695,7 @@
   function candidateTextLines(v) {
     const out = [];
     (v.candidates || []).forEach((c) => {
-      out.push(`- [${c.likelihood}] ${c.title} (${c.sharePercent}%)`);
+      out.push(`- [${c.likelihood}] ${c.title} (${shareText(c, c.sharePercent)})`);
       (c.reasons || []).forEach((t) => out.push(`  · 판단 근거: ${t}`));
       (c.counterEvidence || []).forEach((t) => out.push(`  · 반대 근거·불확실성: ${t}`));
       (c.nextChecks || []).forEach((t) => out.push(`  · 다음 확인: ${t}`));
@@ -812,7 +815,7 @@
         + `<ol><li>${esc(s.step1)}</li>${s.step2 ? `<li>${esc(s.step2)}</li>` : ''}</ol><p><strong>계속 발생하면</strong> ${esc(s.ifRepeats)}</p>`;
     }
     if ((v.candidates || []).length) {
-      top += '<h2>원인 후보 (5가지 범주)</h2>' + v.candidates.map((c) => `<h3>[${esc(c.likelihood)}] ${esc(c.title)} (${esc(c.sharePercent)}%)</h3>`
+      top += '<h2>원인 후보 (5가지 범주)</h2>' + v.candidates.map((c) => `<h3>[${esc(c.likelihood)}] ${esc(c.title)} (${esc(shareText(c, c.sharePercent))})</h3>`
         + `<p><strong>판단 근거</strong></p><ul>${li(c.reasons || [])}</ul><p><strong>반대 근거·불확실성</strong></p><ul>${li(c.counterEvidence || [])}</ul>`
         + `<p><strong>다음 확인 방법</strong></p><ul>${li(c.nextChecks || [])}</ul>`
         + `<p>원격 점검: ${esc((c.remote || {}).label)} · 방문 점검: ${esc((c.visit || {}).label)}</p>`).join('')

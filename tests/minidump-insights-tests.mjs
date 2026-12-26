@@ -313,5 +313,13 @@ assert.ok(I.renderSlots(I.slotStates([{ kind: "dump", status: "ok", name: "<img 
   assert.ok(html.includes("원문 보기") && html.includes("참고용") && html.includes("메모리") && html.includes("nofollow"));
 }
 
+// 후보가 하나뿐이거나 근거가 약하면 서버가 준 문구를 % 대신 보여 준다(문구가 없는 예전 응답은 %).
+{
+  const one = { ...verdict, candidates: [{ ...verdict.candidates[0], title: "드라이버·소프트웨어", likelihood: "낮음", sharePercent: 100, shareLabel: "근거 부족" }] };
+  const html = I.renderRuleAnalysis(one);
+  assert.ok(html.includes('<span class="cand-share">근거 부족</span>') && !html.includes('<span class="cand-share">100%</span>'));
+  assert.ok(rule.includes('<span class="cand-share">62%</span>'));
+}
+
 console.log("minidump-insights 검증 통과");
 
