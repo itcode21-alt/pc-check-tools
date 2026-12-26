@@ -873,7 +873,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\
   </footer>
 
   <script src="site.js?v=hubs-20261224d"></script>
-  <script src="minidump-insights.js?v=ins-20261227a"></script>
+  <script src="minidump-insights.js?v=grade-20261227b"></script>
   <script>
   (() => {
     // 로컬 미리보기(localhost)에서는 같은 PC에서 띄운 분석 서버로 연결한다.
@@ -1647,8 +1647,6 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\
       const stepsDoneN = (v.steps || []).filter((t) => stepsDone.has(t)).length;
       const evidence = (v.evidence || []).map((t) => `<li>${esc(t)}</li>`).join('');
       const limits = (v.limitations || []).map((t) => `<li>${esc(t)}</li>`).join('');
-      const scores = (v.scores || []).slice(0, 5).map((x) => `
-        <div class="vd-score"><span>${esc(x.title)}</span><span class="vd-score-bar"><i style="width:${Math.max(3, x.share)}%"></i></span><b>${x.share}%</b></div>`).join('');
       const kindLabel = { dump: '덤프', burst: 'PCIe 오류', 'log-start': '로그', 'log-end': '로그', 'log-crash': '로그' };
       const timeline = (v.timeline || []).map((t) => `<li><span class="muted">${esc(kindLabel[t.kind] || '')}</span> ${fmtTime(t.time)} — ${esc(t.label)}</li>`).join('');
       const nextEv = (v.nextEvidence || []).map((t) => `<li>${esc(t)}</li>`).join('');
@@ -1664,7 +1662,6 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\
           ${renderPartBlocks(v)}
           ${causes ? `<h4>덤프·이벤트 기준 점검 우선순위</h4>${causes}${gradeHelp}` : '<p class="muted">우선 점검 대상을 정할 근거가 부족합니다.</p>'}
           ${steps ? `<h4>권장 점검 체크리스트 (쉬운 것부터) <small class="muted" data-steps-count>${stepsDoneN}/${(v.steps || []).length} 완료</small></h4><ol class="vd-list step-ck-list">${steps}</ol><p class="vd-note">해 본 항목에 체크하세요. 부품을 바꾸거나 검사한 결과는 위 <strong>부품 교체·정상 여부 확인</strong>에 입력하면 판단에 반영됩니다.</p>` : ''}
-          ${scores ? `<h4>원인 후보별 점수 비중</h4><div class="vd-scores">${scores}</div><p class="vd-note">점수는 신호를 규칙으로 합산한 추정치이며 고장 확률이 아닙니다.</p>` : ''}
           ${evidence ? `<h4>판단 근거</h4><ul class="vd-list">${evidence}</ul>` : ''}
           ${timeline ? `<h4>발생 시각 정리</h4><ul class="vd-list vd-timeline">${timeline}</ul>` : ''}
           ${nextEv ? `<h4>더 정확히 하려면</h4><ul class="vd-list">${nextEv}</ul>` : ''}

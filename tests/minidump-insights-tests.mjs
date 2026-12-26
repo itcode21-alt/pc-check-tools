@@ -313,12 +313,19 @@ assert.ok(I.renderSlots(I.slotStates([{ kind: "dump", status: "ok", name: "<img 
   assert.ok(html.includes("원문 보기") && html.includes("참고용") && html.includes("메모리") && html.includes("nofollow"));
 }
 
-// 후보가 하나뿐이거나 근거가 약하면 서버가 준 문구를 % 대신 보여 준다(문구가 없는 예전 응답은 %).
+// 점수 비중(%) 대신 근거 등급 배지를 보여 준다. 서버 등급이 있으면 그대로, 없으면 가능성에서 보수적으로 대체(강한 근거는 주지 않음).
 {
   const one = { ...verdict, candidates: [{ ...verdict.candidates[0], title: "드라이버·소프트웨어", likelihood: "낮음", sharePercent: 100, shareLabel: "근거 부족" }] };
   const html = I.renderRuleAnalysis(one);
-  assert.ok(html.includes('<span class="cand-share">근거 부족</span>') && !html.includes('<span class="cand-share">100%</span>'));
-  assert.ok(rule.includes('<span class="cand-share">62%</span>'));
+  assert.ok(html.includes("참고 신호") && !/cand-share">\d+%/.test(html) && !html.includes("근거 부족</span>"), "약한 단독 후보는 참고 신호, %는 안 보임");
+  assert.ok(rule.includes("유력 후보") && !/cand-share">\d+%/.test(rule), "등급이 없는 예전 응답의 '높음'은 유력 후보로 낮춰 보임");
+  const graded = { ...verdict, candidates: [{ ...verdict.candidates[0], grade: "strong", gradeBasis: "덤프·이벤트 로그 2가지 자료가 같은 방향" }] };
+  const gh = I.renderRuleAnalysis(graded);
+  assert.ok(gh.includes("강한 근거") && gh.includes("2가지 자료가 같은 방향"), "서버 등급과 근거 한 줄을 그대로 보임");
+  const risk = I.renderEvidenceChecklist({ ...ckV, componentRisk: [{ title: "그래픽카드", grade: "clue", gradeBasis: "덤프 한 가지", relativeScore: 80, level: "높음", evidenceLevel: "낮음" }] });
+  assert.ok(risk.includes("추정 단서") && risk.includes("근거 등급") && !risk.includes("80%") && !risk.includes("상대 의심도"), "부품 표도 등급");
+  const txt = I.exportTextSections({ ...ctx, verdict: graded }).top.join("\n");
+  assert.ok(txt.includes("[강한 근거]") && !txt.includes("62%"), "텍스트 요약도 등급");
 }
 
 console.log("minidump-insights 검증 통과");

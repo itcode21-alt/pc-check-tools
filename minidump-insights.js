@@ -245,8 +245,18 @@
 
   const LIKE_CLASS = { '높음': 'hi', '중간': 'mid', '낮음': '' };
 
-  /** 후보가 하나뿐이거나 근거가 약하면 비중이 늘 크게 나와 확정처럼 보인다. 서버가 준 문구가 있으면 % 대신 보여 준다. */
-  const shareText = (c, pct) => c.shareLabel || `${pct}%`;
+  // 근거 등급(서버 crash_verdict·crash_insights가 근거 자료 종류·시각 일치로 정함). 점수 비중(%) 대신 보여 준다.
+  // 서버가 등급을 안 보내면(배포 전·직접 확인으로 다시 계산한 순위) 가능성 표시에서 한 단계 보수적으로 대신 정하고, '강한 근거'는 주지 않는다.
+  const GRADES = {
+    strong: { label: '강한 근거', dots: '●●●', cls: 'g-strong' },
+    likely: { label: '유력 후보', dots: '●●○', cls: 'g-likely' },
+    clue: { label: '추정 단서', dots: '●○○', cls: 'g-clue' },
+    ref: { label: '참고 신호', dots: '○○○', cls: 'g-ref' },
+  };
+  const gradeKey = (x) => (x && GRADES[x.grade] ? x.grade : ({ '높음': 'likely', '중간': 'clue' })[x && (x.likelihood || x.level)] || 'ref');
+  const gradeLabel = (x) => GRADES[gradeKey(x)].label;
+  const gradeBadge = (x) => { const g = GRADES[gradeKey(x)]; return `<span class="vd-grade ${g.cls}"><i aria-hidden="true">${g.dots}</i>${g.label}</span>`; };
+
 
   function renderCandidates(v) {
     const list = v.candidates || [];
@@ -254,9 +264,10 @@
     const ul = (arr) => (arr && arr.length ? `<ul class="vd-list">${arr.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : '<p class="vd-note">해당 없음</p>');
     const cards = list.map((c, idx) => `
       <details class="cand-card" ${idx === 0 ? 'open' : ''}>
-        <summary><span class="vd-likelihood ${LIKE_CLASS[c.likelihood] || ''}">${esc(c.likelihood)}</span>
-          <b>${esc(c.title)}</b><span class="cand-share">${esc(shareText(c, c.sharePercent))}</span></summary>
+        <summary>${gradeBadge(c)}
+          <b>${esc(c.title)}</b></summary>
         <div class="cand-body">
+          ${c.gradeBasis ? `<p class="vd-grade-basis">${esc(c.gradeBasis)}</p>` : ''}
           <h5>판단 근거</h5>${ul(c.reasons)}
           <h5>반대 근거·불확실성</h5>${ul(c.counterEvidence)}
           <h5>다음 확인 방법</h5>${ul(c.nextChecks)}
@@ -268,7 +279,7 @@
         </div>
       </details>`).join('');
     return `<section class="in-card"><h3>원인 후보 (5가지 범주)</h3>
-      <p class="vd-note" style="margin-top:0">후보는 가능성 순입니다. '원인 드라이버'로 보이는 모듈도 오류가 감지된 위치일 뿐 확정이 아닙니다.</p>${cards}</section>`;
+      <p class="vd-note" style="margin-top:0">후보는 점검 순서이고, 배지는 근거 등급(근거 자료 종류·발생 시각 일치로 정함, 고장 확률 아님)입니다. '원인 드라이버'로 보이는 모듈도 오류가 감지된 위치일 뿐 확정이 아닙니다.</p>${cards}</section>`;
   }
 
   /** 같은 확인 항목을 쓰는 가설(예: 그래픽카드 결함·슬롯 접촉)은 한 묶음으로 만들어 같은 표가 반복되지 않게 한다. 화면·텍스트·인쇄가 같이 쓴다. */
@@ -369,13 +380,14 @@
     const findings = r.findings.map((f) => `<div class="ck-finding"><b>${esc(f.title)}</b><p>${esc(f.detail)}</p>`
       + `<ul>${(f.next || []).map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>`).join('');
     const mv = (x) => (x.prevRank === 0 ? '새로 등장' : x.prevRank > x.rank ? `▲ ${x.prevRank}위→${x.rank}위` : x.prevRank < x.rank ? `▼ ${x.prevRank}위→${x.rank}위` : '변동 없음');
-    const rows = r.rows.map((x) => `<tr><td>${esc(x.rank)}</td><td>${esc(x.title)}</td><td><span class="vd-likelihood ${LIKE_CLASS[x.likelihood] || ''}">${esc(x.likelihood)}</span>`
-      + `${x.prevLikelihood !== x.likelihood ? ` <small class="muted">(${esc(x.prevLikelihood)}→${esc(x.likelihood)})</small>` : ''}</td><td>${esc(mv(x))}</td></tr>`).join('');
+    const prevOf = (x) => ({ likelihood: x.prevLikelihood });
+    const rows = r.rows.map((x) => `<tr><td>${esc(x.rank)}</td><td>${esc(x.title)}</td><td>${gradeBadge(r.seeded ? {} : x)}`
+      + `${!r.seeded && gradeKey(prevOf(x)) !== gradeKey(x) ? ` <small class="muted">(${esc(gradeLabel(prevOf(x)))}→${esc(gradeLabel(x))})</small>` : ''}</td><td>${esc(mv(x))}</td></tr>`).join('');
     const rest = r.unanswered.length ? `<p class="vd-note">아직 확인하지 않은 항목 ${esc(r.unanswered.length)}개: ${esc(r.unanswered.join(' · '))}</p>` : '';
     return `<div class="ck-refined"><h4>내가 확인한 내용으로 좁힌 결과 <small>(직접 확인 ${esc(r.answered.length)}개 반영)</small></h4>`
       + (r.seeded ? '<p class="vd-note"><b>참고용</b> 덤프·로그·하드웨어 근거 없이 증상 선택과 직접 확인만으로 만든 순위라, 가능성이 높아 보여도 확정 근거가 아닙니다.</p>' : '')
       + (findings ? `<p class="ck-sub">가능성이 높은 세부 원인</p>${findings}` : '<p class="vd-note">지금까지의 답으로는 세부 원인을 하나로 좁히지 못했습니다. 남은 항목을 확인하면 더 좁혀집니다.</p>')
-      + `<p class="ck-sub">후보 순위 변화</p><div class="pc-table-wrap"><table class="pc-table"><thead><tr><th>순위</th><th>후보</th><th>가능성</th><th>변화</th></tr></thead><tbody>${rows}</tbody></table></div>${rest}</div>`;
+      + `<p class="ck-sub">후보 순위 변화</p><div class="pc-table-wrap"><table class="pc-table"><thead><tr><th>순위</th><th>후보</th><th>근거 등급</th><th>변화</th></tr></thead><tbody>${rows}</tbody></table></div>${rest}</div>`;
   }
 
   /** 부품 가설별 "등급을 올리려면 확인할 증거" 카드. 직접 확인 항목은 답을 고르면 해석·다음 단계·순위 재계산이 나온다. */
@@ -383,8 +395,8 @@
     ckVerdict = v;
     const list = mergedChecklists(v);
     const risks = (v && v.componentRisk) || [];
-    const riskRows = risks.slice(0, 5).map((r) => `<tr><td><b>${esc(r.title)}</b></td><td>${esc(r.level)}</td><td>${esc(r.evidenceLevel)}</td><td>${esc(shareText(r, r.relativeScore))}</td></tr>`).join('');
-    const riskSummary = riskRows ? `<div class="ev-table-wrap"><table class="ev-table"><thead><tr><th>부품·경로</th><th>상대 의심도</th><th>증거 수준</th><th>비중</th></tr></thead><tbody>${riskRows}</tbody></table></div><p class="vd-note">비중은 현재 입력된 증거 안에서의 상대 점수이며 실제 고장 확률이 아닙니다.</p>` : '';
+    const riskRows = risks.slice(0, 5).map((r) => `<tr><td><b>${esc(r.title)}</b></td><td>${gradeBadge(r)}</td><td>${esc(r.gradeBasis || '')}</td></tr>`).join('');
+    const riskSummary = riskRows ? `<div class="ev-table-wrap"><table class="ev-table"><thead><tr><th>부품·경로</th><th>근거 등급</th><th>등급 이유</th></tr></thead><tbody>${riskRows}</tbody></table></div><p class="vd-note">근거 등급은 근거가 몇 종류의 자료에서 나왔고 발생 시각이 겹치는지로 정하며, 실제 고장 확률이 아닙니다.</p>` : '';
     const hold = v && v.verdictOnHold && v.holdReason ? `<p class="ck-hold"><b>판정 보류</b> ${esc(v.holdReason)}</p>` : '';
     if (!list.length) return hold ? `<section class="in-card" data-ck-section><h3>부품별 확인 항목</h3>${hold}</section>` : '';
     const cards = list.map((h, idx) => {
@@ -393,8 +405,8 @@
       const rows = items.map((c) => (c.id ? renderHumanRow(c)
         : `<li class="ck-row"><div class="ck-line"><span class="ck-badge ${CK_CLASS[c.status] || ''}">${esc(c.status)}</span><span>${esc(c.item)}</span></div></li>`)).join('');
       return `<details class="cand-card" ${idx === 0 || Object.keys(ckAnswers).length ? 'open' : ''}>
-        <summary><span class="vd-likelihood ${LIKE_CLASS[h.likelihood] || ''}">${esc(h.likelihood)}</span>
-          <b>${esc(h.title)}</b><span class="cand-share">증거 수준 ${esc(h.evidenceLevel)} · 확인됨 ${esc(done)}/${esc(items.length)}</span></summary>
+        <summary>${gradeBadge(h)}
+          <b>${esc(h.title)}</b><span class="cand-share">확인됨 ${esc(done)}/${esc(items.length)}</span></summary>
         <div class="cand-body"><ul class="ck-list">${rows}</ul></div>
       </details>`;
     }).join('');
@@ -481,7 +493,7 @@
     if (!v) return null;
     const top = (v.candidates || [])[0] || null;
     const st = v.analysisStages || {};
-    return { top: top ? top.title : null, topKey: top ? top.key : null, likelihood: top ? top.likelihood : null,
+    return { top: top ? top.title : null, topKey: top ? top.key : null, likelihood: top ? top.likelihood : null, grade: top ? gradeKey(top) : null,
       confidence: v.confidence || null, filesDone: st.filesDone || 0, inputs: (st.inputs || []).filter((i) => i.state === 'done').map((i) => i.key) };
   }
 
@@ -492,7 +504,7 @@
     const NAME = { dump: '덤프', evtx: '이벤트 로그', hardware: '하드웨어 정보' };
     if (added.length) out.push(`이번에 추가된 자료: ${added.map((k) => NAME[k] || k).join(', ')}`);
     if (prev.top && cur.top && prev.topKey !== cur.topKey) out.push(`1순위 후보가 '${prev.top}'에서 '${cur.top}'(으)로 바뀌었습니다.`);
-    else if (cur.top) out.push(`1순위 후보는 그대로 '${cur.top}'입니다${prev.likelihood && prev.likelihood !== cur.likelihood ? `(가능성 ${prev.likelihood}→${cur.likelihood})` : ''}.`);
+    else if (cur.top) out.push(`1순위 후보는 그대로 '${cur.top}'입니다${prev.grade && cur.grade && prev.grade !== cur.grade ? `(근거 등급 ${GRADES[prev.grade].label}→${GRADES[cur.grade].label})` : ''}.`);
     if (prev.confidence && cur.confidence && prev.confidence !== cur.confidence) out.push(`근거 일치도가 ${prev.confidence}에서 ${cur.confidence}(으)로 달라졌습니다.`);
     else if (cur.confidence) out.push(`근거 일치도는 ${cur.confidence}입니다.`);
     return out;
@@ -695,7 +707,7 @@
   function candidateTextLines(v) {
     const out = [];
     (v.candidates || []).forEach((c) => {
-      out.push(`- [${c.likelihood}] ${c.title} (${shareText(c, c.sharePercent)})`);
+      out.push(`- [${gradeLabel(c)}] ${c.title}${c.gradeBasis ? ` — ${c.gradeBasis}` : ''}`);
       (c.reasons || []).forEach((t) => out.push(`  · 판단 근거: ${t}`));
       (c.counterEvidence || []).forEach((t) => out.push(`  · 반대 근거·불확실성: ${t}`));
       (c.nextChecks || []).forEach((t) => out.push(`  · 다음 확인: ${t}`));
@@ -708,7 +720,7 @@
     const out = [];
     mergedChecklists(v).forEach((h) => {
       const items = h.evidenceChecklist;
-      out.push(`- [${h.likelihood}] ${h.title} · 증거 수준 ${h.evidenceLevel} · 확인됨 ${items.filter((c) => c.status === '확인됨').length}/${items.length}`);
+      out.push(`- [${gradeLabel(h)}] ${h.title} · 확인됨 ${items.filter((c) => c.status === '확인됨').length}/${items.length}`);
       items.forEach((c) => out.push(`  · [${c.status}] ${c.item}`));
     });
     if (v && v.verdictOnHold && v.holdReason) out.push(`- 판정 보류: ${v.holdReason}`);
@@ -735,7 +747,7 @@
     b.lines.forEach((l) => { out.push(`- ${l.item}: ${l.label}`); if (l.meaning) out.push(`  · 뜻: ${l.meaning}`); l.next.forEach((t) => out.push(`  · 다음: ${t}`)); });
     if (b.refined) {
       b.refined.findings.forEach((f) => { out.push(`- 가능성이 높은 세부 원인: ${f.title}`); out.push(`  · ${f.detail}`); (f.next || []).forEach((t) => out.push(`  · 다음: ${t}`)); });
-      out.push('- 후보 순위(직접 확인 반영): ' + b.refined.rows.map((r) => `${r.rank}. ${r.title}[${r.likelihood}]`).join(' / '));
+      out.push('- 후보 순위(직접 확인 반영): ' + b.refined.rows.map((r) => `${r.rank}. ${r.title}[${gradeLabel(b.refined.seeded ? {} : r)}]`).join(' / '));
     }
     return out;
   }
@@ -815,7 +827,7 @@
         + `<ol><li>${esc(s.step1)}</li>${s.step2 ? `<li>${esc(s.step2)}</li>` : ''}</ol><p><strong>계속 발생하면</strong> ${esc(s.ifRepeats)}</p>`;
     }
     if ((v.candidates || []).length) {
-      top += '<h2>원인 후보 (5가지 범주)</h2>' + v.candidates.map((c) => `<h3>[${esc(c.likelihood)}] ${esc(c.title)} (${esc(shareText(c, c.sharePercent))})</h3>`
+      top += '<h2>원인 후보 (5가지 범주)</h2>' + v.candidates.map((c) => `<h3>[${esc(gradeLabel(c))}] ${esc(c.title)}</h3>${c.gradeBasis ? `<p>${esc(c.gradeBasis)}</p>` : ''}`
         + `<p><strong>판단 근거</strong></p><ul>${li(c.reasons || [])}</ul><p><strong>반대 근거·불확실성</strong></p><ul>${li(c.counterEvidence || [])}</ul>`
         + `<p><strong>다음 확인 방법</strong></p><ul>${li(c.nextChecks || [])}</ul>`
         + `<p>원격 점검: ${esc((c.remote || {}).label)} · 방문 점검: ${esc((c.visit || {}).label)}</p>`).join('')
@@ -831,7 +843,7 @@
     if (ckList.length || (v.verdictOnHold && v.holdReason)) {
       top += '<h2>부품별 확인 항목 <span class="rp-meta">(등급을 올리거나 내리려면 확인할 증거)</span></h2>'
         + (v.verdictOnHold && v.holdReason ? `<p><strong>판정 보류</strong> ${esc(v.holdReason)}</p>` : '')
-        + ckList.map((h) => `<h3>[${esc(h.likelihood)}] ${esc(h.title)} <span class="rp-meta">증거 수준 ${esc(h.evidenceLevel)}</span></h3>`
+        + ckList.map((h) => `<h3>[${esc(gradeLabel(h))}] ${esc(h.title)}</h3>`
           + `<ul>${h.evidenceChecklist.map((c) => `<li>[${esc(c.status)}] ${esc(c.item)}</li>`).join('')}</ul>`).join('')
         + `<p class="rp-foot">${esc(v.crossTestWarning || '')}</p>`;
     }
@@ -840,7 +852,7 @@
       top += '<h2>내가 직접 확인한 내용과 좁혀진 결과</h2><ul>' + ab.lines.map((l) => `<li><strong>${esc(l.item)}</strong>: ${esc(l.label)}${l.meaning ? `<br>${esc(l.meaning)}` : ''}${l.next.length ? `<ul>${li(l.next)}</ul>` : ''}</li>`).join('') + '</ul>';
       if (ab.refined) {
         top += (ab.refined.findings.length ? '<p><strong>가능성이 높은 세부 원인</strong></p>' + ab.refined.findings.map((f) => `<h3>${esc(f.title)}</h3><p>${esc(f.detail)}</p><ul>${li(f.next || [])}</ul>`).join('') : '')
-          + `<p><strong>후보 순위(직접 확인 반영)</strong></p><ol>${ab.refined.rows.map((r) => `<li>${esc(r.title)} [${esc(r.likelihood)}]</li>`).join('')}</ol>`;
+          + `<p><strong>후보 순위(직접 확인 반영)</strong></p><ol>${ab.refined.rows.map((r) => `<li>${esc(r.title)} [${esc(gradeLabel(ab.refined.seeded ? {} : r))}]</li>`).join('')}</ol>`;
       }
       top += `<p class="rp-foot">${esc(v.refineNote || '')}</p>`;
     }
