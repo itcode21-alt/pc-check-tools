@@ -1009,7 +1009,7 @@ const eventCopy = {
       { q: "DCOM 권한을 바꾸면 해결되나요?", a: "권한 부족이 원인인 환경에서는 효과가 있을 수 있지만, 한 번 바꾸면 되돌리기 어렵습니다. 제조사·Microsoft 안내와 복원 지점을 확보한 뒤에만 진행하세요." }
     ],
     sources: [
-      { title: "Microsoft 지원: 백업 또는 vssadmin list 실행 시 '액세스 거부' 오류(KB2991246, 클러스터 환경 핫픽스)", url: "https://support.microsoft.com/en-us/help/2991246" }
+      { title: "Microsoft Learn: VSS 요청자(백업 프로그램)의 보안 고려사항 · COM 콜백 접근 권한(개발자 문서)", url: "https://learn.microsoft.com/ko-kr/windows/win32/vss/security-considerations-for-requestors" }
     ]
   },
   "msiinstaller-11708": {

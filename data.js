@@ -5371,7 +5371,7 @@ window.SITE_DATA = {
       id: "8194", source: "VSS", level: "error", urgency: "repeat-check",
       summary: "VSS(볼륨 섀도 복사본 서비스)가 System Writer 같은 구성 요소를 조회하다 '액세스 거부(0x80070005)'로 실패했다는 기록입니다. 백업은 정상 완료되는데 이 기록만 남는 경우도 보고됩니다.",
       conditions: ["백업·복원 프로그램을 실행할 때마다 함께 남음", "vssadmin list writers 실행 시 오류", "VSS 8193 기록이 함께 남음"],
-      causes: ["VSS가 요청한 COM 구성 요소에 서비스 계정(Network Service 등)의 접근 권한이 없음", "보안 소프트웨어나 정책이 서비스 권한을 제한", "클러스터 환경의 서비스 권한 구성"],
+      causes: ["VSS가 요청한 COM 구성 요소에 서비스 계정(Network Service 등)의 접근 권한이 없음", "보안 소프트웨어나 정책이 서비스 권한을 제한"],
       checks: ["이벤트 본문의 오류 코드(0x80070005 등)와 호출 구성 요소 기록", "관리자 권한 명령 프롬프트에서 vssadmin list writers로 오류 상태의 writer가 있는지 확인", "백업 작업이 실제로 성공했는지 확인", "같은 시각의 VSS 8193과 비교", "백업 소프트웨어 제조사와 Microsoft 안내를 확인한 뒤에만 COM 권한을 변경"],
       warnings: ["DCOM·COM 보안 권한은 한 번 바꾸면 되돌리기 어렵습니다. 백업이 정상 완료되고 있다면 기록만 보고 권한을 바꾸지 마세요.", "권한을 바꾸기 전에 복원 지점을 만들어 두세요."],
       relatedCodes: [], relatedGuides: ["event-viewer-guide.html"], copyKey: "vss-8194", detailPage: "event-vss-8194.html"

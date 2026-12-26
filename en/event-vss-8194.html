@@ -10,7 +10,7 @@
   <link rel="alternate" hreflang="en" href="https://itsvc.co.kr/en/event-vss-8194.html">
   <link rel="alternate" hreflang="ko" href="https://itsvc.co.kr/event-vss-8194.html">
   <link rel="alternate" hreflang="x-default" href="https://itsvc.co.kr/event-vss-8194.html">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"VSS Event 8194: IVssWriterCallback Access Denied","description":"VSS 8194 records that VSS (the Volume Shadow Copy Service), while querying a component such as the System Writer, failed with “access denied” (0x80070005). Reports say the record can remain even when the backup completes normally.","url":"https://itsvc.co.kr/en/event-vss-8194.html","mainEntityOfPage":"https://itsvc.co.kr/en/event-vss-8194.html","inLanguage":"en","dateModified":"2026-11-04","author":{"@type":"Organization","name":"PC Windows Diagnostic Center","url":"https://itsvc.co.kr/en/"},"publisher":{"@type":"Organization","name":"PC Windows Diagnostic Center","url":"https://itsvc.co.kr/en/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"VSS Event 8194: IVssWriterCallback Access Denied","description":"VSS 8194 records that VSS (the Volume Shadow Copy Service), while querying a component such as the System Writer, failed with “access denied” (0x80070005). Reports say the record can remain even when the backup completes normally.","url":"https://itsvc.co.kr/en/event-vss-8194.html","mainEntityOfPage":"https://itsvc.co.kr/en/event-vss-8194.html","inLanguage":"en","dateModified":"2026-12-27","author":{"@type":"Organization","name":"PC Windows Diagnostic Center","url":"https://itsvc.co.kr/en/"},"publisher":{"@type":"Organization","name":"PC Windows Diagnostic Center","url":"https://itsvc.co.kr/en/"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Event ID guide","item":"https://itsvc.co.kr/en/"},{"@type":"ListItem","position":2,"name":"Storage","item":"https://itsvc.co.kr/en/#storage"},{"@type":"ListItem","position":3,"name":"VSS 8194","item":"https://itsvc.co.kr/en/event-vss-8194.html"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"8194 appears but the backup succeeds. Can I ignore it?","acceptedAnswer":{"@type":"Answer","text":"If the backup completes normally and there are no other errors, it is often kept as something to observe. If a backup failure or a writer error state is present as well, find the cause."}},{"@type":"Question","name":"Will changing DCOM permissions fix it?","acceptedAnswer":{"@type":"Answer","text":"In an environment where lacking permission is the cause it may help, but it is hard to undo once changed. Proceed only after securing the manufacturer's and Microsoft's guidance and a restore point."}}]}</script>
   <meta property="og:title" content="VSS Event 8194: IVssWriterCallback Access Denied">
@@ -19,7 +19,7 @@
   <meta property="og:url" content="https://itsvc.co.kr/en/event-vss-8194.html">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary">
-  <link rel="stylesheet" href="/style.css?v=vanjump-20261225b">
+  <link rel="stylesheet" href="/style.css?v=mheader-20261227a">
 </head>
 <body>
   <a class="skip-link" href="#content">Skip to content</a>
@@ -50,7 +50,6 @@
       <ul class="mini-list">
           <li>The service account (Network Service and so on) has no access permission to the COM component VSS requested</li>
           <li>Security software or a policy limits the service's permissions</li>
-          <li>A service-permission configuration in a cluster environment</li>
       </ul>
       <h3>What to check, in order</h3>
       <ol class="mini-list">
@@ -72,9 +71,9 @@
       </ul>
       <h3>Official references</h3>
       <ul class="mini-list">
-          <li><a href="https://support.microsoft.com/en-us/help/2991246" target="_blank" rel="noopener">Microsoft Support: “Access denied” error when running a backup or vssadmin list (KB2991246, hotfix for cluster environments)</a></li>
+          <li><a href="https://learn.microsoft.com/en-us/windows/win32/vss/security-considerations-for-requestors" target="_blank" rel="noopener">Microsoft Learn: Security Considerations for Requesters (VSS) · COM callback access permissions (developer documentation)</a></li>
       </ul>
-      <p class="muted">This page is an English edition of our Korean explanation and is general guidance, not a substitute for professional support. Last reviewed: 2026-11-04.</p>
+      <p class="muted">This page is an English edition of our Korean explanation and is general guidance, not a substitute for professional support. Last reviewed: 2026-12-27.</p>
       <p><a href="/event-vss-8194.html" hreflang="ko" lang="ko">한국어 원문 보기 (Korean original)</a></p>
     </article>
     <div class="sidebar" id="page-sidebar">

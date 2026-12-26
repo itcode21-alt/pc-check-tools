@@ -263,7 +263,7 @@ ${groups}
     </article>
   </main>
 ${footer}
-  <script defer src="/data-event-codes.js?v=volmgr162-20261224a"></script>
+  <script defer src="/data-event-codes.js?v=vsslink-20261227a"></script>
   <script defer src="/en-index.js?v=eh-20261120a"></script>
   <script defer src="/en-chrome.js?v=en-chrome-20261124a"></script>
 </body>
