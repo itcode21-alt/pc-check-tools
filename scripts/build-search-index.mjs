@@ -71,7 +71,8 @@ for (const item of DATA.symptoms || []) {
 }
 
 for (const item of DATA.eventViewerCodes || []) {
-  addEntry(`이벤트 ID ${item.id} · ${item.source}`, item.detailPage, "이벤트", [item.summary]);
+  // searchAliases: 화면 문장·흔한 검색 표현(예: "DHCP 서버를 찾을 수 없음"). 검색 색인에만 쓰고 화면에는 표시하지 않는다.
+  addEntry(`이벤트 ID ${item.id} · ${item.source}`, item.detailPage, "이벤트", [item.summary, ...(item.searchAliases || [])]);
 }
 
 // 뱅가드 VAN 코드는 게임 진단 화면이 아니라 뱅가드 오류 페이지의 코드별 앵커(#van-57, 음수는 #van-m101)로 보낸다

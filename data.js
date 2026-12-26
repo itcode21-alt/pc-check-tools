@@ -4102,7 +4102,8 @@ window.SITE_DATA = {
       causes: ["공유기·DHCP 서버 응답 실패", "랜 케이블·무선 링크 불안정", "네트워크 어댑터 드라이버·절전 설정", "VPN·가상 네트워크 어댑터 충돌"],
       checks: ["ipconfig /all에서 IPv4, 기본 게이트웨이, DHCP 서버 주소 확인", "같은 공유기의 다른 기기도 IP를 받는지 비교", "어댑터를 껐다 켜고 ipconfig /release·ipconfig /renew 실행", "다른 케이블·포트와 최신 네트워크 드라이버로 교차 확인"],
       warnings: ["169.254.x.x 주소가 보이면 DNS를 바꾸기 전에 DHCP·케이블·공유기부터 확인하세요."],
-      relatedCodes: [], relatedGuides: ["network-connection-guide.html", "hardware-wifi-disconnect.html"], copyKey: "dhcp-client-1001", detailPage: "event-dhcp-client-1001.html"
+      relatedCodes: [], relatedGuides: ["network-connection-guide.html", "hardware-wifi-disconnect.html"], copyKey: "dhcp-client-1001", detailPage: "event-dhcp-client-1001.html",
+      searchAliases: ["DHCP 서버를 찾을 수 없음", "dhcp 서버를 찾을 수 없다", "DHCP 서버 응답 없음", "DHCP 서버에 연결할 수 없습니다", "IP 주소를 받지 못함", "IP 주소 할당 안 됨", "IP 주소 임대 실패", "169.254 주소", "169.254 아이피"]
     },
     {
       id: "10002", source: "WLAN-AutoConfig", sourceAliases: ["Microsoft-Windows-WLAN-AutoConfig"], level: "warning", urgency: "driver",
