@@ -216,6 +216,16 @@
     .vd-likelihood.hi { background: color-mix(in srgb, #ef4444 14%, transparent); border-color: color-mix(in srgb, #ef4444 40%, var(--border)); }
     .vd-likelihood.mid { background: color-mix(in srgb, #f59e0b 14%, transparent); border-color: color-mix(in srgb, #f59e0b 40%, var(--border)); }
     .vd-cause-title { font-weight: 700; font-size: .9rem; margin: 0; }
+    /* 근거 등급 배지: 색만으로 구분하지 않도록 점 개수와 글자를 함께 쓴다 */
+    .vd-grade { flex: 0 0 auto; display: inline-flex; flex-direction: column; align-items: center; min-width: 4.6rem; font-size: .72rem; font-weight: 800; line-height: 1.25; padding: .2rem .5rem; border-radius: 10px; border: 1px solid var(--border); margin-top: .1rem; text-align: center; }
+    .vd-grade i { font-style: normal; letter-spacing: .12em; font-size: .62rem; }
+    .vd-grade.g-strong { background: color-mix(in srgb, #ef4444 14%, transparent); border-color: color-mix(in srgb, #ef4444 45%, var(--border)); }
+    .vd-grade.g-likely { background: color-mix(in srgb, #f59e0b 14%, transparent); border-color: color-mix(in srgb, #f59e0b 45%, var(--border)); }
+    .vd-grade.g-clue { background: color-mix(in srgb, #3b82f6 10%, transparent); border-color: color-mix(in srgb, #3b82f6 35%, var(--border)); }
+    .vd-grade-basis { margin: .15rem 0 0; font-size: .8rem; }
+    .vd-grade-help { margin: .6rem 0 0; font-size: .8rem; }
+    .vd-grade-help summary { cursor: pointer; font-weight: 700; }
+    .vd-grade-help ul { margin: .35rem 0 0; padding-left: 1.2rem; color: var(--text-muted); }
     .vd-cause-reasons { margin: .2rem 0 0; padding-left: 1.1rem; font-size: .82rem; color: var(--text-muted); }
     .vd-list { margin: .3rem 0 0; padding-left: 1.3rem; font-size: .86rem; }
     .vd-list li + li { margin-top: .4rem; }
@@ -797,7 +807,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\
         <li><strong>여러 덤프의 공통점</strong> — 판단에서 가장 신뢰할 만한 단서입니다.
           서로 다른 시점의 덤프 3~4개에서 같은 드라이버가 반복해 나오면 그 드라이버일 가능성이 높고,
           매번 다른 이름이 나온다면 특정 드라이버보다 메모리·전원·발열처럼 전체 안정성 문제를 의심하는 편이 맞습니다.</li>
-        <li><strong>종합 판단</strong> — 덤프와 이벤트 로그가 <em>같은 방향</em>을 가리킬 때 원인 후보를 가능성 순으로 정리해 보여줍니다.
+        <li><strong>종합 판단</strong> — 덤프와 이벤트 로그가 <em>같은 방향</em>을 가리킬 때 원인 후보를 점검 순서대로 정리하고, 후보마다 <strong>근거 등급</strong>(강한 근거·유력 후보·추정 단서·참고 신호)을 붙입니다.
+          등급은 근거가 몇 종류의 자료에서 나왔고 발생 시각이 겹치는지로 정하며, 고장 확률이 아닙니다.
           '근거 일치도'는 고장 확률이 아니라, 올린 자료들이 서로 얼마나 맞물리는지를 뜻합니다. 부품 고장은 교차 테스트로 확인해야 합니다.</li>
         <li><strong>WHEA-Logger(PCIe 오류) 발생 위치</strong> — 어느 슬롯·장치에서 오류가 났는지와 오류 유형을 보여줍니다.
           수신 오류·재전송 오류처럼 <strong>링크 신호 품질</strong>을 뜻하는 유형이 수천 건씩 반복되면 접촉·케이블·슬롯 문제를 의심합니다.
@@ -1218,7 +1229,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\
         : [`[덤프·이벤트 로그 분석] 진단 결과`, `생성 시각: ${new Date().toLocaleString('ko-KR')}`, `분석한 덤프: ${results.length}개${lastEvtx ? ` · 이벤트 로그 ${lastEvtx.evtxCount || 1}개` : ''}`, ''];
       if (lastVerdict && lastVerdict.headline) {
         lines.push('◆ 종합 판단', `- ${lastVerdict.headline} (근거 일치도: ${lastVerdict.confidence})`);
-        (lastVerdict.causes || []).forEach((c) => lines.push(`  · [${c.likelihood}] ${c.title}`));
+        (lastVerdict.causes || []).forEach((c) => lines.push(`  · [${causeGradeLabel(c)}] ${c.title}${c.gradeBasis ? ` — ${c.gradeBasis}` : ''}`));
         if ((lastVerdict.steps || []).length) lines.push('- 점검 순서', ...lastVerdict.steps.map((t, i) => `  ${i + 1}. ${stepsDone.has(t) ? '[해 봄] ' : ''}${t}`));
         if ((lastVerdict.evidence || []).length) lines.push('- 근거', ...lastVerdict.evidence.map((t) => `  · ${t}`));
         if ((lastVerdict.nextEvidence || []).length) lines.push('- 더 정확히 하려면', ...lastVerdict.nextEvidence.map((t) => `  · ${t}`));
@@ -1467,6 +1478,16 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\
 
     const verdictPriorityLevel = (likelihood) => ({ '높음': 3, '중간': 2, '낮음': 1 })[likelihood] || 0;
     const evtxPriorityLevel = (level) => ({ critical: 2, error: 2, warning: 1, high: 2, medium: 1 })[level] || 0;
+    // 원인 후보의 근거 등급. 서버(crash_verdict)가 근거 자료의 종류·시각 일치로 정한 값을 그대로 쓴다.
+    // 서버가 아직 등급을 보내지 않으면(배포 전) 가능성 표시에서 한 단계 보수적으로 대신 정한다.
+    const VERDICT_GRADES = {
+      strong: { label: '강한 근거', dots: '●●●', cls: 'g-strong' },
+      likely: { label: '유력 후보', dots: '●●○', cls: 'g-likely' },
+      clue: { label: '추정 단서', dots: '●○○', cls: 'g-clue' },
+      ref: { label: '참고 신호', dots: '○○○', cls: 'g-ref' },
+    };
+    const causeGrade = (c) => (c && VERDICT_GRADES[c.grade] ? c.grade : ({ '높음': 'likely', '중간': 'clue' })[c && c.likelihood] || 'ref');
+    const causeGradeLabel = (c) => VERDICT_GRADES[causeGrade(c)].label;
     function rankVerdictCauses(causes = []) {
       return causes.filter((cause) => cause?.title && verdictPriorityLevel(cause.likelihood) > 0)
         .sort((a, b) => verdictPriorityLevel(b.likelihood) - verdictPriorityLevel(a.likelihood));
@@ -1603,15 +1624,25 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\
         box.innerHTML = '<p class="muted">덤프와 이벤트 기록을 바탕으로 우선 점검 대상을 정할 수 없습니다.</p>';
         return;
       }
-      const likeClass = (l) => (l === '높음' ? 'hi' : l === '중간' ? 'mid' : '');
-      const causes = rankVerdictCauses(v.causes).map((c, index) => `
+      const causes = rankVerdictCauses(v.causes).map((c, index) => {
+        const g = VERDICT_GRADES[causeGrade(c)];
+        return `
         <div class="vd-cause">
-          <span class="vd-likelihood ${likeClass(c.likelihood)}">${esc(c.likelihood)}</span>
+          <span class="vd-grade ${g.cls}"><i aria-hidden="true">${g.dots}</i>${g.label}</span>
           <div>
             <p class="vd-cause-title">${index + 1}순위 · ${esc(c.title)}</p>
+            ${c.gradeBasis ? `<p class="vd-grade-basis">${esc(c.gradeBasis)}</p>` : ''}
             <ul class="vd-cause-reasons">${(c.reasons || []).map((r) => `<li>${esc(r)}</li>`).join('')}</ul>
           </div>
-        </div>`).join('');
+        </div>`;
+      }).join('');
+      const gradeHelp = `<details class="vd-grade-help"><summary>근거 등급은 이렇게 정합니다</summary><ul>
+          <li><strong>강한 근거</strong>: 덤프·이벤트 로그·하드웨어 정보·부품 교체 기록 중 2가지 이상이 같은 후보를 가리키고, 발생 시각도 겹칩니다.</li>
+          <li><strong>유력 후보</strong>: 2가지 이상 자료가 같은 방향이거나, 한 가지 자료라도 크래시 시각과 겹치거나 강한 신호가 반복됩니다.</li>
+          <li><strong>추정 단서</strong>: 한 가지 자료에서만 나온 단서입니다. 다른 원인과 함께 봐야 합니다.</li>
+          <li><strong>참고 신호</strong>: 다른 후보보다 비중이 낮은 약한 신호입니다.</li>
+          <li>증상 선택·알려진 문제 목록은 순서를 조정할 뿐 등급을 올리는 자료로 세지 않습니다. 등급은 고장 확률이 아니며, 강한 근거도 '고장 확정'이 아닙니다.</li>
+        </ul></details>`;
       const steps = (v.steps || []).map((t) => `<li class="step-ck${stepsDone.has(t) ? ' done' : ''}"><label><input type="checkbox" data-step-done="${esc(t)}"${stepsDone.has(t) ? ' checked' : ''}> <span>${esc(t)}</span></label></li>`).join('');
       const stepsDoneN = (v.steps || []).filter((t) => stepsDone.has(t)).length;
       const evidence = (v.evidence || []).map((t) => `<li>${esc(t)}</li>`).join('');
@@ -1629,9 +1660,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\
         <section class="vd-card ${esc(v.level)}">
           <p class="vd-eyebrow">종합 판단</p>
           <p class="vd-headline">${esc(v.headline)}</p>
-          <span class="vd-conf">근거 일치도: ${esc(v.confidence)}</span>
+          <span class="vd-conf" title="고장 확률이 아니라 올린 자료끼리 맞물리는 정도입니다">근거 일치도: ${esc(v.confidence)} <small>(자료끼리 맞물리는 정도, 고장 확률 아님)</small></span>
           ${renderPartBlocks(v)}
-          ${causes ? `<h4>덤프·이벤트 기준 점검 우선순위</h4>${causes}` : '<p class="muted">우선 점검 대상을 정할 근거가 부족합니다.</p>'}
+          ${causes ? `<h4>덤프·이벤트 기준 점검 우선순위</h4>${causes}${gradeHelp}` : '<p class="muted">우선 점검 대상을 정할 근거가 부족합니다.</p>'}
           ${steps ? `<h4>권장 점검 체크리스트 (쉬운 것부터) <small class="muted" data-steps-count>${stepsDoneN}/${(v.steps || []).length} 완료</small></h4><ol class="vd-list step-ck-list">${steps}</ol><p class="vd-note">해 본 항목에 체크하세요. 부품을 바꾸거나 검사한 결과는 위 <strong>부품 교체·정상 여부 확인</strong>에 입력하면 판단에 반영됩니다.</p>` : ''}
           ${scores ? `<h4>원인 후보별 점수 비중</h4><div class="vd-scores">${scores}</div><p class="vd-note">점수는 신호를 규칙으로 합산한 추정치이며 고장 확률이 아닙니다.</p>` : ''}
           ${evidence ? `<h4>판단 근거</h4><ul class="vd-list">${evidence}</ul>` : ''}
@@ -1639,6 +1670,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\
           ${nextEv ? `<h4>더 정확히 하려면</h4><ul class="vd-list">${nextEv}</ul>` : ''}
           ${guides ? `<div class="dmp-guide-links">${guides}</div>` : ''}
           ${limits ? `<details class="dmp-details" style="margin-top:.8rem"><summary>이 판단의 한계</summary><ul class="vd-list">${limits}</ul></details>` : ''}
+          <p class="vd-note">이 결과는 올린 자료에서 찾은 점검 후보입니다. 강한 근거가 있어도 부품 고장은 교차 테스트로 확인해야 하며, 부품을 바꾸기 전에 비용이 들지 않는 확인부터 하세요.</p>
         </section>`;
     }
 
@@ -2001,7 +2033,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\
         ${v && v.knownIssues && (v.knownIssues.issues || []).length ? `<h2>CPU·메인보드 모델의 알려진 문제</h2><ul>${rows(v.knownIssues.issues, (it) => `<li><strong>${esc(it.title)}</strong> — ${esc(it.fix)}</li>`)}</ul>` : ''}
         ${note ? `<h2>메모</h2><p>${note.replace(/\n/g, '<br>')}</p>` : ''}
         ${v && v.headline ? `<h2>종합 판단</h2><p class="rp-headline">${esc(v.headline)}</p><p>근거 일치도: <strong>${esc(v.confidence)}</strong></p>
-          ${(v.causes || []).length ? `<h3>원인 후보(가능성 순)</h3><ol>${rows(v.causes, (c) => `<li>[${esc(c.likelihood)}] ${esc(c.title)}</li>`)}</ol>` : ''}
+          ${(v.causes || []).length ? `<h3>원인 후보(점검 순)</h3><ol>${rows(v.causes, (c) => `<li>[${esc(causeGradeLabel(c))}] ${esc(c.title)}${c.gradeBasis ? ` — ${esc(c.gradeBasis)}` : ''}</li>`)}</ol>` : ''}
           ${(v.steps || []).length ? `<h3>권장 점검·조치 순서</h3><ol>${rows(v.steps, (t) => `<li>${stepsDone.has(t) ? '[해 봄] ' : ''}${esc(t)}</li>`)}</ol>` : ''}
           ${(v.evidence || []).length ? `<h3>판단 근거</h3><ul>${rows(v.evidence, (t) => `<li>${esc(t)}</li>`)}</ul>` : ''}
           ${(v.nextEvidence || []).length ? `<h3>더 정확히 하려면</h3><ul>${rows(v.nextEvidence, (t) => `<li>${esc(t)}</li>`)}</ul>` : ''}` : ''}

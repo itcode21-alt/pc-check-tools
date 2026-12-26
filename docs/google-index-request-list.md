@@ -1,6 +1,6 @@
 # 구글 서치 콘솔 색인 요청 목록
 
-마지막 갱신: 2026-12-25 · 1단계 대기 없음 · 2단계 대기 2개 · 3단계 7일차 `event-service-7045`부터 이어서(남은 25개, 10일차까지)
+마지막 갱신: 2026-12-27 · 1단계 대기 없음 · 2단계 대기 없음 · 3단계 8일차 `event-kernel-general-12`부터 이어서(남은 16개, 10일차까지)
 
 이 파일 하나로 어느 PC에서든 이어서 할 수 있게 정리했습니다. 지난 기록은 [google-index-request-history.md](google-index-request-history.md)에 있습니다.
 
@@ -36,33 +36,14 @@ git pull 한 뒤 docs/google-index-request-list.md 를 읽고, 대기 목록을 
 ### 2단계 · 등록된 뒤 본문이 바뀐 페이지
 12/24에 대기 목록을 모두 처리했습니다. 본문을 크게 고치면 여기에 전체 주소를 적습니다.
 
-12/25 변경 2개(위: 44초 영상 삽입, 아래: 제목·설명·코드 목록 변경. 마지막 크롤링이 12/25보다 앞설 때만 요청):
-
-```
-https://itsvc.co.kr/windows-bitlocker-recovery-key.html
-https://itsvc.co.kr/error-code-vanguard-error.html
-```
+12/27에 12/25 변경 2개(`windows-bitlocker-recovery-key` 크롤링 12/6, `error-code-vanguard-error` 크롤링 12/20)를 모두 접수했습니다.
 
 ### 3단계 · 한국어 이벤트 해설 (발견됨, 급하지 않음) — 하루 8개씩
 12/16 서치콘솔 "발견됨" 보고서에서 한국어 이벤트 해설만 뽑아 검색 수요가 큰 순서로 나눴습니다. 영문 `en/` 86개는 요청하지 않습니다. 이미 등록돼 있으면 건너뛰고, "할당량 초과"가 뜨면 그날은 멈춥니다. 이 단계는 1·2단계를 모두 끝낸 뒤에 합니다.
 
-**7일차 (6개 남음 — `event-service-7045`부터)**
+**8일차 (5개 남음 — `event-kernel-general-12`부터)**
 
 ```
-https://itsvc.co.kr/event-service-7045.html
-https://itsvc.co.kr/event-deviceassociationservice-3502.html
-https://itsvc.co.kr/event-diagnostics-performance-200.html
-https://itsvc.co.kr/event-distributedcom-10005.html
-https://itsvc.co.kr/event-distributedcom-10029.html
-https://itsvc.co.kr/event-driverframeworks-10110.html
-```
-
-**8일차 (8개)**
-
-```
-https://itsvc.co.kr/event-e1rexpress-27.html
-https://itsvc.co.kr/event-e2fexpress-32.html
-https://itsvc.co.kr/event-kernel-general-1.html
 https://itsvc.co.kr/event-kernel-general-12.html
 https://itsvc.co.kr/event-kernel-general-13.html
 https://itsvc.co.kr/event-kernel-pnp-219.html
@@ -98,6 +79,7 @@ https://itsvc.co.kr/event-info-security-vbs.html
 4. 새 페이지를 만들면 1단계에, 본문을 크게 고치면 2단계에 전체 주소를 한 줄씩 적습니다.
 
 ## 최근 접수
+- 12/27 맥북: 2단계 `windows-bitlocker-recovery-key`(마지막 크롤링 12/6 < 수정 12/25)·`error-code-vanguard-error`(12/20 < 12/25) + 3단계 7일차 6건 전부(`event-service-7045`·`event-deviceassociationservice-3502`·`event-diagnostics-performance-200`·`event-distributedcom-10005`·`10029`·`event-driverframeworks-10110`) + 8일차 3건(`event-e1rexpress-27`·`event-e2fexpress-32`·`event-kernel-general-1`) — 총 11건 접수, 3단계는 모두 미등록. `event-kernel-general-12`에서 "할당량 초과"(다음 첫 번째). 두 2단계 페이지는 모두 "크롤링됨 - 현재 색인이 생성되지 않음" 상태였음.
 - 12/24 맥북(이어서): 3단계 7일차 `event-volsnap-36`·`event-windowsupdateclient-31` 2건 접수 후 `event-service-7045`에서 "할당량 초과"로 멈춤(같은 날 앞서 13건 접수한 뒤라 한도 도달). 7일차는 `event-service-7045`부터 다음 번에. 서치 콘솔은 `Browser 1`에서 권한 확인됨.
 - 12/24 맥북: 2단계 `event-volmgr-162`(마지막 크롤링 12/20 < 수정 12/24) + 3단계 5일차 5건(`event-msiinstaller-1033`·`11708`·`event-dotnet-runtime-1026`·`event-time-service-134`·`158`) + 6일차 7건(`event-tpm-wmi-1040`·`event-tpm-30`·`event-user-profile-service-1530`·`event-winmgmt-10`·`event-powershell-4104`·`event-security-1102`·`event-vss-8194`) — 총 13건 접수, 모두 미등록이라 요청, 할당량 초과 없음. 7일차는 다음 번에. 서치 콘솔은 이번엔 `Browser 1`(deviceId abb2ca87…)에서 권한 확인됨. 요청 버튼 좌표는 화면 크기에 따라 달라 스크린샷으로 확인.
 - 12/19 맥북: 1단계 `case-5600x-no-power-motherboard`, 2단계 `windows-update-tracker`(마지막 크롤링 12/15 < 수정 12/19), 3단계 1일차 중 `event-service-7000`·`7009`·`7031`·`7023`·`7026`·`event-disk-9`·`event-disk-15` 7건 — 총 9건 접수. `event-distributedcom-10016`은 이미 등록돼 건너뜀. 할당량 초과 없음. 서치 콘솔은 두 번째 MacBook Air Chrome 프로필(`select_browser`)에서만 속성 권한이 있었음.
