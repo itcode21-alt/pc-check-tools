@@ -33,6 +33,14 @@ window.ANALYZER_CASES = (() => {
   add("hwinfo/abrupt-end", "꼬리 행 없이 정상 온도에서 끊긴 로그는 전원 차단 가능성을 알림", "log", "hw_abrupt_en.csv", [
     ["has", /온도·전력이 정상 범위인 채로 로그가 끊겼습니다/], ["not", /정상적으로 종료 저장/],
   ], "HWiNFO");
+  // 이상 패턴 규칙(hwinfo-rules.js). 규칙별 시험은 tests/hwinfo-rules-tests.mjs에 있고, 여기서는 화면에 붙는지만 본다.
+  add("hwinfo/rules-bad", "이상 로그: 백업 안내가 먼저, 부위별 근거 수치와 판단 불가 목록", "log", "hw_rules_bad.csv", [
+    ["has", /HWiNFO 로그 이상 패턴 판정\s*사용 중단·백업부터 할 것/], ["has", /드라이브가 스스로 이상을 보고했습니다/], ["has", /코어와 편차 30\.\d°C/], ["has", /67개 규칙 중 \d+개 판정 가능/], ["has", /이 로그로 확인되지 않는 항목/], ["not", /확정적 신호/], garbled,
+  ], "HWiNFO");
+  add("hwinfo/rules-ok", "정상 로그: 이상 패턴 없음, 하드웨어가 정상이라고 단정하지 않음", "log", "hw_rules_ok.csv", [
+    ["has", /이 로그에서는 이상 패턴이 발견되지 않았습니다/], ["not", /강한 의심|강한 신호 ·|약한 의심/], garbled,
+  ], "HWiNFO");
+  add("hwinfo/rules-timeline", "종합진단에도 같은 판정이 붙음", "timeline", ["hw_rules_bad.csv"], [["has", /HWiNFO 로그 이상 패턴 판정/], ["has", /드라이브가 스스로 이상을 보고했습니다/]]);
   // CPU 온도는 모델별 제조사 최대 작동 온도(cpu-temps.js)로 판정한다.
   add("hwinfo/cpu-limit-boost", "한계 95℃인 7600X가 부하 중 95℃: 과열로 단정하지 않음", "log", "hw_cpu_boost_7600x.csv", [
     ["has", /CPU가 이 모델의 공식 온도 한계까지 올라갔습니다/], ["has", /최대 작동 온도는 95°C/], ["not", /발열이 기준을 넘었습니다/], ["not", /고온이 순간 피크가 아니라/], ["not", /온도 또는 냉각 점검/],
