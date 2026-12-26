@@ -1,4 +1,16 @@
 /* UI 초기화 - 목차, 다크모드, 진행률 바 */
+/* 모바일에서는 구글 자동 광고의 '광고 의도(Ad intents)' 링크·앵커·칩을 끈다(2026-12-27).
+   본문 단어가 점선 링크로 바뀌고, 누르면 광고 패널이 본문 위에 떠서 글을 가린다는 제보가 있었다.
+   Google 공식 방법: body에 google-anno-skip 클래스(AdSense 도움말 "About the ad intents format").
+   화면 폭 680px 이하에서만 적용하고, 넓은 화면은 그대로 둔다. 광고 단위(.ad-unit)는 건드리지 않는다. */
+(function () {
+  try {
+    if (window.matchMedia && window.matchMedia('(max-width: 680px)').matches) {
+      document.body.classList.add('google-anno-skip');
+    }
+  } catch (e) {}
+})();
+
 function buildDynamicToc() {
   const tocList = document.getElementById('toc-list');
   if (!tocList) return;

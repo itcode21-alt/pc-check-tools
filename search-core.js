@@ -100,7 +100,8 @@ window.siteSearchQuery = (() => {
         for (const v of variants) {
           if (title === v) best = Math.max(best, 100);
           else if (title.startsWith(v)) best = Math.max(best, 50);
-          else if (title.includes(v)) best = Math.max(best, 20);
+          // 숫자 토큰은 제목에 독립된 단어로 있을 때 더 높게 본다("VAN -1"이 "VAN -101"보다 먼저).
+          else if (title.includes(v)) best = Math.max(best, /^\d+$/.test(v) && ` ${title} `.includes(` ${v} `) ? 30 : 20);
           else if (searchable.includes(v)) best = Math.max(best, 5);
           else if (v.length > 1 && searchableNoSpace.includes(v)) best = Math.max(best, 3);
         }

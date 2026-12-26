@@ -74,10 +74,23 @@ for (const item of DATA.eventViewerCodes || []) {
   addEntry(`이벤트 ID ${item.id} · ${item.source}`, item.detailPage, "이벤트", [item.summary]);
 }
 
+// 뱅가드 VAN 코드는 게임 진단 화면이 아니라 뱅가드 오류 페이지의 코드별 앵커(#van-57, 음수는 #van-m101)로 보낸다
+// (2026-12-27 사용자 결정). 앵커는 실제 페이지에서 읽어 와, 앵커가 없는 코드(예: VAN 51·59)는 게임 진단으로 둔다.
+const VANGUARD_PAGE = "error-code-vanguard-error.html";
+const vanguardAnchors = new Set(
+  [...readFileSync(join(root, VANGUARD_PAGE), "utf8").matchAll(/id="(van-[a-z0-9]+)"/g)].map((m) => m[1]),
+);
+const vanguardUrl = (errorCode) => {
+  const m = /^VAN\s+(-?\d+)/i.exec(String(errorCode || "").trim());
+  if (!m) return null;
+  const id = `van-${m[1].replace("-", "m")}`;
+  return vanguardAnchors.has(id) ? `${VANGUARD_PAGE}#${id}` : null;
+};
+
 for (const item of gameErrors || []) {
   const slug = GAME_SLUGS[item.game];
   if (!slug) continue;
-  addEntry(`${item.game} - ${item.title}`, `games-diagnostic.html?game=${slug}`, "게임 오류", [
+  addEntry(`${item.game} - ${item.title}`, vanguardUrl(item.errorCode) || `games-diagnostic.html?game=${slug}`, "게임 오류", [
     item.errorCode,
     item.overview,
   ]);
