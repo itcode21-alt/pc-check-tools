@@ -2286,18 +2286,33 @@
       placeInContentAd(detailRoot, ".error-context-card");
       hydrateCategoryShopLink(detailRoot, kind);
       // 본문을 스크립트로 그리므로 브라우저의 기본 #앵커 이동이 먼저 끝나 버린다. 그린 뒤에 한 번 더 이동한다.
+      // 사이트 기본값인 부드러운 스크롤(scroll-behavior: smooth)로 멀리 이동하면, 이동 중에 위쪽 내용 높이가
+      // 바뀌어 카드가 화면 아래쪽에 멈췄다(2026-12-27 확인: 즉시 이동 160px, 부드러운 이동 420px).
+      // 그래서 즉시 이동하고, 2.5초 동안 위치가 어긋나면 다시 맞춘다. 방문자가 직접 스크롤하면 바로 멈춘다.
+      let userScrolled = false;
+      ["wheel", "touchstart", "keydown", "mousedown"].forEach((type) =>
+        window.addEventListener(type, () => { userScrolled = true; }, { once: true, passive: true }));
+      let settleTimer = 0;
       const focusHashTarget = () => {
         const id = decodeURIComponent(window.location.hash.slice(1));
         const target = id && detailRoot.querySelector(`[id="${id.replace(/"/g, "")}"]`);
         if (!target) return;
         const li = target.closest("li") || target;
         li.classList.add("is-target");
-        li.scrollIntoView({ block: "start" });
+        const align = () => li.scrollIntoView({ block: "start", behavior: "instant" });
+        align();
+        const wanted = parseFloat(getComputedStyle(li).scrollMarginTop) || 0;
+        const startedAt = Date.now();
+        clearInterval(settleTimer);
+        settleTimer = setInterval(() => {
+          if (userScrolled || Date.now() - startedAt > 2500) { clearInterval(settleTimer); return; }
+          if (Math.abs(li.getBoundingClientRect().top - wanted) > 8) align();
+        }, 200);
       };
       if (jumpCodes.length) {
         requestAnimationFrame(focusHashTarget);
         // 광고·이미지가 늦게 자리를 잡으면 위치가 밀리므로 다 불러온 뒤 한 번 더 맞춘다.
-        window.addEventListener("load", () => setTimeout(focusHashTarget, 300), { once: true });
+        window.addEventListener("load", () => setTimeout(() => { if (!userScrolled) focusHashTarget(); }, 300), { once: true });
         window.addEventListener("hashchange", () => { detailRoot.querySelectorAll(".is-target").forEach((el) => el.classList.remove("is-target")); focusHashTarget(); });
       }
       // 명령어 복사: 브라우저 클립보드에 해당 명령어만 복사한다(서버로 보내는 값 없음).
