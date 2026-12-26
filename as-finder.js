@@ -7,7 +7,7 @@
     // ── 데이터 ─────────────────────────────────────────────────
     // 센터·브랜드 정보는 data/as-centers.json 한 곳에서 관리합니다(출처·확인일·상태 포함).
     // 수정은 그 파일에서 하고 `python3 scripts/build-as-centers.py`로 검증·갱신하세요. 버전 값은 스크립트가 맞춥니다.
-    const DATA_URL = "data/as-centers.json?v=d7ea0038fd";
+    const DATA_URL = "data/as-centers.json?v=07d4a970e7";
     let CENTERS = {};
     let BRANDS = [];
     let CHECKED = "";

@@ -964,10 +964,14 @@
         {
           "label": "대원씨티에스 정품조회",
           "url": "https://dwcts.co.kr/ServiceCenter/Main#search-serial"
+        },
+        {
+          "label": "Crucial 보증 안내(사업 종료 관련)",
+          "url": "https://www.crucial.kr/warranty-home"
         }
       ],
       "where": "메모리 모듈이나 SSD 라벨의 시리얼 번호를 확인하세요.",
-      "how": "대원씨티에스 정품조회가 Micron을 지원합니다.",
+      "how": "대원씨티에스 정품조회가 Micron을 지원합니다. Micron은 Crucial 소비자 사업을 종료하는 중입니다. Crucial 공식 보증 안내(2026-12-27 확인)에 따르면 유효한 보증 청구는 계속 처리하지만, 교체품이 없으면 원래 구매 가격(해당 세금·배송비 포함)을 기프트 카드나 선불 직불 카드로 환불합니다. 대원씨티에스를 통해 산 제품도 같은 방식인지는 공식 안내를 찾지 못했으니 접수 전에 전화로 확인하세요.",
       "categories": [
         "메모리",
         "SSD·HDD"

@@ -198,6 +198,7 @@
 - **색인·수집 요청 후보(신규 페이지)**: `remote-support`, `device-test`, `inspection-report`, `as-center-finder`, `parts-support`, `hardware-pawnio-driver-guide` — 구글·네이버·Bing 요청 여부 미확인. 다른 장치에서 이미 요청했다면 알려 주세요.
 
 ## 작업 이력 (최신순)
+- 12/27 맥북: **A/S 페이지에 Crucial 사업 종료 보증 안내 추가(사용자 지시)**. 근거 crucial.kr/warranty-home(12/27 확인): 유효한 청구는 계속 처리, 교체품이 없으면 원구매가·세금·배송비를 기프트/선불카드로 환불. 국내 유통(대원씨티에스) 처리 방식은 공식 안내를 찾지 못해 '전화 확인'으로 표기.
 - 12/27 맥북: **제조사 A/S·정품 조회 링크를 한국어 페이지로(사용자 지시)**. Crucial → crucial.kr/support, Seasonic → seasonic.com/ko/support, 잘만 → zalman.com/KO A/S 안내(중국어 경로였음). 잘만 운영시간은 그 페이지 기준으로 추가. Kingston은 한국어 지원 페이지를 찾지 못해 영문 유지. crucial.kr에 폐업 절차에 따른 보증 청구 공지가 있음(본문 반영은 미정).
 - 12/27 맥북: **모바일 헤더 축소(사용자 지시)**. 680px 이하에서만: 상단 안내 띠를 한 줄로('원격 점검 30분 1만원 · 안내 →', `repair-cta.js`에 `cta-topbar__extra` span), 다크 모드 버튼은 아이콘만(이름은 aria-label), 헤더 여백 축소. 375px 에뮬레이션 측정: 안내 띠+헤더 245px → 157px, 320px에서는 166px(사이트 이름 2줄). 가로 넘침 없음, 데스크톱은 그대로. 실제 기기 미확인. 토큰 `mheader-20261227a`(style.css·repair-cta.js).
 - 12/27 맥북: **없어진 외부 링크 2개 교체**. `event-vss-8194`(한·영): Microsoft KB2991246이 404 → Microsoft Learn 'Security Considerations for Requesters'(개발자 문서)로 교체, KB에만 근거하던 '클러스터 환경의 서비스 권한 구성' 원인 삭제. `parts-support`: ECS 서비스 센터 안내 페이지가 404(사이트 자체 메뉴도 같은 주소) → ECS 한국어 홈으로 교체, 주소·전화는 11/17 확인 당시 기준이라고 표시.
