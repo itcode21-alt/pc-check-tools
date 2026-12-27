@@ -15,7 +15,7 @@
   <meta property="og:url" content="https://itsvc.co.kr/privacy.html">
   <meta name="twitter:card" content="summary_large_image"> <meta property="og:image" content="https://itsvc.co.kr/assets/og-share.jpg">
   <meta property="og:image:alt" content="PC 윈도우 진단 센터 아이티판다 마스코트">
-  <link rel="stylesheet" href="style.css?v=ui-20261129d">
+  <link rel="stylesheet" href="style.css?v=mheader-20261227a">
 </head>
 <body>
   <a class="skip-link" href="#content">본문 바로가기</a>
@@ -30,7 +30,7 @@
   <main id="content" class="page article article-cols">
     <!-- 좌측 고정 목차(ui-init.js가 제목으로 채움) -->
     <div class="toc" id="page-toc">
-      <h4>📑 목차</h4>
+      <div class="toc-title">📑 목차</div>
       <ul id="toc-list"><!-- ui-init.js가 동적으로 채움 --></ul>
       <div class="toc-progress">
         <div class="toc-progress-bar">
@@ -63,12 +63,13 @@
               <tr><th scope="row">분석 결과 AI 쉬운 요약</th><td>분석 서버 안의 AI(Ollama)로 전달. 외부 AI 서비스로 보내지 않음</td><td>요약 요청·결과를 서버에 저장하지 않음. 화면에 쓰이는 서명 값은 1시간 뒤 만료</td><td>‘AI 쉬운 요약 보기’를 누를 때만</td></tr>
               <tr><th scope="row">원격 점검 신청 접수</th><td>분석 서버의 접수 기록(운영자가 직접 확인). 별도 메신저 알림 서비스는 현재 쓰지 않음</td><td>접수일로부터 90일 후 자동 삭제. 삭제를 원하면 요청 시 즉시 삭제</td><td>신청 폼을 직접 제출한 경우만(개인정보 수집·이용 동의 필수)</td></tr>
               <tr><th scope="row">AI 진단 질문</th><td>AI 진단 서버로 전송</td><td>답변 생성 후 기본적으로 보관하지 않음. 개선 활용에 동의한 경우 수집일로부터 90일 후 자동 삭제</td><td>개선 활용은 선택 동의(동의하지 않아도 이용 가능)</td></tr>
-              <tr><th scope="row">로그 분석 개선 요약</th><td>사이트 운영자가 관리(개인정보를 제외한 요약)</td><td>수집일로부터 90일 후 자동 삭제</td><td>분석 화면의 체크로 선택(기본값 켜짐, 해제하면 저장하지 않음)</td></tr>
+              <tr><th scope="row">로그 분석 개선 요약</th><td>사이트 운영자가 관리(개인정보를 제외한 요약)</td><td>수집일로부터 90일 후 자동 삭제</td><td>분석 화면의 [선택] 체크로 동의(기본값 꺼짐, 체크한 경우에만 저장)</td></tr>
               <tr><th scope="row">‘도움됨/아쉬움’ 의견</th><td>익명 1건(도움 여부와 판정된 규칙 이름)</td><td>90일 후 삭제</td><td>버튼을 누른 경우만</td></tr>
               <tr><th scope="row">게임 접속 문제 신고</th><td>집계 서버(게임 이름과 누른 시각만). 반복 방지용 접속 주소는 알아볼 수 없는 값으로 바꿔 30분간 서버 메모리에서만 대조</td><td>신고 시각은 24시간 후 삭제</td><td>‘나도 지금 안 돼요’를 누른 경우만</td></tr>
               <tr><th scope="row">해결 사례 제출</th><td>검토 목적으로 저장</td><td>원문에 별도 기간이 적혀 있지 않음(공개 여부 결정과 품질 관리에만 사용)</td><td>공개에 동의해 제출한 경우만</td></tr>
               <tr><th scope="row">수리 의뢰 상담</th><td>카카오톡 채널(채팅은 카카오의 개인정보 처리방침에 따름)</td><td>수리 완료 또는 상담 종료일로부터 90일. 법령에서 정한 정보는 그 기간</td><td>사용자가 직접 메시지를 보낼 때만</td></tr>
-              <tr><th scope="row">최근 검색·저장한 진단 결과</th><td>내 브라우저의 로컬 저장소(서버로 전송하지 않음)</td><td>최근 에러코드 최대 5개, 저장한 종합진단 결과 최대 10개. 직접 지우거나 브라우저 데이터를 삭제할 수 있음</td><td>검색·‘현재 결과 저장’을 한 경우만</td></tr>
+              <tr><th scope="row">진행 중인 증상별 자가진단</th><td>내 브라우저의 로컬 저장소(서버로 전송하지 않음)</td><td>자가진단 페이지마다 선택한 증상 답변과 진행 단계 1건, 저장 7일 뒤 자동 삭제. 해결·문의 단계에 닿거나 ‘처음부터 다시’를 고르면 삭제됨</td><td>자가진단을 중간까지 진행한 경우만</td></tr>
+<tr><th scope="row">최근 검색·저장한 진단 결과</th><td>내 브라우저의 로컬 저장소(서버로 전송하지 않음)</td><td>최근 에러코드 최대 5개, 저장한 종합진단 결과 최대 10개. 직접 지우거나 브라우저 데이터를 삭제할 수 있음</td><td>검색·‘현재 결과 저장’을 한 경우만</td></tr>
               <tr><th scope="row">환율 계산기 기준환율 조회</th><td>외부 환율 서비스(Frankfurter)에 조회 요청. 통화 코드만 전송하고 입력한 금액·수수료율은 보내지 않음. 조회할 때 방문자의 접속 정보(IP 주소 등)는 해당 서비스에 전달될 수 있음</td><td>이 사이트는 저장하지 않음(조회 결과는 화면에서만 사용)</td><td>환율 계산기를 열 때·‘기준환율 다시 조회’를 누를 때</td></tr>
               <tr><th scope="row">광고·방문 통계(Google AdSense, GA4)</th><td>Google 서비스</td><td>원문에 별도 기간이 적혀 있지 않음(Google의 정책에 따름)</td><td>동의가 필요한 지역은 선택 화면에서 결정. Google Analytics 수집 중지 부가기능을 설치할 수 있음</td></tr>
             </tbody>
@@ -101,6 +102,7 @@
         <article class="card">
           <h3>쿠키 관련 정보</h3>
           <p>광고나 분석 도구가 적용되면 해당 서비스가 사용하는 쿠키, IP 주소, 브라우저·기기 식별 정보가 포함될 수 있습니다.</p>
+          <p>일부 가이드에는 YouTube 영상이 있습니다. 재생 버튼을 누르기 전에는 YouTube에 연결하지 않으며, 누르면 IP 주소와 브라우저 정보 등이 YouTube(Google)로 전송될 수 있습니다.</p>
         </article>
       </div>
       <h2>브라우저 저장소</h2>
@@ -153,19 +155,19 @@
       <h2>문의</h2>
       <p>개인정보 처리나 사이트 기능에 관한 문의는 <a href="contact.html">문의 페이지</a>를 이용해 주세요.</p>
       <p class="muted">최근 수정일: 2026-11-26</p>
-      <p><strong>시행일:</strong> 2026년 12월 9일(로그·덤프 분석 개선 활용을 기본 해제된 선택 동의로 변경, 종합진단 시간축 리포트의 전송 항목 추가)</p>
+      <p><strong>시행일:</strong> 2026년 12월 27일(로그 분석 개선 요약 표의 동의 기본값을 실제 화면과 같은 ‘꺼짐’으로 정정. 이전 개정 12월 20일: 일부 가이드의 YouTube 영상 재생 안내 추가)</p>
     </section>
   </main>
   <footer class="site-footer">
     <p>© <span data-year>2026</span> PC 윈도우 진단 센터</p>
     <p class="footer-links"><a href="about.html">소개</a> · <a href="editorial-policy.html">작성 기준</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="terms.html">이용약관</a> · <a href="games-diagnostic.html">게임</a> · <a href="nas-diagnostic.html">NAS</a> · <a href="community-cases.html">해결 사례</a> · <a href="remote-support.html">원격지원</a> · <a href="contact.html">문의</a> · <a href="https://blog.naver.com/itcode21" target="_blank" rel="noopener">블로그</a></p>
   </footer>
-  <script defer src="site.js?v=nav-lang-20261129a"></script>
-  <script defer src="search-index.js?v=e7-idx-1207b"></script><script defer src="ui-init.js?v=init-cmd-20261120d"></script>
+  <script defer src="site.js?v=hubs-20261224d"></script>
+  <script defer src="search-index.js?v=dhcp-alias-20261227a"></script><script defer src="ui-init.js?v=anno-skip-20261227"></script>
   
 
   <script defer src="search-core.js"></script>
   <script defer src="search.js"></script>
-  <script defer src="repair-cta.js?v=cta-rel-20261204a" data-banner-only></script>
+  <script defer src="repair-cta.js?v=mheader-20261227a" data-banner-only></script>
 </body>
 </html>

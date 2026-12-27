@@ -1,9 +1,7 @@
-ai-service/.venv/
-ai-service/__pycache__/
+# 분석 서버는 비공개 저장소(itcode21-alt/itsvc-ai-service)로 분리됐다. 개발 PC에서는 이 폴더에 그 저장소를 두고 쓰므로 통째로 제외한다.
+ai-service/
 **/__pycache__/
 *.pyc
-ai-service/.env
-ai-service/data/
 scripts/output/
 .env
 .DS_Store

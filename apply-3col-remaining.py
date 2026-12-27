@@ -97,7 +97,7 @@ def add_ui_init(content):
 
 
 def update_css(content):
-    return re.sub(r'style\.css\?v=[^"]+', 'style.css?v=layout-20260723b', content)
+    return re.sub(r'style\.css\?v=[^"]+', 'style.css?v=mheader-20261227a', content)
 
 
 # ──────────────────────────────────────────────────────────

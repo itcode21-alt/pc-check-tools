@@ -61,6 +61,12 @@ jobs:
       run: |
         node scripts/check-layout.mjs --all --require
 
+    # 2b-4. 분석기 자체 점검(실제 Chrome, 합성 로그). 훅이 없는 장치나 웹에서 올린 변경도 여기서 잡는다.
+    # 사이트 배포는 별도 워크플로(pages build)라 이 검사가 배포를 막지는 못하고, 실패로 알린다.
+    - name: Run analyzer self-check
+      run: |
+        node scripts/check-analyzer.mjs --require
+
     # 2c. 렌더링 루트가 있는 페이지의 데이터 소스 검사
     # (data.js 분리 때 guides.html의 데이터 태그가 빠져 "가이드 0개"가 되고, 한글 코드
     #  14개가 동적 렌더링에 조용히 실패했는데 정적 검사가 모두 통과한 사고 — 2026-09-19)

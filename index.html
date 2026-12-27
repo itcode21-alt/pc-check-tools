@@ -7,12 +7,12 @@
   <meta name="naver-site-verification" content="810b1e06de9f3c76f473f767b368ce2856d85abb" />
   <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#1f2937">
   <title>PC 윈도우 진단 센터 | 증상별 점검 가이드</title>
-  <meta name="description" content="부팅·블루스크린·USB 미인식 등 PC 증상 자가진단 가이드. 오류 코드·이벤트 로그를 분석하고, 게임 오류와 Windows 업데이트 문제까지 실제 사례와 공식 자료로 확인하세요.">
+  <meta name="description" content="PC 부팅·블루스크린·USB·게임 오류와 Windows 문제를 공식 자료와 실제 사례로 점검합니다. 증상이나 오류 코드로 찾고, 로그 분석과 AI 종합진단으로 원인을 좁혀 보세요.">
   <meta name="author" content="아이티에스">
   <link rel="canonical" href="https://itsvc.co.kr/">
   <link rel="alternate" type="application/rss+xml" title="PC 윈도우 진단 센터 최신 업데이트" href="https://itsvc.co.kr/rss.xml">
   <meta property="og:title" content="PC 윈도우 진단 센터 | 증상별 점검 가이드">
-  <meta property="og:description" content="부팅·블루스크린·USB 미인식 등 PC 증상 자가진단 가이드. 오류 코드·이벤트 로그를 분석하고, 게임 오류와 Windows 업데이트 문제까지 실제 사례와 공식 자료로 확인하세요.">
+  <meta property="og:description" content="PC 부팅·블루스크린·USB·게임 오류와 Windows 문제를 공식 자료와 실제 사례로 점검합니다. 증상이나 오류 코드로 찾고, 로그 분석과 AI 종합진단으로 원인을 좁혀 보세요.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://itsvc.co.kr/">
   <meta name="twitter:card" content="summary_large_image">
@@ -26,7 +26,7 @@
   </script>
   <!-- style.css 뒤의 ?v=버전은 브라우저 캐시를 갱신하기 위한 값입니다.
        스타일을 수정할 때는 모든 HTML 페이지의 동일한 버전 문자열도 함께 변경합니다. -->
-  <link rel="stylesheet" href="style.css?v=ui-20261129d">
+  <link rel="stylesheet" href="style.css?v=mheader-20261227a">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9907102461716567" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -61,10 +61,11 @@
         <h2>PC 문제를 명확하게 진단하세요</h2>
         <p class="lead">증상, 오류 코드, 로그, 이벤트 기록을 모아 담으면 AI가 한 번에 종합 분석해 원인을 좁혀드립니다.</p>
         <div class="result-card-actions" aria-label="PC 진단 시작">
-          <a class="btn primary" href="diagnostic.html#diagnostic-combined">종합진단 시작</a>
+          <a class="btn primary" href="diagnostic.html#diagnostic-combined"><span class="badge-free">무료</span>종합진단 시작</a>
           <a class="btn secondary" href="minidump-analyzer.html">덤프·이벤트만 확인</a>
           <a class="btn secondary" href="diagnostic.html#diagnostic-log">센서 로그만 확인</a>
         </div>
+        <p class="hero-free-note">진단 도구는 무료입니다. 직접 해결이 어려울 때만 <a href="remote-support.html">원격 점검(30분 1만원)</a>을 이용하세요.</p>
         <nav class="home-symptom-chips" aria-label="증상으로 바로 자가진단"><a href="pc-boot-check.html">안 켜져요</a><a href="pc-display-check.html">화면 문제</a><a href="pc-slow-check.html">느려요·시끄러워요</a><a href="pc-network-check.html">인터넷 안 돼요</a><a href="pc-storage-check.html">저장장치·자료</a><a href="pc-input-check.html">키보드·소리</a><a href="pc-software-check.html">프로그램·윈도우</a></nav>
       </div>
       <figure class="hero-media">
@@ -87,7 +88,7 @@
       참고" 주석 아래)에서 흰 배경 + 어두운 글자로 명시적으로 지정합니다.
     -->
     <section class="section home-where" aria-labelledby="home-where-title">
-      <div class="home-section-head"><div><p class="eyebrow">시작하기</p><h3 id="home-where-title">어디가 문제인가요?</h3></div></div>
+      <div class="home-section-head"><div><p class="eyebrow"><span class="badge-free">무료</span>자가진단 시작하기</p><h3 id="home-where-title">어디가 문제인가요?</h3></div><a class="home-section-link" href="tools.html#symptom-wizards">자가진단 7종 전체 보기</a></div>
       <div class="card-grid home-entry-grid">
         <div class="card home-entry-card">
           <h3>컴퓨터가 켜지지 않음</h3>
@@ -112,102 +113,13 @@
       </div>
     </section>
 
-    <section class="section home-entry">
-      <div class="card-grid home-entry-grid">
-        <a class="card home-entry-card" href="diagnostic.html#diagnostic-symptom">
-          <p class="eyebrow">01</p>
-          <h3>증상으로 찾기</h3>
-          <p>보이는 문제와 가장 가까운 증상을 고르면 원인 후보와 점검 순서를 보여줍니다.</p>
-        </a>
-        <a class="card home-entry-card" href="diagnostic.html#diagnostic-code">
-          <p class="eyebrow">02</p>
-          <h3>오류 코드로 찾기</h3>
-          <p>화면에 나온 코드를 입력하면 원인, 점검 부품, 조치 순서를 바로 확인합니다.</p>
-        </a>
-        <a class="card home-entry-card" href="diagnostic.html#diagnostic-log">
-          <p class="eyebrow">03</p>
-          <h3>로그 분석</h3>
-          <p>HWiNFO·CrystalDiskInfo 등 하드웨어 로그를 올리면 점검할 부품을 우선순위로 정리합니다.</p>
-        </a>
-        <a class="card home-entry-card" href="diagnostic.html#diagnostic-combined">
-          <p class="eyebrow">04</p>
-          <h3>AI 종합진단</h3>
-          <p>증상·오류코드·이벤트·로그 결과를 모아 담으면 AI가 한 번에 종합 분석해 드립니다.</p>
-        </a>
-      </div>
-    </section>
-
-    <section class="section home-wizards" aria-labelledby="home-wizards-title">
-      <div class="home-section-head">
-        <div>
-          <p class="eyebrow">직접 해보기</p>
-          <h3 id="home-wizards-title">증상을 고르고 한 단계씩 따라 해 보세요</h3>
-        </div>
-        <a class="home-section-link" href="tools.html#symptom-wizards">전체 보기</a>
-      </div>
-      <div class="card-grid home-entry-grid">
-        <a class="card home-entry-card" href="pc-boot-check.html">
-          <p class="eyebrow">전원·부팅</p>
-          <h3>컴퓨터 안 켜질 때</h3>
-          <p>전원 무반응, 화면 없음, 켜졌다 꺼짐, 노트북 충전까지 질문으로 나눕니다.</p>
-        </a>
-        <a class="card home-entry-card" href="pc-display-check.html">
-          <p class="eyebrow">화면</p>
-          <h3>화면 문제</h3>
-          <p>깜빡임·깨짐·외부 모니터 안 나옴·색 이상을 단계별로 확인합니다.</p>
-        </a>
-        <a class="card home-entry-card" href="pc-slow-check.html">
-          <p class="eyebrow">속도·발열·소음</p>
-          <h3>느림·발열·소음</h3>
-          <p>느려짐, 팬 소음, 과열, 하드디스크 소음을 원인별로 확인합니다.</p>
-        </a>
-        <a class="card home-entry-card" href="pc-network-check.html">
-          <p class="eyebrow">네트워크</p>
-          <h3>인터넷·네트워크</h3>
-          <p>와이파이 끊김, 특정 사이트, 게임 접속 오류를 단계별로 확인합니다.</p>
-        </a>
-        <a class="card home-entry-card" href="pc-storage-check.html">
-          <p class="eyebrow">저장장치</p>
-          <h3>저장장치·자료</h3>
-          <p>외장하드 인식, 용량 부족, 자료 보호를 순서대로 확인합니다.</p>
-        </a>
-        <a class="card home-entry-card" href="pc-input-check.html">
-          <p class="eyebrow">입력·소리</p>
-          <h3>입력장치·소리</h3>
-          <p>키보드·소리·마이크·블루투스가 안 될 때 단계별로 확인합니다.</p>
-        </a>
-        <a class="card home-entry-card" href="pc-software-check.html">
-          <p class="eyebrow">Windows·프로그램</p>
-          <h3>프로그램·윈도우 문제</h3>
-          <p>프로그램 실행·설치 실패, 윈도우 업데이트, 정품 인증, 계정 로그인을 단계별로 확인합니다.</p>
-        </a>
-      </div>
+    <section class="section home-entry-tools" aria-labelledby="home-entry-tools-title">
+      <p class="eyebrow" id="home-entry-tools-title">직접 입력해서 찾기</p>
+      <nav class="home-symptom-chips" aria-label="진단 도구로 바로 시작"><a href="diagnostic.html#diagnostic-symptom">증상으로 찾기</a><a href="diagnostic.html#diagnostic-code">오류 코드로 찾기</a><a href="diagnostic.html#diagnostic-log">로그 분석</a><a href="diagnostic.html#diagnostic-combined">AI 종합진단</a></nav>
     </section>
 
     <!-- 리뉴얼: 직접 해결이 어려울 때 안내(요금은 pricing.html·remote-support.html 기준) -->
-    <section class="section home-service" aria-labelledby="home-service-title">
-      <div class="home-service-box"><img class="peek-panda" src="assets/brand/logo-head.webp" width="110" height="110" alt="" loading="lazy">
-        <div class="home-service-copy">
-          <p class="eyebrow">직접 해결이 어려울 때</p>
-          <h3 id="home-service-title">원격으로, 필요하면 방문해서 해결합니다</h3>
-          <p>진단에서 원인을 좁혔다면 증상 내용을 그대로 카카오톡으로 보내 주세요. 접수 후 방법과 비용을 먼저 안내해 드립니다.</p>
-          <p><a class="header-kakao" href="https://pf.kakao.com/_xgExbWX" target="_blank" rel="noopener">카카오톡으로 문의하기</a></p>
-        </div>
-        <div class="home-service-plans">
-          <div class="home-service-plan">
-            <span class="home-service-tag">원격 점검 · 전국</span>
-            <p class="home-service-price"><b>1만원</b> <span>30분 점검</span></p>
-            <ul><li><b>시간이 더 필요하면 30분당 1만원, 동의하신 경우에만 진행합니다</b></li><li>카카오톡으로 증상 전달</li><li>원격 접속 후 점검·해결</li><li>하드웨어 불량이면 원인 후보를 찾아 드리고 방문을 안내</li></ul>
-            <a href="remote-support.html">원격지원 자세히 보기 →</a>
-          </div>
-          <div class="home-service-plan">
-            <span class="home-service-tag">방문 출장</span>
-            <ul><li>인천 검단·청라, 김포 <b>방문비 3만원</b></li><li>고양·파주 <b>방문비 4만원</b></li><li>메모리·그래픽카드 교체·재장착은 <b>추가 비용 없음</b> (부품비 별도)</li></ul>
-            <p class="home-service-note">출장 방문 전용입니다. <a href="pricing.html">요금 자세히 보기 →</a></p>
-          </div>
-        </div>
-      </div>
-    </section>
+    
 
     <section class="section home-code-hub">
       <div class="home-section-head">
@@ -248,32 +160,21 @@
           <p class="eyebrow">최신 소식</p>
           <h3>최근 Windows 업데이트 이슈</h3>
           <!-- HOME_ISSUES_INTRO_START -->
-          <p>Microsoft 공식 알려진 문제 페이지(2026-12-08 확인) 기준으로 최근 갱신된 문제입니다. 현재 공개된 3건 중 2건이 아직 해결되지 않은 상태(완화·조사 중 등)입니다. 해결된 항목은 표시된 업데이트(KB)를 설치하면 됩니다.</p>
+          <p>Microsoft 공식 알려진 문제 페이지(2026-12-18 확인) 기준으로 최근 갱신된 문제입니다. 현재 공개된 5건 중 2건이 아직 해결되지 않은 상태(완화·조사 중 등)입니다. 해결된 항목은 표시된 업데이트(KB)를 설치하면 됩니다.</p>
         <!-- HOME_ISSUES_INTRO_END -->
         </div>
         <a class="home-section-link" href="news.html">뉴스 전체 보기</a>
       </div>
       <div class="guide-clean-grid">
         <!-- HOME_ISSUES_GRID_START -->
-        <a class="guide-card-link" href="windows-update-tracker.html"><article class="guide-card guide-card--simple"><div class="guide-card-meta"><span class="guide-type">2026년 12월 · 확인됨</span></div><h3>이전 버전의 PxHlpa64.sys 드라이버가 설치된 장치에서 Windows가 시작되지 않을 수 있습니다.</h3><p>영향을 받는 장치는 반복적으로 다시 시작되거나 Windows 복구 화면이 열릴 수 있습니다.</p><span class="guide-card-cta">자세히 보기 →</span></article></a>
-        <a class="guide-card-link" href="windows-update-tracker.html"><article class="guide-card guide-card--simple"><div class="guide-card-meta"><span class="guide-type">2026년 11월 · 확인됨</span></div><h3>SQL Server 연결된 서버 연결이 열린 상태로 유지될 수 있음</h3><p>Oracle 및 PostgreSQL과 같은 외부 데이터베이스에 대한 연결은 시간이 지남에 따라 누적될 수 있습니다</p><span class="guide-card-cta">자세히 보기 →</span></article></a>
-        <a class="guide-card-link" href="windows-update-tracker.html"><article class="guide-card guide-card--simple"><div class="guide-card-meta"><span class="guide-type">2026년 11월 · 해결됨 · KB5132061</span></div><h3>USB 오디오 장치가 시작되지 않거나 소리가 나지 않을 수 있습니다.</h3><p>일부 USB 오디오 클래스 1.0 장치는 9월 8일 업데이트를 설치한 후 코드 10을 표시하거나 다중 채널 오디오 모드에서 실패합니다.</p><span class="guide-card-cta">자세히 보기 →</span></article></a>
+        <a class="guide-card-link" href="windows-update-tracker.html"><article class="guide-card guide-card--simple"><div class="guide-card-meta"><span class="guide-type">2026년 12월 · 완화</span></div><h3>2026년 12월 보안 업데이트는 오류 0x800f081f으로 인해 실패할 수 있습니다.</h3><p>이 오류가 발생한 장치는 자동 복구를 시작하여 업데이트가 성공적으로 설치될 수 있도록 합니다.</p><span class="guide-card-cta">자세히 보기 →</span></article></a>
+        <a class="guide-card-link" href="windows-update-tracker.html"><article class="guide-card guide-card--simple"><div class="guide-card-meta"><span class="guide-type">2026년 12월 · 해결됨 · KB5143899</span></div><h3>Windows 업데이트를 설치한 후 Bluetooth 핸즈프리 통화가 실패할 수 있음</h3><p>Bluetooth 페어링에는 성공하지만 핸즈프리 오디오 끝점이 없거나 사용할 수 없을 수 있습니다.</p><span class="guide-card-cta">자세히 보기 →</span></article></a>
+        <a class="guide-card-link" href="windows-update-tracker.html"><article class="guide-card guide-card--simple"><div class="guide-card-meta"><span class="guide-type">2026년 12월 · 확인됨</span></div><h3>Windows 업데이트 후 작업 관리자에서 잘못된 CPU 속도를 표시할 수 있습니다.</h3><p>표시된 CPU 속도는 실제 작동 속도를 반영하는 대신 프로세서의 기본 주파수에 머물 수 있습니다.</p><span class="guide-card-cta">자세히 보기 →</span></article></a>
         <!-- HOME_ISSUES_GRID_END -->
       </div>
     </section>
 
     <!-- 자주 반복되는 SFC·DISM·CHKDSK 문의를 한 곳의 상세 가이드로 연결하는 홈 배너입니다. -->
-    <section class="section home-diagnostic-tools-banner" aria-labelledby="home-diagnostic-tools-title">
-      <a class="diagnostic-tools-banner" href="windows-repair-tools-guide.html">
-        <div class="diagnostic-tools-banner-copy">
-          <p class="eyebrow">진단 명령어</p>
-          <h3 id="home-diagnostic-tools-title">자주 사용하는 진단 명령어 알아보기</h3>
-          <p>SFC·DISM·CHKDSK를 언제 실행하고, 화면에 나온 결과를 어떻게 해석하는지 한 곳에서 확인하세요.</p>
-        </div>
-        <span class="diagnostic-tools-banner-cta">가이드 열기 <span aria-hidden="true">→</span></span>
-      </a>
-    </section>
-
     <!-- 인기 가이드 6개 카드 — guides.html의 대표 항목을 추려서 미리보기 -->
     <section class="section home-guides">
       <div class="home-section-head">
@@ -296,35 +197,11 @@
           <p>반복되는 코드인지, 드라이버와 파일 손상인지 먼저 나눠 봅니다.</p>
           <a href="windows-bsod-critical-process.html">가이드 열기</a>
         </article>
-        <article class="card tool-card"><span class="tile-icon"><img src="assets/icons/tools/ssd.svg" alt="" width="40" height="40" loading="lazy"></span>
-          <p class="eyebrow">저장장치</p>
-          <h3>NVMe 인식 지연</h3>
-          <p>슬롯 접촉, 펌웨어, BIOS 설정으로 나눠 확인합니다.</p>
-          <a href="hardware-nvme-delay.html">가이드 열기</a>
-        </article>
-        <article class="card tool-card"><span class="tile-icon"><img src="assets/icons/tools/device.svg" alt="" width="40" height="40" loading="lazy"></span>
-          <p class="eyebrow">장치</p>
-          <h3>USB 미인식</h3>
-          <p>포트, 허브, 절전 설정을 따로 구분해 점검합니다.</p>
-          <a href="hardware-usb-not-detected.html">가이드 열기</a>
-        </article>
         <article class="card tool-card"><span class="tile-icon"><img src="assets/icons/tools/psu.svg" alt="" width="40" height="40" loading="lazy"></span>
           <p class="eyebrow">전원</p>
           <h3>전원 반응 없음</h3>
           <p>PSU, 24핀, 8핀, 전면 패널 연결부터 봅니다.</p>
           <a href="hardware-no-power.html">가이드 열기</a>
-        </article>
-        <article class="card tool-card"><span class="tile-icon"><img src="assets/icons/tools/device.svg" alt="" width="40" height="40" loading="lazy"></span>
-          <p class="eyebrow">AMD CPU·조립</p>
-          <h3>쿨러 장착 후 POST 실패</h3>
-          <p>AM4·AM5 브래킷과 백플레이트, 균등한 조임 상태를 확인합니다.</p>
-          <a href="hardware-amd-cpu-cooler-pressure-no-post.html">가이드 열기</a>
-        </article>
-        <article class="card tool-card"><span class="tile-icon"><img src="assets/icons/tools/report.svg" alt="" width="40" height="40" loading="lazy"></span>
-          <p class="eyebrow">Windows 진단</p>
-          <h3>클린 부팅으로 충돌 찾기</h3>
-          <p>게임·설치 오류가 백그라운드 서비스 때문인지 단계적으로 분리합니다.</p>
-          <a href="windows-clean-boot-guide.html">가이드 열기</a>
         </article>
         <article class="card tool-card"><span class="tile-icon"><img src="assets/icons/tools/event.svg" alt="" width="40" height="40" loading="lazy"></span>
           <p class="eyebrow">이벤트 뷰어</p>
@@ -332,60 +209,38 @@
           <p>비정상 종료 결과와 전원·발열·드라이버 원인을 구분합니다.</p>
           <a href="event-kernel-power-41.html">가이드 열기</a>
         </article>
-        <article class="card tool-card"><span class="tile-icon"><img src="assets/icons/tools/bsod.svg" alt="" width="40" height="40" loading="lazy"></span>
-          <p class="eyebrow">그래픽·블루스크린</p>
-          <h3>0x116과 WHEA 17</h3>
-          <p>그래픽 정지 코드와 PCIe 오류가 함께 나올 때 카드를 바꾸기 전에 확인할 순서를 정리했습니다.</p>
-          <a href="hardware-gpu-tdr-pcie-whea-combination.html">가이드 열기</a>
-        </article>
       </div>
+      <nav class="home-symptom-chips" aria-label="그 밖의 점검 가이드"><a href="windows-repair-tools-guide.html">SFC·DISM·CHKDSK 명령어</a><a href="hardware-nvme-delay.html">NVMe 인식 지연</a><a href="hardware-usb-not-detected.html">USB 미인식</a><a href="hardware-amd-cpu-cooler-pressure-no-post.html">쿨러 장착 후 POST 실패</a><a href="windows-clean-boot-guide.html">클린 부팅</a><a href="hardware-gpu-tdr-pcie-whea-combination.html">0x116과 WHEA 17</a></nav>
     </section>
 
-    <!-- 계산기·생활도구 카드 — 도구 페이지는 tools.html 허브에서도 모두 볼 수 있다. 새 도구를 만들면 여기와 tools.html 양쪽에 추가 -->
+    <!-- PC 점검 도구 카드 — 홈은 PC 수리 주제만 둔다(12/19 사용자 지시). 연봉·퇴직금·대출 같은 생활 계산기는
+         홈에 카드로 넣지 않고 메뉴 '도구 > 생활 계산기'(tools.html#life-calculators)로만 연결한다. -->
     <section class="section home-tools">
       <div class="home-section-head">
         <div>
-          <p class="eyebrow">계산기·생활도구</p>
-          <h3>계산기·생활도구</h3>
+          <p class="eyebrow">PC 점검 도구</p>
+          <h3>설치 없이 바로 쓰는 PC 점검 도구</h3>
         </div>
         <a class="home-section-link" href="tools.html">전체 도구 보기</a>
       </div>
-      <div class="card-grid home-feature-grid" style="grid-template-columns:repeat(auto-fit,minmax(250px,1fr))">
-        <article class="card tool-card"><span class="tile-icon"><img src="assets/icons/tools/salary.svg" alt="" width="40" height="40" loading="lazy"></span>
-          <p class="eyebrow">급여</p>
-          <h3>연봉 실수령액 계산기</h3>
-          <p>연봉·월급에서 4대보험과 소득세를 뺀 월 실수령액을 2026년 기준으로 계산합니다.</p>
-          <a href="salary-calculator.html">계산하기</a>
-        </article>
-        <article class="card tool-card"><span class="tile-icon"><img src="assets/icons/tools/retire.svg" alt="" width="40" height="40" loading="lazy"></span>
-          <p class="eyebrow">급여</p>
-          <h3>퇴직금 계산기</h3>
-          <p>입사일·퇴사일과 퇴직 전 3개월 임금으로 법정 퇴직금을 계산합니다.</p>
-          <a href="retirement-pay-calculator.html">계산하기</a>
-        </article>
-        <article class="card tool-card"><span class="tile-icon"><img src="assets/icons/tools/weekly.svg" alt="" width="40" height="40" loading="lazy"></span>
-          <p class="eyebrow">급여</p>
-          <h3>주휴수당 계산기</h3>
-          <p>시급과 주 근로시간으로 주휴수당과 월 환산 급여를 계산합니다.</p>
-          <a href="weekly-holiday-pay-calculator.html">계산하기</a>
-        </article>
-        <article class="card tool-card"><span class="tile-icon"><img src="assets/icons/tools/loan.svg" alt="" width="40" height="40" loading="lazy"></span>
-          <p class="eyebrow">금융</p>
-          <h3>대출 계산기</h3>
-          <p>원리금균등·원금균등·만기일시 상환액과 총이자, 회차별 계획표를 비교합니다.</p>
-          <a href="loan-calculator.html">계산하기</a>
-        </article>
-        <article class="card tool-card"><span class="tile-icon"><img src="assets/icons/tools/insurance.svg" alt="" width="40" height="40" loading="lazy"></span>
-          <p class="eyebrow">건강보험</p>
-          <h3>지역가입자 건강보험료 계산기</h3>
-          <p>프리랜서·자영업자·퇴직자의 소득과 재산으로 월 보험료를 계산합니다.</p>
-          <a href="regional-insurance-calculator.html">계산하기</a>
-        </article>
+      <div class="card-grid home-feature-grid" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr))">
         <article class="card tool-card"><span class="tile-icon"><img src="assets/icons/tools/bsod.svg" alt="" width="40" height="40" loading="lazy"></span>
           <p class="eyebrow">블루스크린</p>
           <h3>블루스크린 코드 해석기</h3>
           <p>중지 코드나 이벤트 로그 문구를 넣으면 의미와 먼저 확인할 순서를 알려 줍니다.</p>
           <a href="bluescreen-code-finder.html">해석하기</a>
+        </article>
+        <article class="card tool-card"><span class="tile-icon"><img src="assets/icons/tools/device.svg" alt="" width="40" height="40" loading="lazy"></span>
+          <p class="eyebrow">CPU·발열</p>
+          <h3>CPU 모델별 최대 허용 온도</h3>
+          <p>인텔·AMD 공식 최대 작동 온도로 측정한 온도가 정상 부스트인지 냉각 이상인지 나눠 봅니다.</p>
+          <a href="cpu-temperature-limits.html">확인하기</a>
+        </article>
+        <article class="card tool-card"><span class="tile-icon"><img src="assets/icons/tools/ssd.svg" alt="" width="40" height="40" loading="lazy"></span>
+          <p class="eyebrow">저장장치</p>
+          <h3>SSD 건강 판정</h3>
+          <p>상태·수명 소모율·오류 기록으로 지금 백업과 교체가 필요한지 판정합니다.</p>
+          <a href="ssd-health-check.html">진단하기</a>
         </article>
         <article class="card tool-card"><span class="tile-icon"><img src="assets/icons/tools/printer.svg" alt="" width="40" height="40" loading="lazy"></span>
           <p class="eyebrow">프린터</p>
@@ -393,13 +248,9 @@
           <p>오프라인, 인쇄 대기열 걸림, 공유 프린터 오류를 증상별로 단계 안내합니다.</p>
           <a href="printer-troubleshooting-wizard.html">해결 시작</a>
         </article>
-        <article class="card tool-card"><span class="tile-icon"><img src="assets/icons/tools/device.svg" alt="" width="40" height="40" loading="lazy"></span>
-          <p class="eyebrow">전체 도구</p>
-          <h3>PC 계산·점검 도구 모음</h3>
-          <p>파워·RAID·UPS·SSD 계산기와 이벤트·덤프 분석기까지 한곳에서 확인하세요.</p>
-          <a href="tools.html">도구 모음 열기</a>
-        </article>
       </div>
+      <nav class="home-symptom-chips" aria-label="그 밖의 점검 도구"><a href="psu-calculator.html">파워 용량 계산기</a></nav>
+      <p class="muted" style="margin-top:.8rem">연봉·퇴직금·대출·건강보험료 같은 생활 계산기는 <a href="tools.html#life-calculators">도구 &gt; 생활 계산기</a>에 따로 모아 두었습니다.</p>
     </section>
 
     <section class="section home-community">
@@ -407,12 +258,10 @@
         <div class="home-community-copy">
           <p class="eyebrow">해결 사례</p>
           <h3>직접 해결한 사례를 남겨 주세요</h3>
-          <p>검토 완료된 실제 해결 사례를 확인하거나, 내가 겪은 문제를 익명으로 공유하세요.</p>
         </div>
         <span class="home-community-cta">사례 보기 →</span>
       </a>
-      <p class="muted" style="margin-top:.8rem">작업자가 직접 점검하고 해결한 사례(참고 자료):</p>
-      <div class="link-list"><a href="case-gpu-signal-loss-motherboard.html">게임 중 신호 없음: 메인보드 교체</a><a href="case-hdd-intermittent-psu-replacement.html">HDD 연결 끊김: 파워 교체</a><a href="hardware-gpu-artifacts.html">화면 깨짐: 메모리 불량</a></div>
+      <nav class="home-symptom-chips" aria-label="작업자가 직접 점검한 해결 사례"><a href="case-5600x-no-power-motherboard.html">전원 무반응: 메인보드 교체</a><a href="case-gpu-signal-loss-motherboard.html">게임 중 신호 없음: 메인보드 교체</a><a href="case-hdd-intermittent-psu-replacement.html">HDD 연결 끊김: 파워 교체</a><a href="case-ram-one-stick-boot-bsod.html">부팅 중 블루스크린 반복: 램 1개 불량</a><a href="hardware-gpu-artifacts.html">화면 깨짐: 메모리 불량</a></nav>
     </section>
 
     <!--
@@ -432,181 +281,38 @@
         </div>
         <a class="home-section-link" href="games-diagnostic.html">게임 오류 진단 센터</a>
       </div>
-      <p class="home-games-lead">발로란트, 리그 오브 레전드, 로스트아크, 배틀그라운드, 검은사막, 오버워치 2, 메이플스토리, 던전앤파이터, 디아블로 4, 리니지 클래식, FC 온라인, 서든어택의 대표 오류를 진단하고 해결 방법을 안내합니다. 더 많은 게임과 오류는 계속 추가할 예정입니다.</p>
-
-      <div class="card-grid home-games-grid">
-        <article class="card game-card"><span class="tile-icon"><img src="assets/icons/games/fps.svg" alt="" width="40" height="40" loading="lazy"></span>
-          <span class="game-genre-badge genre-fps">FPS</span>
-          <h3>발로란트</h3>
-          <p>라이엇 게임즈</p>
-          <span class="game-error-count">12개 오류 모음</span>
-          <a href="game-valorant.html">오류 진단하기</a>
-        </article>
-        <article class="card game-card"><span class="tile-icon"><img src="assets/icons/games/aos.svg" alt="" width="40" height="40" loading="lazy"></span>
-          <span class="game-genre-badge genre-aos">MOBA</span>
-          <h3>리그 오브 레전드</h3>
-          <p>라이엇 게임즈</p>
-          <span class="game-error-count">17개 오류 모음</span>
-          <a href="game-lol.html">오류 진단하기</a>
-        </article>
-        <article class="card game-card"><span class="tile-icon"><img src="assets/icons/games/rpg.svg" alt="" width="40" height="40" loading="lazy"></span>
-          <span class="game-genre-badge genre-mmorpg">MMORPG</span>
-          <h3>로스트아크</h3>
-          <p>스마일게이트 RPG</p>
-          <span class="game-error-count">14개 오류 모음</span>
-          <a href="game-lostark.html">오류 진단하기</a>
-        </article>
-        <article class="card game-card"><span class="tile-icon"><img src="assets/icons/games/fps.svg" alt="" width="40" height="40" loading="lazy"></span>
-          <span class="game-genre-badge genre-fps">배틀로얄</span>
-          <h3>배틀그라운드</h3>
-          <p>크래프톤</p>
-          <span class="game-error-count">15개 오류 모음</span>
-          <a href="game-battlegrounds.html">오류 진단하기</a>
-        </article>
-        <article class="card game-card"><span class="tile-icon"><img src="assets/icons/games/rpg.svg" alt="" width="40" height="40" loading="lazy"></span>
-          <span class="game-genre-badge genre-mmorpg">MMORPG</span>
-          <h3>검은사막</h3>
-          <p>펄 어비스</p>
-          <span class="game-error-count">14개 오류 모음</span>
-          <a href="game-blackdesert.html">오류 진단하기</a>
-        </article>
-        <article class="card game-card"><span class="tile-icon"><img src="assets/icons/games/rpg.svg" alt="" width="40" height="40" loading="lazy"></span>
-          <span class="game-genre-badge genre-mmorpg">MMORPG</span>
-          <h3>메이플스토리</h3>
-          <p>넥슨</p>
-          <span class="game-error-count">15개 오류 모음</span>
-          <a href="game-maplestory.html">오류 진단하기</a>
-        </article>
-        <article class="card game-card"><span class="tile-icon"><img src="assets/icons/games/rpg.svg" alt="" width="40" height="40" loading="lazy"></span>
-          <span class="game-genre-badge genre-rpg">RPG</span>
-          <h3>던전앤파이터</h3>
-          <p>넥슨</p>
-          <span class="game-error-count">15개 오류 모음</span>
-          <a href="game-dfo.html">오류 진단하기</a>
-        </article>
-        <article class="card game-card"><span class="tile-icon"><img src="assets/icons/games/fps.svg" alt="" width="40" height="40" loading="lazy"></span>
-          <span class="game-genre-badge genre-fps">FPS</span>
-          <h3>오버워치 2</h3>
-          <p>블리자드</p>
-          <span class="game-error-count">15개 오류 모음</span>
-          <a href="game-overwatch2.html">오류 진단하기</a>
-        </article>
-        <article class="card game-card"><span class="tile-icon"><img src="assets/icons/games/rpg.svg" alt="" width="40" height="40" loading="lazy"></span>
-          <span class="game-genre-badge genre-rpg">RPG</span>
-          <h3>디아블로 4</h3>
-          <p>블리자드</p>
-          <span class="game-error-count">12개 오류 모음</span>
-          <a href="game-diablo4.html">오류 진단하기</a>
-        </article>
-        <article class="card game-card"><span class="tile-icon"><img src="assets/icons/tools/game.svg" alt="" width="40" height="40" loading="lazy"></span>
-          <span class="game-genre-badge genre-launcher">런처</span>
-          <h3>Steam</h3>
-          <p>Valve</p>
-          <span class="game-error-count">8개 오류 모음</span>
-          <a href="game-steam.html">오류 진단하기</a>
-        </article>
-        <article class="card game-card"><span class="tile-icon"><img src="assets/icons/tools/game.svg" alt="" width="40" height="40" loading="lazy"></span>
-          <span class="game-genre-badge genre-launcher">런처</span>
-          <h3>Battle.net</h3>
-          <p>블리자드</p>
-          <span class="game-error-count">9개 오류 모음</span>
-          <a href="game-battlenet.html">오류 진단하기</a>
-        </article>
-        <article class="card game-card"><span class="tile-icon"><img src="assets/icons/tools/game.svg" alt="" width="40" height="40" loading="lazy"></span>
-          <span class="game-genre-badge genre-launcher">공통</span>
-          <h3>PC 게임 공통</h3>
-          <p>Windows·그래픽 드라이버</p>
-          <span class="game-error-count">8개 오류 모음</span>
-          <a href="game-common.html">오류 진단하기</a>
-        </article>
-      </div>
-      <details class="home-games-more">
-        <summary>나머지 10개 게임 보기</summary>
-        <div class="card-grid home-games-grid">
-        <article class="card game-card"><span class="tile-icon"><img src="assets/icons/games/fps.svg" alt="" width="40" height="40" loading="lazy"></span>
-          <span class="game-genre-badge genre-fps">FPS</span>
-          <h3>서든어택</h3>
-          <p>넥슨</p>
-          <span class="game-error-count">8개 오류 모음</span>
-          <a href="game-suddenattack.html">오류 진단하기</a>
-        </article>
-        <article class="card game-card"><span class="tile-icon"><img src="assets/icons/games/sports.svg" alt="" width="40" height="40" loading="lazy"></span>
-          <span class="game-genre-badge genre-sports">스포츠</span>
-          <h3>FC 온라인</h3>
-          <p>넥슨</p>
-          <span class="game-error-count">8개 오류 모음</span>
-          <a href="game-fconline.html">오류 진단하기</a>
-        </article>
-        <article class="card game-card"><span class="tile-icon"><img src="assets/icons/games/rpg.svg" alt="" width="40" height="40" loading="lazy"></span>
-          <span class="game-genre-badge genre-rpg">RPG</span>
-          <h3>패스 오브 엑자일 2</h3>
-          <p>카카오게임즈</p>
-          <span class="game-error-count">8개 오류 모음</span>
-          <a href="game-poe2.html">오류 진단하기</a>
-        </article>
-        <article class="card game-card"><span class="tile-icon"><img src="assets/icons/games/rpg.svg" alt="" width="40" height="40" loading="lazy"></span>
-          <span class="game-genre-badge genre-mmorpg">MMORPG</span>
-          <h3>아이온2</h3>
-          <p>엔씨소프트</p>
-          <span class="game-error-count">7개 오류 모음</span>
-          <a href="game-aion2.html">오류 진단하기</a>
-        </article>
-        <article class="card game-card"><span class="tile-icon"><img src="assets/icons/games/sports.svg" alt="" width="40" height="40" loading="lazy"></span>
-          <span class="game-genre-badge genre-sports">샌드박스</span>
-          <h3>마인크래프트</h3>
-          <p>Mojang·Microsoft</p>
-          <span class="game-error-count">7개 오류 모음</span>
-          <a href="game-minecraft.html">오류 진단하기</a>
-        </article>
-        <article class="card game-card"><span class="tile-icon"><img src="assets/icons/games/fps.svg" alt="" width="40" height="40" loading="lazy"></span>
-          <span class="game-genre-badge genre-fps">배틀로얄</span>
-          <h3>에이펙스 레전드</h3>
-          <p>EA·Respawn Entertainment</p>
-          <span class="game-error-count">7개 오류 모음</span>
-          <a href="game-apex.html">오류 진단하기</a>
-        </article>
-        <article class="card game-card"><span class="tile-icon"><img src="assets/icons/games/aos.svg" alt="" width="40" height="40" loading="lazy"></span>
-          <span class="game-genre-badge genre-aos">RTS</span>
-          <h3>스타크래프트2</h3>
-          <p>블리자드</p>
-          <span class="game-error-count">9개 오류 모음</span>
-          <a href="game-starcraft2.html">오류 진단하기</a>
-        </article>
-        <article class="card game-card"><span class="tile-icon"><img src="assets/icons/games/fps.svg" alt="" width="40" height="40" loading="lazy"></span>
-          <span class="game-genre-badge genre-fps">FPS</span>
-          <h3>스페셜포스</h3>
-          <p>드래곤플라이·넷마블</p>
-          <span class="game-error-count">7개 오류 모음</span>
-          <a href="game-specialforce.html">오류 진단하기</a>
-        </article>
-        <article class="card game-card"><span class="tile-icon"><img src="assets/icons/games/rpg.svg" alt="" width="40" height="40" loading="lazy"></span>
-          <span class="game-genre-badge genre-mmorpg">MMORPG</span>
-          <h3>리니지 클래식</h3>
-          <p>엔씨소프트</p>
-          <span class="game-error-count">2개 오류 모음</span>
-          <a href="game-lineageclassic.html">오류 진단하기</a>
-        </article>
-        <article class="card game-card"><span class="tile-icon"><img src="assets/icons/games/sports.svg" alt="" width="40" height="40" loading="lazy"></span>
-          <span class="game-genre-badge genre-sports">샌드박스</span>
-          <h3>로블록스</h3>
-          <p>Roblox Corporation</p>
-          <span class="game-error-count">3개 오류 모음</span>
-          <a href="game-roblox.html">오류 진단하기</a>
-        </article>
-        <article class="card game-card"><span class="tile-icon"><img src="assets/icons/games/sports.svg" alt="" width="40" height="40" loading="lazy"></span>
-          <span class="game-genre-badge genre-launcher">공통</span>
-          <h3>안드로이드 에뮬레이터</h3>
-          <p>녹스·블루스택·LDPlayer·Google Play 게임즈</p>
-          <span class="game-error-count">5개 오류 모음</span>
-          <a href="game-emulator.html">오류 진단하기</a>
-        </article>
-        </div>
-      </details>
+      <p class="home-games-lead">게임별 대표 오류와 해결 방법을 모아 두었습니다. 게임을 고르세요.</p>
+      <nav class="home-symptom-chips" aria-label="게임별 오류 모음"><a href="game-valorant.html">발로란트</a><a href="game-lol.html">리그 오브 레전드</a><a href="game-lostark.html">로스트아크</a><a href="game-battlegrounds.html">배틀그라운드</a><a href="game-blackdesert.html">검은사막</a><a href="game-maplestory.html">메이플스토리</a><a href="game-dfo.html">던전앤파이터</a><a href="game-overwatch2.html">오버워치 2</a></nav>
+      <details class="home-games-more"><summary>나머지 게임 17개 보기</summary><nav class="home-symptom-chips" aria-label="게임별 오류 모음(나머지)"><a href="game-epic.html">에픽게임즈 런처</a><a href="game-genshin.html">원신</a><a href="game-diablo4.html">디아블로 4</a><a href="game-steam.html">Steam</a><a href="game-battlenet.html">Battle.net</a><a href="game-common.html">PC 게임 공통</a><a href="game-suddenattack.html">서든어택</a><a href="game-fconline.html">FC 온라인</a><a href="game-poe2.html">패스 오브 엑자일 2</a><a href="game-aion2.html">아이온2</a><a href="game-minecraft.html">마인크래프트</a><a href="game-apex.html">에이펙스 레전드</a><a href="game-starcraft2.html">스타크래프트2</a><a href="game-specialforce.html">스페셜포스</a><a href="game-lineageclassic.html">리니지 클래식</a><a href="game-roblox.html">로블록스</a><a href="game-emulator.html">안드로이드 에뮬레이터</a></nav></details>
 
       <div class="games-cta">
         <h3>게임 실행 오류를 빠르게 진단하세요</h3>
         <p>게임명, 오류 코드, 증상을 입력하면 공식 지원 문서와 커뮤니티에서 확인된 해결 방법을 함께 보여줍니다.</p>
         <a class="btn primary" href="games-diagnostic.html">게임 오류 진단 시작 →</a>
+      </div>
+    </section>
+
+    <section class="section home-service" aria-labelledby="home-service-title">
+      <div class="home-service-box"><img class="peek-panda" src="assets/brand/logo-head.webp" width="110" height="110" alt="" loading="lazy">
+        <div class="home-service-copy">
+          <p class="eyebrow"><span class="badge-paid">유료</span>직접 해결이 어려울 때</p>
+          <h3 id="home-service-title">유료 서비스 — 원격으로, 필요하면 방문해서 해결합니다</h3>
+          <p>진단에서 원인을 좁혔다면 증상 내용을 그대로 카카오톡으로 보내 주세요. 접수 후 방법과 비용을 먼저 안내해 드립니다.</p>
+          <p><a class="header-kakao" href="https://pf.kakao.com/_xgExbWX" target="_blank" rel="noopener">카카오톡으로 문의하기</a></p>
+        </div>
+        <div class="home-service-plans">
+          <div class="home-service-plan">
+            <span class="home-service-tag">원격 점검 · 전국</span>
+            <p class="home-service-price"><b>1만원</b> <span>30분 점검</span></p>
+            <ul><li><b>시간이 더 필요하면 30분당 1만원, 동의하신 경우에만 진행합니다</b></li><li>하드웨어 불량이면 원인 후보를 찾아 드리고 방문을 안내</li></ul>
+            <a href="remote-support.html">원격지원 자세히 보기 →</a>
+          </div>
+          <div class="home-service-plan">
+            <span class="home-service-tag">방문 출장</span>
+            <ul><li>인천 검단·청라, 김포 <b>방문비 3만원</b></li><li>고양·파주 <b>방문비 4만원</b></li><li>메모리·그래픽카드 교체·재장착은 <b>추가 비용 없음</b> (부품비 별도)</li></ul>
+            <p class="home-service-note">출장 방문 전용입니다. <a href="pricing.html">요금 자세히 보기 →</a></p>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -616,10 +322,10 @@
     <p class="footer-links"><a href="about.html">소개</a> · <a href="editorial-policy.html">작성 기준</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="terms.html">이용약관</a> · <a href="community-cases.html">해결 사례</a> · <a href="remote-support.html">원격지원</a> · <a href="contact.html">문의</a> · <a href="https://blog.naver.com/itcode21" target="_blank" rel="noopener">블로그</a></p>
   </footer>
 
-  <script defer src="site.js?v=nav-lang-20261129a"></script>
-  <script defer src="search-index.js?v=e7-idx-1207b"></script><script defer src="ui-init.js?v=init-cmd-20261120d"></script>
+  <script defer src="site.js?v=hubs-20261224d"></script>
+  <script defer src="search-index.js?v=dhcp-alias-20261227a"></script><script defer src="ui-init.js?v=anno-skip-20261227"></script>
   <script defer src="search-core.js"></script>
   <script defer src="search.js"></script>
-  <script defer src="repair-cta.js?v=cta-rel-20261204a" data-banner-only></script>
+  <script defer src="repair-cta.js?v=mheader-20261227a" data-banner-only></script>
 </body>
 </html>

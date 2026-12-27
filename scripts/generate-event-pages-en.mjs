@@ -97,7 +97,7 @@ ${header(ev.area, label)}
   <nav class="breadcrumb" aria-label="Breadcrumb"><div class="breadcrumb-inner"><a href="/en/">Event ID guide</a><span class="bc-sep" aria-hidden="true">/</span><a href="/en/#${areaId(ev.area)}">${esc(ev.area)}</a><span class="bc-sep" aria-hidden="true">/</span><span aria-current="page">${esc(label)}</span></div></nav>
   <main id="content" class="page article article-cols">
     <div class="toc" id="page-toc">
-      <h4>Contents</h4>
+      <div class="toc-title">Contents</div>
       <ul id="toc-list"></ul>
       <div class="toc-progress"><div class="toc-progress-bar"><div class="toc-progress-fill"></div></div></div>
     </div>
@@ -175,7 +175,7 @@ ${header(g.eyebrow, "Informational events explained")}
   <nav class="breadcrumb" aria-label="Breadcrumb"><div class="breadcrumb-inner"><a href="/en/">Event ID guide</a><span class="bc-sep" aria-hidden="true">/</span><a href="/en/#informational-records">Informational records</a><span class="bc-sep" aria-hidden="true">/</span><span aria-current="page">${esc(g.short)}</span></div></nav>
   <main id="content" class="page article article-cols">
     <div class="toc" id="page-toc">
-      <h4>Contents</h4>
+      <div class="toc-title">Contents</div>
       <ul id="toc-list"></ul>
       <div class="toc-progress"><div class="toc-progress-bar"><div class="toc-progress-fill"></div></div></div>
     </div>
@@ -263,7 +263,7 @@ ${groups}
     </article>
   </main>
 ${footer}
-  <script defer src="/data-event-codes.js?v=ramcase-20261109"></script>
+  <script defer src="/data-event-codes.js?v=dhcp-alias-20261227a"></script>
   <script defer src="/en-index.js?v=eh-20261120a"></script>
   <script defer src="/en-chrome.js?v=en-chrome-20261124a"></script>
 </body>

@@ -311,6 +311,231 @@
 
   const LIMIT = (text) => ({ limit: true, t: text });
 
+  // ── Steps for the "shuts down by itself while in use" branch (questionnaire) ──
+  // The questions match the power-off follow-up used by the combined diagnosis and the dump analyzer (ai-service/power_off_checks.py).
+  // A PC that shuts down by itself must not be told to update the BIOS (a power loss mid-flash can leave the board unbootable); use a CMOS reset instead.
+  const NO_BIOS_UPDATE = "Do not update the BIOS on a PC that shuts down by itself. If it shuts down during the update, the motherboard may no longer boot. Check settings problems with a CMOS reset (defaults), and update only after the shutdown cause is fixed or at a service center.";
+  const PO = {
+    stopUse: {
+      t: "Unplug the power cord and stop using the PC",
+      tools: [],
+      how: [
+        "Turn the PC off and unplug the power cord from the wall outlet. If you use a power strip, unplug the strip as well.",
+        "Do not switch it back on to check. A burning smell, a popping sound or smoke can mean a power supply or motherboard part is damaged, and powering it again can make the damage worse or start a fire.",
+        "Write down where the smell or sound seemed to come from (the power supply at the back, the graphics card, the outlet or power strip). If the outlet or strip is scorched, stop using that outlet too.",
+        "If the side panel is clear or open, only look for scorch marks, swollen parts or melted connectors. Do not touch or take anything apart.",
+      ],
+      note: "Never open the power supply (PSU). High voltage stays inside even after it is unplugged.",
+    },
+    otherCircuit: {
+      t: "Move the plug to an outlet on a different circuit",
+      tools: [],
+      how: [
+        "Remove the power strip and plug the PC power cord straight into a wall outlet.",
+        "Pick an outlet on a different wall (ideally in another room) from high-draw appliances such as an air conditioner, heater or microwave. Outlets in the same room are often on the same circuit.",
+        "Use the PC as usual and switch that appliance on to see whether the PC still shuts down.",
+        "If it no longer shuts down on the other circuit, the problem is in the building wiring or breaker. Ask an electrician or the building manager to check it.",
+      ],
+    },
+    strip: {
+      t: "Swap the power strip and the power cord",
+      tools: ["Another power strip or PC power cord (if you have one)"],
+      how: [
+        "An old power strip, or one with many devices plugged in, copes badly with brief voltage dips. First test with the PC plugged straight into the wall.",
+        "Swap the PC power cord (the thick cable that plugs into the power supply at the back) for another one. It is often the same type as a monitor or rice cooker cord.",
+        "If a plug or outlet is loose or scorched, stop using it right away.",
+      ],
+    },
+    ups: {
+      t: "Test with a UPS (uninterruptible power supply)",
+      tools: ["A UPS (only if you have one)"],
+      how: [
+        "If you have a UPS, connect the PC to it and switch on the appliance that used to make the PC shut down.",
+        "If the PC stays on when connected to the UPS, the problem is clearly the external power (outlet or circuit).",
+        "If you do not have a UPS, you can skip this step.",
+      ],
+    },
+    plug: {
+      t: "Check the power cord and plug contact",
+      tools: [],
+      how: [
+        "Push the power cord fully back into the power supply at the back of the PC. If it slips out with a light pull, use another cord.",
+        "Re-seat the plug at the wall outlet or power strip as well, and avoid loose outlets.",
+        "Save your work, then gently wiggle the cord to see whether the PC shuts down.",
+      ],
+    },
+    atx: {
+      t: "Re-seat the 24-pin and CPU (8-pin) power connectors",
+      tools: ["A Phillips screwdriver (not needed if the side panel uses thumbscrews)"],
+      needs: OPEN_DESKTOP,
+      how: [
+        SAFE_OFF,
+        "Open the side panel and find the wide 24-pin connector on the right edge of the motherboard and the CPU power connector (4+4 pin or 8 pin) near the CPU, usually at the top left.",
+        "Press the latch, pull the connector out, then push it back in until it clicks. One side is often slightly lifted.",
+        "Re-seat the graphics card power cables (6-pin, 8-pin or 12VHPWR) the same way. A 12VHPWR (16-pin) connector that is not fully inserted can melt, so check it carefully.",
+        "If a connector or pin shows scorch or melt marks, do not reuse it; ask for help.",
+        "Route the cables away from the fans, close the side panel and switch it on.",
+      ],
+    },
+    panel: {
+      t: "Check the case power and reset button wiring",
+      tools: ["A Phillips screwdriver (not needed if the side panel uses thumbscrews)", "A phone (to photograph the wire positions)"],
+      needs: OPEN_DESKTOP,
+      how: [
+        SAFE_OFF,
+        "Press the power and reset buttons on the front of the case to check they do not stick. A stiff button that does not spring back can cause random shutdowns or restarts.",
+        "Open the side panel and find the small wires on the front-panel header (F_PANEL, JFP1 and so on) at the lower right of the motherboard. Take a photo before unplugging anything.",
+        "Unplug the reset button wire (RESET SW) and use the PC for a few days. If the symptom disappears, the reset button or its wire is the cause. The PC works normally without a reset button.",
+        "Also check that no wire has worn insulation touching the metal case.",
+      ],
+    },
+    short: {
+      t: "Look for anything that shorts when the case is touched",
+      tools: ["A Phillips screwdriver (not needed if the side panel uses thumbscrews)", "A flashlight"],
+      needs: OPEN_DESKTOP,
+      how: [
+        SAFE_OFF,
+        "Open the side panel and use a flashlight to look for loose screws or metal bits around the graphics card, the motherboard or the case floor.",
+        "Check that the motherboard screws are in place and tight so the board does not move.",
+        "If a heavy graphics card sags, tighten its bracket screw and add a support stand if you have one.",
+        "A metal standoff under a spot where the motherboard has no screw hole can touch the back of the board and short it. Checking this often means removing the board; if so, do not force it and ask for help.",
+      ],
+    },
+    biosIdle: {
+      t: "Watch the CPU temperature and shutdown time in the BIOS screen",
+      tools: [],
+      how: [
+        "Right after switching on, press Del (or F2) repeatedly to enter the BIOS setup screen. The key differs by motherboard and is shown at the bottom of the screen at start-up.",
+        "Find the CPU temperature on the first BIOS screen or in a \"Hardware Monitor\" or \"PC Health\" menu.",
+        "Leave it on for 30 minutes or more without changing anything. Watch whether it shuts down and whether the CPU temperature keeps rising before that.",
+        "The BIOS screen puts almost no load on the CPU, so the temperature normally stays low. If it shoots past 80°C within a few minutes, suspect a badly mounted CPU cooler (loose mount, protective film left on, no thermal paste).",
+        "If the temperature stays low but it still shuts down in the BIOS screen, the cause is hardware unrelated to Windows (power supply or motherboard). If it stays on for more than 30 minutes, the load or drivers in Windows become more likely. Write down the time it shut down and the last temperature.",
+      ],
+      note: "Only look in the BIOS screen; do not change settings. To leave, choose \"Exit without saving\".",
+    },
+    cmos: {
+      t: "Reset the BIOS settings to defaults with a CMOS reset",
+      tools: ["The motherboard manual (to find how to clear CMOS)"],
+      needs: "You can do it in the BIOS screen; if it shuts down before the BIOS appears, you need to open the side panel",
+      how: [
+        "If you ever changed overclocking, XMP or EXPO (fast memory profiles), or voltage and power settings, those settings can cause shutdowns, so return them to defaults.",
+        "If you can enter the BIOS screen, choose \"Load Optimized Defaults\" (usually F5 or F9), then save (F10) and restart.",
+        "If it shuts down before the BIOS appears, unplug the power cord and hold the power button for 3 to 5 seconds to drain it, then press the motherboard's Clear CMOS button (some boards have it on the rear panel) or briefly bridge the CLR_CMOS jumper described in the manual. You can also remove the coin-shaped CMOS battery for about five minutes and put it back.",
+        "A reset can change the date, time and boot order. If Windows does not start, set the disk that has Windows as the first boot device in the BIOS.",
+        "Do not update the BIOS. On a PC that shuts down by itself, a shutdown during the update can leave the motherboard unable to boot.",
+      ],
+    },
+    cooler: {
+      t: "Check that the CPU cooler is firmly mounted",
+      tools: ["A Phillips screwdriver (not needed if the side panel uses thumbscrews)"],
+      needs: OPEN_DESKTOP,
+      how: [
+        SAFE_OFF,
+        "Open the side panel and gently hold and wiggle the CPU cooler. If it moves or one side is lifted, a screw or clip has come loose.",
+        "Check that the cooler fan cable is plugged into the CPU_FAN header on the motherboard. For a liquid cooler, also check the pump cable (PUMP, AIO_PUMP).",
+        "If you recently installed the cooler, the protective film on its base may still be on or there may be no thermal paste. If removing the cooler to check is hard for you, ask for help.",
+        "Power it on and check that the CPU cooler fan (for a liquid cooler, the radiator fans and pump) spins.",
+      ],
+    },
+    psuVent: {
+      t: "Check the power supply fan and vents",
+      tools: ["An air blower (if you have one)"],
+      how: [
+        "Check that the power supply vents at the back or bottom are not blocked by a wall, carpet or dust. A case whose PSU intake faces down gets blocked when it stands on carpet.",
+        "When the PC is on, check whether the power supply fan spins. Some quiet power supplies normally stop the fan at low load.",
+        "With the PC off and unplugged, blow the dust out of the vents from outside with an air blower. Do not open the power supply.",
+        "If the power supply is unusually hot or smells right after a shutdown, stop using it and ask for help.",
+      ],
+    },
+    ev41: {
+      t: "Check Kernel-Power 41 in Event Viewer",
+      tools: [],
+      how: [
+        "Type \"Event Viewer\" into the search box next to the Start button and open it.",
+        "In the left list, expand \"Windows Logs\" and select \"System\".",
+        "Click \"Filter Current Log\" on the right, type 41 in the Event IDs box and click OK.",
+        "In the list, find the \"Kernel-Power\" event at around the time the computer shut down and click it. The details appear in the lower pane.",
+        "Event 41 means the PC shut down without a clean shutdown. Clear the filter and check above and below for other errors (WHEA-Logger, Display and so on) just before that time.",
+        "Tell us the time and details of the records you found when you ask for help.",
+      ],
+    },
+    safeTest: {
+      t: "Leave the PC in Safe Mode and see whether it shuts down",
+      tools: [],
+      how: [
+        "Go to Settings → System → Recovery and click \"Restart now\" next to \"Advanced startup\".",
+        "On the blue screen, choose \"Troubleshoot → Advanced options → Startup Settings → Restart\", and when it starts again press 4 (Safe Mode) or 5 (Safe Mode with Networking).",
+        "Leave it on for as long as it usually takes to shut down (or one to two hours). Do not run heavy work such as games.",
+        "If it does not shut down in Safe Mode, a driver or program that loads only in normal mode becomes more likely. If it shuts down in Safe Mode too, a driver or program problem becomes less likely and hardware comes next.",
+        "Restarting returns it to normal mode.",
+      ],
+      note: "If BitLocker (device encryption) is on, it may ask for the recovery key. Check your recovery key in your Microsoft account beforehand.",
+    },
+    powerPlan: {
+      t: "Switch the power plan to High performance and turn off fast startup",
+      tools: [],
+      how: [
+        "Type \"Choose a power plan\" into Start search to open Power Options in Control Panel.",
+        "Choose \"High performance\". If it is not listed, expand \"Show additional plans\". If it is still missing on your PC, skip this part.",
+        "Click \"Choose what the power buttons do → Change settings that are currently unavailable\" on the left, untick \"Turn on fast startup (recommended)\" and save.",
+        "Use it for a few days to see whether the shutdowns become less frequent. You can switch back once you have checked.",
+      ],
+    },
+    drivers: {
+      t: "Reinstall the latest chipset and graphics drivers from the makers",
+      tools: [],
+      how: [
+        "Type \"System Information\" into Start search, open it and note the motherboard model under \"BaseBoard Manufacturer\" and \"BaseBoard Product\".",
+        "Download and install that model's chipset driver (AMD Chipset or Intel Chipset) from the motherboard maker's support page.",
+        "Get the graphics driver from the official NVIDIA, AMD or Intel site. If the installer offers \"Custom → Clean install\", choose it.",
+        "If you installed a new driver or program (tuning, RGB or overclocking tools) around the time the shutdowns started, remove it first.",
+        "Do not update the BIOS. On a PC that shuts down by itself, a shutdown during the update can leave the motherboard unable to boot.",
+      ],
+    },
+    cleanBoot: {
+      t: "Turn off startup programs (clean boot) and see whether it shuts down",
+      tools: [],
+      how: [
+        "Type \"msconfig\" into Start search to open \"System Configuration\".",
+        "On the \"Services\" tab, tick \"Hide all Microsoft services\" and click \"Disable all\".",
+        "In Task Manager (Ctrl+Shift+Esc), under \"Startup apps\", set every enabled item to \"Disabled\".",
+        "Restart and use the PC as usual. If it no longer shuts down, turn the disabled items back on a few at a time to narrow down the cause.",
+        "When you are done, go back to the \"General\" tab in System Configuration and choose \"Normal startup\".",
+      ],
+    },
+    cstate: {
+      t: "Temporarily turn off the BIOS power-saving settings (C-State, ErP)",
+      tools: [],
+      how: [
+        "Right after switching on, press Del (or F2) to enter the BIOS. On many boards you must switch to Advanced Mode (usually F7) to see the menus.",
+        "In the CPU settings menu, find \"C-State\" (Global C-state Control, CPU C States and so on) and set it to Disabled. Names and locations differ by board.",
+        "If the power management menu has \"ErP\" (ErP Ready) set to Enabled, set it to Disabled.",
+        "Save (F10) and use the PC for a few days to see whether the shutdowns become less frequent. Afterwards, set them back (these are power-saving features, so leaving them off uses a little more power).",
+        "If you cannot find the menus or worry about changing other settings, skip this step and ask for help.",
+      ],
+    },
+    autoRestart: {
+      t: "Turn off automatic restart so a blue screen stays visible",
+      tools: [],
+      how: [
+        "Type \"View advanced system settings\" into Start search and open it.",
+        "Click \"Settings\" in the \"Startup and Recovery\" section.",
+        "Untick \"Automatically restart\" and click OK.",
+        "Next time it goes down, if a blue screen stays on the display, take a photo of the stop code (for example WHEA_UNCORRECTABLE_ERROR).",
+        "If you see a blue screen, the stop code and the minidump file (C:\\Windows\\Minidump) are the best clues for narrowing down the cause. If it just switches off without a blue screen, look at power and the motherboard.",
+      ],
+    },
+    acLoss: {
+      t: "Check the BIOS \"power on after power loss\" setting",
+      tools: [],
+      how: [
+        "Enter the BIOS and find \"Restore on AC Power Loss\" in the power management menu (APM, Power Management and so on). Boards name it differently, such as \"AC Back\" or \"After Power Failure\".",
+        "If it is set to Power On (or Last State), the PC switches itself on when power comes back after a brief cut. In that case, \"turns back on by itself\" may be a power cut rather than a restart.",
+        "You only need to check it; you do not have to change it. Tell us this value when you ask for help.",
+      ],
+    },
+  };
+
   const NODES = {
     start: {
       q: "What kind of computer is it?",
@@ -584,7 +809,7 @@
         { t: "Fans spin and lights come on, but there is no display (\"no signal\" or black screen, also called no POST)", icon: "monitor", next: "cable" },
         { t: "PC turns on, then shuts off after a few seconds, or keeps restarting in a loop", icon: "bolt", next: "recent" },
         { t: "I see something on screen, but Windows won't boot", icon: "lock", next: "bootmsg" },
-        { t: "PC randomly shuts down or restarts while I'm using Windows", icon: "clock", next: "load" },
+        { t: "PC randomly shuts down or restarts while I'm using Windows", icon: "clock", next: "po_burn" },
         { t: "PC won't wake from sleep, or freezes after waking up", icon: "moon", next: "r_sleepfail" },
         { t: "PC works, but the front USB ports or front headphone/mic jacks don't work", icon: "usb", next: "fport" },
         { t: "After installing new RAM or turning on XMP/EXPO, the PC will not boot or only half the RAM is detected", icon: "chip", next: "r_xmp" },
@@ -1563,6 +1788,154 @@
         { href: "/en/event-kernel-power-41.html", t: "Kernel-Power 41: causes and what to check" },
         { href: "/en/event-log-analyzer.html", t: "Event log analyzer" },
       ],
+    },
+
+    // ── Shuts down by itself while in use — sort it out with questions (desktop) ──
+    // Same questions as the power-off follow-up in the combined diagnosis and dump analyzer, asked from safety and outside causes first.
+    po_burn: {
+      q: "When it shut down, was there ever a burning smell, a popping sound or smoke?",
+      hint: "Safety comes first. If any of these happened, choose \"Yes\".",
+      options: [
+        { t: "Yes", icon: "bolt", next: "r_po_burn" },
+        { t: "No", next: "po_appliance" },
+      ],
+    },
+    po_appliance: {
+      q: "Has it ever shut down when another appliance such as an air conditioner, heater or microwave was switched on?",
+      options: [
+        { t: "Yes", icon: "plug", next: "r_po_appliance" },
+        { t: "No", next: "po_touch" },
+        { t: "Not sure", next: "po_touch" },
+      ],
+    },
+    po_touch: {
+      q: "Has it ever shut down when the case was touched or a cable was moved?",
+      options: [
+        { t: "Yes", next: "r_po_touch" },
+        { t: "No", next: "po_pre" },
+        { t: "Not sure", next: "po_pre" },
+      ],
+    },
+    po_pre: {
+      q: "Has it ever shut down before the Windows logo appears (maker logo, BIOS screen, during boot)?",
+      hint: "Event logs are written only while Windows is running. Whether it also shuts down before Windows is the strongest clue for telling hardware from Windows.",
+      options: [
+        { t: "Yes — it also shuts down before Windows", next: "po_hw_timing" },
+        { t: "No — only while I am using Windows", next: "po_timing" },
+        { t: "Not sure", next: "po_timing" },
+      ],
+    },
+    po_hw_timing: {
+      q: "When it shuts down before Windows too, when does it mainly happen?",
+      options: [
+        { t: "Within a few seconds to a minute of switching on", next: "recent" },
+        { t: "After staying on for a while in the BIOS screen or after boot", next: "po_hw_restart" },
+      ],
+    },
+    po_hw_restart: {
+      q: "What happens when you switch it back on after it shuts down?",
+      options: [
+        { t: "I have to wait a long time or unplug and replug the power cord", next: "r_po_delay" },
+        { t: "It turns on right away with the power button", next: "r_po_hw" },
+        { t: "It turns back on by itself", next: "r_po_hw" },
+      ],
+    },
+    po_timing: {
+      q: "When does it mainly shut down?",
+      options: [
+        { t: "During heavy work such as games or video editing", next: "r_heavy" },
+        { t: "Also when it is idle or doing light work", next: "po_safe" },
+        { t: "At any time", next: "po_restart" },
+      ],
+    },
+    po_safe: {
+      q: "What happens if you start it in Safe Mode and leave it for a while?",
+      hint: "Safe Mode starts Windows with only the essential drivers. If you have not tried it, choose \"Not tried\"; the result steps explain how.",
+      options: [
+        { t: "It does not shut down in Safe Mode", next: "r_po_soft" },
+        { t: "It shuts down in Safe Mode too", next: "r_po_idlehw" },
+        { t: "Not tried", next: "po_restart" },
+      ],
+    },
+    po_restart: {
+      q: "What happens when you switch it back on after it shuts down?",
+      options: [
+        { t: "It turns on right away with the power button", next: "r_po_split" },
+        { t: "I have to wait a long time or unplug and replug the power cord", next: "r_po_delay" },
+        { t: "It turns back on by itself (like a restart)", next: "r_po_auto" },
+      ],
+    },
+    r_po_burn: {
+      mode: VISIT,
+      title: "If there was a burning smell, a sound or smoke, do not switch it on again — have it checked",
+      lead: "A burning smell, a popping sound or smoke at shutdown can mean a power supply or motherboard part is damaged. Switching it on again to check can make the damage worse or start a fire.",
+      warn: "Do not power it again to check. If the outlet or power strip is scorched, stop using that outlet too.",
+      steps: [PO.stopUse, LIMIT("A damaged part is suspected, so do not test it yourself; have it checked. Telling us where and when you noticed the smell or sound speeds up the check.")],
+      guides: [],
+    },
+    r_po_appliance: {
+      mode: VISIT,
+      title: "First check whether the voltage on that circuit dips for a moment",
+      lead: "If it shuts down when another appliance switches on, a brief voltage dip at the outlet or circuit is more common than a PC part failure. An ageing power supply may also fail to ride out small dips, so rule out the external power first and then look at the power supply.",
+      warn: "If an outlet or power strip is hot or scorched, stop using it and have the wiring checked.",
+      steps: [PO.otherCircuit, PO.strip, PO.ups, S.psuSwap, LIMIT("If it still shuts down on another circuit or on a UPS, the power supply or motherboard may be at fault, so it is safer to hand it over.")],
+      guides: [],
+    },
+    r_po_touch: {
+      mode: VISIT,
+      title: "Check the power cable and connector contact and the case button wiring first",
+      lead: "If it shuts down when touched or when a cable moves, poor contact or a short is more common than a failed part. Check the power cord, the 24-pin and CPU 8-pin cables from the power supply to the motherboard, the case button wiring and how the motherboard is mounted, in that order.",
+      warn: "If a connector is melted or scorched, do not plug it back in; ask for help.",
+      steps: [PO.plug, PO.atx, PO.panel, PO.short, LIMIT("If it still shuts down when touched after re-seating, the power connectors or the motherboard may have poor contact, so it is safer to hand it over.")],
+      guides: [],
+    },
+    r_po_hw: {
+      mode: VISIT,
+      title: "This is hardware unrelated to Windows — check cooling, settings and the power supply in that order",
+      lead: "If it shuts down even before Windows appears, drivers and Windows are almost ruled out, leaving hardware such as cooling, the power supply, the motherboard and the CPU. Check the easiest things first.",
+      warn: NO_BIOS_UPDATE,
+      steps: [PO.biosIdle, PO.cmos, PO.cooler, S.dust, S.psuTester, S.psuSwap, LIMIT("If it still shuts down before Windows with another power supply, the motherboard or CPU may be at fault and a cross test is needed. Have it checked.")],
+      guides: [],
+    },
+    r_po_delay: {
+      mode: VISIT,
+      title: "The power supply (or motherboard) protection circuit seems to be tripping",
+      lead: "If it does not come back on right away and you have to wait or unplug and replug the cord, the over-current or over-temperature protection of the power supply or the motherboard power stage seems to trip and then reset. Suspect the power supply first.",
+      warn: NO_BIOS_UPDATE,
+      steps: [PO.psuVent, S.dust, S.psuTester, S.psuSwap, LIMIT("If it shuts down the same way with another power supply, the motherboard power stage may be at fault. Have it checked.")],
+      guides: [],
+    },
+    r_po_split: {
+      mode: REMOTE,
+      title: "First run the tests that tell hardware from Windows",
+      lead: "Whether it shuts down only while Windows is running or also outside Windows changes the direction of the checks a lot. The tests below need no part swaps.",
+      warn: NO_BIOS_UPDATE,
+      steps: [PO.ev41, PO.safeTest, PO.biosIdle, S.memtest86, S.psuTester, S.psuSwap, LIMIT("If the tests do not settle it, a remote check together with the event log is faster.")],
+      guides: [],
+    },
+    r_po_soft: {
+      mode: REMOTE,
+      title: "Check the drivers, programs and power settings that load only in normal mode first",
+      lead: "If it does not shut down in Safe Mode, drivers and programs that load only in normal mode, or the power management settings, become more likely. Safe Mode puts little load on the PC, though, so hardware is not fully ruled out.",
+      steps: [PO.powerPlan, PO.drivers, PO.cleanBoot, PO.ev41, LIMIT("If it keeps shutting down after cleaning up settings and drivers, a remote check together with the event log is faster.")],
+      guides: [],
+    },
+    r_po_idlehw: {
+      mode: VISIT,
+      title: "It shuts down when idle and in Safe Mode too — check power-state switching and hardware",
+      memory: true,
+      lead: "If it shuts down at low load and in Safe Mode as well, a driver or program problem becomes less likely. Rather than heat or a too-small power supply, this looks like power-state switching (C-State), the motherboard power stage, memory or the external power.",
+      warn: NO_BIOS_UPDATE,
+      steps: [PO.cstate, PO.cmos, S.memtest86, S.dramReseat, S.dramOne, S.dramSingle, S.psuTester, S.psuSwap, LIMIT("If it still shuts down, the motherboard power stage may be at fault and a cross test is needed. Have it checked.")],
+      guides: [],
+    },
+    r_po_auto: {
+      mode: REMOTE,
+      title: "If it turns back on by itself, first check for a blue screen with automatic restart",
+      lead: "If it turns itself back on after shutting down, it is closer to a restart (reset) than a full power cut. A blue screen often flashes by and the PC restarts automatically, so rule that out first.",
+      warn: NO_BIOS_UPDATE,
+      steps: [PO.autoRestart, PO.ev41, PO.acLoss, S.memDiagWin, S.memtest86, S.psuSwap, LIMIT("If the blue screen code or dump does not settle it, a cross test of memory and motherboard is needed, so it is safer to hand it over.")],
+      guides: [],
     },
   };
 

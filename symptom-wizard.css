@@ -241,3 +241,50 @@
 .bc-toolbox-label { font-size: 13px; font-weight: 700; color: var(--brand-text, #6d28d9); }
 .bc-toolbox .bc-btn { min-height: 44px; font-size: 15px; }
 .bc-toolbox-d { font-size: 13px; color: var(--text-secondary, #4b5563); line-height: 1.6; }
+
+.bc-rail-total { margin: 8px 0 10px; font-size: 13px; line-height: 1.55; color: var(--text-secondary, #5f6368); }
+@media (max-width: 680px) { .bc-option { min-height: 44px; } }
+
+.bc-sumbar { margin-top: 16px; padding-top: 12px; border-top: 1px dashed var(--line, #dadce0); }
+.bc-sumbar .bc-hint { margin: 8px 0 0; }
+.bc-sumbar .bc-btn, .bc-result-actions .bc-btn { min-height: 44px; }
+
+/* 따라 하기 체크리스트: 좁은 화면에서 글줄이 너무 짧던 문제(390px에서 본문 폭 182px) — 바깥 여백·항목 안쪽 여백을 줄인다 */
+.bc-sub { padding: 10px 12px; gap: 10px; line-height: 1.55; }
+.bc-sub .bc-box { width: 22px; height: 22px; }
+details.bc-read > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 6px; min-height: 28px; }
+details.bc-read > summary::-webkit-details-marker { display: none; }
+details.bc-read > summary::before { content: "▸"; color: var(--bc-ok-ink); font-size: 13px; }
+details.bc-read[open] > summary::before { content: "▾"; }
+details.bc-read > span { margin-top: 6px; }
+@media (max-width: 680px) {
+  .section:has(.bc-step) { padding-left: 12px; padding-right: 12px; }
+  .bc-step { padding-left: 4px; padding-right: 4px; }
+}
+
+/* 해당 없어 건너뛴 단계: 완료(✓)와 구분해 흐리게 표시 */
+.bc-rail-item.is-skipped { opacity: .72; }
+.bc-rail-item.is-skipped .bc-rail-mark { background: transparent; border: 1px dashed var(--line, #9ca3af); color: var(--text-secondary, #4b5563); }
+
+/* 결과 화면(4-C): 원인 후보 패널을 접이식으로, 좁은 화면에서는 '지금 해 볼 단계'를 먼저 보이고 원인 후보·진행 목록은 그 아래로 */
+details.bc-causes { display: block; }
+details.bc-causes > summary { cursor: pointer; list-style: none; position: relative; padding-right: 28px; }
+details.bc-causes > summary::-webkit-details-marker { display: none; }
+details.bc-causes > summary::after { content: "▾"; position: absolute; right: 2px; top: 2px; font-size: 14px; color: var(--text-secondary, #4b5563); }
+details.bc-causes:not([open]) > summary::after { content: "▸"; }
+details.bc-causes > .bc-causes-list, details.bc-causes > .bc-causes-note { margin-top: 10px; }
+@media (max-width: 680px) {
+  .bc-main > .bc-causes { order: 2; }
+  .bc-layout > .bc-rail { order: 2; }
+  .bc-layout > .bc-main { order: 1; }
+}
+
+/* 원인 후보 아래 '확인하는 이유' 한 줄(앞쪽 3개) */
+.bc-cause-why { display: block; margin-top: 3px; font-size: 13px; font-weight: 400; line-height: 1.5; color: var(--text-secondary, #4b5563); }
+.bc-cause-why b { font-weight: 700; color: var(--text); }
+
+/* 이어서 하기 안내 */
+.bc-resume { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin: 0 0 14px; padding: 12px 16px; border: 1px solid var(--brand-lilac, #c4b5fd); border-radius: 14px; background: var(--brand-soft, #f3efff); }
+.bc-resume p { margin: 0; font-size: 15px; line-height: 1.5; }
+.bc-resume p span { display: block; font-size: 13px; color: var(--text-secondary, #4b5563); }
+.bc-resume-btns { display: flex; flex-wrap: wrap; gap: 8px; }

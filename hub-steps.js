@@ -80,6 +80,34 @@
       '<p class="hub-howto-base">윈도우 기본 기능 설명입니다. 화면 이름은 Windows 버전에 따라 조금 다를 수 있습니다.</p></details>';
   }
 
+  /* 카드별 해결 확인. 고른 값은 GA4 이벤트(card_feedback)로만 보낸다. 자유 입력은 받지 않는다. */
+  function feedback(card) {
+    var h = card.querySelector("h3[id]");
+    var id = h ? h.id : "";
+    var box = document.createElement("div");
+    box.className = "hub-feedback";
+    box.innerHTML = '<span>이 방법으로 해결됐나요?</span><button type="button" data-fb="solved">해결됐어요</button><button type="button" data-fb="unsolved">안 됐어요</button><p aria-live="polite" hidden></p>';
+    box.addEventListener("click", function (e) {
+      var btn = e.target.closest("button[data-fb]");
+      if (!btn) return;
+      var result = btn.getAttribute("data-fb");
+      Array.prototype.forEach.call(box.querySelectorAll("button"), function (b) { b.disabled = true; b.setAttribute("aria-pressed", String(b === btn)); });
+      var msg = box.querySelector("p");
+      msg.innerHTML = result === "solved"
+        ? "알려 주셔서 감사합니다."
+        : '같은 게임의 <a href="#" data-fb-top>다른 증상</a>을 확인하거나, 오류 문구를 적어 <a href="remote-support.html">원격 점검 안내</a>를 이용할 수 있습니다.';
+      msg.hidden = false;
+      var top = msg.querySelector("[data-fb-top]");
+      if (top) top.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        var jump = document.querySelector(".jump-groups") || document.getElementById("content");
+        if (jump) jump.scrollIntoView({ behavior: "smooth" });
+      });
+      if (typeof window.gtag === "function") window.gtag("event", "card_feedback", { action: result, entry: id });
+    });
+    return box;
+  }
+
   var seq = 0;
   function enhanceCard(card, ci) {
     if (card.getAttribute("data-hub-steps") === "1") return;
@@ -146,6 +174,7 @@
       wrap.appendChild(progress);
       wrap.appendChild(newOl);
       wrap.appendChild(note);
+      wrap.appendChild(feedback(card));
       ol.replaceWith(wrap);
       refresh();
       card.setAttribute("data-hub-steps", "1");

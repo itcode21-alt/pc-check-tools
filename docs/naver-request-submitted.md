@@ -1,6 +1,6 @@
-# 네이버 서치어드바이저 수집 요청 — 제출 완료 이력 (1~16순위)
+# 네이버 서치어드바이저 수집 요청 — 제출 완료 이력 (1~15순위)
 
-아래 1~16순위는 사용자가 모두 제출을 마쳤다(2026-12-06 기준). 새로 요청할 목록은 `docs/naver-request-list.md`에 있다. 같은 페이지는 내용이 바뀌기 전에는 다시 요청하지 않는다.
+아래 1~15순위는 사용자가 모두 제출을 마쳤다(2026-11-29 기준). 새로 요청할 목록은 `docs/naver-request-list.md`에 있다. 같은 페이지는 내용이 바뀌기 전에는 다시 요청하지 않는다.
 
 ## 1순위: 게임·검색 키워드 직결 (27개)
 
@@ -283,25 +283,7 @@ https://itsvc.co.kr/game-lostark.html
 https://itsvc.co.kr/pc-storage-check.html
 ```
 
-## 16순위: 12/3 정리, 11/29 15순위 이후 변경분 (신규 1·수정 5·후순위 5, 2026-12-06 제출 완료)
-```
-https://itsvc.co.kr/windows-shared-printer-not-working.html
-https://itsvc.co.kr/error-code-0x00000709.html
-https://itsvc.co.kr/game-aion2.html
-https://itsvc.co.kr/game-battlenet.html
-https://itsvc.co.kr/pricing.html
-https://itsvc.co.kr/remote-support.html
-```
-후순위(링크 추가·소폭 수정):
-```
-https://itsvc.co.kr/windows-printer-offline.html
-https://itsvc.co.kr/printer-troubleshooting-wizard.html
-https://itsvc.co.kr/guides.html
-https://itsvc.co.kr/index.html
-https://itsvc.co.kr/error-code-0x0000001e.html
-```
-
-## 17순위: 12/3~12/4 게임 허브·오류 코드 본문 변경 (31개, 2026-12-06 제출 완료)
+## 17순위: 12/3~12/4 게임 허브·오류 코드 본문 변경 (2026-12-06 제출 완료)
 ```
 https://itsvc.co.kr/game-suddenattack.html
 https://itsvc.co.kr/game-lostark.html
@@ -336,7 +318,223 @@ https://itsvc.co.kr/error-code-c0000142.html
 https://itsvc.co.kr/minidump-analyzer.html
 ```
 
+## 16순위: 12/3 정리, 신규 1·수정 10 (2026-12-06 제출 완료)
+```
+https://itsvc.co.kr/windows-shared-printer-not-working.html
+https://itsvc.co.kr/error-code-0x00000709.html
+https://itsvc.co.kr/game-aion2.html
+https://itsvc.co.kr/game-battlenet.html
+https://itsvc.co.kr/pricing.html
+https://itsvc.co.kr/remote-support.html
+https://itsvc.co.kr/windows-printer-offline.html
+https://itsvc.co.kr/printer-troubleshooting-wizard.html
+https://itsvc.co.kr/guides.html
+https://itsvc.co.kr/index.html
+https://itsvc.co.kr/error-code-0x0000001e.html
+```
+
+## 18순위: 12/5~12/6 본문 변경 (5개, 2026-12-06 제출 완료)
+```
+https://itsvc.co.kr/windows-update-tracker.html
+https://itsvc.co.kr/news.html
+https://itsvc.co.kr/windows-update-network-broken.html
+https://itsvc.co.kr/minidump-analyzer.html
+https://itsvc.co.kr/error-code-0x0000013a.html
+```
+
+## 18-2순위: 기존 제출 후 재수정 (2개, 2026-12-07 11:52 제출 완료, 다른 장치 기록)
+```
+https://itsvc.co.kr/game-roblox.html
+https://itsvc.co.kr/game-overwatch2.html
+```
+
+## 19순위: 12/7 본문 변경 (2개, 2026-12-09 제출 완료 — 18-2순위와 같은 주소를 12/9에 다시 제출)
+```
+https://itsvc.co.kr/game-roblox.html
+https://itsvc.co.kr/game-overwatch2.html
+```
+
+## 20순위: 12/9 본문 변경 (3개, 2026-12-09 제출 완료)
+```
+https://itsvc.co.kr/windows-update-tracker.html
+https://itsvc.co.kr/news.html
+https://itsvc.co.kr/minidump-analyzer.html
+```
+
+## 22순위: 12/11 게임 페이지 첫 화면 개선 (5개, 2026-12-11 제출 완료)
+```
+https://itsvc.co.kr/game-starcraft2.html
+https://itsvc.co.kr/game-maplestory.html
+https://itsvc.co.kr/game-fconline.html
+https://itsvc.co.kr/game-suddenattack.html
+https://itsvc.co.kr/game-poe2.html
+```
+
+## 21순위 일부: 12/10 본문 변경 (5개, 2026-12-11 01:08~01:09 제출 완료)
+
+- https://itsvc.co.kr/game-steam.html
+- https://itsvc.co.kr/game-battlenet.html
+- https://itsvc.co.kr/windows-disk-usage-100.html
+- https://itsvc.co.kr/hardware-gamepad-controller-not-detected.html
+- https://itsvc.co.kr/network-specific-website-not-loading.html
+
+## 21순위 나머지: 12/11 신규 1·수정 2 (2026-12-11 제출 완료)
+
+- https://itsvc.co.kr/memtest86-usb-guide.html
+- https://itsvc.co.kr/hardware-nvidia-app-install-error.html
+- https://itsvc.co.kr/memory-test-guide.html
+
+## 12/14 제출: 급한 묶음 (9개, 2026-12-14 제출 완료)
+```
+https://itsvc.co.kr/cpu-temperature-limits.html
+https://itsvc.co.kr/game-fconline.html
+https://itsvc.co.kr/game-poe2.html
+https://itsvc.co.kr/hardware-overheat-shutdown.html
+https://itsvc.co.kr/hardware-fan-noise.html
+https://itsvc.co.kr/hardware-gaming-reboot.html
+https://itsvc.co.kr/hardware-game-lag-fps-drop.html
+https://itsvc.co.kr/beginner-guide.html
+https://itsvc.co.kr/windows-update-tracker.html
+```
+
+## 25순위: 12/6 이후 본문이 바뀐 가이드 (20개, 2026-12-16 제출 완료)
+```
+https://itsvc.co.kr/hardware-monitor-color-abnormal.html
+https://itsvc.co.kr/hardware-nvme-delay.html
+https://itsvc.co.kr/hardware-usb-not-detected.html
+https://itsvc.co.kr/hardware-wifi-disconnect.html
+https://itsvc.co.kr/windows-app-not-launching.html
+https://itsvc.co.kr/windows-certificate-not-recognized.html
+https://itsvc.co.kr/windows-copy-paste-not-working.html
+https://itsvc.co.kr/windows-game-connection-error.html
+https://itsvc.co.kr/windows-game-launch-error.html
+https://itsvc.co.kr/windows-login-screen-freeze.html
+https://itsvc.co.kr/windows-ms-account-login-fail.html
+https://itsvc.co.kr/windows-network-drive-error.html
+https://itsvc.co.kr/windows-pc-slow.html
+https://itsvc.co.kr/windows-shell-multiple-apps-not-opening.html
+https://itsvc.co.kr/windows-sleep-resume-fail.html
+https://itsvc.co.kr/windows-startup-slow.html
+https://itsvc.co.kr/windows-store-error.html
+https://itsvc.co.kr/windows-taskbar-freeze.html
+https://itsvc.co.kr/windows-update-errors-guide.html
+https://itsvc.co.kr/windows-update-fail-loop.html
+```
+
+## 26순위: 새 페이지·12/14 이후 본문 변경·검색 수요 페이지 (15개, 2026-12-16 제출 완료)
+```
+https://itsvc.co.kr/case-ram-one-stick-boot-bsod.html
+https://itsvc.co.kr/windows-update-tracker.html
+https://itsvc.co.kr/hardware-game-lag-fps-drop.html
+https://itsvc.co.kr/game-lol.html
+https://itsvc.co.kr/game-common.html
+https://itsvc.co.kr/hardware-gaming-reboot.html
+https://itsvc.co.kr/hardware-screen-flicker.html
+https://itsvc.co.kr/windows-disk-usage-100.html
+https://itsvc.co.kr/error-code-0x00000154.html
+https://itsvc.co.kr/error-code-0x000000ef.html
+https://itsvc.co.kr/game-valorant.html
+https://itsvc.co.kr/hardware-laptop-battery-drains-fast.html
+https://itsvc.co.kr/error-code-c0000005.html
+https://itsvc.co.kr/windows-activation-error.html
+https://itsvc.co.kr/graphics-driver-guide.html
+```
+
+## 27순위: 제출 기록이 없던 가이드 앞 15개 (2026-12-16 제출 완료)
+```
+https://itsvc.co.kr/hardware-amd-cpu-cooler-pressure-no-post.html
+https://itsvc.co.kr/hardware-bluetooth-not-found.html
+https://itsvc.co.kr/hardware-condensation-damage-guide.html
+https://itsvc.co.kr/hardware-ddr5-dual-channel-xmp-issue.html
+https://itsvc.co.kr/hardware-dual-monitor-dp-not-detected.html
+https://itsvc.co.kr/hardware-earphone-one-side-no-sound.html
+https://itsvc.co.kr/hardware-external-drive-not-detected.html
+https://itsvc.co.kr/hardware-external-monitor-connect-blackout.html
+https://itsvc.co.kr/hardware-gpu-artifacts.html
+https://itsvc.co.kr/hardware-gpu-coil-whine.html
+https://itsvc.co.kr/hardware-gpu-not-detected.html
+https://itsvc.co.kr/hardware-gpu-tdr-pcie-whea-combination.html
+https://itsvc.co.kr/hardware-hdd-clicking-noise.html
+https://itsvc.co.kr/hardware-keyboard-specific-keys-not-working.html
+https://itsvc.co.kr/hardware-laptop-battery-not-charging.html
+```
+
+## 28순위: 12/16~12/20 신규 4·수정 12 (16개, 2026-12-20 제출 완료)
+
+- https://itsvc.co.kr/nvidia-driver-ssd-write-guide.html
+- https://itsvc.co.kr/used-pc-parts-check-guide.html
+- https://itsvc.co.kr/windows-11-without-tpm-problems.html
+- https://itsvc.co.kr/case-5600x-no-power-motherboard.html
+- https://itsvc.co.kr/game-valorant.html
+- https://itsvc.co.kr/game-battlenet.html
+- https://itsvc.co.kr/error-code-vanguard-error.html
+- https://itsvc.co.kr/windows-11-upgrade-blocked.html
+- https://itsvc.co.kr/event-tpm-wmi-1801.html
+- https://itsvc.co.kr/hardware-ddr5-dual-channel-xmp-issue.html
+- https://itsvc.co.kr/windows-display-driver-crash.html
+- https://itsvc.co.kr/error-code-0x800f081f.html
+- https://itsvc.co.kr/windows-update-tracker.html
+- https://itsvc.co.kr/game-starcraft2.html
+- https://itsvc.co.kr/game-poe2.html
+- https://itsvc.co.kr/index.html
+
+## 29순위: 제출 기록이 없던 가이드 29·오류 코드 12 (41개, 2026-12-20 제출 완료)
+
+- https://itsvc.co.kr/hardware-laptop-touchpad-not-working.html
+- https://itsvc.co.kr/hardware-microphone-not-detected.html
+- https://itsvc.co.kr/hardware-monitor-refresh-rate-stuck.html
+- https://itsvc.co.kr/hardware-no-display.html
+- https://itsvc.co.kr/hardware-print-spooler-stuck.html
+- https://itsvc.co.kr/hardware-rtx-50-driver-issues.html
+- https://itsvc.co.kr/hardware-screen-tearing.html
+- https://itsvc.co.kr/hardware-webcam-not-detected.html
+- https://itsvc.co.kr/laptop-bios-entry-guide.html
+- https://itsvc.co.kr/laptop-external-monitor-flicker.html
+- https://itsvc.co.kr/laptop-upgrade-guide.html
+- https://itsvc.co.kr/windows-10-support-ended-guide.html
+- https://itsvc.co.kr/windows-11-24h2-update-fail.html
+- https://itsvc.co.kr/windows-auto-repair-loop.html
+- https://itsvc.co.kr/windows-black-screen-after-login.html
+- https://itsvc.co.kr/windows-browser-not-responding.html
+- https://itsvc.co.kr/windows-c-drive-storage-full.html
+- https://itsvc.co.kr/windows-clean-boot-guide.html
+- https://itsvc.co.kr/windows-click-unresponsive.html
+- https://itsvc.co.kr/windows-file-in-use-cannot-delete.html
+- https://itsvc.co.kr/windows-install-failure.html
+- https://itsvc.co.kr/windows-kakaotalk-pc-not-launching.html
+- https://itsvc.co.kr/windows-keyboard-mouse-not-detected.html
+- https://itsvc.co.kr/windows-printer-add-freeze.html
+- https://itsvc.co.kr/windows-remote-desktop-not-connecting.html
+- https://itsvc.co.kr/windows-repair-tools-guide.html
+- https://itsvc.co.kr/windows-screen-off-despite-settings.html
+- https://itsvc.co.kr/windows-search-not-working.html
+- https://itsvc.co.kr/windows-storage-space-leak.html
+- https://itsvc.co.kr/error-code-0xc000021a.html
+- https://itsvc.co.kr/error-code-0x00000124.html
+- https://itsvc.co.kr/error-code-0xc000000e.html
+- https://itsvc.co.kr/error-code-0x8007007b.html
+- https://itsvc.co.kr/error-code-0x800704cf.html
+- https://itsvc.co.kr/error-code-app-cant-run-on-pc.html
+- https://itsvc.co.kr/error-code-0x8007274c.html
+- https://itsvc.co.kr/error-code-0xc0000225.html
+- https://itsvc.co.kr/error-code-c000007b.html
+- https://itsvc.co.kr/error-code-0x80004005.html
+- https://itsvc.co.kr/error-code-0x00000019.html
+- https://itsvc.co.kr/error-code-0x0000005c.html
+
 ## 요청 기록
+- 2026-12-20: 29순위 41개를 사용자가 제출, `error-code-0x00000079`에서 한도 초과로 중단.
+- 2026-12-20: 28순위 16개(신규 4·수정 12)를 사용자가 제출 완료.
+- 2026-12-16: 27순위 가이드 15개를 사용자가 제출, `hardware-laptop-touchpad-not-working`에서 한도 초과로 중단.
+- 2026-12-16: 26순위 15개(`case-ram-one-stick-boot-bsod`·`windows-update-tracker` 등 1묶음 11개, 2묶음 4개)를 사용자가 제출 완료.
+- 2026-12-16: 25순위 20개(가이드, 12/6 이후 본문 변경분)를 사용자가 제출 완료.
+- 2026-12-14: 급한 묶음 9개(`cpu-temperature-limits`·`game-fconline`·`game-poe2` 등)를 사용자가 제출 완료.
+- 2026-12-11: 22순위 5개(게임 허브)를 사용자가 제출 완료.
+- 2026-12-09: 19순위 2개(`game-roblox`·`game-overwatch2`)·20순위 3개(`windows-update-tracker`·`news`·`minidump-analyzer`)를 모두 제출 완료(총 272개).
+- 2026-12-09 12:09:35~12:09:51: 재수정 요청 5개(`game-roblox`·`game-overwatch2`·`windows-update-tracker`·`news`·`minidump-analyzer`) 수집 요청 제출 완료.
+- 2026-12-07 11:52:42~11:52:46: 18순위 2개 수집 요청 제출 완료.
+- 2026-12-06 23:12:33: `https://itsvc.co.kr/windows-update-network-broken.html` 수집 요청 제출 완료.
+- 2026-12-06: 18순위 5개(`windows-update-tracker`·`news`·`windows-update-network-broken`·`minidump-analyzer`·`error-code-0x0000013a`)를 모두 제출 완료(총 267개).
 - 2026-12-06: 17순위 31개(게임 허브 19·오류 코드·도구 12)를 모두 제출 완료(총 262개).
 - 2026-12-06: 16순위 11개(본문 6 + 후순위 5)를 `error-code-0x0000001e`까지 모두 제출 완료(총 231개).
 - 2026-11-29: 14순위 4개·15순위 15개를 모두 제출 완료(총 219개). 후순위 `https://itsvc.co.kr/error-codes-index.html`도 같은 날 제출(총 220개).
@@ -359,3 +557,15 @@ https://itsvc.co.kr/minidump-analyzer.html
 - 2026-11-23: 사용자가 11순위(사무실 IT 3개, 11/22 제출)와 12순위 25개(게임 허브 23개·`game-emulator`·`games-diagnostic`)를 모두 제출 완료. 이 목록의 네이버 남은 항목은 없음. 이후 변경 페이지는 새 순위로 추가한다.
 - 2026-11-26 목록 갱신(6): 11/23 제출 이후 신규 페이지 6개와 본문이 바뀐 페이지 24개를 13순위로 추가(168→198개, 남은 30개). 신규 6개를 먼저 제출한다.
 - 2026-11-26: 사용자가 13순위 30개(신규 6·게임 오류 보강 10·그 밖의 수정 14)를 모두 제출 완료. 1~13순위 합계 목록상 200개 항목. 이 시점 네이버 남은 항목 없음.
+- 2026-12-11: 본문 보강 3개(`hardware-sound-not-working`·`windows-phone-link-not-working`·`windows-explorer-freeze`)를 사용자가 제출 완료.
+- 2026-12-12: 1순위 5개(`game-poe2`·`windows-update-tracker`·`index`·`diagnostic`·`contact`)를 사용자가 제출 완료.
+- 2026-11-26: 13순위 30개를 모두 제출 완료(자세한 이력은 `docs/naver-request-submitted.md`).
+- 2026-11-29: 14순위 4개·15순위 15개를 모두 제출 완료후순위 `error-codes-index`까지 모두 제출(총 220개, 이력은 `docs/naver-request-submitted.md`).
+- 2026-12-06: 16순위 11개를 모두 제출 완료(이력은 `docs/naver-request-submitted.md`).
+- 2026-12-06: 17순위 게임 허브 19개와 후순위 오류 코드 12개를 모두 제출 완료(이력은 `docs/naver-request-submitted.md`).
+- 2026-12-06: 18순위 5개를 모두 제출 완료(이력은 `docs/naver-request-submitted.md`). 19순위 2개는 대기.
+- 2026-12-07: 19순위 2개(`game-roblox`·`game-overwatch2`)를 대기 목록에 추가(제출 전).
+- 2026-12-07: 18순위 재수집 2개를 모두 제출 완료(자세한 이력은 `docs/naver-request-submitted.md`). 현재 대기 목록에 남은 항목 없음.
+- 2026-12-09: 19순위 2개·20순위 3개를 모두 제출 완료(이력은 `docs/naver-request-submitted.md`). 대기 없음.
+- 2026-12-10: 21순위 5개(Steam·Battle.net 카드 보강, 증상 가이드 3개 공식 자료 추가)를 대기 목록에 추가(제출 전).
+- 2026-12-10: 21순위에 `game-fconline`(FC 온라인 카드 4개 넥슨 문서 기준 수정)·`game-poe2`(출시 일정·문구) 2개 추가(제출 전, 총 7개). 링크만 바꾼 4개(`game-diablo4`·`game-overwatch2`·`windows-game-connection-error`·`error-code-battlenet-error`)는 의도적으로 제외.

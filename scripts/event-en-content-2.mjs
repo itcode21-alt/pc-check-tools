@@ -412,26 +412,32 @@ export const eventEn2 = {
     ko: "event-tpm-wmi-1801.html",
     source: "TPM-WMI", id: "1801", area: "Security & accounts",
     title: "TPM-WMI Event 1801: Secure Boot Certificate Update Needed",
-    desc: "TPM-WMI 1801 records that an updated Secure Boot certificate exists but has not yet been applied to the firmware, part of Microsoft's ongoing certificate renewal. It does not stop boot.",
-    lead: "1801 records that an updated Secure Boot certificate is available but has not yet been applied to the firmware. It relates to Microsoft's ongoing rollout of renewed Secure Boot certificates, as the 2011 certificates approach expiry.",
+    desc: "TPM-WMI 1801 means the new Secure Boot certificates are not yet applied to your firmware. The 2011 certificates expired in 2026, but the PC still boots and gets normal updates.",
+    lead: "1801 is an error record saying the new Secure Boot certificates have not been applied to this PC's firmware yet. The 2011 certificates all expired by October 2026, but the PC keeps booting and installing normal updates.",
     body: [
-      "As the Windows Secure Boot CA certificates issued in 2011 near their expiry, Microsoft is distributing new certificates in stages. TPM-WMI 1801 is an advance notice that the new certificate reached the computer but is not yet reflected in the UEFI firmware (BIOS).",
-      "It is closer to an informational record and does not cause boot or feature problems right now, but if left alone the PC may be unprepared at the later certificate transition, so it is safer to apply the firmware update."
+      "Secure Boot lets only boot files with a verified signature run, and the certificates used for that check are moving from the 2011 set to the 2023 set. 1801 means Windows has the new certificates ready but has not written them to the UEFI firmware. Microsoft lists it as an Error.",
+      "According to Microsoft, the KEK CA 2011 expired on June 24, 2026, the UEFI CA 2011 on June 27, 2026, and the Windows Production PCA 2011 on October 19, 2026. A PC without the 2023 certificates still starts and still installs standard updates, but it can no longer receive new protections for the early boot stage.",
+      "Look at the other TPM-WMI records in the System log. 1808 means the update is complete. 1800 means a restart is needed. 1795 means the firmware returned an error, 1802 means a known firmware issue is blocking the update, and 1803 means no signed KEK was found for this device."
     ],
-    conditions: ["Repeated in the System log after Windows Update", "Piles up quietly with no visible symptom at boot", "UEFI firmware that uses the maker's certificates has not been updated for a long time"],
-    causes: ["The PC is a target of the Secure Boot certificate renewal rollout under way in 2026", "The maker's firmware update for the motherboard or laptop is not yet applied", "The certificate was delivered but the firmware-application step is not complete"],
+    conditions: ["Repeated in the System log after Windows Update", "Piles up quietly with no visible symptom at boot", "The UEFI firmware has not been updated for a long time"],
+    causes: ["The new certificates are delivered in stages and this PC has not had its turn yet", "The update arrived but a restart or a later step is still pending", "Old firmware, or a known firmware issue, is blocking the change"],
     checks: [
-      "In Settings → Windows Update, check for pending updates or a pending reboot.",
-      "In the update history, check whether Secure Boot–related updates were applied.",
-      "On the motherboard or laptop maker's site, check for and apply the latest BIOS/UEFI firmware.",
-      "Run msinfo32 and check that Secure Boot state stays “On”."
+      "Open Windows Security → Device security → Secure Boot and read the status text. “Fully updated” means it is done. A green icon alone does not confirm it.",
+      "In Settings → Windows Update, install what is pending and restart.",
+      "In Event Viewer, check whether 1808 was recorded after 1801.",
+      "If 1795, 1802 or 1803 keeps appearing, look for newer firmware on the PC or motherboard maker's site.",
+      "Run msinfo32 and check that Secure Boot state is “On”."
     ],
-    caution: ["Do not turn Secure Boot off on your own. The certificate renewal is routine security maintenance that proceeds automatically. A power loss during a firmware update can damage the motherboard, so keep a laptop plugged in."],
+    caution: ["Do not turn Secure Boot off to silence this record. A power loss during a firmware update can damage the motherboard, so keep a laptop plugged in, and have your BitLocker recovery key ready first."],
     faqs: [
-      ["Could my PC fail to boot now because of this event?", "No. 1801 is an advance notice that a certificate is not yet applied and does not itself cause boot failure or malfunction. Left alone it could limit Secure Boot–related features later, so applying a firmware update is advisable."],
-      ["What if the maker's BIOS update is not available yet?", "Motherboard and laptop makers release updates in stages, so if there is none now, check the maker's support page now and then or wait for automatic delivery through Windows Update. There is no need to hurry."]
+      ["Could my PC fail to boot now because of this event?", "Microsoft says devices without the new certificates keep starting normally and keep installing standard updates. What they lose is new protection for the early boot stage, so the risk grows over time."],
+      ["What if the maker's BIOS update is not available yet?", "If 1801 is the only record, keep Windows up to date and wait for the automatic update. If 1795, 1802 or 1803 repeats, the firmware is the problem, so give that number to the maker and ask about an update."]
     ],
-    refs: [],
+    refs: [
+      ["https://support.microsoft.com/en-us/topic/windows-secure-boot-certificate-expiration-and-ca-updates-7ff40d33-95dc-4c3c-8725-a9b95457578e", "Microsoft Support: Windows Secure Boot certificate expiration and CA updates"],
+      ["https://support.microsoft.com/en-us/topic/secure-boot-db-and-dbx-variable-update-events-37e47cf8-608b-4a87-8175-bdead630eb69", "Microsoft Support: Secure Boot DB and DBX variable update events"],
+      ["https://support.microsoft.com/en-us/topic/secure-boot-certificate-update-status-in-the-windows-security-app-5ce39986-7dd2-4852-8c21-ef30dd04f046", "Microsoft Support: Secure Boot certificate update status in the Windows Security app"]
+    ],
     related: ["tpm-wmi-1040", "tpm-30", "kernel-boot-247"]
   },
 

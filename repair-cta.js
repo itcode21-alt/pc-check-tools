@@ -252,7 +252,9 @@
     const card = makeSummaryCard();
     if (!card) return;
     ensureRepairStyle();
-    const anchor = section.querySelector(".lead") || section.querySelector("h2");
+    // 게임 오류 상세는 위쪽에 '먼저 해 볼 것'이 있으므로 요약 카드를 한눈에 보기 아래에 둔다.
+    const afterQuick = section.querySelector(".lead + .quick-answer") && section.querySelector(".code-glance");
+    const anchor = afterQuick || section.querySelector(".lead") || section.querySelector("h2");
     if (anchor) anchor.after(card);
     else section.prepend(card);
   };
@@ -340,7 +342,7 @@
     bar.className = "cta-topbar";
     bar.setAttribute("role", "region");
     bar.setAttribute("aria-label", "원격 점검 안내");
-    bar.innerHTML = `<span>직접 해결이 어렵다면 <b>원격 점검 30분 1만원</b> · 전국 어디서나 가능</span><a class="cta-topbar__link" href="${REPAIR.remoteUrl}">원격지원 안내 보기 →</a><button type="button" class="cta-topbar__close" aria-label="안내 닫기">×</button>`;
+    bar.innerHTML = `<span><span class="cta-topbar__extra">직접 해결이 어렵다면 </span><b>원격 점검 30분 1만원</b><span class="cta-topbar__extra"> · 전국 어디서나 가능</span></span><a class="cta-topbar__link" href="${REPAIR.remoteUrl}"><span class="cta-topbar__extra">원격지원&nbsp;</span>안내<span class="cta-topbar__extra">&nbsp;보기</span>&nbsp;→</a><button type="button" class="cta-topbar__close" aria-label="안내 닫기">×</button>`;
     bar.querySelector(".cta-topbar__link").addEventListener("click", () => track("banner"));
     bar.querySelector(".cta-topbar__close").addEventListener("click", () => {
       rememberBannerClosed();
@@ -428,7 +430,8 @@
 
   const classifyInternal = (path) => {
     const file = path.replace(/^\//, "").replace(/\.html$/, "");
-    if (file === "diagnostic") return "tool_click";
+    // 진단·점검 도구 전체를 tool_click으로 센다(자가진단 7종·SSD·분석기·해상도 점검 포함, 2026-12-10).
+    if (/^(diagnostic|minidump-analyzer|event-log-analyzer|ssd-health-check|display-resolution-check|pc-[a-z]+-check)$/.test(file)) return "tool_click";
     if (/^(error-code|event)-/.test(file)) return "next_page_click:error_code";
     if (/^game-/.test(file)) return "next_page_click:game";
     if (/^(hardware|windows|network|nas|laptop)-/.test(file)) return "next_page_click:symptom";
@@ -439,12 +442,14 @@
   document.addEventListener("click", (event) => {
     const link = event.target && event.target.closest ? event.target.closest("a[href]") : null;
     if (!link || !link.closest("main")) return;
-    if (link.closest(".repair-cta")) return;
+    // 수리 안내 상자의 문의 링크는 repair_cta가 따로 세므로 제외하되, 상자 안의 도구 링크만 tool_click으로 센다.
+    const inCta = !!link.closest(".repair-cta");
     let url;
     try { url = new URL(link.getAttribute("href"), location.href); } catch (error) { return; }
     if (url.protocol !== "http:" && url.protocol !== "https:") return;
 
     if (url.hostname !== location.hostname) {
+      if (inCta) return;
       if (/(^|\.)kakao\.com$/.test(url.hostname)) return;
       if (/(^|\.)coupang\.com$/.test(url.hostname) || /(^|\.)link\.coupang\.com$/.test(url.hostname)) {
         sendEvent("affiliate_click", { link_domain: url.hostname });
@@ -456,8 +461,11 @@
     if (url.pathname === location.pathname) return;
     const kind = classifyInternal(url.pathname);
     if (!kind) return;
+    if (inCta && kind !== "tool_click") return;
     const [name, target] = kind.split(":");
-    sendEvent(name, target ? { target_type: target, target_path: url.pathname } : { target_path: url.pathname });
+    // place: 링크가 놓인 자리(cta=하단 수리 상자, summary=첫 화면 요약, body=본문)
+    const place = inCta ? "cta" : (link.closest(".guide-summary") ? "summary" : "body");
+    sendEvent(name, target ? { target_type: target, target_path: url.pathname } : { target_path: url.pathname, place });
   }, true);
 
   const init = () => {
@@ -474,4 +482,107 @@
   } else {
     init();
   }
+})();
+
+// 본문에 이름만 적힌 점검 프로그램 뒤에 제작사 공식 다운로드 페이지 링크를 붙인다(파일은 이 사이트에 올리지 않는다).
+// 주소는 2026-12-11에 열림을 확인했다. MemTest86과 MemTest86+는 다른 프로그램이다.
+// MemTest86 무료판에도 UEFI 부팅·멀티코어·Row Hammer 검사가 있다(memtest86.com/compare.html 확인).
+(() => {
+  if (/^en/i.test(document.documentElement.lang || "")) return;
+  const TOOLS = [
+    { name: "DDU", re: /DDU(?:\s*\(Display Driver Uninstaller\))?|Display Driver Uninstaller(?:\s*\(DDU\))?/, url: "https://www.wagnardsoft.com/display-driver-uninstaller-ddu" },
+    { name: "CrystalDiskInfo", re: /CrystalDiskInfo|크리스탈\s?디스크\s?인포/, url: "https://crystalmark.info/en/software/crystaldiskinfo/" },
+    // "HWiNFO 로그·기록·시각"은 프로그램이 아니라 올린 자료를 가리키는 말이라 링크를 붙이지 않는다
+    // (분석 결과에서 "HWiNFO [공식 다운로드] 기록이 이 시각에 끊겼습니다"처럼 판정 문장이 갈라지던 문제).
+    { name: "HWiNFO", re: /HWiNFO(?:64)?(?!64|\s*(?:센서 로그|로그|기록|시각|구간|시간별|CSV))/, url: "https://www.hwinfo.com/download/" },
+    { name: "MemTest86", re: /MemTest86(?!\+)/i, url: "https://www.memtest86.com/download.htm", label: "무료판 다운로드(일반 점검에 충분) ↗", guide: "memtest86-usb-guide.html" },
+    { name: "MemTest86+", re: /MemTest86\+/i, url: "https://memtest.org/" },
+    { name: "CPU-Z", re: /CPU-Z/, url: "https://www.cpuid.com/softwares/cpu-z.html" },
+    // 아래 항목은 2026-12-15에 제작사 페이지가 열리는 것을 확인했다(IPDT 4.5).
+    { name: "Intel Processor Diagnostic Tool", re: /Intel Processor Diagnostic Tool|인텔 프로세서 진단 도구/, url: "https://www.intel.com/content/www/us/en/download/15951/intel-processor-diagnostic-tool.html" },
+    { name: "OCCT", re: /OCCT/, url: "https://www.ocbase.com/download" },
+    { name: "BlueScreenView", re: /BlueScreenView/, url: "https://www.nirsoft.net/utils/blue_screen_view.html" },
+    { name: "ShellExView", re: /ShellExView/, url: "https://www.nirsoft.net/utils/shexview.html" },
+    { name: "WinDbg", re: /WinDbg(?: Preview)?(?!\s*(?:Preview|방식|대조|의|와|가|!analyze|덤프 분석 가이드))/, url: "https://learn.microsoft.com/windows-hardware/drivers/debugger/" },
+    { name: "Autoruns", re: /Autoruns/, url: "https://learn.microsoft.com/sysinternals/downloads/autoruns" },
+    { name: "Process Explorer", re: /Process Explorer/, url: "https://learn.microsoft.com/sysinternals/downloads/process-explorer" },
+    { name: "Process Monitor", re: /Process Monitor/, url: "https://learn.microsoft.com/sysinternals/downloads/procmon" },
+    { name: "Visual C++ 재배포 패키지", once: true, re: /Visual C\+\+ 재배포(?: 가능)?(?: 패키지)?/, url: "https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist" },
+    { name: "DirectX 최종 사용자 런타임", once: true, re: /DirectX 최종 사용자(?: 웹)? 런타임/, url: "https://www.microsoft.com/download/details.aspx?id=35" },
+    { name: "미디어 생성 도구", once: true, re: /Media Creation Tool(?:\s*\(미디어 생성 도구\))?|미디어 생성 도구(?:\s*\(Media Creation Tool\))?/, url: "https://www.microsoft.com/software-download/windows11" },
+    { name: "PC 상태 확인 앱", once: true, re: /PC 상태 (?:확인|검사)(?:\s*\(PC Health Check\))?['’]? 앱|PC Health Check(?: 앱)?/, url: "https://support.microsoft.com/windows/how-to-use-the-pc-health-check-app-9c8abd9b-03ba-4e67-81ef-36f37caa7844" },
+    { name: "MSI Afterburner", re: /MSI Afterburner/, url: "https://www.msi.com/Landing/afterburner/graphics-cards" },
+    { name: "GPU-Z", re: /GPU-Z/, url: "https://www.techpowerup.com/gpuz/" },
+    { name: "HWMonitor", re: /HWMonitor/, url: "https://www.cpuid.com/softwares/hwmonitor.html" },
+    { name: "FurMark", re: /FurMark/, url: "https://geeks3d.com/furmark/" },
+    { name: "3DMark", re: /3DMark/, url: "https://benchmarks.ul.com/3dmark" },
+    { name: "Cinebench", re: /Cinebench(?! R\d)/, url: "https://www.maxon.net/en/downloads/cinebench-downloads" },
+    { name: "SeaTools", re: /SeaTools/, url: "https://www.seagate.com/support/downloads/seatools/" },
+    { name: "Samsung Magician", re: /Samsung Magician|삼성 매지션/, url: "https://semiconductor.samsung.com/consumer-storage/support/tools/" },
+    { name: "Crucial Storage Executive", re: /Crucial Storage Executive/, url: "https://www.crucial.com/support/storage-executive" },
+    { name: "AMD Cleanup Utility", re: /AMD Cleanup Utility|AMD 정리 (?:유틸리티|도구)/, url: "https://www.amd.com/en/resources/support-articles/faqs/GPU-601.html" },
+    { name: "Argus Monitor", re: /Argus Monitor/, url: "https://www.argusmonitor.com/" },
+  ];
+  const SKIP = "a, button, h1, h2, summary, label, script, style, textarea, select, option, code, pre, nav, aside.guide-summary, .toc, [data-no-dl]";
+  const scopeOf = (el) => el.closest(".game-err-card, section, article, main") || document.body;
+  const link = (tool) => {
+    const a = document.createElement("a");
+    a.className = "dl-link";
+    a.href = tool.url;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.setAttribute("data-dl", tool.name);
+    a.setAttribute("aria-label", `${tool.name} 공식 다운로드(새 창)`);
+    a.textContent = tool.label || "공식 다운로드 ↗";
+    return a;
+  };
+  const apply = (root) => {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    TOOLS.forEach((tool) => {
+      for (let i = 0; i < nodes.length; i += 1) {
+        const node = nodes[i];
+        const parent = node.parentElement;
+        if (!parent || !node.isConnected || parent.closest(SKIP)) continue;
+        const match = tool.re.exec(node.nodeValue);
+        if (!match) continue;
+        // once: 본문 곳곳에 되풀이되는 이름은 페이지에 한 번만(게임 오류 카드는 카드마다)
+        const scope = tool.once && !parent.closest(".game-err-card") ? root : scopeOf(parent);
+        if (scope.querySelector(`a[data-dl="${tool.name}"], a[href="${tool.url}"]`)) continue;
+        const rest = node.splitText(match.index + match[0].length);
+        nodes.splice(i + 1, 0, rest);
+        parent.insertBefore(document.createTextNode(" "), rest);
+        parent.insertBefore(link(tool), rest);
+        if (tool.guide && !location.pathname.endsWith("/" + tool.guide)) {
+          const how = document.createElement("a");
+          how.className = "dl-link";
+          how.href = tool.guide;
+          how.textContent = "USB 만드는 법";
+          parent.insertBefore(document.createTextNode(" "), rest);
+          parent.insertBefore(how, rest);
+        }
+      }
+    });
+  };
+  const start = () => {
+    const root = document.getElementById("content") || document.querySelector("main");
+    if (!root) return;
+    if (!document.getElementById("dl-link-style")) {
+      const style = document.createElement("style");
+      style.id = "dl-link-style";
+      style.textContent = ".dl-link{display:inline-block;padding:0 8px;border:1px solid var(--line,#dadce0);border-radius:999px;font-size:.82em;font-weight:700;text-decoration:none}";
+      document.head.appendChild(style);
+    }
+    let timer = 0;
+    const observer = new MutationObserver(() => { clearTimeout(timer); timer = setTimeout(run, 200); });
+    const run = () => {
+      observer.disconnect();
+      apply(root);
+      observer.observe(root, { childList: true, subtree: true });
+    };
+    run();
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => setTimeout(start, 0), { once: true });
+  else setTimeout(start, 0);
 })();

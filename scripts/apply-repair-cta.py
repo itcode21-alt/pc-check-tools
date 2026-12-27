@@ -39,7 +39,7 @@ BANNER_ONLY = {
     "about.html", "contact.html", "pricing.html", "privacy.html", "terms.html", "editorial-policy.html",
     "index.html", "tools.html",
     "games-diagnostic.html", "nas-diagnostic.html",
-    "upgrade-diagnostic.html", "device-manager-code-finder.html",
+    "upgrade-diagnostic.html", "device-manager-code-finder.html", "cpu-temperature-limits.html",
     "minidump-analyzer.html", "event-log-analyzer.html", "parts-compatibility.html", "pc-builder.html",
     "pc-recommendation.html", "ram-upgrade-checker.html",
     "psu-calculator.html", "raid-calculator.html", "backup-storage-calculator.html",

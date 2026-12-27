@@ -58,6 +58,24 @@ const gameErrors = [
   },
 
   {
+    id: "lol-keypress-freeze",
+    game: "리그 오브 레전드",
+    category: "클라이언트",
+    errorCode: "키 입력 시 8초 멈춤",
+    title: "Tab·ESC를 누르면 화면과 소리가 8초쯤 멈추는 문제",
+    overview: "첫 게임을 시작한 뒤 Tab이나 ESC를 누르면 화면·소리가 8초가량 멈추고 '응답 없음'이 뜨는 증상입니다. 마우스와 Shift+Tab은 정상이었습니다. 아래는 운영자가 확인한 사례를 바탕으로 한 점검입니다.",
+    causes: ["운영자 확인 사례: 삼성 프린터 모듈(SmartScreenPrint, CDAKEYMonitor64.dll)이 키보드를 감시하다 롤 프로세스에 개입했고, Vanguard가 이를 검사하느라 지연된 것으로 판단", "문서 외 가능성: 키보드 입력을 감시하는 다른 상주 프로그램"],
+    solutions: [
+      "**1단계 - 프린터 프로세스 중지 (운영자 확인 사례):**\n① 작업 관리자(Ctrl+Shift+Esc)에서 삼성 프린터 관련 프로세스(SmartScreenPrint)를 찾아 작업 끝내기\n② 게임에서 Tab·ESC를 눌러 멈춤이 사라지는지 확인",
+      "**2단계 - 시작프로그램에서 해제 (운영자 확인 사례):**\n① 작업 관리자의 시작 앱에서 해당 프린터 프로그램을 사용 안 함으로 설정\n② 재부팅한 뒤 다시 확인",
+      "**3단계 - 일반 점검 (문서 외):**\n① 해당 프린터 유틸리티가 필요 없으면 설정 → 앱에서 제거(DLL 파일만 직접 지우지 않기)\n② 해당 프로세스가 없다면 시작 앱을 절반씩 꺼 가며 어느 프로그램인지 좁히기"
+    ],
+    communityReports: [],
+    keywords: ["롤", "프리징", "Tab", "ESC", "응답 없음", "삼성 프린터", "CDAKEYMonitor64"],
+    lastUpdated: "2026-12-15"
+  },
+
+  {
     id: "lol-client-crash",
     relatedErrorCodePage: "error-code-lol-patch-error.html",
     game: "리그 오브 레전드",
@@ -208,7 +226,7 @@ const gameErrors = [
       "**2단계 - 게임 파일 무결성 검사 (PUBG 공식 안내):**\n① Steam을 열고 '라이브러리'에서 PUBG(배틀그라운드)를 마우스 오른쪽 버튼으로 눌러 '속성'을 선택합니다.\n② '로컬 파일'(영문 Local Files) 탭을 누릅니다.\n③ '게임 파일 무결성 검사'를 누르고 끝날 때까지 기다립니다.",
       "**3단계 - 윈도우 업데이트 (PUBG 공식 안내):**\n① 시작 → 설정 → Windows 업데이트(Windows 10은 업데이트 및 보안)에서 '업데이트 확인'을 누릅니다.\n② 설치할 업데이트가 있으면 설치하고 컴퓨터를 다시 시작합니다.",
       "**4단계 - 그래픽 등 드라이버 최신화 (PUBG 공식 안내):**\n① 그래픽카드와 사용 중인 다른 하드웨어의 드라이버를 모두 최신으로 맞추라고 안내합니다.\n② NVIDIA나 AMD 지원 페이지에서 내 그래픽카드에 맞는 최신 드라이버를 받아 설치합니다.",
-      "**5단계 - Steam과 게임을 관리자 권한으로 실행 (PUBG 공식 안내):**\n① 파일 탐색기에서 C:\Program Files (x86)\Steam 으로 가서 Steam.exe를 마우스 오른쪽 버튼으로 눌러 '관리자 권한으로 실행'을 선택합니다(Steam 초기화 오류에도 도움이 된다고 안내).\n② 이어서 ...\steamapps\common\Battlegrounds\TslGame\Binaries\Win64 폴더에서 TslGame.exe를 마우스 오른쪽 버튼으로 눌러 '관리자 권한으로 실행'을 선택합니다. 설치 위치가 다르면 그 폴더 기준으로 찾으세요.",
+      "**5단계 - Steam과 게임을 관리자 권한으로 실행 (PUBG 공식 안내):**\n① 파일 탐색기에서 C:\\Program Files (x86)\\Steam 으로 가서 Steam.exe를 마우스 오른쪽 버튼으로 눌러 '관리자 권한으로 실행'을 선택합니다(Steam 초기화 오류에도 도움이 된다고 안내).\n② 이어서 ...\\steamapps\\common\\Battlegrounds\\TslGame\\Binaries\\Win64 폴더에서 TslGame.exe를 마우스 오른쪽 버튼으로 눌러 '관리자 권한으로 실행'을 선택합니다. 설치 위치가 다르면 그 폴더 기준으로 찾으세요.",
       "**6단계 - 설치 위치 점검 (PUBG 공식 안내):**\n① 문서는 게임을 윈도우가 설치된 같은 하드디스크에 두라고 안내합니다. SSD에 설치하면 일반 하드디스크보다 훨씬 빠르다고도 안내합니다.",
       "**7단계 - 저사양 메모리 옵션 (문서 외 일반 점검):**\n① Steam 라이브러리 → PUBG 속성 → 시작 옵션에 -lowmemory 입력 후 재시작(RAM이 부족한 환경에서 크래시가 줄 수 있다는 이용자 보고에 근거)",
       "**8단계 - 보안 프로그램 예외 추가 (문서 외 일반 점검):**\n① 백신 프로그램에서 TslGame.exe, PUBG.exe를 예외로 등록",
@@ -483,7 +501,7 @@ const gameErrors = [
     solutions: [
       "**1단계 - DXDIAG로 그래픽 가속 설정 확인 (넥슨 공식 안내):**\n① 던파 FAQ는 이 증상의 주요 원인을 그래픽 드라이버 설정과 그래픽·PC 메모리 부족으로 설명합니다. 넥슨은 아래 방법 뒤에도 같은 증상이면 원격 지원 서비스(넥슨ID/던파ID, 네이버 채널링 ID)로 PC 점검과 상담을 받으라고 안내합니다.\n② 시작 메뉴에서 'DXDIAG'를 검색해 실행합니다.\n③ '디스플레이' 탭을 눌러 DirectDraw 가속, Direct3D 가속, AGP 텍스처 가속 세 가지가 모두 '사용'인지 확인합니다.\n④ 사용되지 않는 항목이 있으면 그래픽 드라이버를 다시 설치한 뒤 다시 확인합니다.",
       "**2단계 - 그래픽 드라이버 설정 초기화 (넥슨 공식 안내):**\n① NVIDIA·RADEON·Intel 드라이버 설정을 임의로 바꾼 적이 있다면 모두 초기화한 뒤 게임이 실행되는지 확인하고, 드라이버를 재설치합니다.",
-      "**3단계 - 던전앤파이터 화면 모드 설정 변경 (넥슨 공식 안내):**\n① 메모장을 실행해 '파일 → 열기'를 누릅니다.\n② C:\Users\(윈도우 계정명)\AppData\LocalLow\DNF\DNF.cfg 파일로 이동해 엽니다. AppData는 숨김 폴더라 안 보이면 주소창에 경로를 직접 입력하세요.\n③ 3번째 줄의 CONFIG_COMMON_SCREEN_MODE=2 를 확인하고, 숫자 2를 3으로 바꿉니다(CONFIG_COMMON_SCREEN_MODE=3).\n④ 파일을 저장한 뒤 게임을 시작합니다. 파일을 고치기 전에 복사해 두면 되돌리기 쉽습니다(일반 주의)."
+      "**3단계 - 던전앤파이터 화면 모드 설정 변경 (넥슨 공식 안내):**\n① 메모장을 실행해 '파일 → 열기'를 누릅니다.\n② C:\\Users\\(윈도우 계정명)\\AppData\\LocalLow\\DNF\\DNF.cfg 파일로 이동해 엽니다. AppData는 숨김 폴더라 안 보이면 주소창에 경로를 직접 입력하세요.\n③ 3번째 줄의 CONFIG_COMMON_SCREEN_MODE=2 를 확인하고, 숫자 2를 3으로 바꿉니다(CONFIG_COMMON_SCREEN_MODE=3).\n④ 파일을 저장한 뒤 게임을 시작합니다. 파일을 고치기 전에 복사해 두면 되돌리기 쉽습니다(일반 주의)."
     ],
 
     officialSource: { title: "던전앤파이터 고객센터: 설치/접속/실행 오류 FAQ", url: "https://df.nexon.com/customer/faq?cat1=20&cat2=6" },
@@ -514,7 +532,7 @@ const gameErrors = [
       "**4단계 - 재설치 (Blizzard 공식 안내):**\n① 위 방법이 모두 실패하면 게임을 완전히 삭제한 뒤 재설치"
     ],
 
-    officialSource: { title: "블리자드 고객지원: 디아블로 IV 기술 문제 해결", url: "https://kr.battle.net/support/ko/article/360013" },
+    officialSource: { title: "블리자드 고객지원: 디아블로 IV 기술 문제 해결", url: "https://kr.support.blizzard.com/ko/help/article/360013" },
     communityReports: [],
     keywords: ["디아블로4", "디아블로 IV", "Fenris", "응용 프로그램 오류", "실행 안됨"],
     lastUpdated: "2026-12-03"
@@ -538,7 +556,7 @@ const gameErrors = [
 
     solutions: [
       "**1단계 - 잠시 대기 후 재시도 (문서 외 일반 점검):**\n① 반복 로그인 시도로 인한 일시 잠금일 수 있으므로 몇 분 정도 기다린 뒤 다시 시도하세요.",
-      "**2단계 - Battle.net 캐시 폴더 삭제 (Blizzard 공식 안내):**\n① 키보드에서 Ctrl + Shift + Esc를 눌러 작업 관리자를 엽니다.\n② 프로세스 목록에서 Agent, Battle.net(블리자드 배틀넷 앱), 실행 중인 게임 항목을 하나씩 선택하고 '작업 끝내기'를 누릅니다.\n③ 키보드에서 윈도우 키 + R을 눌러 '실행' 창을 열고, 입력칸에 C:ProgramData 를 입력한 뒤 Enter를 누릅니다. 이 폴더는 숨김 폴더라 탐색기에서 안 보일 수 있으니 꼭 직접 입력하세요.\n④ 열린 폴더 목록에서 Battle.net 폴더를 마우스 오른쪽 버튼으로 눌러 '삭제'를 선택합니다.\n⑤ Battle.net을 다시 실행하고 게임 업데이트를 진행해 문제가 사라졌는지 확인합니다.\n⑥ 같은 문제가 계속되면 컴퓨터를 재시작한 뒤 ③~④를 한 번 더 합니다.\n⑦ 이 작업 뒤 게임 버튼이 '플레이' 대신 '설치'로 보여도 게임이 지워진 것이 아닙니다. Battle.net이 설치 위치를 잊었을 뿐이니, 그 게임 화면에서 이미 설치된 폴더를 직접 지정해 주세요(Blizzard 안내).",
+      "**2단계 - Battle.net 캐시 폴더 삭제 (Blizzard 공식 안내):**\n① 키보드에서 Ctrl + Shift + Esc를 눌러 작업 관리자를 엽니다.\n② 프로세스 목록에서 Agent, Battle.net(블리자드 배틀넷 앱), 실행 중인 게임 항목을 하나씩 선택하고 '작업 끝내기'를 누릅니다.\n③ 키보드에서 윈도우 키 + R을 눌러 '실행' 창을 열고, 입력칸에 C:\\ProgramData 를 입력한 뒤 Enter를 누릅니다. 이 폴더는 숨김 폴더라 탐색기에서 안 보일 수 있으니 꼭 직접 입력하세요.\n④ 열린 폴더 목록에서 Battle.net 폴더를 마우스 오른쪽 버튼으로 눌러 '삭제'를 선택합니다.\n⑤ Battle.net을 다시 실행하고 게임 업데이트를 진행해 문제가 사라졌는지 확인합니다.\n⑥ 같은 문제가 계속되면 컴퓨터를 재시작한 뒤 ③~④를 한 번 더 합니다.\n⑦ 이 작업 뒤 게임 버튼이 '플레이' 대신 '설치'로 보여도 게임이 지워진 것이 아닙니다. Battle.net이 설치 위치를 잊었을 뿐이니, 그 게임 화면에서 이미 설치된 폴더를 직접 지정해 주세요(Blizzard 안내).",
       "**3단계 - 계정 상태 확인 (문서 외 일반 점검):**\n① 웹 브라우저로 Battle.net 계정에 직접 로그인해 계정 제한이나 결제 문제가 없는지 확인",
       "**4단계 - 유선 네트워크로 전환 (문서 외 일반 점검):**\n① Wi-Fi 대신 유선(이더넷) 연결로 바꿔 재접속 시도"
     ],
@@ -904,7 +922,7 @@ const gameErrors = [
 
     solutions: [
       "**1단계 - 네트워크 문제 확인 (펄어비스 공식 안내):**\n① 펄어비스는 이 오류가 개인 PC나 네트워크 환경 등 여러 원인으로 생길 수 있다고 안내합니다(2026-03 갱신 FAQ 기준).\n② 무선(Wi-Fi) 대신 유선 네트워크로 연결합니다.\n③ VPN·프록시 설정을 해제합니다.\n④ 네트워크 방화벽을 일시적으로 비활성화한 뒤 검은사막을 업데이트합니다. 끝나면 다시 켭니다.",
-      "**2단계 - 다른 프로그램 충돌·백신 오탐 확인 (펄어비스 공식 안내):**\n① 검은사막 외 다른 프로그램을 모두 종료한 상태에서 업데이트합니다.\n② 사용 중인 백신으로 바이러스 검사를 합니다.\n③ 백신에서 '검은사막 설치 폴더'와 C:Program Files (x86)EasyAntiCheat 폴더를 탐지에서 제외합니다. 메뉴 이름은 백신마다 다릅니다.",
+      "**2단계 - 다른 프로그램 충돌·백신 오탐 확인 (펄어비스 공식 안내):**\n① 검은사막 외 다른 프로그램을 모두 종료한 상태에서 업데이트합니다.\n② 사용 중인 백신으로 바이러스 검사를 합니다.\n③ 백신에서 '검은사막 설치 폴더'와 C:\\Program Files (x86)\\EasyAntiCheat 폴더를 탐지에서 제외합니다. 메뉴 이름은 백신마다 다릅니다.",
       "**3단계 - 운영체제·디스크 점검 (펄어비스 공식 안내):**\n① 윈도우를 최신 버전으로 업데이트합니다.\n② 파일 탐색기에서 '보기' 메뉴 → '숨긴 항목'(또는 폴더 옵션의 '숨김 파일, 폴더 및 드라이브 표시')을 켭니다.\n③ 기본 드라이브(예: C드라이브) → Pearlabyss → BlackDesert 폴더에서 patch_temp 폴더를 찾아 삭제합니다.\n④ C드라이브를 마우스 오른쪽 버튼으로 눌러 '속성' → '도구' 탭 → '오류 검사'를 실행합니다.\n⑤ 검은사막 런처에서 파일 검사를 진행합니다.",
       "**4단계 - 디스크 저장 공간 확보 (펄어비스 공식 안내):**\n① 펄어비스는 검은사막 설치에 약 80GB 이상의 여유 저장 공간이 필요하다고 안내합니다(이 카드에 있던 '60GB'는 갱신 전 수치였습니다).\n② 파일 탐색기 → '내 PC'에서 설치 드라이브의 남은 공간을 확인하고, 부족하면 확보한 뒤 다시 설치합니다.",
       "**5단계 - 그래도 안 되면 오류 보고 후 문의 (펄어비스 공식 안내):**\n① 검은사막 런처 오른쪽 아래의 '오류 보고' 버튼을 누릅니다.\n② 정보 수집에 동의하고 카테고리를 설정합니다.\n③ 오류 유형을 고르고 문제가 생긴 상황을 적습니다(최소 10자).\n④ 화면 왼쪽 아래 '보내기'를 눌러 로그 파일을 전송합니다. 보내기 전에 화면 아래의 '고유 ID'를 복사해 둡니다.\n⑤ 전송이 끝나면 고객센터 '설치/실행' 카테고리로 문의하면서 그 '고유 ID'를 적어 보냅니다. 고유 ID는 오류 보고를 할 때마다 바뀌니 해당 증상의 ID를 적어야 합니다.\n⑥ 문의할 때 패치 다운로드 실패 메시지가 보이는 스크린샷과 사용 중인 백신 프로그램 이름을 함께 적습니다."
@@ -1018,7 +1036,7 @@ const gameErrors = [
       "**5단계 - 마이크 장치명 변경 (이용자 안내):**\n① 마이크 입력 장치의 시스템 이름을 'Microphone'으로 변경"
     ],
 
-    officialSource: { title: "Blizzard Support: Overwatch 2 Voice Chat Troubleshooting", url: "https://kr.battle.net/support/ko/article/26042" },
+    officialSource: { title: "Blizzard Support: Overwatch 2 Voice Chat Troubleshooting", url: "https://kr.support.blizzard.com/ko/help/article/26042" },
     communityReports: [],
     keywords: ["오버워치2", "음성채팅", "마이크 오류", "보이스 안됨"],
     lastUpdated: "2026-12-03"
@@ -1046,7 +1064,7 @@ const gameErrors = [
       "**4단계 - 그래픽 드라이버 업데이트 (문서 외 일반 점검):**\n① 최신 드라이버로 업데이트 후 재현 여부 확인"
     ],
 
-    officialSource: { title: "Blizzard Support: Overwatch 2 Technical Troubleshooting", url: "https://kr.battle.net/support/ko/article/39980" },
+    officialSource: { title: "Blizzard Support: Overwatch 2 Technical Troubleshooting", url: "https://kr.support.blizzard.com/ko/help/article/39980" },
     communityReports: [
       { summary: "오버워치2 프레임 드랍을 직접 해결한 과정을 정리한 인벤 게시글.", url: "https://www.inven.co.kr/board/overwatch/4680/5889" }
     ],
@@ -1259,14 +1277,14 @@ const gameErrors = [
     solutions: [
       "**1단계 - 자동 업데이트 설정 확인 (문서 외 일반 점검):**\n① 런처 설정에서 '자동 업데이트 적용 금지'가 켜져 있다면 해제",
       "**2단계 - 시간을 두고 재시도 (문서 외 일반 점검):**\n① 몇 분 정도 기다린 뒤 실행 버튼을 다시 클릭",
-      "**3단계 - 캐시 폴더 삭제 후 재시작 (Blizzard 공식 안내):**\n① 키보드에서 Ctrl + Shift + Esc를 눌러 작업 관리자를 엽니다.\n② 프로세스 목록에서 Agent, Battle.net(블리자드 배틀넷 앱), 실행 중인 게임 항목을 하나씩 선택하고 '작업 끝내기'를 누릅니다.\n③ 키보드에서 윈도우 키 + R을 눌러 '실행' 창을 열고, 입력칸에 C:ProgramData 를 입력한 뒤 Enter를 누릅니다. 이 폴더는 숨김 폴더라 탐색기에서 안 보일 수 있으니 꼭 직접 입력하세요.\n④ 열린 폴더 목록에서 Battle.net 폴더를 마우스 오른쪽 버튼으로 눌러 '삭제'를 선택합니다.\n⑤ Battle.net을 다시 실행하고 게임 업데이트를 진행해 문제가 사라졌는지 확인합니다.\n⑥ 같은 문제가 계속되면 컴퓨터를 재시작한 뒤 ③~④를 한 번 더 합니다.\n⑦ 이 작업 뒤 게임 버튼이 '플레이' 대신 '설치'로 보여도 게임이 지워진 것이 아닙니다. Battle.net이 설치 위치를 잊었을 뿐이니, 그 게임 화면에서 이미 설치된 폴더를 직접 지정해 주세요(Blizzard 안내).\n⑧ 마지막으로 컴퓨터를 재시작한 뒤 Battle.net에서 게임 실행 버튼을 다시 눌러 봅니다.",
+      "**3단계 - 캐시 폴더 삭제 후 재시작 (Blizzard 공식 안내):**\n① 키보드에서 Ctrl + Shift + Esc를 눌러 작업 관리자를 엽니다.\n② 프로세스 목록에서 Agent, Battle.net(블리자드 배틀넷 앱), 실행 중인 게임 항목을 하나씩 선택하고 '작업 끝내기'를 누릅니다.\n③ 키보드에서 윈도우 키 + R을 눌러 '실행' 창을 열고, 입력칸에 C:\\ProgramData 를 입력한 뒤 Enter를 누릅니다. 이 폴더는 숨김 폴더라 탐색기에서 안 보일 수 있으니 꼭 직접 입력하세요.\n④ 열린 폴더 목록에서 Battle.net 폴더를 마우스 오른쪽 버튼으로 눌러 '삭제'를 선택합니다.\n⑤ Battle.net을 다시 실행하고 게임 업데이트를 진행해 문제가 사라졌는지 확인합니다.\n⑥ 같은 문제가 계속되면 컴퓨터를 재시작한 뒤 ③~④를 한 번 더 합니다.\n⑦ 이 작업 뒤 게임 버튼이 '플레이' 대신 '설치'로 보여도 게임이 지워진 것이 아닙니다. Battle.net이 설치 위치를 잊었을 뿐이니, 그 게임 화면에서 이미 설치된 폴더를 직접 지정해 주세요(Blizzard 안내).\n⑧ 마지막으로 컴퓨터를 재시작한 뒤 Battle.net에서 게임 실행 버튼을 다시 눌러 봅니다.",
       "**4단계 - 복구 도구 실행 (Blizzard 공식 안내):**\n① Blizzard 패치 문제 항목은 복구 도구를 실행해 손상된 게임 파일을 복구하라고 안내합니다. Battle.net 앱에서 디아블로 IV를 선택하고 옵션에서 스캔 및 복구를 실행합니다.",
       "**5단계 - 보안 소프트웨어 설정 (Blizzard 공식 안내):**\n① Blizzard는 게임에 패치가 적용될 수 있도록 보안 소프트웨어를 설정하라고 안내합니다. 백신·방화벽이 Battle.net과 디아블로 IV를 막고 있지 않은지 확인합니다.",
       "**6단계 - Battle.net 앱 재설치와 새 관리자 계정 (Blizzard 공식 안내):**\n① Blizzard는 Battle.net 앱을 제거하고 다시 설치하라고 안내합니다. ② 위 방법이 모두 실패하면 새 관리자 계정을 만들어 운영 체제의 권한 문제를 해결해 보라고 안내합니다.",
       "**7단계 - 재설치 (문서 외 일반 점검):**\n① 위 방법으로도 반복되면 게임을 완전히 삭제한 뒤 재설치"
     ],
 
-    officialSource: { title: "블리자드 고객지원: 디아블로 IV 기술 문제 해결", url: "https://kr.battle.net/support/ko/article/360013" },
+    officialSource: { title: "블리자드 고객지원: 디아블로 IV 기술 문제 해결", url: "https://kr.support.blizzard.com/ko/help/article/360013" },
     communityReports: [
       { summary: "패치 후 게임 실행 불가 무한반복 문제에 대한 디아블로4 공식 포럼 스레드.", url: "https://kr.forums.blizzard.com/ko/d4/t/%ED%8C%A8%EC%B9%98%ED%9B%84-%EA%B2%8C%EC%9E%84%EC%8B%A4%ED%96%89%EB%B6%88%EA%B0%80-%EB%AC%B4%ED%95%9C%EB%B0%98%EB%B3%B5%EC%A4%91/17414" }
     ],
@@ -1344,7 +1362,7 @@ const gameErrors = [
     title: "아무 오류 메시지 없이 게임이 실행되지 않는 문제",
     overview: "클릭해도 로딩 화면조차 뜨지 않고, 오류 메시지도 표시되지 않은 채 조용히 실행이 실패하는 경우입니다. 원인을 특정할 단서가 적어 단계별 점검이 필요합니다.",
     causes: [
-      "공식 출처 확인: 이 카드에는 연결된 공식 문서가 없고, 오류 메시지 없이 실행되지 않는 증상을 직접 다루는 공식 문서는 확인하지 못했습니다",
+      "공식 문서 범위(2026-12-15 확인): Riot 문서는 다운로드가 0%에서 멈추고 업데이트·실행이 안 될 때 Avast·AVG 같은 바이러스 검사 프로그램이 최신 패치와 충돌할 수 있다고 안내합니다. 오류 메시지 없이 실행되지 않는 증상 전반을 다루는 문서는 확인하지 못했습니다",
       "문서 외 가능성: Vanguard 드라이버가 백그라운드에서 멈춰 있는 경우",
       "문서 외 가능성: 그래픽 드라이버나 Windows가 오래된 경우",
       "문서 외 가능성: 이전 프로세스가 완전히 종료되지 않은 채 남아있는 경우"
@@ -1352,8 +1370,10 @@ const gameErrors = [
     solutions: [
       "**1단계 - 잔여 프로세스 확인 (문서 외 일반 점검):**\n① 작업 관리자에서 VALORANT·Riot·Vanguard 관련 프로세스가 남아있으면 모두 종료 후 재시도",
       "**2단계 - PC 재부팅 (문서 외 일반 점검):**\n① 재부팅 후 관리자 권한으로 재실행",
-      "**3단계 - 드라이버·Windows 업데이트 (문서 외 일반 점검):**\n① 그래픽 드라이버와 Windows를 최신 버전으로 업데이트"
+      "**3단계 - 드라이버·Windows 업데이트 (문서 외 일반 점검):**\n① 그래픽 드라이버와 Windows를 최신 버전으로 업데이트",
+      "**4단계 - Avast·AVG를 쓰고 있다면 (Riot 공식 안내):**\n① 바이러스 검사 프로그램을 일시적으로 수동 모드(passive mode)로 바꾼 뒤 발로란트를 업데이트하고, 끝나면 수동 모드를 다시 끕니다\n② 수동 모드에서는 위협에 노출될 수 있으니 업데이트하는 동안만 사용합니다\n③ Avast·AVG를 쓰지 않는데도 같은 증상이면 Riot 고객지원에 문의합니다"
     ],
+    officialSource: { title: "Riot 고객지원: 발로란트 업데이트 및 실행 불가", url: "https://support.riotgames.com/ko-kr/valorant/performance/cannot-update-and-launch-valorant" },
     communityReports: [
       { summary: "오류 메시지 없이 실행되지 않을 때의 종합 해결 가이드(bo3.gg 기사, 공식 문서 아님).", url: "https://bo3.gg/ko/valorant/articles/valorant-wont-launch-and-doesnt-show-an-error-message-a-comprehensive-troubleshooting-guide" }
     ],
@@ -1363,7 +1383,7 @@ const gameErrors = [
       "무반응",
       "오류 메시지 없음"
     ],
-    lastUpdated: "2026-12-03"
+    lastUpdated: "2026-12-15"
   },
   {
     id: "valorant-account-appeal",
@@ -1844,7 +1864,7 @@ const gameErrors = [
       "**4단계 - 계정 도용이 의심될 때 (Blizzard 공식 안내):**\n① 계정이 해킹·도용됐다고 생각되면 컴퓨터와 계정을 보호한 뒤 블리자드 고객지원에 문의하라고 안내합니다.\n② 비밀번호 변경과 보안 설정을 진행합니다.",
       "**5단계 - 콜 오브 듀티 정지 (Blizzard 공식 안내):**\n① 콜 오브 듀티 이용 정지 처분에 이의를 제기하려면 Activision 고객지원에 문의하라고 안내합니다."
     ],
-    officialSource: { title: "블리자드 고객지원: 계정 정지 또는 정지", url: "https://kr.battle.net/support/ko/article/20182" },
+    officialSource: { title: "블리자드 고객지원: 계정 정지 또는 정지", url: "https://kr.support.blizzard.com/ko/help/article/20182" },
     communityReports: [],
     keywords: [
       "오버워치2",
@@ -2176,6 +2196,31 @@ const gameErrors = [
       "제재"
     ],
     lastUpdated: "2026-11-28"
+  },
+  {
+    id: "valorant-vanguard-pre-check",
+    guide: true,
+    game: "발로란트",
+    category: "보안/안티치트",
+    errorCode: "Vanguard Pre-Check",
+    title: "뱅가드를 게임할 때만 켜는 방법과 조건",
+    overview: "뱅가드는 원래 Windows가 켜질 때부터 함께 실행됩니다. Riot 고객지원의 Vanguard Pre-Check 문서(2026-06-24)는 조건을 갖춘 PC라면 Riot 게임을 시작할 때 뱅가드가 켜지고 게임이 끝나면 꺼지게 할 수 있다고 설명합니다. 꼭 써야 하는 기능은 아니며, 조건이 안 되면 지금처럼 항상 켜 둔 상태로 게임하면 됩니다.",
+    causes: [
+      "Windows 11 버전 25H2 이상 (Riot 요구 조건)",
+      "보안 부팅과 TPM 2.0이 켜져 있을 것 (Riot 요구 조건)",
+      "IOMMU가 켜져 있을 것 — BIOS 설정이며 메인보드마다 이름과 위치가 다름 (Riot 요구 조건)",
+      "VBS(가상화 기반 보안)와 HVCI(메모리 무결성)가 켜져 있을 것 (Riot 요구 조건)"
+    ],
+    solutions: [
+      "**1단계 - 내 PC가 되는지 확인 (Riot 공식 안내):**\n① 작업 표시줄 오른쪽 시스템 트레이에서 뱅가드 아이콘(VGTray)을 엽니다.\n② Pre-Check 호환 여부와 아직 갖추지 못한 조건이 표시됩니다.",
+      "**2단계 - Windows에서 먼저 볼 것 (문서 외 일반 점검):**\n① Win+R → winver로 버전이 25H2 이상인지 봅니다.\n② Win+R → msinfo32에서 보안 부팅 상태가 켜짐인지, tpm.msc에서 사양 버전이 2.0인지 봅니다.\n③ Windows 보안 → 디바이스 보안 → 코어 격리에서 메모리 무결성 상태를 봅니다.",
+      "**3단계 - 부족한 조건 켜기:**\n① 보안 부팅은 이 페이지의 VAN 9003, TPM 2.0은 VAN 9001 항목을 따라 하세요.\n② IOMMU와 메모리 무결성은 Riot의 보안 요구 사항 문서에서 항목별 안내로 이동할 수 있습니다.\n③ BIOS를 바꾸기 전에 BitLocker 복구 키를 먼저 확인하세요(문서 외 일반 점검).",
+      "**4단계 - 서두르지 않아도 되는 경우 (문서 외 일반 점검):**\n① 게임이 잘 되고 있다면 이 기능 때문에 BIOS를 바꿀 필요는 없습니다.\n② 메모리 무결성을 켠 뒤 오래된 장치가 동작하지 않으면 그 장치의 드라이버 업데이트부터 확인하세요."
+    ],
+    officialSource: { title: "Riot 지원: Vanguard Pre-Check", url: "https://support.riotgames.com/ko-kr/riot/support-tools/vanguard-pre-check" },
+    communityReports: [],
+    keywords: ["뱅가드 사전 검사", "Vanguard Pre-Check", "뱅가드 끄기", "뱅가드 항상 실행", "뱅가드 부팅 시 실행", "IOMMU", "발로란트 뱅가드 게임할 때만"],
+    lastUpdated: "2026-12-20"
   },
   {
     id: "valorant-resolution-fullscreen-issue",
@@ -2551,7 +2596,7 @@ const gameErrors = [
       "소리 문제",
       "디스코드"
     ],
-    lastUpdated: "2026-12-03"
+    lastUpdated: "2026-12-13"
   },
   {
     id: "lostark-macro-false-positive",
@@ -2668,7 +2713,7 @@ const gameErrors = [
     ],
     solutions: [
       "**1단계 - BattlEye 서비스를 직접 시작 (PUBG 공식 안내):**\n① PUBG 지원 문서는 BattlEye 서비스가 시작되지 않을 때 services.msc에서 직접 시작하라고 안내합니다.\n② 시작 버튼을 누르고 services.msc 를 입력해 Enter를 누릅니다(Windows 10 이상은 바로 입력하면 검색됩니다).\n③ 서비스 목록을 내려 'BattlEye Service'를 찾아 선택하고 '서비스 시작'을 누릅니다.\n④ 작업 관리자(Ctrl+Shift+Esc)의 프로세스 목록에 BattlEye가 실행 중으로 보이는지 확인합니다.",
-      "**2단계 - BattlEye 폴더 삭제 후 무결성 검사 (PUBG 공식 안내):**\n① 게임을 완전히 종료합니다.\n② 게임 설치 폴더 안의 TslGameWin64BattlEye 폴더로 이동합니다(문서 예시는 C:Program Files (x86)SteamsteamappscommonPUBGTslGameWin64BattlEye 이며 설치 위치에 따라 다릅니다).\n③ BattlEye 폴더를 삭제합니다.\n④ Steam에서 게임 파일 무결성 검사를 실행합니다(라이브러리 → PUBG 우클릭 → 속성 → 로컬 파일 → 게임 파일 무결성 검사).\n⑤ 게임을 다시 실행합니다.",
+      "**2단계 - BattlEye 폴더 삭제 후 무결성 검사 (PUBG 공식 안내):**\n① 게임을 완전히 종료합니다.\n② 게임 설치 폴더 안의 TslGameWin64BattlEye 폴더로 이동합니다(문서 예시는 C:\\Program Files (x86)\\Steam\\steamapps\\common\\PUBG\\TslGame\\Win64\\BattlEye 이며 설치 위치에 따라 다릅니다).\n③ BattlEye 폴더를 삭제합니다.\n④ Steam에서 게임 파일 무결성 검사를 실행합니다(라이브러리 → PUBG 우클릭 → 속성 → 로컬 파일 → 게임 파일 무결성 검사).\n⑤ 게임을 다시 실행합니다.",
       "**3단계 - Install_BattlEye.bat 재실행 (문서 외 일반 점검):**\n① 게임 설치 폴더의 BattlEye 폴더에서 Install_BattlEye.bat를 관리자 권한으로 재실행(PUBG 문서에서 확인하지 못한 방법)",
       "**4단계 - 백신 예외 등록 (문서 외 일반 점검):**\n① 백신 프로그램에서 BattlEye 관련 파일을 예외로 등록",
       "**5단계 - PC 재부팅 후 재시도 (문서 외 일반 점검):**\n① 재부팅 후 게임을 관리자 권한으로 다시 실행"
@@ -2927,7 +2972,7 @@ const gameErrors = [
       "Windows 업데이트와 XIGNCODE 안티치트 간의 일시적 호환성 문제"
     ],
     solutions: [
-      "**1단계 - 루트 인증서 자동 업데이트 켜기 - 1번 방법, 권장 (펄어비스 공식 안내):**\n① 펄어비스는 이 문구가 런처 접속에 필요한 인증서가 없거나 자동 갱신이 이뤄지지 않아 나타난다고 설명하고, 정기 자동 업데이트를 위해 1번 방법을 권장합니다.\n② 윈도우 검색에 '레지스트리 편집기'를 입력하거나 Windows + R을 누르고 regedit를 입력해 엽니다.\n③ 위쪽 경로 입력란에 HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\SystemCertificates\AuthRoot 를 입력합니다.\n④ DisableRootAutoUpdate 값을 0으로 바꾸고 저장한 뒤 컴퓨터를 재부팅합니다.\n⑤ 위 경로나 값이 없거나 해결되지 않으면 아래 2번 방법을 진행합니다. 레지스트리를 바꾸기 전에는 현재 값을 메모해 두세요(일반 주의).",
+      "**1단계 - 루트 인증서 자동 업데이트 켜기 - 1번 방법, 권장 (펄어비스 공식 안내):**\n① 펄어비스는 이 문구가 런처 접속에 필요한 인증서가 없거나 자동 갱신이 이뤄지지 않아 나타난다고 설명하고, 정기 자동 업데이트를 위해 1번 방법을 권장합니다.\n② 윈도우 검색에 '레지스트리 편집기'를 입력하거나 Windows + R을 누르고 regedit를 입력해 엽니다.\n③ 위쪽 경로 입력란에 HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\SystemCertificates\\AuthRoot 를 입력합니다.\n④ DisableRootAutoUpdate 값을 0으로 바꾸고 저장한 뒤 컴퓨터를 재부팅합니다.\n⑤ 위 경로나 값이 없거나 해결되지 않으면 아래 2번 방법을 진행합니다. 레지스트리를 바꾸기 전에는 현재 값을 메모해 두세요(일반 주의).",
       "**2단계 - 인증서 수동 설치 - 2번 방법 (펄어비스 공식 안내):**\n① 펄어비스 FAQ의 '인증서 다운로드' 링크로 인증서 파일을 내려받습니다.\n② 내려받은 인증서 파일을 더블클릭합니다.\n③ '인증서 설치'를 누르고 '로컬 컴퓨터'를 선택한 뒤 '다음'을 누릅니다.\n④ '인증서 종류를 기준으로 인증서 저장소를 자동으로 선택'을 고르고 '다음' → '마침'을 누릅니다.\n⑤ 설치 중 권한 허용 메시지가 뜨면 '예'를 선택합니다.",
       "**3단계 - 그래도 안 되면 오류 보고 후 문의 (펄어비스 공식 안내):**\n① 검은사막 설치 드라이브 → Pearlabyss → BlackDesert 폴더의 pers.exe를 실행해 오류 보고를 진행합니다.\n② 정보 수집 동의와 카테고리를 설정하고, 오류 유형을 고른 뒤 상황을 적습니다(최소 10자).\n③ 화면 왼쪽 아래 '보내기'를 눌러 로그를 전송하고, 보내기 전에 복사해 둔 '고유 ID'를 고객센터 '설치/실행' 카테고리 문의에 적습니다.",
       "**4단계 - XIGNCODE 최신 패치 확인 (문서 외 일반 점검):**\n① 특정 Windows 업데이트와의 충돌 문제는 XIGNCODE 개발사의 패치로 해결된 사례가 있으므로 게임·클라이언트를 최신 상태로 유지"
@@ -2981,7 +3026,7 @@ const gameErrors = [
     overview: "Blizzard 고객지원의 '오버워치 경쟁전 등급 변경 없음' 문서(해결법 42746)는 경쟁전 등급 시스템이 바뀌면서 모두의 등급이 초기화되고 10번의 새 배치 경기로 시작한다고 안내합니다. 배치 경기에서는 매 경기가 끝날 때마다 시작 등급이 예측되며, 고객지원 팀은 오버워치 순위를 조정할 수 없습니다.",
     causes: ["등급 시스템 개편으로 모든 등급이 초기화되고 배치 경기를 다시 치르는 경우 (Blizzard 문서)", "배치 경기 도중에는 매 경기 후 시작 등급이 예측값으로만 표시되는 경우 (Blizzard 문서)", "문서의 안내 시점은 9시즌 시작이므로, 현재 시즌의 정확한 배치 규칙은 게임 내 안내를 확인해야 합니다."],
     solutions: ["**1단계 - 배치 경기 구조 확인 (Blizzard 공식 안내):**\n① 시즌 시작 시 등급이 초기화되고 10번의 배치 경기로 시작. 경기마다 종료 후 시작 등급이 예측됨", "**2단계 - 순위 조정 불가 확인 (Blizzard 공식 안내):**\n① 고객지원 팀은 오버워치 순위를 조정할 수 없음. 등급이 마음에 들지 않아도 지원 문의로 바꿀 수 없음", "**3단계 - 문서 외 일반 점검:**\n① 승리했는데 등급이 안 바뀌거나 내려갔다고 느껴지면 경기 기록과 게임 내 경쟁전 화면에서 실제 변동을 먼저 확인"],
-    officialSource: { title: "Overwatch 2 Competitive Rank Not Changing - Blizzard Support", url: "https://kr.battle.net/support/ko/article/42746" },
+    officialSource: { title: "Overwatch 2 Competitive Rank Not Changing - Blizzard Support", url: "https://kr.support.blizzard.com/ko/help/article/42746" },
     communityReports: [],
     keywords: [
       "오버워치2",
@@ -3049,7 +3094,7 @@ const gameErrors = [
     overview: "Blizzard 고객지원의 '오버워치 음성 대화 관련 문제 해결 방법' 문서는 음성 대화의 기본 동작(기본값은 눌러서 말하기, 팀·그룹 채널, 음소거 방법)을 안내합니다. 이 문서는 Windows 마이크 권한이나 기본 녹음 장치 설정을 다루지 않으며, 그 항목은 일반적인 점검입니다.",
     causes: ["눌러서 말하기가 기본값이라 키를 누르지 않으면 말이 전달되지 않는 경우 (Blizzard 문서의 기본 동작 설명)", "음성 대화가 꺼져 있거나 다른 채널(팀·그룹)에 들어가 있는 경우 (Blizzard 문서의 설정·채널 설명)", "본인이 음소거된 상태인 경우 (Blizzard 문서의 음소거 설명)", "Windows 마이크 접근 권한이나 기본 녹음 장치 설정 문제는 이 문서에 없고 일반적인 점검 항목입니다(문서 외)."],
     solutions: ["**1단계 - 눌러서 말하기 키 확인 (Blizzard 공식 안내):**\n① 음성 대화는 기본적으로 눌러서 말하기로 설정되어 있음. 조작 메뉴에서 PC의 눌러서 말하기 키를 확인·변경", "**2단계 - 음성 대화 설정 확인 (Blizzard 공식 안내):**\n① 설정 메뉴 → 소리에서 그룹 음성 대화와 팀 음성 대화 설정이 꺼져 있지 않은지 확인", "**3단계 - 채널과 음소거 확인 (Blizzard 공식 안내):**\n① 소셜 메뉴 채널 화면(기본 키 P)에서 원하는 채널 옆 헤드폰 아이콘으로 채널을 전환\n② 이름 옆 마이크 아이콘으로 본인이 음소거 상태인지 확인", "**4단계 - 문서 외 일반 점검:**\n① 설정 → 개인정보 → 마이크에서 마이크 액세스를 허용\n② 제어판 → 사운드 → 녹음에서 사용 중인 마이크를 기본 장치로 설정"],
-    officialSource: { title: "Overwatch 2 Voice Chat Troubleshooting - Blizzard Support", url: "https://kr.battle.net/support/ko/article/26042" },
+    officialSource: { title: "Overwatch 2 Voice Chat Troubleshooting - Blizzard Support", url: "https://kr.support.blizzard.com/ko/help/article/26042" },
     communityReports: [],
     keywords: [
       "오버워치2",
@@ -3068,7 +3113,7 @@ const gameErrors = [
     overview: "Blizzard 고객지원의 '오버워치 프리미엄 배틀 패스를 받지 못함' 문서(해결법 319150)는 오버워치 코인으로 프리미엄 배틀 패스를 구매했는데 코인이 사라졌어도 패스가 잠겨 있거나 특별 보상을 쓸 수 없는 경우를 다룹니다. 로그아웃 뒤 재접속과 최소 24시간 대기를 안내합니다.",
     causes: ["구매 직후 주문 처리가 끝나지 않은 경우 — 문서는 최소 24시간을 기다리라고 안내", "클라이언트가 구매 결과를 아직 반영하지 못한 경우 — 문서의 해결 단계가 로그아웃 뒤 재접속", "코인이 소모된 뒤에도 패스가 잠겨 있는 정확한 원인은 문서에 없습니다."],
     solutions: ["**1단계 - 완전히 로그아웃 (Blizzard 공식 안내):**\n① 오버워치 게임 클라이언트에서 완전히 로그아웃. PC는 Battle.net 데스크톱 앱에서도 로그아웃", "**2단계 - 재접속 (Blizzard 공식 안내):**\n① 오버워치에 다시 접속해 패스가 열렸는지 확인", "**3단계 - 계정 비밀번호 변경 (Blizzard 공식 안내):**\n① 문서의 단계에 Battle.net 계정 비밀번호 변경이 포함되어 있음(이유는 문서에 설명 없음)", "**4단계 - 24시간 대기 후 문의 (Blizzard 공식 안내):**\n① 최근 주문이면 처리에 최소 24시간이 지났는지 확인하고, 그 뒤에도 지급되지 않으면 고객 지원에 문의"],
-    officialSource: { title: "오버워치 2 프리미엄 배틀 패스를 받지 못했습니다 - 블리자드 고객지원", url: "https://kr.battle.net/support/ko/article/319150" },
+    officialSource: { title: "오버워치 2 프리미엄 배틀 패스를 받지 못했습니다 - 블리자드 고객지원", url: "https://kr.support.blizzard.com/ko/help/article/319150" },
     communityReports: [],
     keywords: [
       "오버워치2",
@@ -3560,9 +3605,7 @@ const gameErrors = [
       "**3단계 - NPC 음성 언어 재설정 (문서 외 일반 점검):**\n① NPC 음성만 안 들린다면 배틀넷 게임 설정에서 음성 언어를 English로 변경 후 업데이트, 다시 한국어로 변경"
     ],
     officialSource: {"title":"디아블로 IV 지원 | Blizzard 고객지원","url":"https://kr.support.blizzard.com/ko/games/diablo-iv"},
-    communityReports: [
-      { summary: "디아블로4 소리 안날 때 해결 팁을 정리한 게시글.", url: "https://risingstargameclub.com/entry/%EB%94%94%EC%95%84%EB%B8%94%EB%A1%9C-4-%EC%86%8C%EB%A6%AC-%EC%95%88%EB%82%A0-%EB%95%8C-Tip" }
-    ],
+    communityReports: [],
     keywords: [
       "디아블로4",
       "사운드 안남",
@@ -3587,7 +3630,7 @@ const gameErrors = [
       "**2단계 - 배틀넷 로그인 지역 변경 (문서 외 일반 점검):**\n① Battle.net 데스크톱 앱 로그인 화면에서 로그인 지역을 변경해보기",
       "**3단계 - 검사 및 복구 (문서 외 일반 점검):**\n① 배틀넷 앱에서 디아블로 IV 검사 및 복구 기능 실행"
     ],
-    officialSource: { title: "디아블로 IV 기술 문제 해결 - 블리자드 고객지원", url: "https://kr.battle.net/support/ko/article/360013" },
+    officialSource: { title: "디아블로 IV 기술 문제 해결 - 블리자드 고객지원", url: "https://kr.support.blizzard.com/ko/help/article/360013" },
     communityReports: [],
     keywords: [
       "디아블로4",
@@ -3642,7 +3685,7 @@ const gameErrors = [
       "**2단계 - 구매 완료면 게임 재시작 후 위치 확인 (Blizzard 공식 안내):**\n① 구매 상태가 완료라면 게임을 다시 시작하고 제품별 게임 내 위치를 확인합니다.\n② 백금화는 상점에서, 프리미엄·가속 배틀 패스는 시즌 캐릭터에 한해 시즌 메뉴에서 확인합니다.\n③ 꾸미기 아이템과 방어구는 해당 직업 캐릭터의 꾸미기 메뉴에서, 감정 표현은 휠 행동 메뉴에서 설정해야 보입니다.\n④ 잠금 해제한 탈것·탈것 방어구·노획품은 야수 관리인을 통해 확인하며, 말을 쓰려면 먼저 게임을 진행해 말을 타는 능력을 잠금 해제해야 합니다.",
       "**3단계 - 그래도 없으면 문의 (Blizzard 공식 안내):**\n① 구매는 완료인데 아직 제품을 받지 못했다면 구매 내역과 함께 블리자드 고객지원에 문의합니다."
     ],
-    officialSource: { title: "디아블로 IV 데스크톱 구매가 지급되지 않았습니다 - 블리자드 고객지원", url: "https://kr.battle.net/support/ko/article/328432" },
+    officialSource: { title: "디아블로 IV 데스크톱 구매가 지급되지 않았습니다 - 블리자드 고객지원", url: "https://kr.support.blizzard.com/ko/help/article/328432" },
     communityReports: [],
     keywords: [
       "디아블로4",
@@ -4040,13 +4083,14 @@ const gameErrors = [
       "BIOS(UEFI)에서 TPM(Intel PTT·AMD fTPM)이 꺼져 있는 경우 (문서 외 일반 해석)"
     ],
     solutions: [
-      "**1단계 - TPM 2.0 활성화 (Riot 공식 안내):**\n① Riot 지원이 안내하는 TPM 2.0 활성화 가이드에 따라 TPM 2.0을 켠 뒤 게임을 다시 실행합니다.\n② 같은 증상에 Secure Boot 항목까지 함께 나오는 경우에는 아래 VAN 9003 항목의 BIOS 설정 순서도 참고하세요.",
-      "**2단계 - 현재 TPM 상태 확인 (문서 외 일반 점검):**\n① Win+R → tpm.msc를 실행해 'TPM을 사용할 준비가 되었습니다'와 사양 버전 2.0이 보이는지 확인합니다.\n② 설정을 바꾸기 전에 BitLocker를 쓰고 있다면 복구 키를 먼저 확보합니다."
+      "**1단계 - 윈도우에서 TPM 상태 확인 (Riot 공식 안내):**\n① Win+R → tpm.msc에서 'TPM을 사용할 준비가 되었습니다'와 사양 버전 2.0이 보이는지 확인합니다.\n② '호환되는 TPM을 찾을 수 없습니다'가 나오면 Windows 보안 → 장치 보안에서 보안 프로세서 항목이 있는지 봅니다. 여기에도 없으면 BIOS에서 꺼져 있을 가능성이 큽니다.",
+      "**2단계 - BIOS에서 TPM 2.0 켜기 (Riot 공식 안내):**\n① BitLocker를 쓰고 있다면 복구 키를 먼저 확보합니다.\n② 설정 → 시스템 → 복구 → 고급 시작 → 지금 다시 시작 → 문제 해결 → 고급 옵션 → UEFI 펌웨어 설정으로 들어갑니다.\n③ Intel은 Intel Platform Trust Technology(PTT), AMD는 AMD fTPM을 켜고 저장한 뒤 게임을 다시 실행합니다.\n④ 보안 부팅 안내까지 함께 나오면 VAN 9003 항목도 확인하세요.",
+      "**3단계 - 윈도우 11인데 TPM이 아예 없을 때 (문서 외 일반 점검):**\n① BIOS에 PTT·fTPM 항목이 없거나 사양 버전이 1.2라면, TPM 검사를 건너뛰고 윈도우 11을 설치한 PC일 수 있습니다.\n② 이런 PC는 게임만 막히는 것이 아니라 보안 패치와 새 버전도 받는다는 보장이 없습니다. 'TPM 없이 설치한 윈도우 11' 가이드에서 구분 방법과 할 일을 확인하세요.\n③ 윈도우 10은 TPM 없이도 정상 설치되므로 이 경우에 해당하지 않습니다."
     ],
     officialSource: { title: "Riot 지원: VAN 9001 오류", url: "https://support.riotgames.com/ko-kr/riot/client/error-van-9001" },
     communityReports: [],
-    keywords: ["발로란트 9001", "발로란트 오류코드 9001", "VAN 9001", "VAN9001", "발로란트 TPM 2.0"],
-    lastUpdated: "2026-11-26"
+    keywords: ["발로란트 9001", "발로란트 오류코드 9001", "VAN 9001", "VAN9001", "발로란트 TPM 2.0", "TPM 확인 방법", "tpm.msc"],
+    lastUpdated: "2026-12-20"
   },
   {
     id: "lol-error-004",
@@ -4150,14 +4194,15 @@ const gameErrors = [
     solutions: [
       "**1단계 - 방해하는 프로그램 확인 (Steam 공식 안내):**\n① Steam 문서는 Error 53이 'Programs Which May Interfere with Steam'에 나온 프로그램이 Steam의 정상 동작을 막을 때 자주 해결된다고 안내합니다. 그 목록의 프로그램이 설치돼 있는지 확인합니다.",
       "**2단계 - 다운로드 지역 변경 (Steam 공식 안내):**\n① Steam을 실행하고 왼쪽 위 'Steam' 메뉴 → '설정'(Settings)을 엽니다.\n② '다운로드' 탭의 '다운로드 지역'에서 지금과 다르지만 비교적 가까운 지역을 선택합니다.\n③ 게임 실행이나 설치를 다시 시도합니다.",
-      "**3단계 - 손상된 Steam 파일 복구 (Steam 공식 안내):**\n① Steam 문서는 시간이 지나며 Steam 파일이 손상될 수 있다고 안내합니다.\n② Steam을 완전히 종료합니다.\n③ 파일 탐색기에서 Steam 설치 폴더(기본 C:\Program Files (x86)\Steam\)로 이동합니다.\n④ 폴더 안에서 steam.exe와 steamapps 폴더만 남기고 나머지를 모두 삭제합니다. steamapps에는 게임 파일이 들어 있으니 지우지 마세요.\n⑤ Steam을 다시 실행해 오류가 사라졌는지 봅니다. (삭제 전에 어떤 파일이 있는지 확인하세요: 일반 주의)",
+      "**3단계 - 손상된 Steam 파일 복구 (Steam 공식 안내):**\n① Steam 문서는 시간이 지나며 Steam 파일이 손상될 수 있다고 안내합니다.\n② Steam을 완전히 종료합니다.\n③ 파일 탐색기에서 Steam 설치 폴더(기본 C:\\Program Files (x86)\\Steam\\)로 이동합니다.\n④ 폴더 안에서 steam.exe와 steamapps 폴더만 남기고 나머지를 모두 삭제합니다. steamapps에는 게임 파일이 들어 있으니 지우지 마세요.\n⑤ Steam을 다시 실행해 오류가 사라졌는지 봅니다. (삭제 전에 어떤 파일이 있는지 확인하세요: 일반 주의)",
       "**4단계 - 연결 환경 확인 (Steam 공식 안내):**\n① Steam 문서는 Steam이 네트워크 DMZ(비무장 지대)를 통한 연결을 지원하지 않으므로 공유기에서 DMZ 설정을 꺼야 한다고 안내합니다.\n② 방화벽이나 공유기가 Steam 통신을 막는 경우가 많다고도 설명합니다.",
-      "**5단계 - 다운로드 캐시 지우기와 방화벽 규칙 재확인 (문서 외 일반 점검):**\n① Steam 설정 → 다운로드 → '다운로드 캐시 지우기' 실행 후 Steam 재시작\n② Steam 업데이트 후 기존 방화벽 규칙이 오래됐는지 확인하고 Steam을 허용 앱으로 다시 등록"
+      "**5단계 - Steam 네트워크 상태와 구매 반영 확인 (Steam 공식 안내):**\n① Steam 문서는 접속량이 많거나 네트워크가 일시적으로 꺼져 있으면 바로 쓰지 못할 수 있다며 Steam Network Status 페이지에서 상태를 확인하라고 안내합니다.\n② 게임을 설치하거나 등록하다가 이 오류가 났다면 최근 구매가 아직 반영되지 않았을 수 있습니다. 문서는 Steam 왼쪽 위 'Steam' 메뉴 → '계정 변경'(Change Account)으로 로그아웃했다가 다시 로그인하면 다운로드·설치가 가능해질 수 있다고 안내합니다.",
+      "**6단계 - 다운로드 캐시 지우기와 방화벽 규칙 재확인 (문서 외 일반 점검):**\n① Steam 설정 → 다운로드 → '다운로드 캐시 지우기' 실행 후 Steam 재시작\n② Steam 업데이트 후 기존 방화벽 규칙이 오래됐는지 확인하고 Steam을 허용 앱으로 다시 등록"
     ],
     officialSource: { title: "Steam Support: Steam Servers Are Currently Unavailable or Too Busy", url: "https://help.steampowered.com/en/faqs/view/4B5B-79DC-EF45-15DC" },
     communityReports: [],
     keywords: ["Steam", "스팀", "Error 53", "서버 사용 불가", "다운로드 지역"],
-    lastUpdated: "2026-11-23"
+    lastUpdated: "2026-12-10"
   },
   {
     id: "battlenet-agent-840",
@@ -4179,7 +4224,7 @@ const gameErrors = [
       "**4단계 - 새 관리자 계정으로 확인 (Blizzard 공식 안내):**\n① Blizzard는 권한 문제를 가려내려면 관리자 권한을 가진 새 윈도우 계정을 만들어 같은 증상이 나는지 확인하라고 안내합니다.\n② 시작 → 설정 → 계정 → '가족 및 기타 사용자'(Windows 10은 '가족 및 다른 사용자')에서 '다른 사용자를 이 PC에 추가'를 눌러 새 계정을 만듭니다.\n③ 만든 계정을 선택하고 '계정 유형 변경'에서 '관리자'로 바꾼 뒤, 그 계정으로 로그인해 Battle.net을 실행해 봅니다.",
       "**5단계 - Battle.net 앱·게임 재설치 (Blizzard 공식 안내):**\n① Blizzard는 Battle.net 앱을 삭제하고 다시 설치하면 드물게 생기는 런처 문제가 해결될 수 있고, 게임을 제거한 뒤 다시 설치하는 방법도 안내합니다.\n② 삭제 전에 게임 폴더와 설정·세이브를 백업할 수 있는지 먼저 확인합니다(일반 주의)."
     ],
-    officialSource: { title: "BLZBNTAGT00000840 - 블리자드 고객지원", url: "https://kr.battle.net/support/ko/article/23418" },
+    officialSource: { title: "BLZBNTAGT00000840 - 블리자드 고객지원", url: "https://kr.support.blizzard.com/ko/help/article/23418" },
     communityReports: [],
     keywords: ["Battle.net", "배틀넷", "BLZBNTAGT00000840", "업데이트 에이전트", "파일 잠김"],
     lastUpdated: "2026-11-23"
@@ -4233,6 +4278,20 @@ const gameErrors = [
     lastUpdated: "2026-11-23"
   },
   {
+    id: "steam-app-control-0x11c7",
+    game: "Steam",
+    category: "실행/보안",
+    errorCode: "0x11C7 · 0x800711C7",
+    title: "0x11C7이 표시되며 게임 실행이 차단되는 문제",
+    overview: "Steam에서 게임을 실행할 때 0x11C7이 표시되며 시작되지 않는 경우입니다. 0x800711C7은 같은 값을 Windows HRESULT 형식으로 쓴 것입니다. 0x11C7은 10진수로 4551이며, 이 번호는 \"애플리케이션 제어 정책이 이 파일을 차단했다\"(An Application Control policy has blocked this file)는 오류로 보고됩니다. Windows 11의 Smart App Control 같은 앱 제어 기능이 원인으로 자주 언급됩니다. 다만 Valve의 공식 설명은 찾지 못했고, Microsoft의 시스템 오류 코드 목록에서도 4551 항목은 확인하지 못했습니다.",
+    causes: ["Smart App Control이 서명이 없거나 서명이 유효하지 않은 앱을 신뢰할 수 없는 것으로 판단해 차단한 경우 (Microsoft 지원 문서의 차단 기준)", "문서 외 가능성: 회사·학교 PC에 관리자가 설정한 앱 제어 정책이 실행 파일을 막는 경우", "문서 외 가능성: 새로 나왔거나 업데이트된 게임의 실행 파일에 서명이 없는 경우"],
+    solutions: ["**1단계 - 무엇이 막았는지 확인 (Microsoft App Control 문서 기준):**\n① 이벤트 뷰어에서 응용 프로그램 및 서비스 로그 → Microsoft → Windows → CodeIntegrity → Operational을 엽니다.\n② 이벤트 ID 3077은 적용 중인 정책이 파일을 차단한 기록, 3076은 감사 모드에서 차단 대상이었던 기록, 3089는 그 파일의 서명 정보입니다.\n③ 이 설명은 App Control for Business 문서의 것이고, 문서에 Smart App Control은 따로 언급되어 있지 않습니다.", "**2단계 - 게임 업데이트와 파일 무결성 확인 (Steam 공식 절차):**\n① 게임과 Steam을 최신 상태로 업데이트합니다.\n② 라이브러리에서 게임 우클릭 → 속성 → 설치된 파일 → 게임 파일 무결성 확인을 실행합니다. 파일 손상 여부를 먼저 배제하기 위한 단계이며, 앱 제어 차단 자체를 푸는 방법은 아닙니다.", "**3단계 - 게임 개발사에 알리기 (Microsoft 지원 문서):**\n① Microsoft는 개발사에 유효한 서명을 적용해 달라고 요청하는 방법을 안내합니다.\n② 게임 이름, 오류 화면, 이벤트 3077에 나온 파일 이름을 함께 보냅니다.", "**4단계 - Smart App Control 상태 확인 (Microsoft 지원 문서):**\n① Windows 보안 앱의 설정에서 Smart App Control 상태를 확인합니다.\n② Microsoft 문서에 따르면 앱 하나만 예외로 허용하는 방법은 없습니다. 백신 프로그램의 설정을 바꿔도 이 차단은 풀리지 않습니다.\n③ 끄면 다른 앱에 대한 보호도 함께 사라지므로 먼저 권하지 않습니다. 파일 출처를 믿을 수 있는지 확인하고 직접 판단하세요. 최근 업데이트가 적용된 PC에서는 Windows를 다시 설치하지 않고 다시 켤 수 있다고 안내합니다(기기에서 지원하는 경우).\n④ 회사·학교 PC라면 임의로 바꾸지 말고 관리자에게 문의합니다."],
+    officialSource: {"title": "Microsoft 지원: Smart App Control 자주 묻는 질문", "url": "https://support.microsoft.com/en-us/windows/smart-app-control-frequently-asked-questions-285ea03d-fa88-4d56-882e-6698afdb7003"},
+    communityReports: [{"summary": "서명 관련 설치 파일이 4551 오류로 차단됐다는 Microsoft Q&A 글. 공식 문서가 아닌 질문·답변입니다.", "url": "https://learn.microsoft.com/en-us/answers/questions/6086348/trusted-signing-validly-signed-installer-blocked-b"}],
+    keywords: ["스팀 오류코드 0x11c7", "스팀 에러코드 0x11c7", "스팀 오류 0x11c7", "error 0x11C7", "0x800711c7", "오류 0x800711c7", "Smart App Control 게임 차단", "application control policy has blocked this file"],
+    lastUpdated: "2026-12-24"
+  },
+  {
     id: "steam-secure-connection-vac",
     game: "Steam",
     category: "접속/보안",
@@ -4241,21 +4300,24 @@ const gameErrors = [
     overview: "보안 게임 서버 연결 실패, Steam 로그인 실패, VAC 서버 연결 불가 메시지가 표시되는 경우입니다. 인터넷 자체보다 방화벽 규칙, 보안 프로그램, 백그라운드 네트워크 도구가 원인일 수 있습니다.",
     causes: [
       "Steam 업데이트 후 방화벽의 이전 허용 규칙이 맞지 않는 경우",
-      "백신·방화벽·VPN·트래픽 제한 프로그램이 Steam 통신을 차단하는 경우",
+      "백신·방화벽·트래픽 제한 프로그램이 Steam 통신을 차단하는 경우",
       "공유기·무선 연결·인터넷 회선이 불안정한 경우",
-      "다른 안티치트나 P2P 프로그램이 VAC 연결과 충돌하는 경우"
+      "다른 안티치트나 P2P 프로그램이 VAC 연결과 충돌하는 경우",
+      "공유기가 Dual WAN이거나 두 개 이상의 방화벽을 함께 쓰는 경우"
     ],
     solutions: [
       "**1단계 - 원인 네 가지 구분 (Steam 공식 안내):**\n① Steam 문서는 이 오류가 연결 문제, 보안 소프트웨어, 백그라운드 앱, 타사 안티치트 프로그램 네 가지에서 비롯된다고 설명합니다.",
       "**2단계 - 방화벽·공유기 포트 확인 후 Steam 재시작 (Steam 공식 안내):**\n① 방화벽이 있는 공유기 뒤에 있다면 Steam이 쓰는 포트를 열어야 한다고 안내합니다. 포트 목록은 'Required Ports for Steam' 문서를 따릅니다.\n② 공유기나 방화벽 설정을 바꾼 뒤에는 Steam을 완전히 종료하고 다시 시작한 다음 접속해야 합니다.",
       "**3단계 - 공유기 문제 가려내기 (Steam 공식 안내):**\n① 공유기, 특히 무선 공유기가 연결 문제를 일으킬 수 있다고 안내합니다.\n② 독립 공유기를 쓴다면 공유기를 건너뛰고 PC를 모뎀에 직접 연결해 문제가 사라지는지 확인합니다.\n③ Steam 문서는 Dual WAN 공유기가 Steam과 호환되지 않는다고 안내합니다.",
       "**4단계 - 인터넷 연결 안정성 점검 (Steam 공식 안내):**\n① 불안정한 연결은 다운로드가 잘못되고 게임 서버 연결 시간 초과를 일으킬 수 있다고 안내합니다. 연결 품질 점검 사이트로 안정성을 확인합니다.",
-      "**5단계 - VPN·P2P 프로그램 종료와 서버 구분 (문서 외 일반 점검):**\n① VPN·트래픽 제한·P2P 프로그램을 종료\n② 다른 Steam 기능도 안 되는지 확인하고, 서버 점검이 아니라면 오류 시각과 네트워크 환경을 기록해 Steam 지원에 문의"
+      "**5단계 - 보안 프로그램·방화벽 설정 (Steam 공식 안내):**\n① 보안·방화벽·백신 프로그램에서 Steam.exe와 HL.exe, HL2.exe를 신뢰하는 프로그램으로 등록합니다.\n② Steam 업데이트 직후에 연결 문제가 생겼다면 방화벽이 원인일 가능성이 크다고 안내합니다. 방화벽 허용 목록에서 Steam.exe·HL.exe·HL2.exe 항목을 모두 지워 다시 학습시키라고 하며, 이미 허용 항목이 있어도 올바른 권한이라는 뜻은 아니고 Steam 클라이언트가 업데이트될 때마다 방화벽 권한을 다시 설정해야 한다고 설명합니다.\n③ 방화벽 프로그램은 한 번에 하나만 쓰라고 안내합니다. Windows 방화벽과 공유기 방화벽, 타사 방화벽, 메인보드 내장 방화벽(주로 nForce)을 동시에 쓰면 서로 충돌할 수 있습니다.\n④ PeerGuardian은 Steam과 호환되지 않으니 Steam을 켜기 전에 꺼 둡니다.\n⑤ 설정을 바꾼 뒤에는 Steam을 완전히 종료하고 다시 시작한 다음 보안 서버에 접속합니다.",
+      "**6단계 - 백그라운드 프로그램 종료와 타사 안티치트 (Steam 공식 안내):**\n① BitTorrent·eMule 같은 P2P 프로그램은 대역폭을 많이 쓰니 백그라운드에서 실행하지 말고, Apache·MySQL·IIS 같은 FTP·웹 서버 프로그램도 마찬가지라고 안내합니다. 종료 뒤 Steam을 재시작합니다.\n② 바이러스·스파이웨어에 감염되면 연결 문제가 생길 수 있어 Steam을 쓰지 않을 때 바이러스 검사를 하라고 권하고, Cybersitter·Netlimiter·X-Fire·Steganos Anonymous Internet 같은 프로그램도 Steam을 켜기 전에 끄라고 안내합니다.\n③ 서버·클라이언트 쪽 타사 안티치트 프로그램은 필요 없고 위 오류의 원인이 될 수 있으니 VAC 보안 서버에서는 쓰지 말라고 안내합니다.",
+      "**7단계 - VPN 종료와 서버 구분 (문서 외 일반 점검):**\n① VPN을 사용 중이면 끄고 다시 시도\n② 다른 Steam 기능도 안 되는지 확인하고, 서버 점검이 아니라면 오류 시각과 네트워크 환경을 기록해 Steam 지원에 문의"
     ],
     officialSource: { title: "Steam Support: Secure connection failed or VAC connection failed", url: "https://help.steampowered.com/en/faqs/view/6C09-ED6F-3A21-D2AB" },
     communityReports: [],
     keywords: ["Steam", "스팀", "VAC", "Secure Connection Failed", "보안 연결 실패"],
-    lastUpdated: "2026-11-23"
+    lastUpdated: "2026-12-10"
   },
   {
     id: "steam-cloud-sync-error",
@@ -4315,23 +4377,25 @@ const gameErrors = [
     category: "계정/로그인",
     errorCode: "Steam Guard 모바일 인증 실패",
     title: "Steam Guard 모바일 인증 코드가 계속 틀리다고 나오며 로그인이 안 되는 문제",
-    overview: "로그인 시 Steam 모바일 앱의 Steam Guard 코드를 입력해도 '잘못된 코드'로 반복 거부되는 경우입니다. Steam 지원 문서는 인증기를 다른 기기로 옮긴 경우 새 기기에서 인증기 이동(Move Authenticator)을 쓰고, 앱으로 로그인하기 어려우면 지원 사이트에서 계정을 복구하라고 안내합니다. 기기 시간·앱 버전·네트워크 차단은 문서 외 일반 점검입니다.",
+    overview: "로그인 시 Steam 모바일 앱의 Steam Guard 코드를 입력해도 '잘못된 코드'로 반복 거부되는 경우입니다. Steam 지원 문서는 코드가 틀리면 먼저 폰의 시간이 정확한지(코드는 폰의 시간으로 만들어짐), 인증기가 여러 계정에 있다면 맞는 계정의 코드를 입력했는지 확인하라고 안내합니다. 인증기를 다른 기기로 옮긴 경우에는 새 기기에서 인증기 이동(Move Authenticator)을 쓰고, 앱으로 로그인하기 어려우면 지원 사이트에서 계정을 복구하라고도 안내합니다. 앱 버전과 PC 쪽 네트워크 차단은 문서 외 일반 점검입니다.",
     causes: [
       "인증기가 다른 기기로 옮겨져 이전 기기의 코드가 더 이상 맞지 않는 경우 (Steam 안내에서 확인되는 경우)",
-      "스마트폰의 날짜·시간이 자동 설정이 아니어서 코드와 서버 시간이 어긋난 경우 (문서 외 일반 해석)",
+      "스마트폰의 시간이 정확하지 않아 코드가 틀리게 만들어지는 경우 (Steam 안내에서 확인되는 경우)",
+      "인증기가 여러 계정에 있는데 다른 계정의 코드를 입력한 경우 (Steam 안내에서 확인되는 경우)",
       "PC의 방화벽·보안 프로그램이 Steam의 인증 통신을 차단하는 경우 (문서 외 일반 해석)",
       "Steam 모바일 앱 자체가 오래된 버전인 경우 (문서 외 일반 해석)"
     ],
     solutions: [
-      "**1단계 - 인증기를 옮긴 적이 있는지 확인 (Steam 안내):**\n① 예전 기기에서 쓰던 인증기가 아직 있다면, 새 기기의 Steam 모바일 앱에 로그인한 뒤 Steam Guard에서 인증기 이동(Move Authenticator)을 선택",
-      "**2단계 - 스마트폰 시간 동기화 (문서 외 일반 점검):**\n① 스마트폰 설정 → 날짜 및 시간에서 '자동으로 설정' 활성화\n② Steam 모바일 앱을 재시작하고 새로 생성된 코드로 재시도",
-      "**3단계 - 앱 업데이트 확인 (문서 외 일반 점검):**\n① 스마트폰 앱스토어에서 Steam 앱을 최신 버전으로 업데이트\n② 업데이트 후에도 실패하면 앱을 재설치",
-      "**4단계 - 계정 복구 (Steam 안내):**\n① 기기를 분실했거나 앱으로 로그인할 수 없으면 Steam 지원 사이트(help.steampowered.com)에서 계정 복구 절차를 진행\n② 평소 비상용 백업 코드를 인쇄해 두면 긴급할 때 쓸 수 있다고 Steam이 권장"
+      "**1단계 - 인증기를 옮긴 적이 있는지 확인 (Steam 안내):**\n① 새 기기에 Steam 모바일 앱을 설치하고 계정에 로그인합니다.\n② 예전 인증기에 아직 접근할 수 있다면, 새 기기의 Steam Guard에서 인증기 이동(Move Authenticator)을 선택합니다.\n③ 예전 인증기에 접근할 수 없다면 로그인 확인 화면에서 'I no longer have access to my authenticator' 선택지를 고르고, 앱의 안내에 따라 계정에 등록된 휴대폰 번호로 받는 SMS 코드로 새 기기에 옮깁니다.\n④ Steam 문서는 인증기를 옮기면 보호를 위해 2일간 거래·마켓 제한이 걸린다고 안내합니다.",
+      "**2단계 - 스마트폰 시간 확인 (Steam 안내):**\n① Steam 문서는 인증 코드가 폰의 시간으로 만들어지므로 시간이 어긋나 있으면 코드가 틀린다고 안내합니다. 폰의 시간이 정확한지 확인합니다.\n② 스마트폰 설정 → 날짜 및 시간에서 '자동으로 설정'을 켜 두면 시간이 맞춰집니다(메뉴 이름은 기기마다 다릅니다).\n③ Steam 모바일 앱을 재시작하고 새로 생성된 코드로 재시도합니다.",
+      "**3단계 - 맞는 계정의 코드인지 확인 (Steam 안내):**\n① 인증기가 여러 Steam 계정에 설정돼 있다면 지금 로그인하려는 계정의 코드를 입력하고 있는지 확인합니다.",
+      "**4단계 - 앱 업데이트 확인 (문서 외 일반 점검):**\n① 스마트폰 앱스토어에서 Steam 앱을 최신 버전으로 업데이트\n② 업데이트 후에도 실패하면 앱을 재설치",
+      "**5단계 - 계정 복구와 백업·복구 코드 (Steam 안내):**\n① 문서는 인증기로 로그인하기 어려우면 Steam 지원 사이트(help.steampowered.com)에서 계정을 복구하라고 안내합니다.\n② 백업 코드: 로그인할 수 있을 때 프로필 이름 → 계정 세부 정보 → Steam Guard 관리 → 백업 코드 받기에서 만듭니다(휴대폰으로 받는 SMS 코드가 필요). 폰 대신 입력할 수 있는 코드이며, 컴퓨터에 저장하거나 스크린샷을 찍지 말고 인쇄해 두라고 안내합니다.\n③ 복구 코드: Steam 모바일 앱의 Steam Guard 화면에서 톱니바퀴 아이콘 → 'Recovery Code'에서 찾을 수 있습니다."
     ],
     officialSource: { title: "Steam Support: Steam Guard Mobile Authenticator", url: "https://help.steampowered.com/en/faqs/view/7EFD-3CAE-64D3-1C31" },
     communityReports: [],
     keywords: ["Steam", "스팀 가드", "모바일 인증 실패", "로그인 안됨", "2단계 인증"],
-    lastUpdated: "2026-11-20"
+    lastUpdated: "2026-12-10"
   },
   {
     id: "steam-login-e84-e87",
@@ -4339,24 +4403,26 @@ const gameErrors = [
     category: "계정/로그인",
     errorCode: "Error Code: e84 · e87",
     title: "Steam 로그인 시 'Error Code: e84·e87'과 함께 로그인에 실패하는 문제",
-    overview: "Steam 로그인 중 \"로그인하는 동안 문제가 발생했습니다. 나중에 다시 시도해 주세요\" 같은 메시지와 함께 e84 또는 e87이 표시되는 경우입니다. Valve 공식 지원 문서에서 이 코드를 정의한 페이지는 확인되지 않았고, 제3자 글과 Steam 커뮤니티 글의 보고를 바탕으로 한 일반 점검만 안내합니다. 공식 정의가 확인되면 이 항목을 고칩니다.",
+    overview: "Steam 로그인 중 \"로그인하는 동안 문제가 발생했습니다. 나중에 다시 시도해 주세요\" 같은 메시지와 함께 e84 또는 e87이 표시되는 경우입니다. Valve의 Steamworks 문서는 결과 코드 84를 \"일시적인 요청 한도 초과, 나중에 다시 시도\", 87을 \"로그인 시도가 실패했고, 공격 가능성에 대비해 응답을 제한함\"으로 정의합니다. 화면의 e84·e87이 이 번호와 같다는 것은 번호 일치에 따른 해석이며 Valve가 로그인 화면 기준으로 직접 밝힌 것은 아닙니다. 일반 사용자용 공식 지원 문서는 확인되지 않았습니다.",
     causes: [
-      "Steam 로그인 서버나 PC의 인터넷 연결에 일시적인 문제가 있는 경우 (제3자 글 보고, 공식 확인 전)",
-      "PC의 날짜·시간이 어긋난 경우 (제3자 글 보고, 공식 확인 전)",
-      "클라이언트의 임시 로그인 정보가 꼬인 경우 (문서 외 일반 해석)"
+      "짧은 시간에 로그인 요청이 많아 일시적으로 요청 한도를 넘은 경우 (Steamworks 결과 코드 84 정의)",
+      "로그인 실패가 이어져 Steam이 공격 가능성에 대비해 로그인 응답을 제한한 경우 (Steamworks 결과 코드 87 정의)",
+      "같은 네트워크 주소(공유기·공용 망)에서 로그인 시도가 몰린 경우 (제3자 글 보고, 공식 확인 전)",
+      "PC의 날짜·시간이 어긋난 경우 (Steam 커뮤니티 이용자 보고, 공식 확인 전)"
     ],
     solutions: [
-      "**1단계 - Steam 완전 종료 후 다시 실행 (문서 외 일반 점검):**\n① 작업 표시줄 트레이의 Steam 아이콘을 우클릭해 종료하고, 작업 관리자에 steam 프로세스가 남아 있지 않은지 확인한 뒤 다시 실행합니다.",
-      "**2단계 - PC 시간 동기화 (제3자 글 안내):**\n① 설정 → 시간 및 언어 → 날짜 및 시간에서 '시간 자동 설정'을 켜고 '지금 동기화'를 누릅니다.",
-      "**3단계 - QR 코드로 로그인 (문서 외 일반 점검):**\n① 비밀번호 입력 대신 Steam 모바일 앱의 QR 로그인으로 시도해 비밀번호 로그인 쪽 문제인지 구분합니다.",
-      "**4단계 - 시간을 두고 재시도하고 문의 (문서 외 일반 점검):**\n① 몇 분에서 몇 시간 뒤 다시 시도하고, 계속되면 Steam 지원(help.steampowered.com)에 e84 또는 e87 코드를 함께 알립니다."
+      "**1단계 - 재시도를 멈추고 기다리기 (Steamworks 정의 기준):**\n① 두 코드 모두 \"나중에 다시 시도\" 성격의 제한이므로 로그인 버튼을 연달아 누르지 않습니다.\n② 제한이 풀리는 시간은 Valve가 공개하지 않았습니다. 제3자 글은 1시간에서 하루 정도를 말하지만 확인된 수치는 아닙니다.",
+      "**2단계 - Steam 완전 종료 후 다시 실행 (문서 외 일반 점검):**\n① 작업 표시줄 트레이의 Steam 아이콘을 우클릭해 종료하고, 작업 관리자에 steam 프로세스가 남아 있지 않은지 확인한 뒤 다시 실행합니다.",
+      "**3단계 - PC 시간 동기화 (Steam 커뮤니티 이용자 보고):**\n① 설정 → 시간 및 언어 → 날짜 및 시간에서 '시간 자동 설정'을 켜고 '지금 동기화'를 누릅니다.",
+      "**4단계 - 로그인 방법·네트워크 바꿔 보기 (문서 외 일반 점검):**\n① 비밀번호 대신 Steam 모바일 앱의 QR 로그인으로 시도해 비밀번호 로그인 쪽 문제인지 구분합니다.\n② 같은 네트워크에서 요청이 몰린 것이 의심되면 스마트폰 핫스팟 같은 다른 네트워크로 한 번만 시도합니다.",
+      "**5단계 - 오래 지속되면 문의 (문서 외 일반 점검):**\n① 한참 기다려도 같으면 Steam 지원(help.steampowered.com)에 e84 또는 e87 코드와 발생 시각을 함께 알립니다."
     ],
     communityReports: [
       { summary: "Steam 커뮤니티 도움말 포럼에 올라온 'Error Code: e84' 로그인 실패 보고 글(제목 기준으로만 확인). 공식 답변이 아닌 사용자 글입니다.", url: "https://steamcommunity.com/discussions/forum/1/3392923906944531423" }
     ],
-    officialPending: true,
+    officialSource: { title: "Steamworks 문서: EResult 결과 코드 정의(84·87) — 개발자용 문서", url: "https://partner.steamgames.com/doc/api/steam_api" },
     keywords: ["스팀 에러코드 e84", "스팀 에러코드 e87", "스팀 로그인 오류 e84", "스팀 로그인 오류 e87", "steam error e84", "steam error e87"],
-    lastUpdated: "2026-11-26"
+    lastUpdated: "2026-12-10"
   },
   {
     id: "battlenet-service-unavailable",
@@ -4377,7 +4443,7 @@ const gameErrors = [
       "**3단계 - 연결 환경 점검 (문서 외 일반 점검):**\n① VPN·프록시를 끄고 유선 또는 다른 네트워크에서 재시도\n② 방화벽·보안 프로그램의 Battle.net 차단 기록 확인",
       "**4단계 - 지속되면 문의 (문서 외 일반 점검):**\n① 오류 코드, 발생 시각, 서버 상태 확인 결과를 기록해 Blizzard 고객지원에 제출"
     ],
-    officialSource: { title: "BLZBNTTAS00000001 - 블리자드 고객지원", url: "https://kr.battle.net/support/ko/article/26793" },
+    officialSource: { title: "BLZBNTTAS00000001 - 블리자드 고객지원", url: "https://kr.support.blizzard.com/ko/help/article/26793" },
     communityReports: [],
     keywords: ["Battle.net", "배틀넷", "BLZBNTTAS00000001", "서비스 사용 불가", "로그인 오류"],
     lastUpdated: "2026-11-23"
@@ -4402,7 +4468,7 @@ const gameErrors = [
       "**4단계 - Battle.net 데스크톱 앱 삭제 후 재설치 (Blizzard 공식 안내):**\n① Blizzard는 앱을 삭제하고 다시 설치하면 드물게 발생하는 런처 문제가 해결될 수 있다고 안내합니다.\n② 삭제 전에 게임 폴더와 설정·세이브 백업 여부를 먼저 확인합니다(일반 주의).",
       "**5단계 - 충돌 분리 (문서 외 일반 점검):**\n① 오버레이·화면 녹화·튜닝 도구를 종료\n② VPN·프록시를 끄고 앱 실행 여부를 비교"
     ],
-    officialSource: { title: "Battle.net 데스크톱 앱이 실행되지 않습니다 - 블리자드 고객지원", url: "https://kr.battle.net/support/ko/article/16441" },
+    officialSource: { title: "Battle.net 데스크톱 앱이 실행되지 않습니다 - 블리자드 고객지원", url: "https://kr.support.blizzard.com/ko/help/article/16441" },
     communityReports: [],
     keywords: ["Battle.net", "배틀넷", "실행 안됨", "런처 무반응", "오류 메시지 없음"],
     lastUpdated: "2026-11-23"
@@ -4430,7 +4496,7 @@ const gameErrors = [
       "**7단계 - 노트북은 전원·그래픽 설정 최적화 (Blizzard 공식 안내):**\n① 노트북으로 플레이한다면 전원 관리 설정과 그래픽 옵션을 성능 위주로 최적화하라고 안내합니다.\n② 블루 스크린이 함께 나오면 Blizzard의 '블루 스크린 충돌' 문서를, 앱 실행 중 컴퓨터가 잠기면 '컴퓨터 재시작 또는 종료' 문서를 따르라고 안내합니다.",
       "**8단계 - 하드웨어 점검 (Blizzard 공식 안내):**\n① Blizzard 고급 문제 해결은 과열이 성능 문제·게임 충돌·컴퓨터 정지를 일으킬 수 있으니 구성 요소가 과열되었는지 확인하라고 안내합니다. 오버클럭했다면 구성 요소를 기본 속도로 되돌려 안정성을 확인하고, 비디오 드라이버 설정도 재설정해 봅니다.\n② 하드 드라이브 테스트로 불량 섹터를 진단하고(SSD는 조각 모음하지 않음), 메모리 테스트로 메모리 오류를 확인하라고 안내합니다.\n③ 이벤트 뷰어 기록 확인은 문서 외 일반 점검입니다."
     ],
-    officialSource: { title: "멈춤 및 충돌 오류 문제 해결 방법 - 블리자드 고객지원", url: "https://kr.battle.net/support/ko/article/320955" },
+    officialSource: { title: "멈춤 및 충돌 오류 문제 해결 방법 - 블리자드 고객지원", url: "https://kr.support.blizzard.com/ko/help/article/320955" },
     communityReports: [],
     keywords: ["Battle.net", "배틀넷", "게임 멈춤", "게임 충돌", "검사 및 복구", "발열"],
     lastUpdated: "2026-11-23"
@@ -4459,6 +4525,31 @@ const gameErrors = [
     lastUpdated: "2026-11-26"
   },
   {
+    id: "cod-tpm-secure-boot-required",
+    game: "Battle.net",
+    category: "보안/안티치트",
+    errorCode: "TPM 2.0 · 보안 부팅 필요",
+    title: "콜 오브 듀티(모던 워페어 4·워존·블랙 옵스 7)가 TPM 2.0과 보안 부팅을 요구하는 문제",
+    overview: "Activision 지원 문서(2026-12-08 표시)는 PC에서 콜 오브 듀티를 하려면 TPM 2.0과 보안 부팅이 필요하다고 안내합니다. 모던 워페어 4와 워존은 조건이 안 되면 온라인 모드 전체가 막히고, 블랙 옵스 7은 경쟁전을 포함한 일부 모드가 제한됩니다. Steam으로 설치한 경우에도 확인할 내용은 같습니다.",
+    causes: [
+      "BIOS에서 TPM(Intel PTT·AMD fTPM)이나 보안 부팅이 꺼져 있는 경우 (Activision 안내)",
+      "BIOS 부팅 모드가 UEFI가 아니거나 Windows 디스크가 GPT가 아닌 MBR인 경우 (Activision 안내)",
+      "TPM은 켜져 있지만 메인보드 펌웨어가 오래된 경우 — 예: AMD TPM 제조업체 버전 3.*.0.* (Activision 안내)",
+      "Windows 10 22H2보다 낮은 버전을 쓰는 경우 (Activision 안내)"
+    ],
+    solutions: [
+      "**1단계 - 지금 상태 확인 (Activision 공식 안내):**\n① Win+R → tpm.msc에서 TPM을 사용할 준비가 됐는지, 사양 버전이 2.0인지 봅니다.\n② Win+R → msinfo32에서 BIOS 모드가 UEFI, 보안 부팅 상태가 켜짐인지 봅니다.\n③ 디스크 관리 → Windows 디스크 속성 → 볼륨 탭에서 파티션 스타일이 GPT인지 봅니다.\n④ TPM을 찾을 수 없다고 나오는 윈도우 11은 TPM 검사를 건너뛰고 설치한 PC일 수도 있습니다(문서 외 일반 점검).",
+      "**2단계 - 공식 점검 도구 쓰기 (Activision 공식 안내):**\n① Activision 문서에서 Secure Attestation Wizard를 받아 실행하면 부족한 항목을 알려 줍니다.\n② \"Boot Partition not set to GPT\"는 디스크 형식, \"BIOS Boot mode not set to UEFI\"는 부팅 모드 문제입니다.\n③ \"BIOS Firmware Update Required\"는 지금은 조건을 채웠지만 펌웨어 업데이트를 권장한다는 뜻입니다.",
+      "**3단계 - MBR이면 BIOS보다 디스크 전환이 먼저:**\n① 디스크가 MBR인 상태에서 BIOS만 UEFI로 바꾸면 Windows가 부팅되지 않을 수 있습니다(문서 외 일반 점검).\n② 자료를 백업한 뒤 Microsoft의 MBR2GPT로 전환합니다. Activision은 파티션 3개 이하, BitLocker 꺼짐, 듀얼 부팅 아님을 조건으로 듭니다.\n③ 과정이 낯설면 여기서 멈추고 점검을 맡기는 편이 안전합니다(문서 외 일반 점검).",
+      "**4단계 - BIOS에서 켜기 (Activision 공식 안내):**\n① 설정 → 시스템 → 복구 → 고급 시작 옵션 → UEFI 펌웨어 설정으로 들어갑니다.\n② Intel은 Intel PTT, AMD는 AMD CPU fTPM을 켜고 보안 부팅을 켠 뒤 저장합니다.\n③ BitLocker를 쓰고 있다면 바꾸기 전에 복구 키를 확인하세요(문서 외 일반 점검).",
+      "**5단계 - 켰는데도 계속 안내가 뜰 때 (Activision 공식 안내):**\n① tpm.msc의 TPM 제조업체 정보에서 버전을 확인하고, 해당되면 메인보드 BIOS를 업데이트합니다.\n② 처음 실행할 때 CODBrokerInstaller.exe나 enrollaik.exe의 권한 요청이 뜨면 \"예\"를 눌러야 합니다.\n③ \"TCG Event Log Failed\"가 나오면 최신 Windows 업데이트를 설치하고 다시 시작합니다."
+    ],
+    officialSource: { title: "Activision 지원: 콜 오브 듀티의 TPM 2.0과 보안 부팅 (영어)", url: "https://support.activision.com/articles/trusted-platform-module-and-secure-boot" },
+    communityReports: [],
+    keywords: ["콜 오브 듀티 TPM", "콜오브듀티 보안 부팅", "워존 TPM 2.0", "워존 보안 부팅", "모던 워페어 4 TPM", "블랙 옵스 7 보안 부팅", "Secure Attestation Wizard", "Secure Boot", "Failed Attestation Status"],
+    lastUpdated: "2026-12-20"
+  },
+  {
     id: "battlenet-game-server-disconnected",
     game: "Battle.net",
     category: "접속/네트워크",
@@ -4478,7 +4569,7 @@ const gameErrors = [
       "**4단계 - 인터넷 연결 확인 (Blizzard 공식 안내):**\n① 인터넷 연결 상태를 확인합니다.",
       "**5단계 - 네트워크 추가 점검 (문서 외 일반 점검):**\n① 유선 연결이나 다른 네트워크에서 재현 여부 비교\n② VPN·프록시를 끄고 방화벽의 Battle.net·게임 차단 기록 확인"
     ],
-    officialSource: { title: "BLZBNTBGS000003F8 - 블리자드 고객지원", url: "https://kr.battle.net/support/ko/article/187482" },
+    officialSource: { title: "BLZBNTBGS000003F8 - 블리자드 고객지원", url: "https://kr.support.blizzard.com/ko/help/article/187482" },
     communityReports: [],
     keywords: ["Battle.net", "배틀넷", "BLZBNTBGS000003F8", "게임 서버 연결 끊김", "콜 오브 듀티"],
     lastUpdated: "2026-11-23"
@@ -4500,13 +4591,13 @@ const gameErrors = [
       "**1단계 - BattleTag가 설정돼 있는지 확인 (Blizzard 공식 안내):**\n① Blizzard는 이 오류(BLZBNTBNA00000A8E)가 서버에서 돌려주는 값이며, Blizzard 쪽 문제이거나 계정에 BattleTag가 올바르게 설정되지 않은 경우를 나타낸다고 설명합니다.\n② 웹 브라우저에서 Battle.net 계정 관리에 로그인해 BattleTag가 설정돼 있는지 확인합니다.",
       "**2단계 - Battle.net 앱 삭제 후 재설치 (Blizzard 공식 안내):**\n① Blizzard는 앱을 삭제하고 다시 설치하면 드물게 생기는 런처 문제가 해결될 수 있다고 안내합니다.\n② 삭제 전에 게임 폴더를 먼저 보존합니다(일반 주의).",
       "**3단계 - 새 관리자 계정으로 확인 (Blizzard 공식 안내):**\n① Blizzard는 권한 문제를 가려내려면 관리자 권한을 가진 새 윈도우 계정을 만들어 같은 증상이 나는지 확인하라고 안내합니다.\n② 시작 → 설정 → 계정 → '가족 및 기타 사용자'(Windows 10은 '가족 및 다른 사용자')에서 '다른 사용자를 이 PC에 추가'를 눌러 새 계정을 만듭니다.\n③ 만든 계정을 선택하고 '계정 유형 변경'에서 '관리자'로 바꾼 뒤, 그 계정으로 로그인해 Battle.net을 실행해 봅니다.",
-      "**4단계 - 다른 네트워크로 테스트 (Blizzard 공식 안내):**\n① 인터넷 공급자(통신사) 문제를 가려내기 위해 다른 네트워크 연결(예: 휴대폰 핫스팟)에서 로그인해 봅니다.\n② VPN·프록시를 쓰고 있다면 끄고 다시 시도합니다.",
+      "**4단계 - 다른 네트워크로 테스트 (Blizzard 공식 안내):**\n① 인터넷 공급자(통신사) 문제를 가려내기 위해 다른 네트워크 연결(예: 휴대폰 핫스팟)에서 로그인해 봅니다.\n② VPN·프록시를 쓰고 있다면 끄고 다시 시도합니다(이 부분은 문서 외 일반 점검).",
       "**5단계 - 문의 자료 준비 (문서 외 일반 점검):**\n① 오류 코드와 발생 시각, 웹 로그인 결과, 네트워크 변경 결과를 기록해 Blizzard 고객지원에 제출"
     ],
-    officialSource: { title: "BLZBNTBNA00000A8E - 블리자드 고객지원", url: "https://kr.battle.net/support/ko/article/65035" },
+    officialSource: { title: "BLZBNTBNA00000A8E - 블리자드 고객지원", url: "https://kr.support.blizzard.com/ko/help/article/65035" },
     communityReports: [],
     keywords: ["Battle.net", "배틀넷", "BLZBNTBNA00000A8E", "A8E", "로그인 오류", "BattleTag"],
-    lastUpdated: "2026-11-23"
+    lastUpdated: "2026-12-10"
   },
   {
     id: "battlenet-update-bb8",
@@ -4529,7 +4620,7 @@ const gameErrors = [
       "**5단계 - 인터넷 연결 최적화 (Blizzard 공식 안내):**\n① 무선이거나 속도가 느린 인터넷이라면 연결 문제를 배제하기 위해 유선 연결로 바꾸거나 공유기를 재시작해 최적화합니다.",
       "**6단계 - 설치 조건 확인 (문서 외 일반 점검):**\n① 설치 드라이브 여유 공간과 폴더 권한을 확인\n② 계속 실패하면 런처 로그와 오류 코드를 보관해 Blizzard 지원에 문의"
     ],
-    officialSource: { title: "콜 오브 듀티: 워존을 설치하거나 패치할 수 없습니다 - 블리자드 고객지원", url: "https://kr.battle.net/support/ko/article/347096" },
+    officialSource: { title: "콜 오브 듀티: 워존을 설치하거나 패치할 수 없습니다 - 블리자드 고객지원", url: "https://kr.support.blizzard.com/ko/help/article/347096" },
     communityReports: [],
     keywords: ["Battle.net", "배틀넷", "BLZBNTAGT00000BB8", "BB8", "패치 오류", "다운로드 멈춤"],
     lastUpdated: "2026-11-23"
@@ -4573,7 +4664,7 @@ const gameErrors = [
     ],
     solutions: [
       "**1단계 - 강제 종료 후 재시작 (문서 외 일반 점검):**\n① 작업 관리자에서 Battle.net·Agent 관련 프로세스를 모두 종료\n② Battle.net을 관리자 권한으로 다시 실행",
-      "**2단계 - 캐시 폴더 삭제 (Blizzard 공식 안내):**\n① 키보드에서 Ctrl + Shift + Esc를 눌러 작업 관리자를 엽니다.\n② 프로세스 목록에서 Agent, Battle.net(블리자드 배틀넷 앱), 실행 중인 게임 항목을 하나씩 선택하고 '작업 끝내기'를 누릅니다.\n③ 키보드에서 윈도우 키 + R을 눌러 '실행' 창을 열고, 입력칸에 C:ProgramData 를 입력한 뒤 Enter를 누릅니다. 이 폴더는 숨김 폴더라 탐색기에서 안 보일 수 있으니 꼭 직접 입력하세요.\n④ 열린 폴더 목록에서 Battle.net 폴더를 마우스 오른쪽 버튼으로 눌러 '삭제'를 선택합니다.\n⑤ Battle.net을 다시 실행하고 게임 업데이트를 진행해 문제가 사라졌는지 확인합니다.\n⑥ 같은 문제가 계속되면 컴퓨터를 재시작한 뒤 ③~④를 한 번 더 합니다.\n⑦ 이 작업 뒤 게임 버튼이 '플레이' 대신 '설치'로 보여도 게임이 지워진 것이 아닙니다. Battle.net이 설치 위치를 잊었을 뿐이니, 그 게임 화면에서 이미 설치된 폴더를 직접 지정해 주세요(Blizzard 안내).",
+      "**2단계 - 캐시 폴더 삭제 (Blizzard 공식 안내):**\n① 키보드에서 Ctrl + Shift + Esc를 눌러 작업 관리자를 엽니다.\n② 프로세스 목록에서 Agent, Battle.net(블리자드 배틀넷 앱), 실행 중인 게임 항목을 하나씩 선택하고 '작업 끝내기'를 누릅니다.\n③ 키보드에서 윈도우 키 + R을 눌러 '실행' 창을 열고, 입력칸에 C:\\ProgramData 를 입력한 뒤 Enter를 누릅니다. 이 폴더는 숨김 폴더라 탐색기에서 안 보일 수 있으니 꼭 직접 입력하세요.\n④ 열린 폴더 목록에서 Battle.net 폴더를 마우스 오른쪽 버튼으로 눌러 '삭제'를 선택합니다.\n⑤ Battle.net을 다시 실행하고 게임 업데이트를 진행해 문제가 사라졌는지 확인합니다.\n⑥ 같은 문제가 계속되면 컴퓨터를 재시작한 뒤 ③~④를 한 번 더 합니다.\n⑦ 이 작업 뒤 게임 버튼이 '플레이' 대신 '설치'로 보여도 게임이 지워진 것이 아닙니다. Battle.net이 설치 위치를 잊었을 뿐이니, 그 게임 화면에서 이미 설치된 폴더를 직접 지정해 주세요(Blizzard 안내).",
       "**3단계 - 보안 프로그램 확인 (문서 외 일반 점검):**\n① 백신의 최근 차단·격리 기록에서 Battle.net 관련 항목 확인\n② 오탐으로 확인되면 Battle.net 설치 폴더를 예외로 등록",
       "**4단계 - 재설치 (문서 외 일반 점검):**\n① 위 방법으로도 멈춤이 반복되면 Battle.net 앱을 완전히 제거 후 공식 홈페이지에서 재설치\n② 게임 자체 파일은 삭제하지 않고 런처만 재설치해 재다운로드를 피함"
     ],
@@ -4665,6 +4756,24 @@ const gameErrors = [
     communityReports: [],
     keywords: ["게임", "Xbox Game Bar", "Win+G", "오버레이 충돌", "입력 씹힘"],
     lastUpdated: "2026-12-04"
+  },
+
+  {
+    id: "common-gpu-undervolt-crash",
+    game: "PC 게임 공통",
+    category: "그래픽/실행",
+    errorCode: "GPU 언더볼팅 불안정",
+    title: "사양이 충분한데 고사양 게임이 불규칙하게 튕기는 문제",
+    overview: "옵션을 낮추거나 DLSS·프레임 생성을 조절해도 스파이더맨 2 같은 고사양 게임이 불규칙하게 종료되는 증상입니다. GPU 언더볼팅·오버클럭을 쓰고 있다면 순정 상태에서 먼저 비교합니다.",
+    causes: ["운영자 확인 사례: 보수적으로 잡은 GPU 언더볼팅이 특정 부하 구간에서 불안정", "문서 외 가능성: 그래픽카드 오버클럭 설정, 오래된 드라이버"],
+    solutions: [
+      "**1단계 - 언더볼팅·오버클럭 해제 (운영자 확인 사례):**\n① MSI Afterburner 등 튜닝 프로그램에서 값을 초기화(Reset)\n② Windows 시작 시 자동 적용 설정도 끄고 재부팅",
+      "**2단계 - Windows·드라이버 최신화 (운영자 확인 사례):**\n① 위 사례에서는 언더볼팅 해제와 함께 Windows 11 25H2와 그래픽 드라이버를 최신으로 맞춰 해결\n② 업데이트 전에 중요한 자료는 백업",
+      "**3단계 - 원인 나누기 (문서 외):**\n① 한 번에 하나씩 바꾸고 같은 구간을 플레이해 비교\n② 순정에서도 튕기면 이벤트 뷰어 기록과 온도를 함께 확인"
+    ],
+    communityReports: [],
+    keywords: ["게임", "튕김", "언더볼팅", "GPU", "애프터버너", "스파이더맨"],
+    lastUpdated: "2026-12-15"
   },
 
   {
@@ -4842,14 +4951,14 @@ const gameErrors = [
       "**2단계 - 백신 실시간 검사 예외에 NEXON 폴더 추가 (넥슨 공통 안내·서든어택 문서 아님):**\n① 넥슨은 보안 프로그램이 게임을 차단할 가능성이 있으면 사용 중인 백신의 실시간 검사 예외 경로에 NEXON 폴더를 추가하라고 안내합니다.\n② 백신 프로그램의 설정에서 '예외' 또는 '제외' 메뉴를 찾아 C드라이브의 Nexon 폴더를 등록합니다. 메뉴 이름은 백신마다 다릅니다.",
       "**3단계 - 에러복구프로그램 실행 (넥슨 공통 안내·서든어택 문서 아님):**\n① help.nexon.com의 '다운로드' 메뉴에서 에러복구프로그램(NexonRepair.exe)을 받아 저장합니다.\n② 작업 중인 내용을 저장한 뒤 NexonRepair.exe를 더블클릭해 자동 복구가 끝날 때까지 기다립니다.",
       "**4단계 - 관리자 권한 실행 (문서 외 일반 점검):**\n① 서든어택 실행 파일 우클릭 → 관리자 권한으로 실행",
-      "**5단계 - 그래도 안 되면 로그 파일과 함께 문의 (넥슨 공통 안내·서든어택 문서 아님):**\n① 넥슨은 도움말로 해결되지 않으면 오류 화면 스크린샷과 PC 사양 정보('수집' 버튼)와 함께 로그 파일을 접수하라고 안내합니다.\n② 파일 탐색기에서 서든어택 설치 폴더로 이동합니다(대부분 C:NexonSuddenAttack).\n③ 폴더 안에서 Ctrl + F를 눌러 SAClient.log, BlackCall.log, BlackCipher.log, BlackXchg.log, NGClient.log, launcher.log, *.dmp 를 하나씩 검색합니다. 오류에 따라 dmp 파일은 없을 수 있습니다.\n④ 찾은 파일을 바탕화면으로 복사해 ZIP 파일로 압축합니다.\n⑤ ZIP 파일을 '문의하기'에 첨부해 접수합니다.",
+      "**5단계 - 그래도 안 되면 로그 파일과 함께 문의 (넥슨 공통 안내·서든어택 문서 아님):**\n① 넥슨은 도움말로 해결되지 않으면 오류 화면 스크린샷과 PC 사양 정보('수집' 버튼)와 함께 로그 파일을 접수하라고 안내합니다.\n② 파일 탐색기에서 서든어택 설치 폴더로 이동합니다(대부분 C:\\Nexon\\SuddenAttack).\n③ 폴더 안에서 Ctrl + F를 눌러 SAClient.log, BlackCall.log, BlackCipher.log, BlackXchg.log, NGClient.log, launcher.log, *.dmp 를 하나씩 검색합니다. 오류에 따라 dmp 파일은 없을 수 있습니다.\n④ 찾은 파일을 바탕화면으로 복사해 ZIP 파일로 압축합니다.\n⑤ ZIP 파일을 '문의하기'에 첨부해 접수합니다.",
       "**6단계 - EAC 설치 오류일 때 수동 설치 (서든어택 공식 안내):**\n① 서든어택 고객센터는 EAC 설치 오류가 주로 보안 모듈 설치 중 관리자 권한을 받지 못해 생긴다고 안내합니다.\n② 관리자 권한으로 명령 프롬프트를 열고, 설치 폴더의 Easyanticheat\\easyanticheat_eos_setup.exe에 install과 공식 안내에 적힌 ID 값을 붙여 실행한 뒤 게임을 다시 실행합니다. 정확한 명령어는 서든어택 고객센터의 해당 도움말을 보고 입력하세요.",
       "**7단계 - EAC Launch Error일 때 드라이버 정리 (서든어택 공식 안내):**\n① 서든어택 고객센터는 Microsoft가 취약 드라이버로 지정한 목록에 해당하는 드라이버가 있으면 EAC가 게임 실행을 제한한다고 안내합니다.\n② Windows·그래픽카드·주변기기 드라이버를 최신 버전으로 업데이트하고, 사용하지 않는 오래된 유틸리티·드라이버는 삭제합니다."
     ],
 
     officialSource: { title: "서든어택 고객센터", url: "https://cs.nexon.com/HelpBoard/Nexon?gamecode=156" },
     communityReports: [],
-    keywords: ["서든어택", "넷프로텍트 오류"],
+    keywords: ["서든어택", "넷프로텍트 오류", "서든어택 넷프로텍트", "서든어택 실행 안됨", "서든어택 보안 프로그램 오류"],
     lastUpdated: "2026-12-03"
   },
 
@@ -4874,7 +4983,7 @@ const gameErrors = [
 
     officialSource: { title: "Microsoft: 최신 Visual C++ 재배포 가능 패키지", url: "https://learn.microsoft.com/ko-kr/cpp/windows/latest-supported-vc-redist" },
     communityReports: [],
-    keywords: ["서든어택", "msvcp140.dll 오류"],
+    keywords: ["서든어택", "msvcp140.dll 오류", "서든어택 msvcp140.dll", "서든어택 dll 없음", "서든 msvcp140 오류"],
     lastUpdated: "2026-11-23"
   },
 
@@ -4901,7 +5010,7 @@ const gameErrors = [
 
     officialSource: { title: "Microsoft: DirectX End-User Runtime", url: "https://www.microsoft.com/download/details.aspx?id=35" },
     communityReports: [],
-    keywords: ["서든어택", "0xc000007b 오류"],
+    keywords: ["서든어택", "0xc000007b 오류", "서든어택 0xc000007b", "서든어택 실행 오류", "서든어택 응용 프로그램을 시작하지 못했습니다"],
     lastUpdated: "2026-11-23"
   },
 
@@ -4931,7 +5040,7 @@ const gameErrors = [
 
     officialSource: { title: "서든어택 고객센터", url: "https://cs.nexon.com/HelpBoard/Nexon?gamecode=156" },
     communityReports: [],
-    keywords: ["서든어택", "패치 파일 다운로드 실패"],
+    keywords: ["서든어택", "패치 파일 다운로드 실패", "서든어택 패치 안됨", "서든어택 업데이트 오류", "서든어택 패치 다운로드 오류"],
     lastUpdated: "2026-12-03"
   },
 
@@ -4958,7 +5067,7 @@ const gameErrors = [
 
     officialSource: { title: "서든어택 고객센터", url: "https://cs.nexon.com/HelpBoard/Nexon?gamecode=156" },
     communityReports: [],
-    keywords: ["서든어택", "렉 · 프레임 드랍"],
+    keywords: ["서든어택", "렉 · 프레임 드랍", "서든어택 렉", "서든어택 프레임 드랍", "서든어택 프레임 저하"],
     lastUpdated: "2026-11-23"
   },
 
@@ -4984,7 +5093,7 @@ const gameErrors = [
 
     officialSource: { title: "서든어택 고객센터", url: "https://cs.nexon.com/HelpBoard/Nexon?gamecode=156" },
     communityReports: [],
-    keywords: ["서든어택", "계정 이용 제한 이의신청"],
+    keywords: ["서든어택", "계정 이용 제한 이의신청", "서든어택 이의신청", "서든어택 계정 제한", "서든어택 이용 제한"],
     lastUpdated: "2026-12-03"
   },
   {
@@ -5736,30 +5845,53 @@ const gameErrors = [
   },
 
   {
+    id: "fco-squad-maker-connection-unstable",
+    game: "FC 온라인",
+    category: "접속/네트워크",
+    errorCode: "연결 불안정 안내 문구",
+    title: "스쿼드 메이커에서 \"간헐적으로 연결이 불안정합니다\" 문구가 뜨는 문제",
+    overview: "넥슨 FC 온라인 공지 \"12/11(금) 현재 발생 중인 오류 안내\"(2026-12-14 확인)에 올라온 오류입니다. 스쿼드 메이커를 이용할 때 간헐적으로 \"연결이 불안정합니다. 네트워크를 확인해주세요.\" 문구가 안내되며, 공지는 재접속하면 정상 이용이 가능하고 추후 수정 예정이라고 밝혔습니다.",
+    causes: [
+      "게임 쪽에서 확인한 오류(넥슨 공지, 추후 수정 예정). 문구만 보고 내 인터넷 문제로 단정하지 않습니다."
+    ],
+    solutions: [
+      "**1단계 - 다시 접속 (공식 안내):**\n① 게임을 다시 접속합니다. 공지는 재접속 시 정상 이용이 가능하다고 안내합니다.",
+      "**2단계 - 수정 여부 확인 (공식 안내):**\n① FC 온라인 공지의 \"현재 발생 중인 오류 안내\"에서 수정 일정이 바뀌었는지 확인합니다.",
+      "**3단계 - 다른 화면에서도 끊길 때 (문서 외 일반 점검):**\n① 스쿼드 메이커 밖에서도 연결이 끊기면 내 네트워크를 점검합니다. 공유기 재부팅, 유선 연결을 확인합니다."
+    ],
+    officialSource: { title: "FC 온라인 공지: 12/11(금) 현재 발생 중인 오류 안내", url: "https://fconline.nexon.com/news/notice/view?n4ArticleSN=2729" },
+    communityReports: [],
+    keywords: ["FC 온라인 연결 불안정", "스쿼드 메이커 오류", "네트워크를 확인해주세요"],
+    lastUpdated: "2026-12-14"
+  },
+  {
     id: "fco-launch-auto-close",
     game: "FC 온라인",
     category: "실행/설치",
     errorCode: "실행 후 자동 종료",
     title: "게임 실행 시 자동으로 종료되는 문제",
 
-    overview: "게임을 실행하면 잠깐 떴다가 곧바로 자동 종료되는 문제로, 백신 프로그램이 넥슨 보안 모듈을 악성코드로 오인해 삭제하는 경우를 의심해 볼 수 있습니다.",
+    overview: "게임을 실행하면 잠깐 떴다가 곧바로, 또는 일정 시간이 지나면 자동 종료되는 문제입니다. 넥슨 FC 온라인 고객센터는 비인가 프로그램이 실행 중이면 일정 시간 뒤 게임이 종료될 수 있고, 게임 중 NGS 보안 프로세스(BlackCipher)를 끄면 강제 종료된다고 안내합니다. 백신의 오탐 삭제나 그래픽 드라이버는 문서에서 확인되지 않은 추정입니다.",
 
     causes: [
-      "백신 프로그램이 넥슨 보안 모듈을 오탐해 삭제한 경우",
-      "게임 파일 일부가 손상된 경우",
-      "그래픽 드라이버가 오래된 경우"
+      "비인가 프로그램(매크로·불법 프로그램 등)이 함께 실행 중이라 보안 프로그램이 감지해 게임이 종료되는 경우 (넥슨 공식 안내)",
+      "게임 이용 중 NGS 보안 프로세스(BlackCipher)를 종료해 강제 종료되는 경우 (넥슨 공식 안내)",
+      "게임 파일이 바이러스·악성코드에 의해 변조된 경우 (넥슨 공식 안내: '게임 파일이 변조 되었습니다' 문서)",
+      "백신 프로그램이 넥슨 보안 모듈을 오탐해 삭제한 경우 (문서 외 가능성)",
+      "그래픽 드라이버가 오래된 경우 (문서 외 가능성)"
     ],
 
     solutions: [
-      "**1단계 - 실행 오류 기본 점검 4가지 (넥슨 공식 안내):**\n① 넥슨 고객센터의 '설치/실행 오류' 안내는 실행 오류가 나면 PC 환경을 아래 순서로 먼저 점검하라고 안내합니다(마비노기 영웅전 문서에 실린 넥슨 공통 순서이며, FC 온라인 전용 문서는 찾지 못했습니다).\n② 첫째, 설치돼 있는 백신 프로그램으로 바이러스 검사를 합니다.\n③ 둘째, 넥슨 에러복구프로그램(NexonRepair.exe)을 받아 실행합니다. 받는 곳은 help.nexon.com의 '다운로드' 메뉴입니다.\n④ 셋째, 매크로·자동 프로그램 같은 비인가 프로그램과 게임과 상관없는 프로그램을 모두 종료합니다.\n⑤ 넷째, 위로도 안 되면 제어판 → 프로그램 추가/제거에서 게임 클라이언트를 삭제하고 공식 홈페이지에서 다시 내려받아 설치합니다.",
-      "**2단계 - 보안 프로그램이 막고 있는지 확인 (넥슨 공식 안내):**\n① 넥슨은 보안 프로그램이 게임을 차단했을 가능성이 있으면 백신 등 보안 프로그램을 종료한 뒤 게임을 실행해 보라고 안내합니다.\n② 계속 필요하다면 사용 중인 백신의 실시간 검사 예외 경로에 NEXON 폴더를 추가하라고 안내합니다. 메뉴 이름은 백신마다 다르니 해당 백신의 '예외' 설정을 찾아 폴더를 등록하세요.\n③ 확인이 끝나면 종료했던 보안 프로그램을 반드시 다시 켭니다.",
-      "**3단계 - 그래픽 드라이버 최신화 (문서 외 일반 점검):**\n① 그래픽카드 제조사 최신 드라이버로 업데이트"
+      "**1단계 - 비인가 프로그램 확인과 제거 (넥슨 공식 안내):**\n① 넥슨 FC 온라인 고객센터 문서는 게임이 일정 시간 뒤 종료되거나 '불법 프로그램 감지' 메시지가 뜨면 비인가 프로그램(매크로·불법 프로그램 등)이 설치돼 있는지 확인하고 삭제하라고 안내합니다.\n② 제거 경로는 시작 → 제어판 → 프로그램 제거 → 비인가 프로그램 선택 → 제거이며, 또는 그 프로그램이 설치된 폴더를 지우라고 안내합니다.\n③ 게임을 하는 중에 NGS 보안 프로세스(BlackCipher)를 종료하면 강제 종료되므로 멈추지 말라고 안내합니다. 문서는 BlackCipher 실행이 게임 서버 환경에는 영향을 주지 않는다고 설명합니다.",
+      "**2단계 - 파일 변조가 의심되면 검사와 재설치 (넥슨 공식 안내):**\n① 문서는 설치된 게임 파일이 바이러스·악성코드에 변조됐거나 불법·불필요한 프로그램이 실행 중일 때 '게임 파일이 변조 되었습니다' 오류가 날 수 있다고 안내합니다.\n② 개인 백신 2개 이상으로 시스템 전체 검사를 합니다.\n③ 넥슨 에러 복구 프로그램을 내려받아 실행합니다.\n④ 그래도 안 되면 제어판 → 프로그램 추가/제거에서 게임을 삭제하고, 다운로드 경로에 있던 폴더를 모두 지운 뒤 다시 설치합니다.",
+      "**3단계 - 그래도 종료되면 1:1 문의 (넥슨 공식 안내):**\n① 비인가 프로그램이 없는데도 게임이 종료되면 1:1 문의를 접수하라고 안내합니다. 오류 메시지 전체, PC에 매크로 등 비정상 프로그램이 있는지(O 또는 X), 오류가 난 날짜를 적습니다.\n② 오류가 계속되면 게임 설치 폴더의 BlackCipher 폴더에 있는 NGClient64.log, BlackXchg.log, BlackCall64.log, BlackCipher64.log를 함께 첨부하라고 안내합니다.",
+      "**4단계 - 백신 예외 등록과 그래픽 드라이버 (문서 외 일반 점검):**\n① 백신이 게임을 막는지 보려고 잠시 종료한 뒤 게임을 실행해 보고, 계속 필요하면 실시간 검사 예외에 NEXON 폴더를 추가합니다. 확인이 끝나면 백신을 반드시 다시 켭니다.\n② 그래픽카드 제조사의 최신 드라이버로 업데이트합니다."
     ],
 
-    officialSource: { title: "FC 온라인 고객센터", url: "https://cs.nexon.com/HelpBoard/Nexon?gamecode=329" },
+    officialSource: { title: "넥슨 고객센터(FC 온라인): 일정 시간이 지나면 게임이 종료됩니다.", url: "https://cs.nexon.com/helpBoard/popuphelpview/15230" },
     communityReports: [],
-    keywords: ["FC 온라인", "실행 후 자동 종료"],
-    lastUpdated: "2026-12-03"
+    keywords: ["FC 온라인", "실행 후 자동 종료", "FC 온라인 실행 오류", "FC 온라인 튕김", "피파 온라인 실행 오류"],
+    lastUpdated: "2026-12-10"
   },
 
   {
@@ -5769,23 +5901,26 @@ const gameErrors = [
     errorCode: "네트워크 에러",
     title: "업데이트 이후 네트워크 에러가 반복되는 문제",
 
-    overview: "패치 적용 직후부터 네트워크 에러 메시지가 반복해서 뜨는 문제로, 업데이트할 때마다 재발했다는 이용자 보고가 있으나 공식 확인은 하지 못했습니다. 출처 확인: 연결된 출처가 사이트 첫 화면·일반 안내라 이 증상을 직접 다루는 문서로 확인하지 못했습니다(2026-12-04 기준). 아래 원인과 단계는 문서 외 일반 점검입니다.",
+    overview: "게임 중 또는 패치 이후 \"네트워크 오류\" 메시지가 반복되는 경우입니다. FC 온라인 고객센터에는 경기 중 \"네트워크 오류\" 메시지가 나올 때 PC 방화벽을 기본값으로 복원하고, 무선 인터넷이면 랜선을 PC에 직접 연결해 네트워크를 점검하라는 안내가 있습니다. \"업데이트할 때마다 재발한다\"는 증상은 이용자 보고이며 공식 문서에서 따로 다루지 않습니다.",
 
     causes: [
-      "문서 외 가능성: 패치 이후 방화벽·백신이 변경된 실행 파일을 새로 차단하는 경우",
+      "PC 방화벽 설정이 기본 상태가 아니라 통신이 막히는 경우 (FC 온라인 공식 안내)",
+      "무선 인터넷 등 PC의 네트워크 상태가 불안정한 경우 (FC 온라인 공식 안내)",
+      "문서 외 가능성: 패치 이후 백신이 변경된 실행 파일을 새로 차단하는 경우",
       "문서 외 가능성: DNS·네트워크 어댑터 캐시가 오래된 경우"
     ],
 
     solutions: [
-      "**1단계 - 방화벽 예외 재등록 (문서 외 일반 점검):**\n① Windows Defender 방화벽에서 FC 온라인 실행 파일을 다시 허용 목록에 추가",
-      "**2단계 - DNS 캐시 초기화 (문서 외 일반 점검):**\n① 명령 프롬프트에서 ipconfig /flushdns 실행",
-      "**3단계 - 유선 네트워크로 재시도 (문서 외 일반 점검):**\n① Wi-Fi보다 안정적인 유선 연결로 재현 여부 확인"
+      "**1단계 - 방화벽을 기본값으로 복원 (FC 온라인 공식 안내):**\n① FC 온라인 고객센터는 PC의 방화벽 상태를 기본값으로 되돌린 뒤 네트워크를 점검하라고 안내합니다.\n② 윈도우 10·11에서는 제어판 → 시스템 및 보안 → Windows Defender 방화벽 → 왼쪽의 '기본값 복원'에서 할 수 있습니다(안내 문서의 메뉴 이름은 구버전 표기입니다). 복원하면 직접 추가한 허용 목록이 초기화되니 보안 프로그램 설정을 쓰고 있다면 먼저 확인하세요.",
+      "**2단계 - 유선으로 직접 연결해 점검 (FC 온라인 공식 안내):**\n① 무선 인터넷을 쓰고 있다면 랜선을 PC에 직접 연결해 같은 오류가 나는지 확인합니다.",
+      "**3단계 - 방화벽 예외 재등록 (문서 외 일반 점검):**\n① 방화벽을 복원한 뒤에도 같으면 Windows Defender 방화벽에서 FC 온라인 실행 파일이 허용돼 있는지 확인합니다.",
+      "**4단계 - DNS 캐시 초기화 (문서 외 일반 점검):**\n① 명령 프롬프트에서 ipconfig /flushdns 를 실행합니다."
     ],
 
-    officialSource: { title: "FC 온라인 고객센터", url: "https://cs.nexon.com/HelpBoard/Nexon?gamecode=329" },
+    officialSource: { title: "넥슨 고객센터(FC 온라인): 경기 중 \"네트워크 오류\" 메시지가 등장합니다", url: "https://cs.nexon.com/helpBoard/popuphelpview/15231" },
     communityReports: [],
-    keywords: ["FC 온라인", "네트워크 에러"],
-    lastUpdated: "2026-12-03"
+    keywords: ["FC 온라인", "네트워크 에러", "FC 온라인 네트워크 에러", "FC 온라인 업데이트 오류", "피파 온라인 네트워크 오류"],
+    lastUpdated: "2026-12-10"
   },
 
   {
@@ -5795,23 +5930,27 @@ const gameErrors = [
     errorCode: "실행됨에도 화면 미출력",
     title: "작업 관리자에는 실행 중으로 뜨는데 화면이 안 나오는 문제",
 
-    overview: "작업 관리자에는 프로세스가 떠 있는데 실제 화면은 나타나지 않는 경우로, 그래픽 드라이버나 다중 모니터 설정과 충돌하는 경우를 의심해 볼 수 있습니다. 출처 확인: 연결된 출처가 사이트 첫 화면·일반 안내라 이 증상을 직접 다루는 문서로 확인하지 못했습니다(2026-12-04 기준). 아래 원인과 단계는 문서 외 일반 점검입니다.",
+    overview: "작업 관리자에는 프로세스가 떠 있는데 화면이 나타나지 않거나 메인 화면에서 멈추는 경우입니다. 넥슨 FC 온라인 고객센터는 '게임 실행 후 메인 화면에서 멈춤'을 그래픽카드 사양 부족이나 내장 그래픽으로 게임이 실행된 경우로 안내합니다. 완전한 빈 화면을 직접 다룬 문서는 아니어서, 창 위치·다중 모니터 확인은 문서 외 일반 점검입니다.",
 
     causes: [
+      "PC의 그래픽카드 사양이 부족한 경우 (넥슨 공식 안내)",
+      "외장 그래픽카드가 있는데 내장 그래픽카드로 게임이 실행된 경우 (넥슨 공식 안내)",
       "문서 외 가능성: 그래픽 드라이버가 최신 게임 버전과 호환되지 않는 경우",
       "문서 외 가능성: 다중 모니터 환경에서 창이 다른 화면으로 넘어간 경우"
     ],
 
     solutions: [
-      "**1단계 - 창 위치 확인 (문서 외 일반 점검):**\n① Alt+Tab으로 창 전환 시도\n② Win+Shift+화살표로 다른 모니터에 있는 창을 현재 화면으로 이동",
-      "**2단계 - 그래픽 드라이버 재설치 (문서 외 일반 점검):**\n① 그래픽카드 제조사 최신 드라이버로 재설치",
-      "**3단계 - 프로세스 강제 종료 후 재시작 (문서 외 일반 점검):**\n① 작업 관리자에서 프로세스를 완전히 종료한 뒤 다시 실행"
+      "**1단계 - PC 사양과 그래픽 드라이버 확인 (넥슨 공식 안내):**\n① 넥슨 문서는 FC 온라인 홈페이지 자료실 → 다운로드의 '내 PC 사양 확인'으로 게임을 실행할 수 있는 PC인지 확인하라고 안내합니다.\n② 자료실에서 그래픽 드라이버도 업데이트할 수 있다고 안내하며, 설치된 그래픽카드에 맞는 드라이버로 업데이트하라고 합니다.",
+      "**2단계 - 외장 그래픽카드로 실행되는지 확인 (넥슨 공식 안내):**\n① 데스크톱은 모니터 선이 내장 그래픽이 아닌 외장 그래픽카드에 연결돼 있는지 확인합니다. 문서는 모니터 선이 내장 그래픽에 연결되면 내장 그래픽으로 게임이 실행될 수 있다고 설명합니다.\n② 노트북이 저전력 설정으로 내장 그래픽을 쓰는 경우, 문서의 Windows 10 기준 방법은 윈도우키 + X → 설정 → 그래픽 설정 → 찾아보기에서 FC 온라인 설치 폴더의 fczf.exe를 추가 → 추가된 항목 선택 → 옵션에서 '고성능' 체크 후 저장입니다.\n③ 문서는 NVIDIA는 제어판의 3D 설정 관리에서 fczf.exe를, AMD는 '전환 가능 그래픽 구성'에서 고성능으로 지정하라고 안내합니다. 메뉴 이름은 드라이버 버전에 따라 다를 수 있습니다.\n④ 내장 그래픽카드만 있는 PC라면 설치 폴더의 fczf.exe 우클릭 → 속성 → 호환성에서 호환 모드를 Windows 7로 바꾸고 적용한 뒤 다시 실행하라고 안내합니다.\n⑤ 문서는 이 방법으로 실행해도 PC 환경에 따라 원활한 이용이 어려울 수 있다고 덧붙입니다.",
+      "**3단계 - 창 위치 확인 (문서 외 일반 점검):**\n① Alt+Tab으로 창 전환 시도\n② Win+Shift+화살표로 다른 모니터에 있는 창을 현재 화면으로 이동",
+      "**4단계 - 그래픽 드라이버 재설치 (문서 외 일반 점검):**\n① 그래픽카드 제조사 최신 드라이버로 재설치",
+      "**5단계 - 프로세스 강제 종료 후 재시작 (문서 외 일반 점검):**\n① 작업 관리자에서 프로세스를 완전히 종료한 뒤 다시 실행"
     ],
 
-    officialSource: { title: "FC 온라인 고객센터", url: "https://cs.nexon.com/HelpBoard/Nexon?gamecode=329" },
+    officialSource: { title: "넥슨 고객센터(FC 온라인): 게임 실행 후 메인 화면에서 멈춰요.", url: "https://cs.nexon.com/helpBoard/popuphelpview/15243" },
     communityReports: [],
-    keywords: ["FC 온라인", "실행됨에도 화면 미출력"],
-    lastUpdated: "2026-12-03"
+    keywords: ["FC 온라인", "실행됨에도 화면 미출력", "FC 온라인 화면 안 나옴", "FC 온라인 검은 화면", "피파 온라인 실행 안됨"],
+    lastUpdated: "2026-12-10"
   },
 
   {
@@ -5835,7 +5974,7 @@ const gameErrors = [
 
     officialSource: { title: "넥슨 고객센터: 넥슨캐시 충전 중 오류/문제가 발생했어요", url: "https://cs.nexon.com/helpBoard/popuphelpview/12608" },
     communityReports: [],
-    keywords: ["FC 온라인", "결제 오류"],
+    keywords: ["FC 온라인", "결제 오류", "FC 온라인 캐시 충전 오류", "FC 온라인 결제 지급 안됨", "피파 온라인 결제 오류"],
     lastUpdated: "2026-11-23"
   },
 
@@ -5846,23 +5985,27 @@ const gameErrors = [
     errorCode: "경기 중 렉·튕김",
     title: "경기 중 반복되는 렉과 튕김",
 
-    overview: "매치 도중 조작이 늦게 반영되거나 갑자기 튕기는 문제로, 서버 응답 지연과 로컬 PC 자원 부족이 함께 영향을 줄 수 있습니다. 출처 확인: 연결된 출처가 사이트 첫 화면·일반 안내라 이 증상을 직접 다루는 문서로 확인하지 못했습니다(2026-12-04 기준). 아래 원인과 단계는 문서 외 일반 점검입니다.",
+    overview: "매치 도중 조작이 늦게 반영되거나 갑자기 튕기는 문제로, 서버 응답 지연과 로컬 PC 자원 부족이 함께 영향을 줄 수 있습니다. 넥슨 FC 온라인 고객센터에는 렉·핑 지연 자체를 다룬 문서는 없고, 비인가 프로그램이 있으면 일정 시간 뒤 게임이 종료된다는 안내와 일부 인텔 그래픽 PC에서 접속 중 튕김이 생길 수 있다는 안내가 있습니다. 렉·핑 점검은 문서 외 일반 점검입니다.",
 
     causes: [
+      "비인가 프로그램이 실행 중이라 일정 시간 뒤 게임이 종료되는 경우 (넥슨 공식 안내)",
+      "Intel Arc·Iris·내장 그래픽 등 일부 인텔 그래픽 PC에서 접속 중 튕김이 생기는 경우 (넥슨 공식 안내)",
       "문서 외 가능성: 네트워크 지연(핑)이 순간적으로 튀는 경우",
       "문서 외 가능성: 백그라운드 프로그램이 자원을 점유하는 경우"
     ],
 
     solutions: [
-      "**1단계 - 유선 네트워크로 전환 (문서 외 일반 점검):**\n① Wi-Fi 대신 유선 연결로 핑 안정성 비교",
-      "**2단계 - 백그라운드 프로그램 정리 (문서 외 일반 점검):**\n① 작업 관리자에서 불필요한 프로그램 종료",
-      "**3단계 - 그래픽 옵션 낮춰 재현 확인 (문서 외 일반 점검):**\n① 게임 내 그래픽 설정을 낮춰 프레임이 안정되는지 확인"
+      "**1단계 - 비인가 프로그램 확인 (넥슨 공식 안내):**\n① 넥슨 문서는 게임이 종료되는 원인은 다양하지만 비인가 프로그램이 실행 중이면 일정 시간이 지나 게임이 종료될 수 있다고 안내합니다. 설치 여부를 확인하고 삭제하라고 합니다.\n② 제거 경로는 시작 → 제어판 → 프로그램 제거 → 비인가 프로그램 선택 → 제거이며, 또는 그 프로그램이 설치된 폴더를 지우라고 안내합니다.\n③ 설치돼 있지 않은데도 게임이 종료되면 1:1 문의를 접수하라고 안내합니다.",
+      "**2단계 - 인텔 그래픽 PC는 호환 모드 설정 (넥슨 공식 안내):**\n① 넥슨 문서는 Intel Arc·Iris·내장 그래픽 등 일부 인텔 그래픽 제품을 쓰는 PC에서 설치나 접속 중 튕김이 생길 수 있다고 안내합니다.\n② 내 PC → C드라이브 → NEXON 폴더 → 게임 폴더(설치 경로가 다르면 게임이 설치된 폴더)에서 fczf.exe의 속성을 엽니다.\n③ 호환성 탭에서 호환 모드를 체크하고 Windows 7을 선택합니다. 호환 모드가 동작하지 않으면 아래의 '관리자 권한으로 이 프로그램 실행'을 체크하라고 안내합니다.\n④ 적용·확인을 누른 뒤 게임을 다시 실행합니다.",
+      "**3단계 - 유선 네트워크로 전환 (문서 외 일반 점검):**\n① Wi-Fi 대신 유선 연결로 핑 안정성 비교",
+      "**4단계 - 백그라운드 프로그램 정리 (문서 외 일반 점검):**\n① 작업 관리자에서 불필요한 프로그램 종료",
+      "**5단계 - 그래픽 옵션 낮춰 재현 확인 (문서 외 일반 점검):**\n① 게임 내 그래픽 설정을 낮춰 프레임이 안정되는지 확인"
     ],
 
-    officialSource: { title: "FC 온라인 고객센터", url: "https://cs.nexon.com/HelpBoard/Nexon?gamecode=329" },
+    officialSource: { title: "넥슨 고객센터(FC 온라인): 일부 인텔 그래픽 제품을 사용하는 PC에서 설치 또는 접속 중 튕김현상 발생", url: "https://cs.nexon.com/helpBoard/popuphelpview/26418" },
     communityReports: [],
-    keywords: ["FC 온라인", "경기 중 렉·튕김"],
-    lastUpdated: "2026-12-03"
+    keywords: ["FC 온라인", "경기 중 렉·튕김", "FC 온라인 렉", "FC 온라인 경기 중 튕김", "피파 온라인 렉"],
+    lastUpdated: "2026-12-10"
   },
 
   {
@@ -5872,23 +6015,25 @@ const gameErrors = [
     errorCode: "계정 이용 제한 이의신청",
     title: "계정이 이용 제한되었을 때 이의신청하는 방법",
 
-    overview: "불법 프로그램 사용 의심 등으로 계정이 이용 제한되었을 때 이의를 신청하는 절차입니다. 출처 확인: 연결된 출처가 사이트 첫 화면·일반 안내라 이 증상을 직접 다루는 문서로 확인하지 못했습니다(2026-12-04 기준). 아래 원인과 단계는 문서 외 일반 점검입니다.",
+    overview: "게임 이용제한(제재)을 받았을 때 이의를 신청하는 절차입니다. 넥슨 고객센터는 제재 관련 문의나 이의 제기를 고객센터를 통해 받으며, 접수 방법으로 본인인증을 통한 문의([게임이용제한] 카테고리)와 마이핀(MyPIN) 번호 접수를 안내합니다. FC 온라인 운영정책도 이의신청은 고객센터로 문의하라고 하되, 이용 제한 근거 데이터의 보유 기간이 끝나면 이의 신청이 불가하다고 밝힙니다. 제재가 풀리는지는 개별 판단이라 이 사이트에서 알 수 없습니다.",
 
     causes: [
-      "공식 출처 확인: 연결된 FC 온라인 고객센터 메인(2026-12-03 브라우저로 확인)은 열리지만 이용 제한 이의신청 절차를 설명하는 문서는 찾지 못했습니다. 아래 단계는 공식 문서로 확인되지 않은 일반 안내이니 접수 방법은 FC 온라인 고객센터에서 직접 확인하세요",
-      "문서 외 가능성: 다른 프로그램을 부정행위 탐지 시스템이 오탐한 경우",
-      "문서 외 가능성: 실제 규정 위반인 경우"
+      "운영정책 위반으로 게임 이용이 제한된 경우 (넥슨 공식 안내 기준: 제한 사유는 고객센터에 문의해 확인)",
+      "제재 사유에 이의가 있어 확인이 필요한 경우 (고객센터 이의 신청 대상)",
+      "문서 외 가능성: 다른 프로그램을 부정행위 탐지 시스템이 오탐한 경우"
     ],
 
     solutions: [
-      "**1단계 - 고객센터 이의신청 접수 (문서 외 일반 점검):**\n① 넥슨 고객센터에서 FC 온라인 선택 후 이용 제한 이의신청 게시판에 접수",
-      "**2단계 - 처리 결과 확인 (문서 외 일반 점검):**\n① 접수 후 안내되는 절차에 따라 결과 확인"
+      "**1단계 - 본인인증으로 접수 (넥슨 공식 안내):**\n① 넥슨 고객센터에 로그인한 뒤 [게임이용제한] 카테고리에서 해제(이의) 신청을 접수합니다. 휴대폰 또는 이메일 인증이 필요합니다.\n② 팝업창이 차단되어 있으면 본인인증 수단이 나오지 않으니 팝업 차단을 먼저 풀어 주세요.",
+      "**2단계 - 마이핀 번호로 접수 (넥슨 공식 안내):**\n① 마이핀(MyPIN)을 발급받아 마이핀 번호창에 하이픈(-)을 뺀 13자리 숫자를 적고 문의 내용을 작성해 접수합니다.",
+      "**3단계 - 기한 주의 (FC 온라인 운영정책):**\n① 이용 제한의 근거가 된 데이터의 보유 기간이 끝나면 이의 신청이 불가하므로, 제재를 확인했다면 늦지 않게 접수합니다.",
+      "**4단계 - 처리 결과 확인 (문서 외 일반 점검):**\n① 접수 뒤 고객센터 답변으로 안내되는 절차에 따라 결과를 확인합니다."
     ],
 
-    officialSource: { title: "FC 온라인 고객센터", url: "https://cs.nexon.com/HelpBoard/Nexon?gamecode=329" },
+    officialSource: { title: "넥슨 고객센터: 넥슨 아이디가 제재(이용제한) 되었을 경우에는 어떻게 해야 하나요?", url: "https://cs.nexon.com/helpBoard/popuphelpview/2046" },
     communityReports: [],
-    keywords: ["FC 온라인", "계정 이용 제한 이의신청"],
-    lastUpdated: "2026-12-03"
+    keywords: ["FC 온라인", "계정 이용 제한 이의신청", "FC 온라인 이의신청", "FC 온라인 계정 제한", "피파 온라인 이용 제한"],
+    lastUpdated: "2026-12-10"
   },
   {
     id: "fco-error-code-40-install-fail",
@@ -5896,28 +6041,29 @@ const gameErrors = [
     category: "설치/업데이트",
     errorCode: "ERROR CODE = -40",
     title: "넥슨 게임 매니저로 설치 중 ERROR CODE = -40이 뜨며 설치가 실패하는 문제",
-    overview: "넥슨 Game Manager로 FC 온라인을 설치하는 도중 ERROR CODE = -40과 함께 설치가 중단되는 경우입니다. 게임 업데이트가 정상적으로 이뤄지지 않을 때 나타나는 메시지로, 백신 오탐이나 잔여 설치 파일 충돌을 의심해 볼 수 있습니다.",
+    overview: "넥슨 Game Manager로 FC 온라인을 설치하는 도중 ERROR CODE = -40과 함께 설치가 중단되는 경우입니다. FC 온라인 고객센터는 \"설치 파일 다운로드 도중 파일에 손상이 생겼습니다\"로 안내하며, 게임 설치 중 파일이 손상되었거나 PC의 운영체제·하드웨어에 이상이 있을 때 발생할 수 있다고 설명합니다. 해결 방법으로는 넥슨 에러복구 프로그램 실행과 PC 재부팅 후 재설치를 안내합니다.",
     causes: [
-      "설치 초기 단계에서 백신이 넥슨 보안 모듈을 오탐해 삭제하는 경우",
-      "이전 설치의 잔여 파일이 새 설치 파일과 충돌하는 경우",
-      "설치 드라이브의 여유 공간이 부족한 경우(20GB 이상 권장)",
-      "네트워크가 불안정해 설치 파일 다운로드가 중간에 끊기는 경우"
+      "게임 설치 중 파일이 손상된 경우 (FC 온라인 공식 안내)",
+      "PC의 운영체제 또는 하드웨어에 이상이 있는 경우 (FC 온라인 공식 안내)",
+      "문서 외 가능성: 설치 초기 단계에서 백신이 넥슨 보안 모듈을 오탐해 삭제하는 경우",
+      "문서 외 가능성: 이전 설치의 잔여 파일이 새 설치 파일과 충돌하는 경우",
+      "문서 외 가능성: 설치 드라이브의 여유 공간이 부족하거나 네트워크가 불안정해 다운로드가 끊기는 경우(공간은 NGM 문서의 20GB 이상 권장 참고)"
     ],
     solutions: [
-      "**1단계 - ERROR CODE -40/-50의 의미와 삭제할 폴더 (넥슨 공식 안내):**\n① 넥슨은 -40, -50을 게임 업데이트가 제대로 이뤄지지 않아 나오는 오류로 안내합니다(어센던트 원·마영전 문서에 실린 NGM 공통 오류).\n② 파일 탐색기(윈도우 키 + E)를 열고 주소창에 C:Nexon\nxDownload 를 입력한 뒤 Enter를 누릅니다. 이 경로는 기본 설치 위치 기준이며, 다른 드라이브에 설치했다면 해당 드라이브의 Nexon 폴더를 찾아야 합니다.\n③ 폴더 안의 파일을 모두 선택(Ctrl + A)해 삭제합니다.\n④ 게임을 다시 설치한 뒤 실행합니다.",
+      "**1단계 - ERROR CODE -40/-50의 의미와 삭제할 폴더 (넥슨 공식 안내):**\n① 넥슨은 -40, -50을 게임 업데이트가 제대로 이뤄지지 않아 나오는 오류로 안내합니다(어센던트 원·마영전 문서에 실린 NGM 공통 오류).\n② 파일 탐색기(윈도우 키 + E)를 열고 주소창에 C:\\Nexon\\nxDownload 를 입력한 뒤 Enter를 누릅니다. 이 경로는 기본 설치 위치 기준이며, 다른 드라이브에 설치했다면 해당 드라이브의 Nexon 폴더를 찾아야 합니다.\n③ 폴더 안의 파일을 모두 선택(Ctrl + A)해 삭제합니다.\n④ 게임을 다시 설치한 뒤 실행합니다.",
       "**2단계 - 재부팅 후 재설치, 임시 인터넷 파일 삭제 (넥슨 공식 안내):**\n① 넥슨 NGM 오류 안내는 -40에서 PC를 재부팅한 뒤 게임을 다시 설치해 보라고 안내합니다.\n② 이어서 브라우저의 임시 인터넷 파일과 캐시를 지운 뒤 새 브라우저 창에서 다시 시도하라고 안내합니다. 크롬·엣지에서는 Ctrl + Shift + Delete로 지울 수 있습니다.",
       "**3단계 - 안전 모드(네트워킹 사용)로 설치·패치 (넥슨 공식 안내):**\n① 위로도 같으면 넥슨은 PC를 '안전 모드 - 네트워킹 사용'으로 부팅해 설치와 패치를 진행한 뒤 표준 모드로 다시 부팅해 실행하라고 안내합니다.\n② 안전 모드로 들어가는 방법(일반적인 윈도우 방법): 윈도우 키 + R → msconfig → '부팅' 탭에서 '안전 부팅'을 체크하고 '네트워크'를 선택 → 확인 → 다시 시작합니다.\n③ 설치와 패치가 끝나면 같은 창에서 '안전 부팅' 체크를 풀고 다시 시작해 표준 모드로 돌아옵니다. 풀지 않으면 계속 안전 모드로 켜집니다.",
-      "**4단계 - 에러복구프로그램 실행 (넥슨 공식 안내):**\n① help.nexon.com의 '다운로드' 메뉴에서 에러복구프로그램(NexonRepair.exe)을 받아 저장합니다.\n② 실행 전에 매크로·자동 프로그램, 게임과 상관없는 프로그램을 종료하고 작업 중인 내용을 저장합니다.\n③ NexonRepair.exe를 더블클릭해 자동 복구가 끝날 때까지 기다립니다.",
+      "**4단계 - 에러복구프로그램 실행 (넥슨 공식 안내, FC 온라인 문서의 방법 1):**\n① help.nexon.com의 '다운로드' 메뉴에서 에러복구프로그램(NexonRepair.exe)을 받아 저장합니다.\n② 실행 전에 매크로·자동 프로그램, 게임과 상관없는 프로그램을 종료하고 작업 중인 내용을 저장합니다.\n③ NexonRepair.exe를 더블클릭해 자동 복구가 끝날 때까지 기다립니다.",
       "**5단계 - 저장 공간 확보 (넥슨 공식 안내):**\n① 넥슨 NGM 문서는 게임 설치 용량으로 20GB 이상 확보를 권장합니다.\n② 파일 탐색기 → '내 PC'에서 설치 드라이브의 남은 공간을 확인하고, 부족하면 디스크 정리 등으로 확보합니다.",
-      "**6단계 - 그래도 반복되면 로그와 함께 문의 (넥슨 공식 안내):**\n① 오류가 난 직후에는 게임을 다시 실행하지 마세요. 다시 실행하면 로그가 최신 내용으로 덮여 원인 추적이 어려워진다고 넥슨이 안내합니다.\n② 파일 탐색기에서 C:ProgramDataNexonNGM 을 열고 NGM.log 파일을 찾습니다. ProgramData는 숨김 폴더라 안 보이면 탐색기 '보기' 메뉴에서 '숨긴 항목'을 켭니다.\n③ 오류 메시지 스크린샷과 NGM.log를 1:1 문의에 첨부해 접수합니다.\n④ 로그 파일이 지워져 있으면 백신이 삭제했을 수 있으니, 백신의 예외 경로에 NEXON 폴더를 추가한 뒤 다시 재현해 확인합니다.",
+      "**6단계 - 그래도 반복되면 로그와 함께 문의 (넥슨 공식 안내):**\n① 오류가 난 직후에는 게임을 다시 실행하지 마세요. 다시 실행하면 로그가 최신 내용으로 덮여 원인 추적이 어려워진다고 넥슨이 안내합니다.\n② 파일 탐색기에서 C:\\ProgramData\\Nexon\\NGM 을 열고 NGM.log 파일을 찾습니다. ProgramData는 숨김 폴더라 안 보이면 탐색기 '보기' 메뉴에서 '숨긴 항목'을 켭니다.\n③ 오류 메시지 스크린샷과 NGM.log를 1:1 문의에 첨부해 접수합니다.\n④ 로그 파일이 지워져 있으면 백신이 삭제했을 수 있으니, 백신의 예외 경로에 NEXON 폴더를 추가한 뒤 다시 재현해 확인합니다.",
       "**7단계 - 설치 중 백신 실시간 감시 일시 중지 (문서 외 일반 점검):**\n① 설치가 진행되는 동안만 백신 실시간 감시를 끄기\n② 설치 완료 후 반드시 다시 켜기"
     ],
-    officialSource: { title: "넥슨 고객센터: 에러복구프로그램", url: "https://help.nexon.com/download/restore" },
+    officialSource: { title: "넥슨 고객센터(FC 온라인): \"ERROR CODE= -40\" 설치 파일 다운로드 도중 파일에 손상이 생겼습니다", url: "https://cs.nexon.com/helpBoard/popuphelpview/15225" },
     communityReports: [
       { summary: "ERROR CODE = -40은 게임 업데이트가 정상적으로 이뤄지지 않아 발생하며, 설치 파일 다운로드·쓰기 과정이나 기존 설치 파일 충돌이 흔한 원인이라는 사용자 분석.", url: "https://kin.naver.com/qna/detail.naver?dirId=20608&docId=495225337&answerNo=1" }
     ],
     keywords: ["FC온라인", "피파온라인4", "ERROR CODE -40", "설치 실패", "넥슨 게임 매니저"],
-    lastUpdated: "2026-12-03"
+    lastUpdated: "2026-12-10"
   },
   {
     id: "fco-0xc0e90002-launch-fail",
@@ -5925,8 +6071,9 @@ const gameErrors = [
     category: "실행/보안모듈",
     errorCode: "0xc0e90002",
     title: "실행 시 0xc0e90002 오류 코드가 뜨며 게임이 켜지지 않는 문제",
-    overview: "FC 온라인 실행 시 0xc0e90002 오류로 게임이 켜지지 않는 경우입니다. 게임 파일 자체보다 넥슨플러그(보안 모듈) 손상이나 잔여 설치 파일이 원인일 수 있어, 단순 재설치만으로는 해결되지 않을 수 있습니다. 출처 확인: 연결된 출처가 사이트 첫 화면·일반 안내라 이 증상을 직접 다루는 문서로 확인하지 못했습니다(2026-12-04 기준). 아래 원인과 단계는 문서 외 일반 점검입니다.",
+    overview: "FC 온라인 실행 시 0xc0e90002 오류로 게임이 켜지지 않는 경우입니다. 게임 파일 자체보다 넥슨플러그(보안 모듈) 손상이나 잔여 설치 파일이 원인일 수 있어, 단순 재설치만으로는 해결되지 않을 수 있습니다. 같은 코드는 Windows에서 다른 프로그램을 열 때도 \"Bad Image\" 형태로 나타난 사례가 Microsoft 커뮤니티 질문에 올라와 있으며, 그 답변은 모듈 손상 또는 Smart App Control의 차단을 원인으로 설명합니다(독립 자문가 답변이라 Microsoft 공식 문서는 아닙니다). 이 사이트에서 FC 온라인과의 관계는 확인하지 못했습니다.",
     causes: [
+      "Windows 코드 무결성 정책(Smart App Control 등)이 손상된 모듈의 로드를 막는 경우 (Microsoft 커뮤니티 답변 보고, FC 온라인과의 관계는 미확인)",
       "문서 외 가능성: 넥슨플러그 보안 모듈이 손상되었거나 완전히 설치되지 않은 경우",
       "문서 외 가능성: 게임 삭제 후 재설치 과정에서 이전 보안 모듈 파일이 남아있는 경우",
       "문서 외 가능성: 백신이 실행에 필요한 파일을 격리한 경우"
@@ -5939,10 +6086,11 @@ const gameErrors = [
     ],
     officialSource: { title: "FC 온라인 고객센터", url: "https://cs.nexon.com/HelpBoard/Nexon?gamecode=329" },
     communityReports: [
+      { summary: "Microsoft 커뮤니티 답변에서 0xC0E90002를 \"시스템 무결성 정책 위반\"으로 설명하며 모듈 손상 또는 Smart App Control 차단을 원인으로 든다(독립 자문가 답변, 다른 프로그램 사례).", url: "https://learn.microsoft.com/en-us/answers/questions/5909738/error-message-0xc0e90002-contact-system-administra" },
       { summary: "0xc0e90002 오류는 게임 파일 재설치만으로는 해결되지 않고 넥슨플러그를 함께 지우고 재설치해야 하는 경우가 많다는 사용자 제보.", url: "https://kin.naver.com/qna/detail.naver?dirId=502&docId=490464405&answerNo=3" }
     ],
     keywords: ["FC온라인", "0xc0e90002", "실행 안됨", "넥슨플러그", "게임 실행 오류"],
-    lastUpdated: "2026-12-03"
+    lastUpdated: "2026-12-10"
   },
 
   {
@@ -5952,7 +6100,7 @@ const gameErrors = [
     errorCode: "패치 설치 실패",
     title: "패치(업데이트) 설치가 진행되지 않는 문제",
 
-    overview: "얼리 액세스 특성상 잦은 핫픽스가 배포되는데, 패치 적용이 멈추거나 실패해서 실행이 안 되는 경우입니다. 출처 확인: 연결된 출처가 사이트 첫 화면·일반 안내라 이 증상을 직접 다루는 문서로 확인하지 못했습니다(2026-12-04 기준). 아래 원인과 단계는 문서 외 일반 점검입니다.",
+    overview: "업데이트와 핫픽스가 잦은 시기에는 패치 적용이 멈추거나 실패해서 실행이 안 되는 경우입니다. 출처 확인: 연결된 출처가 사이트 첫 화면·일반 안내라 이 증상을 직접 다루는 문서로 확인하지 못했습니다(2026-12-04 기준). 아래 원인과 단계는 문서 외 일반 점검입니다.",
 
     causes: [
       "문서 외 가능성: 이전 패치의 임시 파일이 남아 새 패치와 충돌하는 경우",
@@ -5967,10 +6115,30 @@ const gameErrors = [
 
     officialSource: { title: "Path of Exile 2 카카오게임즈 공식 홈페이지", url: "https://poe2.kakaogames.com/home" },
     communityReports: [],
-    keywords: ["패스 오브 엑자일 2", "패치 설치 실패"],
+    keywords: ["패스 오브 엑자일 2", "패치 설치 실패", "POE2 패치 오류", "패스 오브 엑자일2 업데이트 안됨", "POE2 패치 안됨"],
     lastUpdated: "2026-12-03"
   },
 
+  {
+    id: "poe2-1-0-hotfix-crash-epic-login",
+    game: "패스 오브 엑자일 2",
+    category: "접속/네트워크",
+    errorCode: "1.0.0 핫픽스",
+    title: "정식 출시 직후 게임이 튕기거나(충돌) 에픽게임즈 클라이언트 로그인이 안 되는 문제",
+    overview: "정식 출시(1.0.0) 직후 핫픽스로 고친 문제입니다. 카카오게임즈 핫픽스 4는 클라이언트 충돌 1건, 핫픽스 6은 인스턴스 충돌 3건과 에픽게임즈 클라이언트 로그인 실패를 수정했다고 안내하며, 핫픽스 6의 클라이언트 수정은 게임을 다시 시작해야 적용됩니다(2026-12-14 확인).",
+    causes: [
+      "1.0.0 출시 버전의 버그(카카오게임즈 핫픽스 안내). 이후 핫픽스에서 달라졌을 수 있습니다."
+    ],
+    solutions: [
+      "**1단계 - 클라이언트 완전히 다시 시작 (공식 안내):**\n① 게임과 런처를 모두 종료한 뒤 다시 실행해 핫픽스를 적용합니다.",
+      "**2단계 - 최신 핫픽스 확인 (공식 안내):**\n① 카카오게임즈 패스 오브 엑자일 2 공지에서 가장 최근 핫픽스 번호와 수정 내용을 확인합니다.",
+      "**3단계 - 계속 충돌할 때 (문서 외 일반 점검):**\n① 그래픽 드라이버를 업데이트하고 오버레이·오버클럭을 끈 뒤 다시 실행합니다. 같은 증상이면 아래 그래픽 크래시 항목을 확인합니다."
+    ],
+    officialSource: { title: "Path of Exile 2 1.0.0 핫픽스 6 (카카오게임즈)", url: "https://poe2.kakaogames.com/kr/news/4364" },
+    communityReports: [],
+    keywords: ["패스 오브 엑자일 2 튕김", "에픽게임즈 로그인 실패", "POE2 핫픽스"],
+    lastUpdated: "2026-12-14"
+  },
   {
     id: "poe2-server-disconnect",
     game: "패스 오브 엑자일 2",
@@ -5993,7 +6161,7 @@ const gameErrors = [
 
     officialSource: { title: "Path of Exile 2 카카오게임즈 공식 홈페이지", url: "https://poe2.kakaogames.com/home" },
     communityReports: [],
-    keywords: ["패스 오브 엑자일 2", "서버 연결 끊김"],
+    keywords: ["패스 오브 엑자일 2", "서버 연결 끊김", "POE2 서버 끊김", "패스 오브 엑자일2 접속 끊김", "POE2 디스커넥트"],
     lastUpdated: "2026-12-03"
   },
 
@@ -6002,7 +6170,7 @@ const gameErrors = [
     game: "패스 오브 엑자일 2",
     category: "그래픽/성능",
     errorCode: "그래픽 크래시",
-    title: "그래픽 렌더링 오류로 게임이 강제 종료되는 문제",
+    title: "그래픽 렌더링 오류로 게임이 튕기듯 강제 종료되는 문제",
 
     overview: "특정 스킬 이펙트가 몰리는 구간에서 화면이 깨지거나 게임이 강제 종료되는 문제로, 오래되었거나 손상된 DirectX 설치가 원인일 수 있으나 공식 문서로 확인된 것은 아닙니다. 출처 확인: 연결된 출처가 사이트 첫 화면·일반 안내라 이 증상을 직접 다루는 문서로 확인하지 못했습니다(2026-12-04 기준). 아래 원인과 단계는 문서 외 일반 점검입니다.",
 
@@ -6019,7 +6187,7 @@ const gameErrors = [
 
     officialSource: { title: "Microsoft: DirectX End-User Runtime", url: "https://www.microsoft.com/download/details.aspx?id=35" },
     communityReports: [],
-    keywords: ["패스 오브 엑자일 2", "그래픽 크래시"],
+    keywords: ["패스 오브 엑자일 2", "그래픽 크래시", "POE2 튕김", "패스 오브 엑자일2 크래시", "POE2 그래픽 오류"],
     lastUpdated: "2026-12-03"
   },
 
@@ -6045,7 +6213,7 @@ const gameErrors = [
 
     officialSource: { title: "Path of Exile 2 카카오게임즈 공식 홈페이지", url: "https://poe2.kakaogames.com/home" },
     communityReports: [],
-    keywords: ["패스 오브 엑자일 2", "로딩 화면 멈춤"],
+    keywords: ["패스 오브 엑자일 2", "로딩 화면 멈춤", "POE2 로딩 멈춤", "패스 오브 엑자일2 로딩 무한", "POE2 로딩 안됨"],
     lastUpdated: "2026-11-23"
   },
 
@@ -6072,7 +6240,7 @@ const gameErrors = [
 
     officialSource: { title: "Path of Exile 2 카카오게임즈 공식 홈페이지", url: "https://poe2.kakaogames.com/home" },
     communityReports: [],
-    keywords: ["패스 오브 엑자일 2", "실행 불가"],
+    keywords: ["패스 오브 엑자일 2", "실행 불가", "POE2 실행 안됨", "패스 오브 엑자일2 실행 오류", "POE2 시작 안됨"],
     lastUpdated: "2026-12-03"
   },
 
@@ -6159,24 +6327,24 @@ const gameErrors = [
     game: "패스 오브 엑자일 2",
     category: "기타",
     errorCode: "정식 출시 안내",
-    title: "정식 출시 일정과 출시 당일 확인할 것",
-    overview: "개발사 Grinding Gear Games는 공식 포럼에서 패스 오브 엑자일 2가 12월 11일(미국 태평양 시간)에 무료 플레이 게임으로 정식 출시된다고 공지했습니다. 한국 시간으로는 12월 12일이며, 국내 서비스사인 카카오게임즈도 12월 12일 정식 출시를 발표했습니다. 정식 출시와 함께 새 클래스 듀얼리스트가 추가됩니다.",
+    title: "정식 출시 안내와 접속·패치가 안 될 때",
+    overview: "개발사 Grinding Gear Games의 1.0 FAQ에 따르면 패스 오브 엑자일 2는 한국 시간 2026년 12월 12일 오전 4시에 정식 출시되어 무료 플레이로 전환됐습니다. 액트 5·6, 새 클래스 쉐도우와 듀얼리스트, 새 챌린지 리그가 추가됐습니다.",
     causes: [],
     solutions: [
-      "**지금 얼리 액세스로 플레이 중이라면**\n개발사는 사전 등록 보상을 받으려면 기존 이용자도 따로 등록해야 한다고 안내했습니다. 얼리 액세스를 구매했다고 자동으로 지급되지 않으며, 등록은 12월 11일(미국 태평양 시간)까지입니다. 등록 주소와 방법은 아래 공식 공지에서 확인하세요.",
-      "**출시 당일 접속이나 패치가 안 된다면**\nPC 설정을 바꾸기 전에 카카오게임즈 공식 홈페이지의 공지와 점검 일정을 먼저 확인하세요. 공지에 해당 내용이 없고 내 PC에서만 반복된다면 이 페이지의 패치 서버 연결 끊김, 패치 설치 실패, Failed to Connect to Instance 항목 순서로 점검합니다.",
-      "**아직 확인되지 않은 것**\n국내 서버의 정확한 오픈 시각, 사전 다운로드 여부, 얼리 액세스 캐릭터의 처리 방식은 이 글을 확인한 날(2026년 11월 11일)까지 위 공식 공지에서 찾지 못했습니다. 카카오게임즈 공지가 올라오면 그 내용을 따르세요."
+      "**접속이나 패치가 안 된다면**\nPC 설정을 바꾸기 전에 카카오게임즈 공식 홈페이지의 공지와 점검 일정을 먼저 확인하세요. 공지에 해당 내용이 없고 내 PC에서만 반복된다면 이 페이지의 패치 서버 연결 끊김, 패치 설치 실패, Failed to Connect to Instance 항목 순서로 점검합니다.",
+      "**설치 용량**\n개발사 FAQ는 전체 게임 크기를 약 150GB로 안내합니다(글로벌 안내). 업데이트가 중간에 멈추면 설치한 드라이브의 여유 공간도 확인하세요(문서 외 일반 점검).",
+      "**얼리 액세스 때 만든 캐릭터**\n개발사 FAQ에 따르면 기존 캐릭터는 상설 얼리 액세스 리그로 옮겨졌고 계속 접속할 수 있습니다. 밸런스가 바뀌어 새 캐릭터로 시작하는 것을 권합니다."
     ],
-    officialSource: { title: "Path of Exile 2 Fully Releases on December 11! (Grinding Gear Games 공식 포럼, 2026-08-26)", url: "https://www.pathofexile.com/forum/view-thread/3999366" },
+    officialSource: { title: "Path of Exile 2: 1.0 Full Release FAQ (Grinding Gear Games, 2026-12-07)", url: "https://pathofexile2.com/news/93" },
     communityReports: [],
     keywords: [
       "poe2",
       "패스 오브 엑자일 2",
       "정식 출시",
-      "12월 11일",
-      "사전 등록"
+      "12월 12일",
+      "얼리 액세스 캐릭터"
     ],
-    lastUpdated: "2026-11-11"
+    lastUpdated: "2026-12-12"
   },
 
   {
@@ -6201,7 +6369,7 @@ const gameErrors = [
 
     officialSource: { title: "아이온2 공식 고객지원(FAQ)", url: "https://help.plaync.com/faq/aion2" },
     communityReports: [],
-    keywords: ["아이온2", "로그인 서버 접속 오류"],
+    keywords: ["아이온2", "로그인 서버 접속 오류", "아이온2 S:8970", "아이온2 로그인 오류", "아이온2 서버 접속 오류"],
     lastUpdated: "2026-12-03"
   },
 
@@ -6226,7 +6394,7 @@ const gameErrors = [
 
     officialSource: { title: "아이온2 공식 고객지원(FAQ)", url: "https://help.plaync.com/faq/aion2" },
     communityReports: [],
-    keywords: ["아이온2", "접속 대기열"],
+    keywords: ["아이온2", "접속 대기열", "아이온2 대기열", "아이온2 접속 대기", "아이온2 서버 대기"],
     lastUpdated: "2026-12-03"
   },
 
@@ -6253,7 +6421,7 @@ const gameErrors = [
 
     officialSource: { title: "아이온2 공식 고객지원(FAQ) — 오버레이·실행 오류 안내", url: "https://help.plaync.com/faq/aion2" },
     communityReports: [],
-    keywords: ["아이온2", "크래시 · fatal error"],
+    keywords: ["아이온2", "크래시 · fatal error", "아이온2 튕김", "아이온2 fatal error", "아이온2 크래시"],
     lastUpdated: "2026-11-23"
   },
 
@@ -6280,7 +6448,7 @@ const gameErrors = [
 
     officialSource: { title: "아이온2 공식 고객지원(FAQ) — 설치·실행 오류 안내", url: "https://help.plaync.com/faq/aion2" },
     communityReports: [],
-    keywords: ["아이온2", "설치·실행 불가"],
+    keywords: ["아이온2", "설치·실행 불가", "아이온2 설치 오류", "아이온2 실행 안됨", "아이온2 실행 오류"],
     lastUpdated: "2026-11-23"
   },
 
@@ -6306,7 +6474,7 @@ const gameErrors = [
 
     officialSource: { title: "아이온2 공식 고객지원(FAQ)", url: "https://help.plaync.com/faq/aion2" },
     communityReports: [],
-    keywords: ["아이온2", "특정 캐릭터 접속 실패"],
+    keywords: ["아이온2", "특정 캐릭터 접속 실패", "아이온2 캐릭터 접속 안됨", "아이온2 캐릭터 로그인 오류", "아이온2 특정 캐릭터"],
     lastUpdated: "2026-12-03"
   },
   {
@@ -6447,7 +6615,7 @@ const gameErrors = [
 
     officialSource: { title: "Java 공식 다운로드 페이지", url: "https://www.java.com/ko/download/" },
     communityReports: [],
-    keywords: ["마인크래프트", "종료 코드 1"],
+    keywords: ["마인크래프트", "종료 코드 1", "마인크래프트 종료 코드 1", "마인크래프트 exit code 1", "마인크래프트 튕김"],
     lastUpdated: "2026-12-04"
   },
 
@@ -6472,7 +6640,7 @@ const gameErrors = [
 
     officialSource: { title: "마인크래프트 공식 다운로드 페이지", url: "https://www.minecraft.net/ko-kr/download" },
     communityReports: [],
-    keywords: ["마인크래프트", "런처 업데이트 실패"],
+    keywords: ["마인크래프트", "런처 업데이트 실패", "마인크래프트 런처 업데이트 오류", "Unable to update the Minecraft Native Launcher", "마인크래프트 런처 안됨"],
     lastUpdated: "2026-12-03"
   },
 
@@ -6499,7 +6667,7 @@ const gameErrors = [
 
     officialSource: { title: "Minecraft Forge 공식 다운로드", url: "https://files.minecraftforge.net/" },
     communityReports: [],
-    keywords: ["마인크래프트", "모드 크래시"],
+    keywords: ["마인크래프트", "모드 크래시", "마인크래프트 포지 튕김", "마인크래프트 모드 오류", "포지 모드 크래시"],
     lastUpdated: "2026-12-03"
   },
 
@@ -6529,7 +6697,7 @@ const gameErrors = [
 
     officialSource: {"title":"Minecraft 충돌·렉 문제 해결","url":"https://help.minecraft.net/hc/en-us/articles/27554449862285-Fix-Crashes-and-Lag-Issues-in-Minecraft"},
     communityReports: [],
-    keywords: ["마인크래프트", "렉 · 청크 로딩 지연"],
+    keywords: ["마인크래프트", "렉 · 청크 로딩 지연", "마인크래프트 렉", "마인크래프트 청크 로딩", "마인크래프트 프레임 저하"],
     lastUpdated: "2026-12-04"
   },
 
@@ -6556,7 +6724,7 @@ const gameErrors = [
 
     officialSource: { title: "마인크래프트 공식 홈페이지", url: "https://www.minecraft.net/ko-kr" },
     communityReports: [],
-    keywords: ["마인크래프트", "서버 접속 실패"],
+    keywords: ["마인크래프트", "서버 접속 실패", "마인크래프트 서버 접속 안됨", "마인크래프트 멀티플레이 오류", "마인크래프트 서버 연결 실패"],
     lastUpdated: "2026-12-03"
   },
   {
@@ -6610,6 +6778,20 @@ const gameErrors = [
     lastUpdated: "2026-12-04"
   },
   {
+    id: "mc-signin-0x89245111",
+    game: "마인크래프트",
+    category: "계정/로그인",
+    errorCode: "0x89245111",
+    title: "0x89245111 오류로 로그인이 안 되는 문제",
+    overview: "Minecraft Launcher에서 로그인할 때 0x89245111 오류(Swamp라는 코드 이름이 함께 보고됨)가 표시되는 경우입니다. Microsoft의 게임 개발 문서는 이 코드를 E_GAMEUSER_FAILED_TO_GET_TOKEN, 즉 \"토큰 요청 실패\"(The token request failed)로 정의합니다. 게임 파일보다 Microsoft 계정 로그인 과정의 문제에 가깝습니다.",
+    causes: ["인증 서비스의 일시적인 문제 (Microsoft Q&A에 2026년 6월 런처 업데이트 뒤 발생한 사례가 있음, 공식 문서 아님)", "런처·Microsoft Store·Xbox 앱의 로그인 계정이 서로 다른 경우 (문서 외 가능성)", "저장된 로그인 정보나 앱 캐시 문제 (문서 외 가능성)"],
+    solutions: ["**1단계 - 잠시 뒤 다시 시도하기 (Microsoft Q&A 사례 기준):**\n① 최근 런처가 업데이트됐고 다른 사람도 같은 시기에 겪고 있다면 서비스 쪽 문제일 수 있습니다.\n② Q&A의 2026년 6월 사례에는 이후 해결됐다는 답글이 있습니다. 다만 그 뒤에도 같은 코드를 보고한 글이 있습니다.", "**2단계 - 같은 계정으로 다시 로그인 (Minecraft 도움말의 계정 안내 참고):**\n① Minecraft Launcher, Xbox 앱, Microsoft Store에서 모두 로그아웃합니다.\n② PC를 다시 시작합니다.\n③ Minecraft를 구매한 같은 Microsoft 계정으로 세 곳에 로그인합니다.", "**3단계 - 런처 복구 (문서 외 일반 점검):**\n① 설정 → 앱 → 설치된 앱에서 Minecraft Launcher의 고급 옵션을 엽니다.\n② '복구'를 먼저 실행합니다.\n③ '원래대로'는 앱 데이터가 지워질 수 있으므로, 월드 저장 파일을 백업한 뒤에만 사용합니다.", "**4단계 - 고객지원에 문의 (문서 외 일반 점검):**\n① 오류 코드 0x89245111, 발생 시각, 위에서 해 본 방법을 적어 Minecraft 고객지원에 보냅니다."],
+    officialSource: {"title": "Microsoft Learn: GDK 오류 코드 (개발자용 문서)", "url": "https://learn.microsoft.com/en-us/gaming/gdk/docs/reference/errorcodes?view=gdk-2604"},
+    communityReports: [{"summary": "Microsoft Q&A의 0x89245111(Swamp) 질문과 답글. 공식 문서가 아닌 질문·답변입니다.", "url": "https://learn.microsoft.com/en-us/answers/questions/5910030/error-code-0x89245111-code-swamp"}],
+    keywords: ["마인크래프트 0x89245111", "마인크래프트 오류코드 0x89245111", "마인크래프트 로그인 오류 swamp", "minecraft 0x89245111"],
+    lastUpdated: "2026-12-24"
+  },
+  {
     id: "mc-launcher-license-0x803f8001",
     game: "마인크래프트",
     category: "계정/로그인",
@@ -6655,7 +6837,7 @@ const gameErrors = [
 
     officialSource: { title: "EA 공식 지원: Apex 레전드 오류 코드 수정 방법", url: "https://help.ea.com/kr/help/apex-legends/apex-legends/apex-legends-error-codes/" },
     communityReports: [],
-    keywords: ["에이펙스 레전드", "오류 코드 110"],
+    keywords: ["에이펙스 레전드", "오류 코드 110", "에이펙스 오류 110", "에이펙스 110 오류", "Apex error code 110"],
     lastUpdated: "2026-12-04"
   },
 
@@ -6681,7 +6863,7 @@ const gameErrors = [
 
     officialSource: { title: "EA 공식 지원: Apex 레전드 오류 코드 수정 방법", url: "https://help.ea.com/kr/help/apex-legends/apex-legends/apex-legends-error-codes/" },
     communityReports: [],
-    keywords: ["에이펙스 레전드", "오류 코드 102122"],
+    keywords: ["에이펙스 레전드", "오류 코드 102122", "에이펙스 102122", "에이펙스 계정 연동 오류", "Apex error 102122"],
     lastUpdated: "2026-12-04"
   },
 
@@ -6707,7 +6889,7 @@ const gameErrors = [
 
     officialSource: { title: "EA 공식 지원: Apex 레전드 오류 코드 수정 방법", url: "https://help.ea.com/kr/help/apex-legends/apex-legends/apex-legends-error-codes/" },
     communityReports: [],
-    keywords: ["에이펙스 레전드", "code:net"],
+    keywords: ["에이펙스 레전드", "code:net", "에이펙스 code net", "에이펙스 연결 끊김", "Apex code:net"],
     lastUpdated: "2026-12-04"
   },
 
@@ -6734,7 +6916,7 @@ const gameErrors = [
 
     officialSource: { title: "EA 공식 지원: Apex 레전드 오류 코드 수정 방법", url: "https://help.ea.com/kr/help/apex-legends/apex-legends/apex-legends-error-codes/" },
     communityReports: [],
-    keywords: ["에이펙스 레전드", "시즌 업데이트 오류"],
+    keywords: ["에이펙스 레전드", "시즌 업데이트 오류", "에이펙스 시즌 업데이트 튕김", "에이펙스 실행 안됨", "에이펙스 업데이트 오류"],
     lastUpdated: "2026-12-04"
   },
 
@@ -6760,7 +6942,7 @@ const gameErrors = [
 
     officialSource: { title: "EA 공식 지원: Apex 레전드 오류 코드 수정 방법", url: "https://help.ea.com/kr/help/apex-legends/apex-legends/apex-legends-error-codes/" },
     communityReports: [],
-    keywords: ["에이펙스 레전드", "렉 · 핑 튐"],
+    keywords: ["에이펙스 레전드", "렉 · 핑 튐", "에이펙스 렉", "에이펙스 핑 튐", "에이펙스 프레임 드랍"],
     lastUpdated: "2026-12-03"
   },
   {
@@ -6966,6 +7148,23 @@ const gameErrors = [
     communityReports: [],
     keywords: ["스타크래프트2", "Error 2:5", "서버 접속 실패", "배틀넷", "초기 서버 연결 실패"],
     lastUpdated: "2026-11-28"
+  },
+  {
+    id: "starcraft2-error-3-13-connect",
+    game: "스타크래프트2",
+    category: "접속/네트워크",
+    errorCode: "Error 3:13",
+    title: "서버에 연결하는 데 문제가 있다며 나오는 스타크래프트 오류 3:13",
+    overview: "'지금 서버에 연결하는 데 문제가 있습니다. 잠시 기다렸다가 다시 시도해 주십시오. (오류 3:13)'가 표시되는 오류입니다. Blizzard 지원 문서는 오류 3:13을 연결 문제를 나타내는 것으로 설명하고 '연결 문제 해결' 문서의 단계를 시도하라고만 안내합니다. 원인이나 추가 해결법은 해당 문서에 없습니다.",
+    causes: ["연결 문제 (Blizzard 공식 문서의 설명). 구체적인 원인은 문서에 나와 있지 않습니다."],
+    solutions: [
+      "**1단계 - 연결 문제 해결 (Blizzard 공식 안내):**\n① Blizzard 지원센터의 '연결 문제 해결' 문서에 나온 단계를 순서대로 시도",
+      "**2단계 - 문서 외 일반 점검:**\n① Battle.net 앱과 게임을 모두 종료한 뒤 다시 실행\n② 공유기·모뎀을 껐다 켜고, 가능하면 유선 연결이나 다른 네트워크와 비교\n③ 위의 '접속이 안 될 때 서버 점검부터 확인' 항목으로 서버 점검 여부 확인"
+    ],
+    officialSource: { title: "블리자드 고객지원: 스타크래프트 오류 3:13", url: "https://kr.support.blizzard.com/ko/help/article/000377511" },
+    communityReports: [],
+    keywords: ["스타크래프트", "스타크래프트2", "Error 3:13", "3:13", "서버 연결 문제", "배틀넷"],
+    lastUpdated: "2026-12-16"
   },
   {
     id: "starcraft2-unexpected-error-crash",
@@ -7254,7 +7453,7 @@ const gameErrors = [
       "비정상 종료나 업데이트 강제 중단으로 파일이 깨진 경우"
     ],
     solutions: [
-      "**1단계 - 클라이언트를 완전히 제거 (NCSOFT 공식 안내):**\n① NCSOFT 공지는 'xml 파일을 읽어들일 수 없습니다' 오류를 설치된 클라이언트 일부 파일이 손상돼 생기는 현상으로 설명합니다.\n② 제어판 → 프로그램 추가/제거(프로그램 및 기능)에서 설치된 리니지를 제거합니다.\n③ 리니지가 설치된 폴더(기본 경로 C:\Program Files\plaync\lineage)를 파일 탐색기에서 찾아 삭제합니다.",
+      "**1단계 - 클라이언트를 완전히 제거 (NCSOFT 공식 안내):**\n① NCSOFT 공지는 'xml 파일을 읽어들일 수 없습니다' 오류를 설치된 클라이언트 일부 파일이 손상돼 생기는 현상으로 설명합니다.\n② 제어판 → 프로그램 추가/제거(프로그램 및 기능)에서 설치된 리니지를 제거합니다.\n③ 리니지가 설치된 폴더(기본 경로 C:\\Program Files\\plaync\\lineage)를 파일 탐색기에서 찾아 삭제합니다.",
       "**2단계 - 클라이언트 다시 내려받아 설치 (NCSOFT 공식 안내):**\n① 공식 홈페이지에서 클라이언트를 새로 내려받아 설치합니다.",
       "**3단계 - 그래도 안 되면 문의 (NCSOFT 공식 안내):**\n① 재설치 후에도 실행이 어려우면 고객센터 1:1 문의를 이용하라고 안내합니다."
     ],
@@ -7339,7 +7538,8 @@ const gameErrors = [
     solutions: [
       "**1단계 - Roblox 서비스 상태 확인 (제3자 가이드 안내):**\n① status.roblox.com에서 현재 장애가 있는지 확인합니다.\n② 장애가 표시되면 PC 쪽에서 할 수 있는 것이 없으니 잠시 뒤 다시 접속합니다.",
       "**2단계 - 연결 환경 점검 (제3자 가이드 안내):**\n① 공유기·인터넷 연결을 다시 시작합니다. 가능하면 유선으로 연결하고 대용량 다운로드를 멈춥니다.\n② VPN을 쓰고 있다면 끄고 다시 접속합니다.",
-      "**3단계 - 클라이언트 업데이트·재설치 (제3자 가이드 안내):**\n① 위 방법으로 해결되지 않으면 Roblox를 최신 버전으로 업데이트하거나 제거 후 다시 설치합니다."
+      "**3단계 - 클라이언트 업데이트·재설치 (제3자 가이드 안내):**\n① 위 방법으로 해결되지 않으면 Roblox를 최신 버전으로 업데이트하거나 제거 후 다시 설치합니다.",
+      "**4단계 - Roblox 공통 점검 (Roblox 공식 오류 코드 안내):**\n① 이 코드는 2026-12-24 확인한 Roblox 공식 오류 코드 목록에 없습니다. 아래는 그 목록 글의 공통 안내입니다.\n② 인터넷 속도 4~8Mb/s 이상과 최소 사양을 확인합니다. 가상 머신·클라우드 PC는 지원하지 않습니다.\n③ 백신이나 다른 프로그램의 충돌을 확인하고, 계속되면 Roblox 지원팀에 문의합니다."
     ],
     communityReports: [
       { summary: "robloxdatabase.com의 Roblox 오류 코드 목록(제3자 사이트). 529를 서비스 영역의 흔한 오류로 분류하고 서버 상태 확인을 먼저 권합니다. 공식 문서는 아닙니다.", url: "https://robloxdatabase.com/guides/roblox-error-codes-list/" }
@@ -7357,12 +7557,14 @@ const gameErrors = [
     overview: "Roblox 공식 지원 문서에서 이 코드를 정의한 페이지는 확인되지 않았습니다. 제3자 가이드(robloxdatabase.com)는 이동하려는 장소가 존재하지 않아 텔레포트가 실패한 오류로 분류하고, 다른 가이드는 대상 장소의 접근 제한으로 설명해 설명이 엇갈립니다. 어느 쪽이든 PC보다 이동 대상 경험의 상태와 관련이 있는 것으로 보고됩니다.",
     causes: [
       "이동하려는 장소가 삭제되었거나 비공개이거나 접근이 제한된 경우 (제3자 설명, 가이드마다 다름)",
-      "경험 제작자의 이동 설정 문제 (문서 외 일반 해석)"
+      "경험 제작자의 이동 설정 문제 (문서 외 일반 해석)",
+      "게임 제작자가 시작 장소가 아닌 곳의 직접 입장을 제한해 둔 경우 (Roblox 개발자 문서에 접근 제어 설정이 있음. 단, 문서에 코드 773은 나오지 않음)"
     ],
     solutions: [
       "**1단계 - 다른 경험은 되는지 구분 (문서 외 일반 점검):**\n① 같은 경험에 다시 접속해 보고, 다른 경험은 정상적으로 이동되는지 확인합니다.\n② 특정 경험에서만 반복되면 PC 문제가 아니라 그 경험의 문제일 가능성이 큽니다.",
       "**2단계 - 경험 제작자 또는 Roblox 지원에 알리기 (문서 외 일반 점검):**\n① 경험 이름, 오류 코드 773, 이동하려던 위치를 적어 해당 경험의 제작자 또는 Roblox 고객지원에 알립니다.",
-      "**3단계 - 클라이언트 업데이트 (제3자 가이드 안내):**\n① 다른 경험에서도 반복되면 Roblox를 최신 버전으로 업데이트하거나 재설치합니다."
+      "**3단계 - 클라이언트 업데이트 (제3자 가이드 안내):**\n① 다른 경험에서도 반복되면 Roblox를 최신 버전으로 업데이트하거나 재설치합니다.",
+      "**4단계 - Roblox 공통 점검 (Roblox 공식 오류 코드 안내):**\n① 이 코드는 2026-12-24 확인한 Roblox 공식 오류 코드 목록에 없습니다. 아래는 그 목록 글의 공통 안내입니다.\n② 인터넷 속도 4~8Mb/s 이상과 최소 사양을 확인합니다. 가상 머신·클라우드 PC는 지원하지 않습니다.\n③ 백신이나 다른 프로그램의 충돌을 확인하고, 계속되면 Roblox 지원팀에 문의합니다."
     ],
     communityReports: [
       { summary: "robloxdatabase.com의 Roblox 오류 코드 목록(제3자 사이트). 773을 텔레포트 분류로 두고 이동 대상 장소가 존재하지 않아 실패한 것으로 설명합니다. 공식 문서는 아닙니다.", url: "https://robloxdatabase.com/guides/roblox-error-codes-list/" }
@@ -7389,7 +7591,8 @@ const gameErrors = [
       "**2단계 - 다른 경험에서도 나오는지 구분 (문서 외 일반 점검):**\n① 다른 경험에는 정상 접속되는데 한 경험에서만 반복되면, PC보다 그 경험의 문제일 수 있습니다. 경험 이름과 함께 제작자나 Roblox 고객지원에 알리세요.\n② 모든 경험에서 나오면 아래 3~5단계로 이어서 점검합니다.",
       "**3단계 - 연결 환경 점검 (제3자 가이드 안내):**\n① 공유기를 약 30초 껐다 켜고, 가능하면 유선으로 연결하며 다른 기기의 대용량 다운로드를 멈춥니다.\n② VPN·프록시를 끄고 다시 접속합니다.",
       "**4단계 - 방화벽·캐시 점검 (제3자 가이드 안내):**\n① Windows 보안 → 방화벽 및 네트워크 보호 → 앱 허용에서 Roblox가 개인·공용 네트워크에 허용되어 있는지 확인합니다.\n② Roblox를 종료한 뒤 Win+R에 %localappdata%\\Temp 를 입력하고, 그 안의 Roblox 폴더를 삭제한 다음 다시 실행합니다.",
-      "**5단계 - 클라이언트 정리와 재설치 (제3자 가이드 안내):**\n① 변형된 클라이언트나 Roblox 관련 브라우저 확장 프로그램을 쓰고 있다면 끄고, 웹사이트용 Player와 Microsoft Store판을 동시에 실행하지 않습니다.\n② 그래도 반복되면 Roblox를 제거한 뒤 roblox.com에서 최신 버전을 다시 설치합니다.\n③ 계속되면 Roblox 고객지원에 사용자 이름, 기기·OS, 정확한 오류 문구, 발생 직전 상황을 알려 문의합니다."
+      "**5단계 - 클라이언트 정리와 재설치 (제3자 가이드 안내):**\n① 변형된 클라이언트나 Roblox 관련 브라우저 확장 프로그램을 쓰고 있다면 끄고, 웹사이트용 Player와 Microsoft Store판을 동시에 실행하지 않습니다.\n② 그래도 반복되면 Roblox를 제거한 뒤 roblox.com에서 최신 버전을 다시 설치합니다.\n③ 계속되면 Roblox 고객지원에 사용자 이름, 기기·OS, 정확한 오류 문구, 발생 직전 상황을 알려 문의합니다.",
+      "**6단계 - Roblox 공통 점검 (Roblox 공식 오류 코드 안내):**\n① 이 코드는 2026-12-24 확인한 Roblox 공식 오류 코드 목록에 없습니다. 아래는 그 목록 글의 공통 안내입니다.\n② 인터넷 속도 4~8Mb/s 이상과 최소 사양을 확인합니다. 가상 머신·클라우드 PC는 지원하지 않습니다.\n③ 백신이나 다른 프로그램의 충돌을 확인하고, 계속되면 Roblox 지원팀에 문의합니다."
     ],
     communityReports: [
       { summary: "gHacks: Roblox Error Code 262 ('There Was a Problem Sending Data') 해결 방법(기술 매체, 공식 문서 아님). 262를 클라이언트가 게임 서버로 데이터를 보내지 못한 연결 오류로 설명하며 정지·해킹과는 무관하다고 안내합니다.", url: "https://www.ghacks.net/2023/08/07/what-is-roblox-error-262-there-was-a-problem-sending-data/" }
@@ -7511,6 +7714,357 @@ const gameErrors = [
     keywords: ["구글 플레이 게임즈 PC 설치 안됨", "Google Play Games PC 요구사항", "플레이 게임즈 PC 사양", "PC용 구글 플레이 게임즈 가상화"],
     lastUpdated: "2026-11-23"
   },
+  {
+    id: "genshin-error-9908",
+    game: "원신",
+    category: "설치/다운로드",
+    errorCode: "9908",
+    title: "오류 코드 9908 - 리소스 파일 다운로드 실패·네트워크 오류",
+    overview: "게임 파일을 내려받는 중에 네트워크 문제나 손상된 데이터 때문에 실패할 때의 코드라고 HoYoverse 고객센터가 설명합니다. 2020년 PC 공식 FAQ에는 같은 문구가 -9908로 적혀 있습니다.",
+    causes: ["네트워크 연결이 불안정한 경우", "내려받은 게임 데이터가 손상된 경우"],
+    solutions: ["**1단계 - 네트워크 확인 (HoYoverse 고객센터 문서):**\n① 공유기를 다시 시작합니다.\n② 모바일 기기라면 Wi-Fi와 모바일 데이터를 바꿔 가며 확인합니다.", "**2단계 - 런처에서 복구 (HoYoverse 고객센터 문서):**\n① 런처의 '게임 시작' 버튼 옆 버튼을 누릅니다.\n② 'Repair Now'(복구)를 실행하고 끝날 때까지 기다립니다.", "**3단계 - 게임 다시 설치 (HoYoverse 고객센터 문서):**\n① 복구로 해결되지 않으면 게임을 완전히 삭제한 뒤 다시 설치합니다.\n② 다시 내려받는 용량이 크므로 저장 공간을 먼저 확인합니다(문서 외)."],
+    officialSource: {"title": "HoYoverse 고객센터: 자주 발생하는 게임 오류와 오류 코드", "url": "https://support.hoyoverse.com/hc/en-us/articles/52089434317593-How-do-I-fix-common-game-errors-and-error-codes"},
+    keywords: ["원신 9908", "원신 오류코드 9908", "원신 -9908", "원신 리소스 다운로드 실패", "genshin 9908"],
+    lastUpdated: "2026-12-24"
+  },
+  {
+    id: "genshin-error-9041",
+    game: "원신",
+    category: "설치/다운로드",
+    errorCode: "9041",
+    title: "오류 코드 9041 - 다운로드가 중간에 끊김",
+    overview: "다운로드 과정이 중간에 끊겼을 때의 코드라고 HoYoverse 고객센터가 설명합니다.",
+    causes: ["VPN·프록시·네트워크 가속 프로그램이 끼어드는 경우", "내려받은 파일이 손상된 경우"],
+    solutions: ["**1단계 - VPN·프록시·가속 프로그램 끄기 (HoYoverse 고객센터 문서):**\n① VPN, 프록시, 네트워크 가속(부스터) 프로그램을 모두 끕니다.", "**2단계 - 파일 검사 (HoYoverse 고객센터 문서):**\n① 런처의 복구 또는 파일 무결성 검사 기능을 실행합니다.", "**3단계 - 다시 내려받기 (HoYoverse 고객센터 문서):**\n① 런처를 다시 시작하고 다운로드를 다시 시도합니다."],
+    officialSource: {"title": "HoYoverse 고객센터: 자주 발생하는 게임 오류와 오류 코드", "url": "https://support.hoyoverse.com/hc/en-us/articles/52089434317593-How-do-I-fix-common-game-errors-and-error-codes"},
+    keywords: ["원신 9041", "원신 오류코드 9041", "원신 다운로드 실패", "genshin 9041"],
+    lastUpdated: "2026-12-24"
+  },
+  {
+    id: "genshin-error-9001",
+    game: "원신",
+    category: "설치/다운로드",
+    errorCode: "9001",
+    title: "오류 코드 9001 - PC 런처 다운로드 실패",
+    overview: "PC에서 런처로 내려받는 중에 발생하는 코드라고 HoYoverse 고객센터가 설명합니다.",
+    causes: ["런처 상태 파일에 문제가 있는 경우(문서의 조치 방향 기준 해석)"],
+    solutions: ["**1단계 - 공식 복구 도구 실행 (HoYoverse 고객센터 문서):**\n① 런처를 종료합니다.\n② 공식 문서에 있는 런처 상태 복구 실행 파일을 내려받아 실행합니다. 파일은 아래 참고 자료의 공식 문서에서 직접 받으세요.\n③ 실행이 끝나면 런처를 다시 열어 확인합니다.", "**2단계 - Epic Games 런처로 설치한 경우 (HoYoverse 고객센터 문서):**\n① Win+R을 누르고 %appdata%\\Cognosphere\\HYP\\standalone\\1_3\\hk4e_global\\8fANlj5K7I 를 입력합니다.\n② 그 폴더 안의 파일을 모두 삭제합니다. 걱정되면 먼저 다른 곳에 복사해 둡니다(문서 외).\n③ 런처를 다시 시작합니다.", "**3단계 - 공식 런처를 쓰는 경우 (HoYoverse 고객센터 문서):**\n① 해결되지 않으면 고객센터에 문의합니다."],
+    officialSource: {"title": "HoYoverse 고객센터: 자주 발생하는 게임 오류와 오류 코드", "url": "https://support.hoyoverse.com/hc/en-us/articles/52089434317593-How-do-I-fix-common-game-errors-and-error-codes"},
+    keywords: ["원신 9001", "원신 오류코드 9001", "원신 런처 다운로드 오류", "genshin 9001"],
+    lastUpdated: "2026-12-24"
+  },
+  {
+    id: "genshin-error-4214",
+    game: "원신",
+    category: "접속/네트워크",
+    errorCode: "4214",
+    title: "오류 코드 4214 - 서버에 접속할 수 없음",
+    overview: "내 기기에서 서버로의 연결이 실패했을 때의 코드라고 HoYoverse 고객센터가 설명합니다.",
+    causes: ["공유기 상태나 설정 문제", "모바일 데이터 연결 문제"],
+    solutions: ["**1단계 - 공유기 다시 시작 (HoYoverse 고객센터 문서):**\n① Wi-Fi를 쓴다면 공유기를 다시 시작합니다.\n② 모바일 데이터라면 비행기 모드를 켰다 끄거나 기기를 다시 시작합니다.", "**2단계 - 공유기 초기화와 업데이트 (HoYoverse 고객센터 문서):**\n① 1단계로 안 되면 공유기 공장 초기화와 최신 펌웨어 업데이트를 검토합니다.\n② 초기화하면 와이파이 이름·비밀번호와 인터넷 설정이 지워지므로 먼저 적어 둡니다(문서 외)."],
+    officialSource: {"title": "HoYoverse 고객센터: 자주 발생하는 게임 오류와 오류 코드", "url": "https://support.hoyoverse.com/hc/en-us/articles/52089434317593-How-do-I-fix-common-game-errors-and-error-codes"},
+    keywords: ["원신 4214", "원신 오류코드 4214", "원신 서버 접속 불가", "genshin 4214"],
+    lastUpdated: "2026-12-24"
+  },
+  {
+    id: "genshin-error-6001",
+    game: "원신",
+    category: "접속/네트워크",
+    errorCode: "6001",
+    title: "오류 코드 6001 - PC 네트워크 설정이 접속을 방해",
+    overview: "PC의 로컬 네트워크 설정이 게임 접속을 방해할 때의 코드라고 HoYoverse 고객센터가 설명합니다.",
+    causes: ["VPN·프록시 사용", "공유기 연결 상태 문제"],
+    solutions: ["**1단계 - VPN·프록시 끄기 (HoYoverse 고객센터 문서):**\n① 사용 중인 VPN이나 프록시를 끕니다.", "**2단계 - 공유기 재시작 또는 유선 연결 (HoYoverse 고객센터 문서):**\n① 공유기·모뎀을 다시 시작합니다.\n② 가능하면 유선(LAN 케이블) 연결로 바꿔 확인합니다."],
+    officialSource: {"title": "HoYoverse 고객센터: 자주 발생하는 게임 오류와 오류 코드", "url": "https://support.hoyoverse.com/hc/en-us/articles/52089434317593-How-do-I-fix-common-game-errors-and-error-codes"},
+    keywords: ["원신 6001", "원신 오류코드 6001", "원신 네트워크 오류", "genshin 6001"],
+    lastUpdated: "2026-12-24"
+  },
+  {
+    id: "genshin-error-4001",
+    game: "원신",
+    category: "실행/크래시",
+    errorCode: "10251-4001 · 10151-4001",
+    title: "오류 코드 4001 - PC 클라이언트 구성 요소·네트워크 오류",
+    overview: "HoYoverse 고객센터는 10251-4001을 게임 클라이언트 구성 요소 문제로, 10151-4001을 일반적인 네트워크 연결 오류로 설명하며 같은 해결 단계를 안내합니다.",
+    causes: ["게임 클라이언트 구성 요소 문제(10251-4001)", "네트워크 연결 문제(10151-4001)"],
+    solutions: ["**1단계 - 백신 잠시 끄기 (HoYoverse 고객센터 문서):**\n① 사용 중인 백신의 실시간 감시를 잠시 끕니다.\n② 게임을 실행해 증상이 사라지는지 확인합니다.\n③ 점검이 끝나면 백신의 실시간 감시를 다시 켭니다.", "**2단계 - 그래픽 드라이버 깨끗이 설치 (HoYoverse 고객센터 문서):**\n① 그래픽 드라이버를 클린 설치합니다.", "**3단계 - 다시 시작 (HoYoverse 고객센터 문서):**\n① 게임 클라이언트를 종료하고 컴퓨터를 다시 시작한 뒤 실행합니다."],
+    officialSource: {"title": "HoYoverse 고객센터: 자주 발생하는 게임 오류와 오류 코드", "url": "https://support.hoyoverse.com/hc/en-us/articles/52089434317593-How-do-I-fix-common-game-errors-and-error-codes"},
+    keywords: ["원신 4001", "원신 10251-4001", "원신 10151-4001", "원신 오류코드 4001", "genshin 4001"],
+    lastUpdated: "2026-12-24"
+  },
+  {
+    id: "genshin-error-mhypbase",
+    game: "원신",
+    category: "실행/설치",
+    errorCode: "1,107,126 (mhypbase.dll)",
+    title: "mhypbase.dll 오류 - 필수 파일이 없거나 백신에 격리됨",
+    overview: "필요한 파일이 없거나 백신이 격리했을 때 나타난다고 HoYoverse 고객센터가 설명합니다.",
+    causes: ["백신이 mhypbase.dll을 격리한 경우", "설치 파일이 누락·손상된 경우"],
+    solutions: ["**1단계 - 런처에서 복구 (HoYoverse 고객센터 문서):**\n① HoYoPlay 런처에서 'Repair Now'(복구)를 실행합니다.", "**2단계 - 백신 격리 목록 확인 (HoYoverse 고객센터 문서):**\n① 백신의 격리(검역) 목록에서 mhypbase.dll을 찾습니다.\n② 있으면 복원하고 예외 등록(화이트리스트)을 합니다.\n③ 공식 런처로 설치한 게임일 때만 진행합니다(문서 외).", "**3단계 - 런처 재설치 (HoYoverse 고객센터 문서):**\n① 계속되면 HoYoPlay 런처를 다시 설치합니다."],
+    officialSource: {"title": "HoYoverse 고객센터: 자주 발생하는 게임 오류와 오류 코드", "url": "https://support.hoyoverse.com/hc/en-us/articles/52089434317593-How-do-I-fix-common-game-errors-and-error-codes"},
+    keywords: ["원신 mhypbase.dll", "원신 mhypbase 오류", "원신 1107 오류", "mhypbase.dll"],
+    lastUpdated: "2026-12-24"
+  },
+  {
+    id: "genshin-error-1-4-1114",
+    game: "원신",
+    category: "실행/크래시",
+    errorCode: "1 · 4 · 1114",
+    title: "오류 코드 1·4·1114 - PC에서 게임이 실행되지 않음",
+    overview: "클라이언트 구성 요소가 비정상적으로 동작할 때 나타나는 코드라고 HoYoverse 고객센터가 설명합니다.",
+    causes: ["백신 프로그램의 간섭", "Windows 시스템 파일 문제"],
+    solutions: ["**1단계 - 백신 끄고 확인 (HoYoverse 고객센터 문서):**\n① 백신의 실시간 감시를 잠시 끄고 게임을 실행합니다.\n② 확인이 끝나면 반드시 다시 켭니다(문서 외).", "**2단계 - Windows 기본 복구 도구 (HoYoverse 고객센터 문서):**\n① Windows에 들어 있는 기본 도구로 시스템 복구를 시도합니다.\n② 명령 프롬프트(관리자)에서 sfc /scannow 를 실행하는 방법이 대표적입니다(문서 외).", "**3단계 - 마지막 수단 (HoYoverse 고객센터 문서):**\n① 문서는 그래도 계속되면 PC 하드웨어에 맞춰 Windows를 새로 설치하라고 안내합니다.\n② 자료가 지워질 수 있으므로 먼저 백업하고, 그 전에 고객센터에 문의하는 것을 권합니다(문서 외)."],
+    officialSource: {"title": "HoYoverse 고객센터: 자주 발생하는 게임 오류와 오류 코드", "url": "https://support.hoyoverse.com/hc/en-us/articles/52089434317593-How-do-I-fix-common-game-errors-and-error-codes"},
+    keywords: ["원신 1114", "원신 오류코드 1114", "원신 실행 안됨 오류 4", "genshin error 1114"],
+    lastUpdated: "2026-12-24"
+  },
+  {
+    id: "genshin-error-vcredist",
+    game: "원신",
+    category: "실행/설치",
+    errorCode: "0xc000007b · MSVCP140.dll",
+    title: "0xc000007b·MSVCP140.dll 오류 - 실행 구성 요소 누락",
+    overview: "게임 실행 시 0xc000007b 또는 MSVCP140.dll을 찾을 수 없다는 메시지가 뜨는 경우입니다. 2020년에 게시된 PC 공식 FAQ의 안내라, 지금 런처에서는 파일 위치가 다를 수 있습니다.",
+    causes: ["Visual C++ 재배포 패키지가 없거나 손상된 경우"],
+    solutions: ["**1단계 - 설치 폴더의 구성 요소 설치 (원신 PC FAQ):**\n① 런처 설치 폴더에서 vcredist2013_x64.exe를 찾아 두 번 클릭해 설치합니다.\n② 파일이 없으면 2단계로 넘어갑니다(문서 외).", "**2단계 - 최신 Visual C++ 설치 (원신 PC FAQ):**\n① Microsoft 공식 사이트에서 최신 VC_redist.x64.exe를 내려받아 설치합니다.\n② 컴퓨터를 다시 시작하고 게임을 실행합니다."],
+    officialSource: {"title": "원신 공식 FAQ 요약(PC 버전, 2020년 게시)", "url": "https://genshin.hoyoverse.com/en/news/detail/103713"},
+    keywords: ["원신 0xc000007b", "원신 MSVCP140.dll", "원신 실행 오류 dll"],
+    lastUpdated: "2026-12-24"
+  },
+  {
+    id: "epic-is-0009",
+    game: "에픽게임즈 런처",
+    category: "설치/업데이트",
+    errorCode: "IS-0009",
+    title: "IS-0009 - 매니페스트를 불러오지 못해 설치·실행이 안 됨",
+    overview: "파일이 손상되었거나 잘못되어 런처에서 게임을 내려받을 수 없을 때 발생한다고 Epic Games 도움말이 설명합니다. 아래 순서는 설치한 게임을 모두 지우는 방법이므로, 시작하기 전에 저장 데이터를 백업하고 다시 내려받을 용량을 확인하세요(문서 외).",
+    causes: ["런처의 설치 정보(매니페스트)나 게임 파일이 손상된 경우"],
+    solutions: ["**1단계 - 설치 폴더 위치 열어 두기 (Epic Games 도움말):**\n① 런처의 라이브러리에서 오류가 나는 게임 옆 점 세 개를 누르고 '관리'를 선택합니다.\n② '제거' 옆 폴더 아이콘을 눌러 파일 탐색기를 연 뒤 최소화해 둡니다.", "**2단계 - 설치한 게임 모두 제거 (Epic Games 도움말):**\n① 라이브러리의 게임 타일을 마우스 오른쪽 버튼으로 눌러 '제거'를 선택해 모두 지웁니다.\n② IS-0009가 떠서 지워지지 않는 게임은 건너뛰고 나머지를 먼저 지웁니다.\n③ 화면 오른쪽 아래 트레이의 런처 아이콘을 오른쪽 클릭해 '종료'합니다.", "**3단계 - 남은 게임 폴더 삭제 (Epic Games 도움말):**\n① 열어 둔 파일 탐색기에서 위쪽 화살표를 눌러 상위 폴더로 이동합니다.\n② 그 안의 게임 폴더를 모두 삭제합니다. 에픽 게임 폴더가 맞는지 확인하고 지웁니다(문서 외).", "**4단계 - Manifests 폴더 삭제 후 다시 설치 (Epic Games 도움말):**\n① C:\\ProgramData\\Epic\\EpicGamesLauncher\\Data\\ 로 이동합니다. ProgramData가 안 보이면 '보기 > 표시 > 숨긴 항목'을 켭니다.\n② Manifests 폴더를 삭제합니다.\n③ 런처를 다시 시작하고 게임을 다시 설치합니다."],
+    officialSource: {"title": "Epic Games 도움말: IS-0009", "url": "https://www.epicgames.com/help/epic-games-store-c-32735058/error-messages-c-37477814/is-0009-manifest-failed-to-load-error-in-the-epic-games-launcher-a11960797"},
+    keywords: ["에픽게임즈 IS-0009", "에픽 IS-0009", "에픽 오류 IS-0009", "is-0009"],
+    lastUpdated: "2026-12-24"
+  },
+  {
+    id: "epic-is-0003",
+    game: "에픽게임즈 런처",
+    category: "설치/업데이트",
+    errorCode: "IS-0003",
+    title: "IS-0003 - 디렉터리를 만들 수 없어 설치 실패",
+    overview: "설치에 실패하며 디렉터리를 만들 수 없다고 표시되는 오류입니다.",
+    causes: ["공식 문서가 원인을 따로 밝히지 않았습니다. 문서의 점검 순서는 런처 캐시, 런처 설치 상태, 그래픽 드라이버, Windows 파일, 백신 쪽을 차례로 확인합니다."],
+    solutions: ["**1단계 - 관리자 권한으로 실행 (Epic Games 도움말):**\n① 런처를 관리자 권한으로 실행해 다시 시도합니다.", "**2단계 - 런처 캐시 삭제 (Epic Games 도움말):**\n① 에픽게임즈 런처를 완전히 종료합니다.\n② 런처의 캐시를 삭제합니다. 캐시 폴더 위치는 아래 공식 글에서 확인합니다.", "**3단계 - 런처 다시 설치 (Epic Games 도움말):**\n① 에픽게임즈 런처를 삭제한 뒤 공식 사이트에서 받아 다시 설치합니다.", "**4단계 - 그래픽 드라이버 업데이트 (Epic Games 도움말):**\n① 그래픽 드라이버를 최신 버전으로 업데이트합니다.", "**5단계 - Windows 파일 검사 (Epic Games 도움말):**\n① Windows 시스템 파일 검사를 실행합니다.", "**6단계 - 백신 확인 (Epic Games 도움말):**\n① 백신이 런처나 설치 파일을 막고 있지 않은지 확인합니다.", "**7단계 - Windows 업데이트 (Epic Games 도움말):**\n① Windows 업데이트를 모두 적용한 뒤 다시 시도합니다."],
+    officialSource: {"title": "Epic Games 도움말: IS-0003", "url": "https://www.epicgames.com/help/epic-games-store-c-32735058/error-messages-c-37477814/is-0003-a23206503"},
+    keywords: ["에픽게임즈 IS-0003", "에픽 IS-0003", "에픽 오류 IS-0003", "is-0003"],
+    lastUpdated: "2026-12-24"
+  },
+  {
+    id: "epic-ii-e1003",
+    game: "에픽게임즈 런처",
+    category: "설치/업데이트",
+    errorCode: "II-E1003",
+    title: "II-E1003 - 설치 실패",
+    overview: "설치에 실패할 때 표시되는 오류입니다.",
+    causes: ["공식 문서가 원인을 따로 밝히지 않았습니다. 문서의 점검 순서는 런처 캐시, 런처 설치 상태, 그래픽 드라이버, Windows 파일, 백신 쪽을 차례로 확인합니다."],
+    solutions: ["**1단계 - 저장 공간 확인 (Epic Games 도움말):**\n① 설치할 드라이브에 여유 공간이 충분한지 확인합니다.", "**2단계 - 관리자 권한으로 실행 (Epic Games 도움말):**\n① 런처를 관리자 권한으로 실행해 다시 시도합니다.", "**3단계 - 런처 캐시 삭제 (Epic Games 도움말):**\n① 에픽게임즈 런처를 완전히 종료합니다.\n② 런처의 캐시를 삭제합니다. 캐시 폴더 위치는 아래 공식 글에서 확인합니다.", "**4단계 - 런처 다시 설치 (Epic Games 도움말):**\n① 에픽게임즈 런처를 삭제한 뒤 공식 사이트에서 받아 다시 설치합니다.", "**5단계 - 그래픽 드라이버 업데이트 (Epic Games 도움말):**\n① 그래픽 드라이버를 최신 버전으로 업데이트합니다.", "**6단계 - Windows 파일 검사 (Epic Games 도움말):**\n① Windows 시스템 파일 검사를 실행합니다.", "**7단계 - 백신 확인 (Epic Games 도움말):**\n① 백신이 런처나 설치 파일을 막고 있지 않은지 확인합니다.", "**8단계 - Windows 업데이트 (Epic Games 도움말):**\n① Windows 업데이트를 모두 적용한 뒤 다시 시도합니다."],
+    officialSource: {"title": "Epic Games 도움말: II-E1003", "url": "https://www.epicgames.com/help/epic-games-store-c-32735058/error-messages-c-37477814/ii-e1003-a14658945"},
+    keywords: ["에픽게임즈 II-E1003", "에픽 II-E1003", "에픽 오류 II-E1003", "ii-e1003"],
+    lastUpdated: "2026-12-24"
+  },
+  {
+    id: "epic-ls-0006",
+    game: "에픽게임즈 런처",
+    category: "설치/업데이트",
+    errorCode: "LS-0006",
+    title: "LS-0006 - 설치 실패",
+    overview: "설치에 실패할 때 표시되는 오류입니다.",
+    causes: ["공식 문서가 원인을 따로 밝히지 않았습니다. 문서의 점검 순서는 런처 캐시, 런처 설치 상태, 그래픽 드라이버, Windows 파일, 백신 쪽을 차례로 확인합니다."],
+    solutions: ["**1단계 - 런처 캐시 삭제 (Epic Games 도움말):**\n① 에픽게임즈 런처를 완전히 종료합니다.\n② 런처의 캐시를 삭제합니다. 캐시 폴더 위치는 아래 공식 글에서 확인합니다.", "**2단계 - 런처 다시 설치 (Epic Games 도움말):**\n① 에픽게임즈 런처를 삭제한 뒤 공식 사이트에서 받아 다시 설치합니다.", "**3단계 - 관리자 권한으로 실행 (Epic Games 도움말):**\n① 런처를 관리자 권한으로 실행해 다시 시도합니다.", "**4단계 - 그래픽 드라이버 업데이트 (Epic Games 도움말):**\n① 그래픽 드라이버를 최신 버전으로 업데이트합니다.", "**5단계 - Windows 파일 검사 (Epic Games 도움말):**\n① Windows 시스템 파일 검사를 실행합니다.", "**6단계 - 백신 확인 (Epic Games 도움말):**\n① 백신이 런처나 설치 파일을 막고 있지 않은지 확인합니다.", "**7단계 - Windows 업데이트 (Epic Games 도움말):**\n① Windows 업데이트를 모두 적용한 뒤 다시 시도합니다."],
+    officialSource: {"title": "Epic Games 도움말: LS-0006", "url": "https://www.epicgames.com/help/epic-games-store-c-32735058/error-messages-c-37477814/ls-0006-a11300977"},
+    keywords: ["에픽게임즈 LS-0006", "에픽 LS-0006", "에픽 오류 LS-0006", "ls-0006"],
+    lastUpdated: "2026-12-24"
+  },
+  {
+    id: "epic-ii-e1004",
+    game: "에픽게임즈 런처",
+    category: "설치/업데이트",
+    errorCode: "II-E1004",
+    title: "II-E1004 - 지원되지 않는 운영체제",
+    overview: "지원되지 않는 운영체제라고 표시되는 오류입니다.",
+    causes: ["PC가 최소 사양에 못 미치거나 지원되지 않는 운영체제를 쓰는 경우"],
+    solutions: ["**1단계 - Windows 버전 확인 (Epic Games 도움말):**\n① Windows 10 64비트 이상인지 확인합니다.", "**2단계 - 운영체제 업그레이드 후 재시도 (Epic Games 도움말):**\n① 조건에 맞지 않으면 지원되는 운영체제로 업그레이드한 뒤 다시 시도합니다.", "**3단계 - 지원팀 문의 (Epic Games 도움말):**\n① 계속되면 Epic Games 지원팀에 문의합니다."],
+    officialSource: {"title": "Epic Games 도움말: II-E1004", "url": "https://www.epicgames.com/help/epic-games-store-c-32735058/error-messages-c-37477814/ii-e1004-a18109284"},
+    keywords: ["에픽게임즈 II-E1004", "에픽 II-E1004", "에픽 오류 II-E1004", "ii-e1004"],
+    lastUpdated: "2026-12-24"
+  },
+  {
+    id: "epic-ls-0009",
+    game: "에픽게임즈 런처",
+    category: "실행/런처",
+    errorCode: "LS-0009",
+    title: "LS-0009 - 게임이 설치되지 않았다고 나옴",
+    overview: "설치되지 않은 게임을 실행하려 할 때 나타난다고 Epic Games 도움말이 설명합니다.",
+    causes: ["런처가 게임이 설치되지 않은 것으로 인식하는 경우", "게임 파일을 직접 옮기거나 수정한 경우"],
+    solutions: ["**1단계 - 라이브러리 표시 확인 (Epic Games 도움말):**\n① 런처의 라이브러리에서 해당 게임에 '실행'이라고 표시되는지 확인합니다.", "**2단계 - '실행'인데 오류가 나면 (Epic Games 도움말):**\n① 게임 옆 점 세 개 메뉴에서 제거합니다.\n② 런처를 다시 시작한 뒤 게임을 다시 설치합니다.", "**3단계 - '실행'이 아닌 다른 문구라면 (Epic Games 도움말):**\n① 게임 옆 점 세 개 → '관리' → '검사'를 눌러 게임 파일을 검사합니다.\n② 검사가 끝나면 게임을 실행합니다.", "**4단계 - 파일을 직접 옮긴 경우 (Epic Games 도움말):**\n① 설치 후 직접 옮기거나 수정한 게임 파일을 삭제하고 런처에서 다시 내려받습니다."],
+    officialSource: {"title": "Epic Games 도움말: LS-0009", "url": "https://www.epicgames.com/help/epic-games-store-c-32735058/error-messages-c-37477814/ls-0009-a17871869"},
+    keywords: ["에픽게임즈 LS-0009", "에픽 LS-0009", "에픽 오류 LS-0009", "ls-0009"],
+    lastUpdated: "2026-12-24"
+  },
+  {
+    id: "epic-ls-0013",
+    game: "에픽게임즈 런처",
+    category: "실행/런처",
+    errorCode: "LS-0013",
+    title: "LS-0013 - 게임을 실행할 수 없음",
+    overview: "게임을 실행할 수 없다고 표시되는 오류입니다. Epic Games 도움말은 여러 원인 가능성을 함께 안내합니다.",
+    causes: ["게임 파일 손상·누락, 런처 캐시 문제", "백그라운드 프로그램이나 방화벽의 간섭", "지원되지 않는 Windows, 자녀 보호 설정"],
+    solutions: ["**1단계 - 게임 파일 검증 (Epic Games 도움말):**\n① 라이브러리에서 게임 옆 점 세 개 → '관리' → '검사'를 실행합니다.", "**2단계 - 런처 캐시 삭제 (Epic Games 도움말):**\n① 에픽게임즈 런처를 완전히 종료합니다.\n② 런처의 캐시를 삭제합니다. 캐시 폴더 위치는 아래 공식 글에서 확인합니다.", "**3단계 - 런처 업데이트 또는 재설치 (Epic Games 도움말):**\n① 런처를 최신 버전으로 업데이트합니다.\n② 그래도 같으면 런처를 삭제한 뒤 다시 설치합니다.", "**4단계 - 드라이버·방화벽·권한 (Epic Games 도움말):**\n① 그래픽 드라이버를 업데이트합니다.\n② 방화벽과 백신이 게임을 막는지 확인합니다.\n③ 런처를 관리자 권한으로 실행합니다.", "**5단계 - 실행 구성 요소와 Windows (Epic Games 도움말):**\n① DirectX와 Visual C++ 재배포 패키지를 다시 설치합니다.\n② Windows 업데이트를 적용합니다.", "**6단계 - 그래도 안 되면 (Epic Games 도움말):**\n① 백그라운드 프로그램을 종료합니다.\n② 자녀 보호 설정을 확인합니다.\n③ Windows 시스템 파일 검사 후 게임을 다시 설치합니다."],
+    officialSource: {"title": "Epic Games 도움말: LS-0013", "url": "https://www.epicgames.com/help/epic-games-store-c-32735058/error-messages-c-37477814/ls-0013-a10628872"},
+    keywords: ["에픽게임즈 LS-0013", "에픽 LS-0013", "에픽 오류 LS-0013", "ls-0013"],
+    lastUpdated: "2026-12-24"
+  },
+  {
+    id: "epic-ls-0026",
+    game: "에픽게임즈 런처",
+    category: "실행/런처",
+    errorCode: "LS-0026",
+    title: "LS-0026 - 에픽게임즈 런처 시작 실패",
+    overview: "런처 시작에 실패할 때 표시되는 오류입니다.",
+    causes: ["공식 문서가 원인을 따로 밝히지 않았습니다. 문서의 점검 순서는 런처 캐시, 런처 설치 상태, 그래픽 드라이버, Windows 파일, 백신 쪽을 차례로 확인합니다."],
+    solutions: ["**1단계 - 웹 캐시 삭제 (Epic Games 도움말):**\n① 런처를 완전히 종료합니다.\n② 런처의 웹 캐시를 삭제합니다. 폴더 위치는 아래 공식 글에서 확인합니다.", "**2단계 - 런처 다시 설치 (Epic Games 도움말):**\n① 에픽게임즈 런처를 삭제한 뒤 공식 사이트에서 받아 다시 설치합니다.", "**3단계 - 관리자 권한으로 실행 (Epic Games 도움말):**\n① 런처를 관리자 권한으로 실행해 다시 시도합니다.", "**4단계 - 그래픽 드라이버 업데이트 (Epic Games 도움말):**\n① 그래픽 드라이버를 최신 버전으로 업데이트합니다.", "**5단계 - Windows 파일 검사 (Epic Games 도움말):**\n① Windows 시스템 파일 검사를 실행합니다.", "**6단계 - 백신 확인 (Epic Games 도움말):**\n① 백신이 런처나 설치 파일을 막고 있지 않은지 확인합니다.", "**7단계 - Windows 업데이트 (Epic Games 도움말):**\n① Windows 업데이트를 모두 적용한 뒤 다시 시도합니다."],
+    officialSource: {"title": "Epic Games 도움말: LS-0026", "url": "https://www.epicgames.com/help/epic-games-store-c-32735058/error-messages-c-37477814/ls-0026-a15927911"},
+    keywords: ["에픽게임즈 LS-0026", "에픽 LS-0026", "에픽 오류 LS-0026", "ls-0026"],
+    lastUpdated: "2026-12-24"
+  },
+  {
+    id: "epic-ls-0002",
+    game: "에픽게임즈 런처",
+    category: "실행/런처",
+    errorCode: "LS-0002",
+    title: "LS-0002 - 잘못된 런처 버전 작동 중",
+    overview: "잘못된 버전의 런처가 실행 중일 때 표시되는 오류입니다.",
+    causes: ["이전 버전의 런처가 실행 중인 경우"],
+    solutions: ["**1단계 - 런처 다시 실행 (Epic Games 도움말):**\n① 런처를 완전히 종료한 뒤 다시 실행해 업데이트를 확인합니다.", "**2단계 - 업데이트 후 재시도 (Epic Games 도움말):**\n① 업데이트가 끝나면 게임을 다시 실행합니다.", "**3단계 - 지원팀 문의 (Epic Games 도움말):**\n① 계속되면 Epic Games 지원팀에 문의합니다."],
+    officialSource: {"title": "Epic Games 도움말: LS-0002", "url": "https://www.epicgames.com/help/epic-games-store-c-32735058/error-messages-c-37477814/ls-0002-a21411452"},
+    keywords: ["에픽게임즈 LS-0002", "에픽 LS-0002", "에픽 오류 LS-0002", "ls-0002"],
+    lastUpdated: "2026-12-24"
+  },
+  {
+    id: "epic-ls-0003",
+    game: "에픽게임즈 런처",
+    category: "계정/로그인",
+    errorCode: "LS-0003",
+    title: "LS-0003 - 런처에 로그인하지 않음",
+    overview: "에픽게임즈 런처에 로그인하지 않은 상태에서 게임을 실행할 때 나타나는 오류입니다.",
+    causes: ["게임 실행 전에 런처에 로그인하지 않은 경우"],
+    solutions: ["**1단계 - 런처에서 로그인 (Epic Games 도움말):**\n① 에픽게임즈 런처를 실행하고 로그인합니다.", "**2단계 - 라이브러리에서 실행 (Epic Games 도움말):**\n① 라이브러리에서 게임을 선택해 '실행'을 누릅니다. 바탕화면 바로가기 대신 런처에서 실행합니다(문서 외).", "**3단계 - 지원팀 문의 (Epic Games 도움말):**\n① 계속되면 Epic Games 지원팀에 문의합니다."],
+    officialSource: {"title": "Epic Games 도움말: LS-0003", "url": "https://www.epicgames.com/help/epic-games-store-c-32735058/error-messages-c-37477814/ls-0003-a11200324"},
+    keywords: ["에픽게임즈 LS-0003", "에픽 LS-0003", "에픽 오류 LS-0003", "ls-0003"],
+    lastUpdated: "2026-12-24"
+  },
+  {
+    id: "roblox-error-277",
+    game: "로블록스",
+    category: "접속/네트워크",
+    errorCode: "277",
+    title: "오류 코드 277 - 게임 서버와 연결이 끊김",
+    overview: "게임 서버와의 연결이 끊겼으니 다시 연결하고 인터넷을 확인하라고 안내하는 오류입니다.",
+    causes: ["공식 글에 원인 설명은 없고, 연결 점검 순서를 안내합니다."],
+    solutions: ["**1단계 - 연결 확인과 공유기 재시작 (Roblox 공식 도움말):**\n① 다른 사이트가 정상으로 열리는지 확인합니다.\n② 공유기를 다시 시작합니다.", "**2단계 - 방화벽·백신 확인 (Roblox 공식 도움말):**\n① 방화벽과 백신이 Roblox를 막고 있지 않은지 확인합니다.", "**3단계 - 포트 포워딩과 백그라운드 프로그램 (Roblox 공식 도움말):**\n① 필요하면 공유기의 포트 포워딩 설정을 확인합니다. 포트 번호는 아래 공식 글에서 확인합니다.\n② 인터넷을 많이 쓰는 백그라운드 프로그램을 종료합니다.", "**4단계 - 인터넷 업체 문의 (Roblox 공식 도움말):**\n① 계속되면 인터넷 서비스 업체에 문의합니다."],
+    officialSource: {"title": "Roblox 공식 도움말: 오류 코드 277", "url": "https://en.help.roblox.com/hc/en-us/articles/36795858515860"},
+    keywords: ["로블록스 오류코드 277", "로블록스 에러 277", "로블록스 277", "roblox error 277"],
+    lastUpdated: "2026-12-24"
+  },
+  {
+    id: "roblox-error-279",
+    game: "로블록스",
+    category: "접속/네트워크",
+    errorCode: "279 (ID 17)",
+    title: "오류 코드 279 - 게임에 연결하지 못함",
+    overview: "게임에 연결하지 못했을 때 표시되는 오류입니다.",
+    causes: ["공식 글에 원인 설명은 없고, 연결 점검 순서를 안내합니다."],
+    solutions: ["**1단계 - 연결 확인과 공유기 재시작 (Roblox 공식 도움말):**\n① 다른 사이트가 정상으로 열리는지 확인합니다.\n② 공유기를 다시 시작합니다.", "**2단계 - 방화벽·백신 확인 (Roblox 공식 도움말):**\n① 방화벽과 백신이 Roblox를 막고 있지 않은지 확인합니다.", "**3단계 - 포트 포워딩과 백그라운드 프로그램 (Roblox 공식 도움말):**\n① 필요하면 공유기의 포트 포워딩 설정을 확인합니다. 포트 번호는 아래 공식 글에서 확인합니다.\n② 인터넷을 많이 쓰는 백그라운드 프로그램을 종료합니다.", "**4단계 - 인터넷 업체 문의 (Roblox 공식 도움말):**\n① 계속되면 인터넷 서비스 업체에 문의합니다."],
+    officialSource: {"title": "Roblox 공식 도움말: 오류 코드 279 (ID 17)", "url": "https://en.help.roblox.com/hc/en-us/articles/36794291921684"},
+    keywords: ["로블록스 오류코드 279", "로블록스 에러 279", "로블록스 279", "roblox error 279"],
+    lastUpdated: "2026-12-24"
+  },
+  {
+    id: "roblox-error-266",
+    game: "로블록스",
+    category: "접속/네트워크",
+    errorCode: "266",
+    title: "오류 코드 266 - 연결 시간 초과",
+    overview: "연결 시간이 초과되었으니 인터넷을 확인하고 다시 시도하라는 오류입니다.",
+    causes: ["대역폭이 낮거나 인터넷 속도가 느린 경우"],
+    solutions: ["**1단계 - 인터넷 속도 확인 (Roblox 공식 도움말):**\n① 인터넷 속도가 4~8Mb/s 이상인지 확인합니다.", "**2단계 - 연결 확인과 공유기 재시작 (Roblox 공식 도움말):**\n① 다른 사이트가 정상으로 열리는지 확인합니다.\n② 공유기를 다시 시작합니다.", "**3단계 - 방화벽·백신 확인 (Roblox 공식 도움말):**\n① 방화벽과 백신이 Roblox를 막고 있지 않은지 확인합니다.", "**4단계 - 포트 포워딩과 백그라운드 프로그램 (Roblox 공식 도움말):**\n① 필요하면 공유기의 포트 포워딩 설정을 확인합니다. 포트 번호는 아래 공식 글에서 확인합니다.\n② 인터넷을 많이 쓰는 백그라운드 프로그램을 종료합니다.", "**5단계 - 인터넷 업체 문의 (Roblox 공식 도움말):**\n① 계속되면 인터넷 서비스 업체에 문의합니다."],
+    officialSource: {"title": "Roblox 공식 도움말: 오류 코드 266", "url": "https://en.help.roblox.com/hc/en-us/articles/36791931809812"},
+    keywords: ["로블록스 오류코드 266", "로블록스 에러 266", "로블록스 266", "roblox error 266"],
+    lastUpdated: "2026-12-24"
+  },
+  {
+    id: "roblox-error-264",
+    game: "로블록스",
+    category: "접속/네트워크",
+    errorCode: "264",
+    title: "오류 코드 264 - 같은 계정이 다른 기기에서 실행됨",
+    overview: "같은 계정으로 다른 기기에서 체험을 실행했을 때 나타나는 오류입니다.",
+    causes: ["같은 계정이 다른 기기에서 이미 체험을 실행 중인 경우"],
+    solutions: ["**1단계 - 다른 기기에서 종료 (문서 외 일반 점검):**\n① 휴대폰·태블릿·다른 PC에서 실행 중인 Roblox를 종료하고 다시 접속합니다.", "**2단계 - 모르는 접속이라면 (문서 외 일반 점검):**\n① 본인이 쓰지 않은 기기라면 비밀번호를 바꾸고 2단계 인증을 켭니다.", "**3단계 - 연결 확인과 공유기 재시작 (Roblox 공식 도움말):**\n① 다른 사이트가 정상으로 열리는지 확인합니다.\n② 공유기를 다시 시작합니다.", "**4단계 - 방화벽·백신 확인 (Roblox 공식 도움말):**\n① 방화벽과 백신이 Roblox를 막고 있지 않은지 확인합니다.", "**5단계 - 포트 포워딩과 백그라운드 프로그램 (Roblox 공식 도움말):**\n① 필요하면 공유기의 포트 포워딩 설정을 확인합니다. 포트 번호는 아래 공식 글에서 확인합니다.\n② 인터넷을 많이 쓰는 백그라운드 프로그램을 종료합니다.", "**6단계 - 인터넷 업체 문의 (Roblox 공식 도움말):**\n① 계속되면 인터넷 서비스 업체에 문의합니다."],
+    officialSource: {"title": "Roblox 공식 도움말: 오류 코드 264", "url": "https://en.help.roblox.com/hc/en-us/articles/36665660855700"},
+    keywords: ["로블록스 오류코드 264", "로블록스 에러 264", "로블록스 264", "roblox error 264"],
+    lastUpdated: "2026-12-24"
+  },
+  {
+    id: "roblox-error-270",
+    game: "로블록스",
+    category: "접속/네트워크",
+    errorCode: "270",
+    title: "오류 코드 270 - Team Create 연결이 끊김",
+    overview: "Roblox Studio의 Team Create(공동 작업) 연결이 끊겼을 때 나타나는 오류입니다.",
+    causes: ["공식 글에 원인 설명은 없고, 연결 점검 순서를 안내합니다."],
+    solutions: ["**1단계 - 연결 확인과 공유기 재시작 (Roblox 공식 도움말):**\n① 다른 사이트가 정상으로 열리는지 확인합니다.\n② 공유기를 다시 시작합니다.", "**2단계 - 방화벽·백신 확인 (Roblox 공식 도움말):**\n① 방화벽과 백신이 Roblox를 막고 있지 않은지 확인합니다.", "**3단계 - 포트 포워딩과 백그라운드 프로그램 (Roblox 공식 도움말):**\n① 필요하면 공유기의 포트 포워딩 설정을 확인합니다. 포트 번호는 아래 공식 글에서 확인합니다.\n② 인터넷을 많이 쓰는 백그라운드 프로그램을 종료합니다.", "**4단계 - 인터넷 업체 문의 (Roblox 공식 도움말):**\n① 계속되면 인터넷 서비스 업체에 문의합니다."],
+    officialSource: {"title": "Roblox 공식 도움말: 오류 코드 270", "url": "https://en.help.roblox.com/hc/en-us/articles/36674588848276"},
+    keywords: ["로블록스 오류코드 270", "로블록스 에러 270", "로블록스 270", "roblox error 270"],
+    lastUpdated: "2026-12-24"
+  },
+  {
+    id: "roblox-error-524",
+    game: "로블록스",
+    category: "계정/로그인",
+    errorCode: "524",
+    title: "오류 코드 524 - 이 게임에 참가할 권한이 없음",
+    overview: "체험에 참가할 권한이 없다고 표시되는 오류입니다.",
+    causes: ["비공개 서버 초대가 없는 경우", "비공개이거나 제한된 체험, 차단, 연령·지역 제한, 개발자가 정한 참가 조건"],
+    solutions: ["**1단계 - 초대 확인 (Roblox 공식 도움말):**\n① 비공개 서버라면 초대를 받았는지 확인합니다.", "**2단계 - 체험 공개 여부 확인 (Roblox 공식 도움말):**\n① 체험이 공개 상태인지 확인합니다.", "**3단계 - 차단 여부 확인 (Roblox 공식 도움말):**\n① 해당 체험이나 서버에서 차단되지 않았는지 확인합니다.", "**4단계 - 연령·지역 제한 확인 (Roblox 공식 도움말):**\n① 내 계정의 연령·지역 제한에 해당하는지 확인합니다.", "**5단계 - 개발자에게 문의 (Roblox 공식 도움말):**\n① 그래도 모르면 체험 개발자에게 문의합니다."],
+    officialSource: {"title": "Roblox 공식 도움말: 오류 코드 524", "url": "https://en.help.roblox.com/hc/en-us/articles/41933144508180"},
+    keywords: ["로블록스 오류코드 524", "로블록스 에러 524", "로블록스 524", "roblox error 524"],
+    lastUpdated: "2026-12-24"
+  },
+  {
+    id: "roblox-error-267-600",
+    game: "로블록스",
+    category: "계정/로그인",
+    errorCode: "267 · 600",
+    title: "오류 코드 267·600 - 체험에서 차단됨",
+    overview: "체험 개발자가 계정을 차단했을 때 나타나는 코드라고 Roblox 공식 도움말이 설명합니다.",
+    causes: ["체험 개발자가 내 계정을 차단한 경우"],
+    solutions: ["**1단계 - 개발자에게 해제 요청 (Roblox 공식 도움말):**\n① 해당 체험의 개발자에게 차단 해제를 요청합니다.", "**2단계 - Roblox 지원의 한계 (Roblox 공식 도움말):**\n① Roblox 지원은 개발자가 건 차단을 해제할 수 없다고 안내합니다. 차단을 우회하는 프로그램은 계정 제재 위험이 있으니 쓰지 마세요."],
+    officialSource: {"title": "Roblox 공식 도움말: 오류 코드 267", "url": "https://en.help.roblox.com/hc/en-us/articles/39673275045140"},
+    keywords: ["로블록스 오류코드 267", "로블록스 에러 267", "로블록스 267", "roblox error 267", "로블록스 오류코드 600", "로블록스 에러 600", "로블록스 600", "roblox error 600"],
+    lastUpdated: "2026-12-24"
+  },
+  {
+    id: "roblox-failed-to-load-library",
+    game: "로블록스",
+    category: "실행/설치",
+    errorCode: "Failed to Load Library",
+    title: "Failed to Load Library - 라이브러리를 불러오지 못함",
+    overview: "필요한 라이브러리를 불러오지 못해 Roblox가 실행되지 않는 오류입니다.",
+    causes: ["필요한 Windows 시스템 파일(DLL)이 없거나 손상·차단된 경우", "백신·방화벽 간섭", "오래된 드라이버·Windows, 손상된 Roblox 설치"],
+    solutions: ["**1단계 - Roblox 다시 설치 (Roblox 공식 도움말):**\n① 이전 설치 파일을 지우고 다시 설치합니다. 문서는 설치 방식을 바꿔 보는 방법도 안내합니다.", "**2단계 - 시스템 파일 복구 (Roblox 공식 도움말):**\n① 관리자 권한 명령 프롬프트에서 DISM과 SFC 검사를 실행하고 다시 시작합니다.", "**3단계 - Windows N·KN이라면 (Roblox 공식 도움말):**\n① Media Feature Pack을 설치합니다.", "**4단계 - 백신·방화벽 확인 (Roblox 공식 도움말):**\n① 격리 목록과 차단 기록을 확인하고, Roblox를 예외로 등록합니다.", "**5단계 - Windows·그래픽 드라이버 업데이트 (Roblox 공식 도움말):**\n① Windows 업데이트와 그래픽 드라이버를 최신으로 올립니다.", "**6단계 - 마지막 점검 (Roblox 공식 도움말):**\n① 캐시를 삭제하고, 새 로컬 사용자 계정에서 실행해 봅니다.\n② 그래도 같으면 시스템 복원을 검토합니다."],
+    officialSource: {"title": "Roblox 공식 도움말: Failed to Load Library", "url": "https://en.help.roblox.com/hc/en-us/articles/41932984382356"},
+    keywords: ["로블록스 라이브러리 로드 실패", "failed to load library", "roblox failed to load library"],
+    lastUpdated: "2026-12-24"
+  }
 ];
 
 const gameSymptoms = [
@@ -7563,5 +8117,7 @@ const gameBrands = [
   { id: "specialforce", name: "스페셜포스", developer: "드래곤플라이·넷마블", genre: "FPS" },
   { id: "lineageclassic", name: "리니지 클래식", developer: "엔씨소프트", genre: "MMORPG" },
   { id: "roblox", name: "로블록스", developer: "Roblox Corporation", genre: "샌드박스" },
-  { id: "emulator", name: "안드로이드 에뮬레이터", developer: "녹스·블루스택·LDPlayer·Google Play 게임즈", genre: "공통" }
+  { id: "emulator", name: "안드로이드 에뮬레이터", developer: "녹스·블루스택·LDPlayer·Google Play 게임즈", genre: "공통" },
+  { id: "genshin", name: "원신", developer: "HoYoverse", genre: "RPG" },
+  { id: "epic", name: "에픽게임즈 런처", developer: "Epic Games", genre: "런처" }
 ];

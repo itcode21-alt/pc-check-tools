@@ -195,10 +195,10 @@ node scripts/dev-server.mjs   # http://localhost:8811
 
 ## 8. AI 백엔드 (Mac mini)
 
-`ai-service/app.py`가 Mac mini에서 실행되며 `https://ai.itsvc.co.kr`로 노출됩니다. 코드 수정 후 배포:
+`app.py`(비공개 저장소 `itcode21-alt/itsvc-ai-service`)가 Mac mini의 `/Users/pandamini/itsvc-ai-service`에서 실행되며 `https://ai.itsvc.co.kr`로 노출됩니다. 푸시하면 `kr.co.itsvc.ai-service-watch`가 5분 안에 자동 배포하고, 즉시 반영하려면:
 
 ```bash
-git pull && ./ai-service/deploy.sh   # Mac mini에서 직접 실행
+cd /Users/pandamini/itsvc-ai-service && ./deploy.sh   # Mac mini에서 직접 실행(git pull 포함)
 ```
 
 `SYSTEM_PROMPT`와 `strip_hanja()` 후처리(정규식 `[一-鿿]+` 제거)가 모델(qwen 계열)이 한국어 답변에 중국어 한자를 섞어 내는 문제를 막기 위해 들어가 있습니다 — 모델을 교체하거나 프롬프트를 크게 바꾼 뒤에는 실제 한글 답변에 한자가 섞이지 않는지 확인하세요.

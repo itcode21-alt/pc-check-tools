@@ -33,6 +33,27 @@ window.ANALYZER_CASES = (() => {
   add("hwinfo/abrupt-end", "꼬리 행 없이 정상 온도에서 끊긴 로그는 전원 차단 가능성을 알림", "log", "hw_abrupt_en.csv", [
     ["has", /온도·전력이 정상 범위인 채로 로그가 끊겼습니다/], ["not", /정상적으로 종료 저장/],
   ], "HWiNFO");
+  // 이상 패턴 규칙(hwinfo-rules.js). 규칙별 시험은 tests/hwinfo-rules-tests.mjs에 있고, 여기서는 화면에 붙는지만 본다.
+  add("hwinfo/rules-bad", "이상 로그: 백업 안내가 먼저, 부위별 근거 수치와 판단 불가 목록", "log", "hw_rules_bad.csv", [
+    ["has", /HWiNFO 로그 이상 패턴 판정\s*사용 중단·백업부터 할 것/], ["has", /드라이브가 스스로 이상을 보고했습니다/], ["has", /코어와 편차 30\.\d°C/], ["has", /67개 규칙 중 \d+개 판정 가능/], ["has", /이 로그로 확인되지 않는 항목/], ["not", /확정적 신호/], garbled,
+  ], "HWiNFO");
+  add("hwinfo/rules-ok", "정상 로그: 이상 패턴 없음, 하드웨어가 정상이라고 단정하지 않음", "log", "hw_rules_ok.csv", [
+    ["has", /이 로그에서는 이상 패턴이 발견되지 않았습니다/], ["not", /강한 의심|강한 신호 ·|약한 의심/], garbled,
+  ], "HWiNFO");
+  add("hwinfo/rules-timeline", "종합진단에도 같은 판정이 붙음", "timeline", ["hw_rules_bad.csv"], [["has", /HWiNFO 로그 이상 패턴 판정/], ["has", /드라이브가 스스로 이상을 보고했습니다/]]);
+  // CPU 온도는 모델별 제조사 최대 작동 온도(cpu-temps.js)로 판정한다.
+  add("hwinfo/cpu-limit-boost", "한계 95℃인 7600X가 부하 중 95℃: 과열로 단정하지 않음", "log", "hw_cpu_boost_7600x.csv", [
+    ["has", /CPU가 이 모델의 공식 온도 한계까지 올라갔습니다/], ["has", /최대 작동 온도는 95°C/], ["not", /발열이 기준을 넘었습니다/], ["not", /고온이 순간 피크가 아니라/], ["not", /온도 또는 냉각 점검/],
+  ], "HWiNFO");
+  add("hwinfo/cpu-limit-over", "한계 89℃인 7800X3D가 95℃: 한계 초과", "log", "hw_cpu_over_7800x3d.csv", [
+    ["has", /CPU 온도가 이 모델의 공식 한계를 넘었습니다/], ["has", /최대 작동 온도는 89°C/], ["has", /공기 방향도 확인하세요/],
+  ], "HWiNFO");
+  add("hwinfo/cpu-limit-idle-hot", "한계 안쪽이라도 저부하에서 90℃대면 냉각 점검", "log", "hw_cpu_idlehot_14700k.csv", [
+    ["has", /CPU 온도가 이 모델의 공식 한계에 가깝습니다/], ["has", /사용률이 30% 이하인 구간에서도/],
+  ], "HWiNFO");
+  add("hwinfo/cpu-limit-unknown", "표에 없는 CPU는 일반 기준을 쓰고 그 사실을 알림", "log", "hw_cpu_unknown_95.csv", [
+    ["has", /CPU 온도는 모델에 따라 판정이 달라집니다/], ["has", /CPU 발열이 기준을 넘었습니다/],
+  ], "HWiNFO");
   add("hwinfo/heat-per-device", "CPU·GPU·VRM·칩셋이 뜨거우면 부품별로 진단과 조치가 갈림", "log", "hw_hot.csv", [
     ["has", /CPU 발열이 기준을 넘었습니다/], ["has", /그래픽카드 발열이 기준을 넘었습니다/], ["has", /메인보드 전원부\(VRM\) 발열이 기준을 넘었습니다/], ["has", /칩셋\/메인보드 발열이 기준을 넘었습니다/],
     ["has", /공기 방향도 확인하세요/], ["has", /카드 팬 앞을 케이블 뭉치/], ["has", /핫스팟이 코어보다 19°C 높아/], ["not", /SSD 온도가 높게 기록되었습니다/], ["not", /HDD 온도가 높게 기록되었습니다/],
@@ -53,6 +74,15 @@ window.ANALYZER_CASES = (() => {
   ], "HWiNFO");
   add("hwinfo/real-gpu-core-and-hotspot", "실제 로그의 GPU 코어 온도와 핫스팟 열을 각각 사용한다", "log", "hw_ko_real_footer.csv", [
     ["has", /GPU 코어 온도\s*최대 36\.7°C/], ["has", /GPU 핫스팟\s+최대 44\.7°C/],
+  ], "HWiNFO");
+  // 실제 정상 PC 로그(5900X·RTX 3060)에서 "성능 제한 - 전력 소비"가 대기 중 떨어진 1줄씩 3번 켜졌을 뿐인데
+  // "전력/온도 제한으로 인한 쓰로틀링"(높음)이 떠 파워 쪽 문제로 보였다. 같은 모양을 실제 로그 샘플에 넣어 재현한다.
+  add("hwinfo/real-power-cap-blip-not-throttle", "떨어진 한두 줄짜리 전력 제한 플래그(순간 튐)는 쓰로틀링 경고를 내지 않는다", "log", "hw_ko_real_power_blip.csv", [
+    ["not", /전력\/온도 제한으로 인한 쓰로틀링이 기록되었습니다/], ["has", /전력·온도 제한 플래그는 순간적으로만 켜졌습니다/],
+    ["has", /성능 제한 - 전력 소비 \[Yes\/No\] 3회\(최장 연속 1줄\)/], ["has", /쓰로틀링 기록: 성능 제한 - 전력 소비 \[Yes\/No\] 3회\(순간 튐\)/],
+  ], "HWiNFO");
+  add("hwinfo/real-power-cap-sustained-throttle", "연속으로 이어진 전력 제한 플래그는 그대로 쓰로틀링 경고를 낸다", "log", "hw_ko_real_power_sustained.csv", [
+    ["has", /전력\/온도 제한으로 인한 쓰로틀링이 기록되었습니다/], ["has", /성능 제한 - 전력 소비 \[Yes\/No\] 10회/], ["not", /순간적으로만 켜졌습니다/],
   ], "HWiNFO");
   add("hwinfo/real-hdd-hidden-behind-ssd", "SSD 내부 온도가 더 높아도 HDD 기본 온도 경고를 놓치지 않는다", "log", "hw_ko_real_hdd_hot.csv", [
     ["not", /SSD 온도가 높게 기록되었습니다/], ["has", /\d순위 · HDD 온도가 높게 기록되었습니다/], ["has", /ST2000VN004-2E4164 \[D:\]/], ["has", /앞쪽 드라이브 베이/],
@@ -144,6 +174,8 @@ window.ANALYZER_CASES = (() => {
   add("timeline/events-only", "HWiNFO 없이 이벤트만 → 사건은 표시하고 온도는 비교 불가 안내", "timeline", ["tl_events.txt"], [["has", /예기치 않은 종료 뒤 재부팅/], ["has", /HWiNFO 로그를 올리지 않아 이 시각의 온도·전압은 알 수 없습니다/]]);
   add("timeline/timezone-hint", "HWiNFO가 9시간 어긋나 있으면 보정을 제안", "timeline", ["tl_heat_tz9.csv", "tl_events.txt"], [
     ["has", /HWiNFO 시각이 사건과 겹치지 않습니다/], ["has", /-9시간 보정해서 다시 분석/],
+    // 본문 자동 링크("공식 다운로드 ↗", repair-cta.js)가 판정 문장 중간에 끼어들지 않는다.
+    ["not", /공식 다운로드 ↗\s*(?:로그|기록|시각)/],
     ["has", /자동으로 적용하지 않았습니다/], ["has", /기록 범위 밖이라 이 시각의 온도·전압은 비교할 수 없습니다/],
   ]);
   // 실제 PC 로그(2026-07-30 20:17에 꺼진 사례)에서 잘라 낸 HWiNFO 마지막 100행 + 그 시각의 이벤트.

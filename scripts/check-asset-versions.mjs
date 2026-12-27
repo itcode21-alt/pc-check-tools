@@ -19,7 +19,7 @@ import { fileURLToPath } from "node:url";
 import { execSync } from "node:child_process";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-// en/ 영문판 페이지도 같은 공유 자산을 루트 절대 경로("/style.css?v=...")로 불러온다. 한국어 페이지와
+// en/ 영문판 페이지도 같은 공유 자산을 루트 절대 경로("/style.css?v=mheader-20261227a")로 불러온다. 한국어 페이지와
 // 버전이 어긋나면(예: data.js 토큰만 루트 HTML에서 올라간 경우) 영문 방문자에게 옛 파일이 보이므로 함께 검사한다.
 const htmlFiles = [
   ...readdirSync(root).filter((f) => f.endsWith(".html")),

@@ -325,10 +325,10 @@ const eventCopy = {
     file: "event-volmgr-162.html",
     title: "Volmgr 162 랜덤 종료·재부팅 점검",
     eyebrow: "종료·재부팅",
-    interpretation: "162는 볼륨 관리자가 크래시 덤프 파일을 만드는 데 실패했다는 기록이지만, 실제로는 예기치 않은 재부팅이나 랜덤한 전원 꺼짐과 함께 나타나는 경우가 많아 종료 원인을 좁히는 단서로 쓰입니다. 이벤트 자체가 원인이 아니라 종료 시점의 부산물인 경우가 대부분입니다.",
-    additional: "며칠은 멀쩡하다가 한 번씩 몰아서 재현되는 패턴이라면, 덤프 생성 실패보다 전원 공급 자체의 간헐적 불안정을 먼저 의심하는 것이 낫습니다. 같은 시각의 Kernel-Power 41, WHEA 이벤트와 함께 놓고 봐야 정확한 원인에 가까워집니다.",
+    interpretation: "162는 볼륨 관리자가 크래시 덤프 파일을 생성했다는 기록이며(생성 실패는 161), 실제로는 예기치 않은 재부팅이나 랜덤한 전원 꺼짐과 함께 나타나는 경우가 많아 종료 원인을 좁히는 단서로 쓰입니다. 이벤트 자체가 원인이 아니라 종료 시점의 부산물인 경우가 대부분입니다.",
+    additional: "며칠은 멀쩡하다가 한 번씩 몰아서 재현되는 패턴이라면, 덤프 기록보다 전원 공급 자체의 간헐적 불안정을 먼저 의심하는 것이 낫습니다. 같은 시각의 Kernel-Power 41, WHEA 이벤트와 함께 놓고 봐야 정확한 원인에 가까워집니다.",
     faqs: [
-      { q: "Volmgr 162가 뜨면 저장장치가 고장난 건가요?", a: "저장장치 자체보다는 예기치 않은 종료 시점에 덤프 파일 생성이 실패했다는 기록에 가깝습니다. 저장장치 문제로 단정하기보다 같은 시각의 다른 이벤트(Kernel-Power, WHEA)를 함께 확인하세요." },
+      { q: "Volmgr 162가 뜨면 저장장치가 고장난 건가요?", a: "그렇게 볼 근거가 아닙니다. 162는 시스템 중단 뒤 덤프 파일이 만들어졌다는 기록이고, 덤프 생성 실패는 161로 남습니다. 저장장치 문제로 단정하기보다 같은 시각의 다른 이벤트(Kernel-Power, WHEA)를 함께 확인하세요." },
       { q: "랜덤하게 며칠 간격으로 재현되는데 이 이벤트와 관련이 있나요?", a: "네, 흔한 조합입니다. PSU나 전원 커넥터처럼 온도·진동에 따라 간헐적으로 나타나는 하드웨어 원인일 때 이 이벤트가 함께 기록되는 경우가 많습니다." }
     ]
   },
@@ -1009,7 +1009,7 @@ const eventCopy = {
       { q: "DCOM 권한을 바꾸면 해결되나요?", a: "권한 부족이 원인인 환경에서는 효과가 있을 수 있지만, 한 번 바꾸면 되돌리기 어렵습니다. 제조사·Microsoft 안내와 복원 지점을 확보한 뒤에만 진행하세요." }
     ],
     sources: [
-      { title: "Microsoft 지원: 백업 또는 vssadmin list 실행 시 '액세스 거부' 오류(KB2991246, 클러스터 환경 핫픽스)", url: "https://support.microsoft.com/en-us/help/2991246" }
+      { title: "Microsoft Learn: VSS 요청자(백업 프로그램)의 보안 고려사항 · COM 콜백 접근 권한(개발자 문서)", url: "https://learn.microsoft.com/ko-kr/windows/win32/vss/security-considerations-for-requestors" }
     ]
   },
   "msiinstaller-11708": {
@@ -1362,7 +1362,7 @@ ${NO_AD_FILES.has(copy.file) ? "" : '  <script async src="https://pagead2.google
   <main id="content" class="page article article-cols">
     <!-- 좌측 고정 목차 (section 밖에 배치) -->
     <div class="toc" id="page-toc">
-      <h4>📑 목차</h4>
+      <div class="toc-title">📑 목차</div>
       <ul id="toc-list"><!-- ui-init.js가 동적으로 채움 --></ul>
       <div class="toc-progress">
         <div class="toc-progress-bar">

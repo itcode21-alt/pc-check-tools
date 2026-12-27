@@ -3,6 +3,11 @@
 // community-cases-tags.json(원본) ↔ ai-service/repair_log_store.py(SYMPTOMS·PARTS→cause·FIXES) ↔ community-cases.html 선택지.
 import fs from "node:fs";
 
+// ai-service는 비공개 분석 서버 저장소에 있다. 체크아웃에 없으면(예: GitHub Actions) 이 검사는 건너뛴다.
+if (!fs.existsSync("ai-service/repair_log_store.py")) {
+  console.log("✓ 해결 사례 태그 검사 건너뜀: ai-service(비공개 저장소)가 없습니다.");
+  process.exit(0);
+}
 const tags = JSON.parse(fs.readFileSync("community-cases-tags.json", "utf8"));
 const py = fs.readFileSync("ai-service/repair_log_store.py", "utf8");
 const html = fs.readFileSync("community-cases.html", "utf8");

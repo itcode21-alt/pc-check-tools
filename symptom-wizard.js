@@ -24,7 +24,11 @@
     qNo: (n) => `확인 질문 ${n}`,
     linkSub: "다른 자가진단 페이지로 이동합니다",
     sumSymptom: "[증상]", sumResult: "[진단 결과]", sumDid: "[해본 것]", sumNone: "(아직 없음)",
-    sumHard: "[직접 하기 어려운 단계]", sumRest: "[아직 확인하지 못한 원인 후보]", sumFinal: "[결과] 그대로입니다.",
+    sumHard: "[직접 하기 어려운 단계]", causeWhy: "확인하는 이유:", resumeText: "이전에 하던 자가진단이 있어요.", resumeBtn: "이어서 하기", resumeNew: "처음부터 다시", resumeNote: "이 기기 브라우저에만 저장되며 7일 뒤 지워져요.", sumSkip: "[해당 없어 건너뜀]", skipBtn: "해당 없음 · 건너뛰기", railSkipped: "해당 없어 건너뜀", sumRest: "[아직 확인하지 못한 원인 후보]", sumFinal: "[결과] 그대로입니다.",
+    sumHeader: "[itsvc 자가진단 결과]", sumPage: "[진단 페이지]", sumPartial: "[상태] 진단을 끝까지 하지 않고 지금까지의 내용만 정리했습니다.",
+    progBtn: "지금까지 요약 복사", kakaoCopyBtn: "요약 복사하고 카카오톡 열기",
+    copiedKakao: "진단 요약이 복사됐어요. 카카오톡 채팅창에 붙여넣어 주세요.",
+    sumPrivacy: "요약에는 개인정보가 들어가지 않습니다. 보내기 전에 내용을 확인해 주세요.",
     limitCause: "분해·부품 교체가 필요한 원인(부품 불량 등)",
     causeTag: { cur: "지금 확인 중", next: "다음에 확인", lowered: "가능성 낮아짐" },
     causeHard: "직접 확인이 어려움",
@@ -41,8 +45,9 @@
     helpStuck: "따라 하다 막혔나요?",
     helpKakao: "카카오톡 문의",
     railLimit: "맡기는 단계", railDone: "해 봤지만 그대로", railCur: "지금 단계", railPro: "전문 점검",
-    railNext: "다음 단계", railNextWith: (m) => `다음 단계 · ${m}`,
+    railNext: "다음 단계", railNextWith: (m, l) => `다음 단계 · ${l ? l + " · " : ""}${m}`,
     railAria: "단계 목록", railHead: "진행 상황",
+    railTotal: (txt, long, lv) => `${lv ? "난이도: " + lv + ". " : ""}전부 하면 ${txt}입니다${long ? "(오래 걸리는 단계 포함)" : ""}. 시간은 대략의 추정이에요. 필요한 단계만 골라 하거나 중간에 멈춰도 돼요.`,
     railNote: "막히면 언제든 '도움이 필요해요'를 눌러 문의로 넘어갈 수 있어요.",
     resultNo: "진단 결과",
     memAsk: "메모리(RAM)가 몇 개 꽂혀 있나요?",
@@ -116,6 +121,7 @@
   //   wizard_result        : 결과 화면에 도달(node)
   //   wizard_step_try      : "직접 해볼게요" 선택(node, step_index, step_total)
   //   wizard_step_same     : "해봤는데 그대로예요" 선택
+  //   wizard_step_skip     : "해당 없음 · 건너뛰기" 선택(node, step_index, step_total)
   //   wizard_solved        : "해결됐어요" 선택(steps_done = 그대로였던 단계 수)
   //   wizard_contact       : 문의 안내 화면 도달(reason=hard|notools|hard_doing|limit|exhausted)
   //   wizard_contact_click : 문의 관련 클릭(action=kakao|copy|remote|pricing, place=result|step)
@@ -234,16 +240,41 @@
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   let history = [];
+  let lastSummary = "";
   let current = "start";
 
   // 결과 화면 상태
   let stepIdx = 0;
   let phase = "ask"; // ask(해보시겠어요?) | doing(자세한 방법)
   let outcome = null; // null | solved | contact
-  let doneSteps = []; // 해본 단계 제목
+  let doneSteps = []; // 해본 단계 제목(해 봤지만 그대로였던 단계)
+  let skipped = []; // 해당 없어 건너뛴 단계 {i: 단계 번호(0부터), t: 제목}
+  const isSkipped = (i) => skipped.some((s) => s.i === i);
   let hardStep = null; // 어렵다고 한 단계
   let memCount = null; // multi | single (메모리가 걸린 결과에서만 묻는다)
   let gpuKind = null; // igpu | noigpu | unknown (그래픽이 걸린 결과에서만 묻는다)
+
+  // 나중에 이어서 하기: 진행 상태를 이 기기 브라우저(localStorage)에만 7일 저장한다. 서버로 보내지 않는다.
+  const SAVE_KEY = "itsvc_wizard_" + window.location.pathname;
+  const SAVE_DAYS = 7;
+  let restore = null;
+  const clearSaved = () => { try { localStorage.removeItem(SAVE_KEY); } catch (e) { /* 무시 */ } };
+  const saveProgress = () => {
+    try {
+      if (outcome) { clearSaved(); return; }
+      if (!history.length) return; // 처음 화면(안내 배너가 떠 있는 동안)에서는 저장본을 건드리지 않는다
+      localStorage.setItem(SAVE_KEY, JSON.stringify({ t: Date.now(), history, current, stepIdx, doneSteps, skipped, memCount, gpuKind }));
+    } catch (e) { /* 저장 공간이 막혀 있어도 진단은 계속된다 */ }
+  };
+  const loadSaved = () => {
+    try {
+      const d = JSON.parse(localStorage.getItem(SAVE_KEY) || "null");
+      if (!d || !Array.isArray(d.history) || !d.history.length || !NODES[d.current]) return null;
+      if (Date.now() - d.t > SAVE_DAYS * 86400000) { clearSaved(); return null; }
+      if (!d.history.every((h) => h && NODES[h.id])) return null;
+      return d;
+    } catch (e) { return null; }
+  };
 
   function renderTrail() {
     if (!history.length) {
@@ -276,12 +307,15 @@
     });
   }
 
-  function summaryText(node, remaining) {
+  function summaryText(node, remaining, partial) {
     const symptom = history.map((h) => h.a).join(" → ");
     const done = doneSteps.map((t, i) => `${i + 1}. ${t}`);
     const hard = hardStep ? `\n${UI.sumHard} ${hardStep}` : "";
+    const skip = skipped.length && UI.sumSkip ? `\n${UI.sumSkip}\n${skipped.map((s) => `- ${s.t}`).join("\n")}` : "";
     const rest = remaining && remaining.length ? `\n${UI.sumRest} ${remaining.join(", ")}` : "";
-    return `${UI.sumSymptom} ${symptom}\n${UI.sumResult} ${node.title}\n${UI.sumDid}\n${done.length ? done.join("\n") : UI.sumNone}${hard}${rest}\n${UI.sumFinal}`;
+    const head = UI.sumHeader ? `${UI.sumHeader}\n` : "";
+    const page = UI.sumPage ? `\n${UI.sumPage} ${location.origin}${location.pathname}` : "";
+    return `${head}${UI.sumSymptom} ${symptom}\n${UI.sumResult} ${node.title}\n${UI.sumDid}\n${done.length ? done.join("\n") : UI.sumNone}${hard}${skip}${rest}${page}\n${partial && UI.sumPartial ? UI.sumPartial : UI.sumFinal}`;
   }
 
   // 원인 후보: 퍼센트나 가능성 등급 없이 "확인 순서"로만 보여 준다(쉽고 빠르게 확인할 수 있는 것부터).
@@ -294,11 +328,10 @@
       const m = metaOf(st);
       if (!m || !m.c) return;
       if (byName[m.c]) byName[m.c].idxs.push(i);
-      else { const c = { name: m.c, idxs: [i] }; byName[m.c] = c; list.push(c); }
+      else { const c = { name: m.c, idxs: [i], why: m.w || "" }; byName[m.c] = c; list.push(c); }
     });
-    const doneCount = doneSteps.length;
     list.forEach((c) => {
-      c.state = c.idxs.every((i) => i < doneCount) ? "lowered" : c.idxs.includes(stepIdx) ? "cur" : "next";
+      c.state = c.idxs.every((i) => i < stepIdx && !isSkipped(i)) ? "lowered" : c.idxs.includes(stepIdx) ? "cur" : "next";
     });
     return list;
   }
@@ -307,8 +340,11 @@
     if (cands.length < 2) return "";
     const open = cands.filter((c) => c.state !== "lowered").length;
     const TAG = UI.causeTag;
-    const rows = cands.map((c, i) => `<li class="bc-cause is-${c.state}${c.limit ? " is-limit" : ""}"><span class="bc-cause-no" aria-hidden="true">${i + 1}</span><span class="bc-cause-name">${esc(c.name)}</span><span class="bc-cause-tag">${c.limit && c.state !== "lowered" ? UI.causeHard : TAG[c.state]}</span></li>`).join("");
-    return `<section class="bc-causes" aria-label="${esc(UI.causesTitle)}"><div class="bc-causes-head"><h4>${esc(UI.causesTitle)} <span>${esc(UI.causesLeft(open))}</span></h4><span class="bc-hint">${esc(UI.causesHint)}</span></div><ol class="bc-causes-list">${rows}</ol><p class="bc-causes-note">${esc(UI.causesNote)}</p></section>`;
+    // 앞쪽 3개 원인 후보에는 그 원인을 확인하는 단계의 '왜 확인하나요?' 설명(wizard-meta.js의 w)을 한 줄로 덧붙인다.
+    const rows = cands.map((c, i) => `<li class="bc-cause is-${c.state}${c.limit ? " is-limit" : ""}"><span class="bc-cause-no" aria-hidden="true">${i + 1}</span><span class="bc-cause-name">${esc(c.name)}${UI.causeWhy && c.why && i < 3 && !c.limit && c.state !== "lowered" ? `<small class="bc-cause-why"><b>${esc(UI.causeWhy)}</b> ${esc(c.why)}</small>` : ""}</span><span class="bc-cause-tag">${c.limit && c.state !== "lowered" ? UI.causeHard : TAG[c.state]}</span></li>`).join("");
+    // 좁은 화면에서는 접어 두어 '지금 해 볼 단계'가 먼저 보이게 하고, 넓은 화면에서는 펼쳐 둔다.
+    const openAttr = window.matchMedia && window.matchMedia("(min-width: 681px)").matches ? " open" : "";
+    return `<details class="bc-causes" data-causes aria-label="${esc(UI.causesTitle)}"${openAttr}><summary class="bc-causes-head"><h4>${esc(UI.causesTitle)} <span>${esc(UI.causesLeft(open))}</span></h4><span class="bc-hint">${esc(UI.causesHint)}</span></summary><ol class="bc-causes-list">${rows}</ol><p class="bc-causes-note">${esc(UI.causesNote)}</p></details>`;
   }
 
   // 단계 글에 나온 낯선 용어를 찾아 쉬운 풀이를 보여 준다(최대 5개).
@@ -346,22 +382,49 @@
     return `<div class="bc-help"><span class="bc-help-t">${esc(UI.helpStuck)}</span><span class="bc-help-a"><a class="bc-btn bc-btn--dark" href="${cta.help.href}">${esc(cta.help.text)}</a><a class="bc-btn bc-btn--kakao" href="${KAKAO_URL}" target="_blank" rel="noopener noreferrer">${esc(UI.helpKakao)}</a></span></div>`;
   }
 
+  // 단계별 예상 시간(wizard-meta의 m, 실측이 아닌 작업 성격 기준 추정)을 합산한다. "30분 이상"은 30분으로 더하고 이상 표시를 붙인다.
+  function totalMinutes(steps) {
+    let sum = 0, plus = false;
+    const lv = {};
+    steps.forEach((st) => {
+      if (st.limit) return;
+      const m = metaOf(st);
+      if (!m || !m.m) return;
+      const h = /(\d+)\s*시간/.exec(m.m);
+      const n = /(\d+)\s*분/.exec(m.m);
+      sum += h ? Number(h[1]) * 60 : n ? Number(n[1]) : 0;
+      if (/이상/.test(m.m)) plus = true;
+      if (m.l) lv[m.l] = (lv[m.l] || 0) + 1;
+    });
+    const lvTxt = ["쉬움", "보통", "주의"].filter((k) => lv[k]).map((k) => `${k} ${lv[k]}개`).join(" · ");
+    return { sum, plus, lvTxt };
+  }
+  function formatMinutes(min, plus) {
+    const h = Math.floor(min / 60), r = min % 60;
+    const txt = h ? `약 ${h}시간${r ? ` ${r}분` : ""}` : `약 ${min}분`;
+    return plus ? `${txt} 이상` : txt;
+  }
+
   function railHtml(steps, curIdx) {
     const items = steps.map((st, i) => {
-      const done = i < doneSteps.length;
+      const skip = i < curIdx && isSkipped(i);
+      const done = i < curIdx && !skip;
       const cur = i === curIdx;
       const label = st.limit ? UI.railLimit : st.t;
       const mm = metaOf(st);
-      const meta = done ? UI.railDone : cur ? UI.railCur : st.limit ? UI.railPro : mm ? UI.railNextWith(mm.m) : UI.railNext;
-      const mark = done ? "✓" : st.limit ? "!" : String(i + 1);
-      return `<li class="bc-rail-item${done ? " is-done" : ""}${cur ? " is-cur" : ""}${st.limit ? " is-limit" : ""}"${cur ? ' aria-current="step"' : ""}><span class="bc-rail-mark" aria-hidden="true">${mark}</span><span class="bc-rail-text"><span class="bc-rail-title">${esc(label)}</span><span class="bc-rail-meta">${meta}</span></span></li>`;
+      const meta = skip ? UI.railSkipped : done ? UI.railDone : cur ? UI.railCur : st.limit ? UI.railPro : mm ? UI.railNextWith(mm.m, mm.l) : UI.railNext;
+      const mark = skip ? "–" : done ? "✓" : st.limit ? "!" : String(i + 1);
+      return `<li class="bc-rail-item${done ? " is-done" : ""}${skip ? " is-skipped" : ""}${cur ? " is-cur" : ""}${st.limit ? " is-limit" : ""}"${cur ? ' aria-current="step"' : ""}><span class="bc-rail-mark" aria-hidden="true">${mark}</span><span class="bc-rail-text"><span class="bc-rail-title">${esc(label)}</span><span class="bc-rail-meta">${meta}</span></span></li>`;
     }).join("");
-    const pct = steps.length ? Math.round((doneSteps.length / steps.length) * 100) : 0;
-    return `<aside class="bc-rail" aria-label="${esc(UI.railAria)}"><div class="bc-rail-card"><div class="bc-rail-head"><span>${esc(UI.railHead)}</span><b>${doneSteps.length} / ${steps.length}</b></div><div class="bc-progress" role="progressbar" aria-label="${esc(UI.railHead)}" aria-valuemin="0" aria-valuemax="${steps.length}" aria-valuenow="${doneSteps.length}"><div style="width:${pct}%"></div></div><ol class="bc-rail-list">${items}</ol></div><div class="bc-rail-note"><img src="/assets/brand/logo-head.webp" width="40" height="40" alt="" loading="lazy"><span>${esc(UI.railNote)}</span></div></aside>`;
+    const pct = steps.length ? Math.round((Math.min(curIdx, steps.length) / steps.length) * 100) : 0;
+    const tot = UI.railTotal ? totalMinutes(steps) : { sum: 0, plus: false, lvTxt: "" };
+    const totalHtml = tot.sum ? `<p class="bc-rail-total">${esc(UI.railTotal(formatMinutes(tot.sum, tot.plus), tot.plus, tot.lvTxt))}</p>` : "";
+    return `<aside class="bc-rail" aria-label="${esc(UI.railAria)}"><div class="bc-rail-card"><div class="bc-rail-head"><span>${esc(UI.railHead)}</span><b>${Math.min(curIdx, steps.length)} / ${steps.length}</b></div><div class="bc-progress" role="progressbar" aria-label="${esc(UI.railHead)}" aria-valuemin="0" aria-valuemax="${steps.length}" aria-valuenow="${doneSteps.length}"><div style="width:${pct}%"></div></div>${totalHtml}<ol class="bc-rail-list">${items}</ol></div><div class="bc-rail-note"><img src="/assets/brand/logo-head.webp" width="40" height="40" alt="" loading="lazy"><span>${esc(UI.railNote)}</span></div></aside>`;
   }
 
   function renderResult(node) {
     updateStages(outcome ? 3 : 2);
+    saveProgress();
     const head = `<header class="bc-result-head"><p class="bc-qno">${esc(UI.resultNo)}</p><h3 class="bc-q" tabindex="-1" data-focus>${esc(node.title)}</h3><p class="bc-lead">${esc(node.lead)}</p></header>`;
 
     if (node.memory && memCount === null) {
@@ -415,11 +478,13 @@
           ${cta.price ? `<p class="bc-result-price">${esc(cta.price)}</p>` : ""}
           <p class="bc-result-copyhint">${esc(UI.contactCopyHint)}</p>
           <pre class="bc-summary" data-summary>${esc(summaryText(node, remaining))}</pre>
-          <div class="bc-result-actions"><button class="bc-btn bc-btn--ghost" type="button" data-copy>${esc(UI.copyBtn)}</button><span class="bc-copy-msg" data-copy-msg aria-live="polite"></span></div>
+          <div class="bc-result-actions"><button class="bc-btn bc-btn--ghost" type="button" data-copy>${esc(UI.copyBtn)}</button>${UI.noContact || !UI.kakaoCopyBtn ? "" : `<button class="bc-btn bc-btn--kakao" type="button" data-sum-kakao data-place="result">${esc(UI.kakaoCopyBtn)}</button>`}<span class="bc-copy-msg" data-copy-msg aria-live="polite"></span></div>
+          ${UI.noContact || !UI.sumPrivacy ? "" : `<p class="bc-hint">${esc(UI.sumPrivacy)}</p>`}
           ${contactBtns}
         </article>
         ${warn}
         ${guidesHtml(node)}`;
+      lastSummary = summaryText(node, remaining);
       stage.querySelector("[data-copy]").addEventListener("click", async () => {
         const msg = stage.querySelector("[data-copy-msg]");
         try {
@@ -440,7 +505,22 @@
       renderResult(node);
       focusHead();
     };
-    const wrap = (main) => `${head}${warn}<div class="bc-layout">${railHtml(steps, stepIdx)}<div class="bc-main">${causePanelHtml(cands)}${main}</div></div>`;
+    // 해당 없는 단계는 '해 본 단계'로 세지 않고 건너뛴 단계로만 기록한 뒤 다음 단계로 넘어간다.
+    const skipStep = () => {
+      track("wizard_step_skip", { node: current, step_index: stepIdx + 1, step_total: steps.length });
+      skipped.push({ i: stepIdx, t: cur.t });
+      stepIdx += 1;
+      phase = "ask";
+      if (stepIdx >= steps.length) go("contact", "exhausted");
+      else { renderResult(node); const f = stage.querySelector(".bc-step"); if (f) f.scrollIntoView({ block: "nearest" }); }
+    };
+    // 진행 중에도 지금까지의 요약을 복사해 문의할 수 있게 한다(끝까지 하지 않아도 됨).
+    const sumBar = () => {
+      if (UI.noContact || !UI.progBtn) return "";
+      lastSummary = summaryText(node, cands.filter((c) => c.state !== "lowered").map((c) => c.name), true);
+      return `<div class="bc-sumbar"><div class="bc-result-actions"><button class="bc-btn bc-btn--ghost" type="button" data-sum-copy data-place="step">${esc(UI.progBtn)}</button><button class="bc-btn bc-btn--kakao" type="button" data-sum-kakao data-place="step">${esc(UI.kakaoCopyBtn)}</button><span class="bc-copy-msg" data-sum-msg aria-live="polite"></span></div><p class="bc-hint">${esc(UI.sumPrivacy)}</p></div>`;
+    };
+    const wrap = (main) => `${head}${warn}<div class="bc-layout">${railHtml(steps, stepIdx)}<div class="bc-main">${causePanelHtml(cands)}${main}</div></div>${sumBar()}`;
 
     // 한계 단계: 직접 하기보다 맡기는 단계
     if (cur.limit) {
@@ -470,11 +550,12 @@
       const noTools = hasTools ? `<button class="bc-btn bc-btn--ghost" type="button" data-notools>${esc(UI.noTools)}</button>` : "";
       stage.innerHTML = wrap(`<article class="bc-step">${stepHead}${toolsHtml}${toolHtml(cur)}
           <p class="bc-ask">${esc(question)}</p>
-          <div class="bc-actions"><button class="bc-btn bc-btn--brand" type="button" data-try>${esc(yes)}</button>${noTools}<button class="bc-btn bc-btn--ghost" type="button" data-hard>${esc(UI.hardBtn)}</button></div>
+          <div class="bc-actions"><button class="bc-btn bc-btn--brand" type="button" data-try>${esc(yes)}</button>${noTools}<button class="bc-btn bc-btn--ghost" type="button" data-hard>${esc(UI.hardBtn)}</button>${UI.skipBtn ? `<button class="bc-btn bc-btn--ghost" type="button" data-skip>${esc(UI.skipBtn)}</button>` : ""}</div>
           <p class="bc-hint">${esc(UI.askFoot)}</p></article>
         ${guidesHtml(node)}${helpHtml(node)}`);
       stage.querySelector("[data-try]").addEventListener("click", () => { track("wizard_step_try", { node: current, step_index: stepIdx + 1, step_total: steps.length }); phase = "doing"; renderResult(node); const f = stage.querySelector(".bc-step"); if (f) f.scrollIntoView({ block: "nearest" }); });
       stage.querySelector("[data-hard]").addEventListener("click", () => { hardStep = cur.t; go("contact", "hard"); });
+      stage.querySelector("[data-skip]")?.addEventListener("click", skipStep);
       const nt = stage.querySelector("[data-notools]");
       if (nt) nt.addEventListener("click", () => { hardStep = UI.hardNoTools(cur.t, cur.tools.join(", ")); go("contact", "notools"); });
       return;
@@ -483,18 +564,21 @@
     // doing: 자세한 방법(체크리스트)
     const how = cur.how.map((h, i) => `<li><button type="button" role="checkbox" aria-checked="false" class="bc-sub" data-sub="${i}"><span class="bc-box" aria-hidden="true"></span><span class="bc-sub-text">${esc(h)}</span></button></li>`).join("");
     const note = cur.note ? `<div class="bc-note"><b>${esc(UI.noteLabel)}</b> ${esc(cur.note)}</div>` : "";
-    const readHtml = curMeta && curMeta.r ? `<div class="bc-read"><b>${esc(UI.readLabel)}</b><span>${esc(curMeta.r)}</span></div>` : "";
+    const readHtml = curMeta && curMeta.r ? `<details class="bc-read" data-read><summary><b>${esc(UI.readLabel)}</b></summary><span>${esc(curMeta.r)}</span></details>` : "";
     stage.innerHTML = wrap(`<article class="bc-step">${stepHead}${toolsHtml}${toolHtml(cur)}
         <div class="bc-how-head"><h5>${esc(UI.howTitle)}</h5><span class="bc-how-count" data-sub-count>${esc(UI.howCount(0, cur.how.length))}</span></div>
         <ol class="bc-how">${how}</ol>${note}${readHtml}${termsHtml(cur)}
         <p class="bc-ask">${esc(UI.askDone)}</p>
-        <div class="bc-actions"><button class="bc-btn bc-btn--green" type="button" data-solved>${esc(UI.solvedBtn)}</button><button class="bc-btn bc-btn--brand" type="button" data-same>${esc(UI.sameBtn)}</button><button class="bc-btn bc-btn--ghost" type="button" data-hard>${esc(UI.hardBtn2)}</button></div></article>
+        <div class="bc-actions"><button class="bc-btn bc-btn--green" type="button" data-solved>${esc(UI.solvedBtn)}</button><button class="bc-btn bc-btn--brand" type="button" data-same>${esc(UI.sameBtn)}</button><button class="bc-btn bc-btn--ghost" type="button" data-hard>${esc(UI.hardBtn2)}</button>${UI.skipBtn ? `<button class="bc-btn bc-btn--ghost" type="button" data-skip>${esc(UI.skipBtn)}</button>` : ""}</div></article>
       ${guidesHtml(node)}${helpHtml(node)}`);
     stage.querySelectorAll("[data-sub]").forEach((b) => b.addEventListener("click", () => {
       b.setAttribute("aria-checked", b.getAttribute("aria-checked") === "true" ? "false" : "true");
       const total = stage.querySelectorAll("[data-sub]").length;
       const on = stage.querySelectorAll('[data-sub][aria-checked="true"]').length;
       stage.querySelector("[data-sub-count]").textContent = UI.howCount(on, total);
+      // 따라 하기를 모두 마치면 결과 읽는 법을 펼쳐 바로 비교할 수 있게 한다.
+      const readBox = stage.querySelector("[data-read]");
+      if (readBox && on === total) readBox.open = true;
     }));
     stage.querySelector("[data-same]").addEventListener("click", () => {
       track("wizard_step_same", { node: current, step_index: stepIdx + 1, step_total: steps.length });
@@ -506,6 +590,7 @@
     });
     stage.querySelector("[data-solved]").addEventListener("click", () => go("solved"));
     stage.querySelector("[data-hard]").addEventListener("click", () => { hardStep = UI.hardDoing(cur.t); go("contact", "hard_doing"); });
+    stage.querySelector("[data-skip]")?.addEventListener("click", skipStep);
   }
 
   function render() {
@@ -514,15 +599,22 @@
     phase = "ask";
     outcome = null;
     doneSteps = [];
+    skipped = [];
     hardStep = null;
     memCount = null;
     gpuKind = null;
+    if (restore && restore.current === current) {
+      stepIdx = restore.stepIdx; doneSteps = restore.doneSteps; skipped = restore.skipped;
+      memCount = restore.memCount; gpuKind = restore.gpuKind;
+    }
+    restore = null;
     if (node.options) renderQuestion(node);
     else {
       track("wizard_result", { node: current });
       renderResult(node);
     }
     renderTrail();
+    saveProgress();
     backBtn.disabled = history.length === 0;
     resetBtn.hidden = history.length === 0;
     const focusEl = stage.querySelector("[data-focus]");
@@ -538,6 +630,21 @@
     history = [];
     current = "start";
     render();
+  });
+
+  // 진행 중 요약 복사 / 요약 복사 후 카카오톡 열기. 카카오톡 채널은 문구를 미리 채울 수 없어 복사 후 붙여넣기 방식이다.
+  stage.addEventListener("click", async (event) => {
+    const btn = event.target && event.target.closest ? event.target.closest("[data-sum-copy], [data-sum-kakao]") : null;
+    if (!btn) return;
+    const kakao = btn.hasAttribute("data-sum-kakao");
+    const place = btn.getAttribute("data-place") || "step";
+    const msg = stage.querySelector("[data-sum-msg], [data-copy-msg]");
+    track("wizard_contact_click", { node: current, action: kakao ? "kakao_copy" : "copy", place });
+    // 팝업 차단을 피하려고 클릭 직후 같은 동작 안에서 창을 먼저 연다.
+    const win = kakao ? window.open(KAKAO_URL, "_blank", "noopener,noreferrer") : null;
+    let ok = false;
+    try { await navigator.clipboard.writeText(lastSummary); ok = true; } catch { ok = false; }
+    if (msg) msg.textContent = ok ? (kakao ? UI.copiedKakao : UI.copied) : UI.copyFail;
   });
 
   // 문의·가이드 링크 클릭 측정(결과 화면 안의 링크와 복사 버튼)
@@ -572,5 +679,21 @@
   } catch (error) { /* 무시 */ }
   track("wizard_start", { entry: history.length ? "guide" : "direct", start_node: current, from_path: fromPath });
 
+  const saved = history.length ? null : loadSaved();
+  if (saved) {
+    const bar = document.createElement("div");
+    bar.className = "bc-resume";
+    bar.setAttribute("role", "region");
+    bar.setAttribute("aria-label", UI.resumeText);
+    bar.innerHTML = `<p><strong>${esc(UI.resumeText)}</strong> <span>${esc(UI.resumeNote)}</span></p><div class="bc-resume-btns"><button class="bc-btn bc-btn--brand" type="button" data-resume>${esc(UI.resumeBtn)}</button><button class="bc-btn bc-btn--ghost" type="button" data-resume-new>${esc(UI.resumeNew)}</button></div>`;
+    stage.parentNode.insertBefore(bar, stage);
+    bar.querySelector("[data-resume]").addEventListener("click", () => {
+      track("wizard_resume", { node: saved.current, step_index: (saved.stepIdx || 0) + 1 });
+      history = saved.history; current = saved.current; restore = saved;
+      bar.remove(); render();
+      const f = stage.querySelector("[data-focus]"); if (f) f.focus();
+    });
+    bar.querySelector("[data-resume-new]").addEventListener("click", () => { clearSaved(); bar.remove(); });
+  }
   render();
 })();

@@ -5,20 +5,20 @@
   <link rel="icon" href="favicon.ico" sizes="32x32"><link rel="icon" type="image/svg+xml" href="assets/favicon.svg"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="manifest" href="manifest.json">
   <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#1f2937">
   <title>Steam 오류 모음 · Disk Write Error · Content File Locked | PC 윈도우 진단 센터</title>
-  <meta name="description" content="Steam에서 자주 보고되는 오류 9가지의 원인과 해결 순서를 정리했습니다. Disk Write Error · Content File Locked, Preparing to Launch 후 실행 안됨 등 실제 사례 기준입니다.">
+  <meta name="description" content="Steam에서 자주 보고되는 오류 10가지의 원인과 해결 순서를 정리했습니다. Disk Write Error · Content File Locked, Preparing to Launch 후 실행 안됨 등 실제 사례 기준입니다.">
   <meta name="author" content="아이티에스">
   <link rel="canonical" href="https://itsvc.co.kr/game-steam.html">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Steam 오류 모음과 점검 순서","description":"Steam에서 자주 보고되는 오류 9가지의 원인과 해결 순서를 정리했습니다. Disk Write Error · Content File Locked, Preparing to Launch 후 실행 안됨 등 실제 사례 기준입니다.","url":"https://itsvc.co.kr/game-steam.html","mainEntityOfPage":"https://itsvc.co.kr/game-steam.html","inLanguage":"ko-KR","dateModified":"2026-12-03","author":{"@type":"Organization","name":"PC 윈도우 진단 센터","url":"https://itsvc.co.kr/about.html"},"publisher":{"@type":"Organization","name":"PC 윈도우 진단 센터","url":"https://itsvc.co.kr/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Steam 오류 모음과 점검 순서","description":"Steam에서 자주 보고되는 오류 10가지의 원인과 해결 순서를 정리했습니다. Disk Write Error · Content File Locked, Preparing to Launch 후 실행 안됨 등 실제 사례 기준입니다.","url":"https://itsvc.co.kr/game-steam.html","mainEntityOfPage":"https://itsvc.co.kr/game-steam.html","inLanguage":"ko-KR","dateModified":"2026-12-24","author":{"@type":"Organization","name":"PC 윈도우 진단 센터","url":"https://itsvc.co.kr/about.html"},"publisher":{"@type":"Organization","name":"PC 윈도우 진단 센터","url":"https://itsvc.co.kr/"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://itsvc.co.kr/"},{"@type":"ListItem","position":2,"name":"게임 오류 진단 센터","item":"https://itsvc.co.kr/games-diagnostic.html"},{"@type":"ListItem","position":3,"name":"Steam","item":"https://itsvc.co.kr/game-steam.html"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"무결성 검사에서 일부 파일이 실패하면 게임이 고장 난 건가요?","acceptedAnswer":{"@type":"Answer","text":"Steam 공식 안내처럼 로컬 설정 파일이 교체 대상이 아니어서 일부 파일이 실패로 표시되는 경우가 있습니다. 검사가 끝난 뒤 실제 게임 실행과 업데이트가 되는지 함께 확인하세요."}},{"@type":"Question","name":"디스크 쓰기 오류가 나오면 바로 SSD를 교체해야 하나요?","acceptedAnswer":{"@type":"Answer","text":"아닙니다. 파일 잠금이나 백신 격리도 흔한 원인일 수 있습니다. 여러 게임에서 반복되거나 SMART 경고·파일 복사 오류가 동반될 때 백업과 저장장치 점검을 우선하세요."}},{"@type":"Question","name":"Steam 폴더를 통째로 삭제해도 되나요?","acceptedAnswer":{"@type":"Answer","text":"게임 파일과 세이브가 영향을 받을 수 있으므로 먼저 steamapps와 필요한 설정을 백업하세요. 공식 안내에서 제시한 범위와 순서를 확인한 뒤 런처 파일만 복구하는 방식이 안전합니다."}}]}</script>
   <meta property="og:title" content="Steam 오류 모음 · Disk Write Error · Content File Locked | PC 윈도우 진단 센터">
-  <meta property="og:description" content="Steam에서 자주 보고되는 오류 9가지의 원인과 해결 순서를 정리했습니다. Disk Write Error · Content File Locked, Preparing to Launch 후 실행 안됨 등 실제 사례 기준입니다.">
+  <meta property="og:description" content="Steam에서 자주 보고되는 오류 10가지의 원인과 해결 순서를 정리했습니다. Disk Write Error · Content File Locked, Preparing to Launch 후 실행 안됨 등 실제 사례 기준입니다.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://itsvc.co.kr/game-steam.html">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="og:image" content="https://itsvc.co.kr/assets/og-share.jpg">
   <meta property="og:image:alt" content="PC 윈도우 진단 센터 아이티판다 마스코트">
-  <link rel="stylesheet" href="style.css?v=ui-20261129d">
+  <link rel="stylesheet" href="style.css?v=mheader-20261227a">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9907102461716567" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -37,11 +37,11 @@
       <header class="game-hero"><span class="tile-icon game-hero-tile"><img src="assets/icons/tools/game.svg" alt="" width="56" height="56" loading="lazy"></span><div class="game-hero-body">
         <p class="eyebrow">게임 오류 해결 · Valve</p>
         <div class="game-hero-titlerow"><h2>Steam 오류 모음 — 원인과 해결 방법</h2><span class="game-genre-badge genre-launcher">런처</span></div>
-        <p class="game-hero-meta">대표 오류 9개 · 원인과 점검 순서</p>
+        <p class="game-hero-meta">대표 오류 10개 · 원인과 점검 순서</p>
       </div></header>
       <p class="lead">Steam은 게임 설치·업데이트·실행을 하나의 클라이언트가 관리하므로, 파일 손상과 저장장치 문제, 네트워크·방화벽 문제를 구분해야 합니다. 아래 항목은 Steam 자체 메시지와 공식 지원 절차를 기준으로 정리했습니다. 다만 로그인 e84·e87 항목은 공식 정의를 찾지 못해 제3자 보고 기준으로 표시했습니다.</p>
       <h3>바로 이동</h3>
-      <p class="jump-sub">증상에 맞는 항목을 골라 해결 방법으로 이동하세요 · 총 <b>9</b>개</p>
+      <p class="jump-sub">증상에 맞는 항목을 골라 해결 방법으로 이동하세요 · 총 <b>10</b>개</p>
       <div class="jump-groups">
         <section class="jump-group"><div class="jump-group-head"><span class="tile-icon"><img src="assets/icons/gamegroups/net.svg" alt="" width="44" height="44" loading="lazy"></span><span><b>접속·네트워크</b><small>3개 항목</small></span></div><ul class="jump-items">
           <li><a href="#steam-error-53"><span class="jump-item-title">Steam 서버를 사용할 수 없거나 너무 바쁜 문제 (Error 53 · Steam 서버 사용 불가)</span><span class="jump-tag">접속/네트워크</span></a></li>
@@ -55,13 +55,14 @@
         <section class="jump-group"><div class="jump-group-head"><span class="tile-icon"><img src="assets/icons/gamegroups/install.svg" alt="" width="44" height="44" loading="lazy"></span><span><b>설치·업데이트</b><small>1개 항목</small></span></div><ul class="jump-items">
           <li><a href="#steam-disk-write-error"><span class="jump-item-title">Steam 디스크 쓰기 오류·콘텐츠 파일 잠김 (Disk Write Error · Content File Locked)</span><span class="jump-tag">설치/저장장치</span></a></li>
         </ul></section>
-        <section class="jump-group"><div class="jump-group-head"><span class="tile-icon"><img src="assets/icons/gamegroups/info.svg" alt="" width="44" height="44" loading="lazy"></span><span><b>실행·기타</b><small>3개 항목</small></span></div><ul class="jump-items">
+        <section class="jump-group"><div class="jump-group-head"><span class="tile-icon"><img src="assets/icons/gamegroups/info.svg" alt="" width="44" height="44" loading="lazy"></span><span><b>실행·기타</b><small>4개 항목</small></span></div><ul class="jump-items">
           <li><a href="#steam-preparing-to-launch"><span class="jump-item-title">Steam에서 준비 중만 표시되고 게임이 실행되지 않는 문제 (Preparing to Launch 후 실행 안됨)</span><span class="jump-tag">실행/런처</span></a></li>
           <li><a href="#steam-missing-executable"><span class="jump-item-title">Steam 게임 실행 파일이 없거나 차단된 문제 (Failed to Start Game (Missing Executable))</span><span class="jump-tag">실행/파일</span></a></li>
+          <li><a href="#steam-app-control-0x11c7"><span class="jump-item-title">0x11C7이 표시되며 게임 실행이 차단되는 문제 (0x11C7 · 0x800711C7)</span><span class="jump-tag">실행/보안</span></a></li>
           <li><a href="#steam-cloud-sync-error"><span class="jump-item-title">Steam Cloud 저장이 동기화되지 않는 문제 (Steam Cloud 동기화 오류)</span><span class="jump-tag">저장/동기화</span></a></li>
         </ul></section>
       </div>
-      <div class="game-filter" role="group" aria-label="오류 분류 필터" data-game-filter><button type="button" class="game-filter-btn is-active" data-filter="all" aria-pressed="true">전체 <span>9</span></button><button type="button" class="game-filter-btn" data-filter="net" aria-pressed="false">접속·네트워크 <span>3</span></button><button type="button" class="game-filter-btn" data-filter="login" aria-pressed="false">로그인·계정·보안 <span>2</span></button><button type="button" class="game-filter-btn" data-filter="install" aria-pressed="false">설치·업데이트 <span>1</span></button><button type="button" class="game-filter-btn" data-filter="info" aria-pressed="false">실행·기타 <span>3</span></button></div>
+      <div class="game-filter" role="group" aria-label="오류 분류 필터" data-game-filter><button type="button" class="game-filter-btn is-active" data-filter="all" aria-pressed="true">전체 <span>10</span></button><button type="button" class="game-filter-btn" data-filter="net" aria-pressed="false">접속·네트워크 <span>3</span></button><button type="button" class="game-filter-btn" data-filter="login" aria-pressed="false">로그인·계정·보안 <span>2</span></button><button type="button" class="game-filter-btn" data-filter="install" aria-pressed="false">설치·업데이트 <span>1</span></button><button type="button" class="game-filter-btn" data-filter="info" aria-pressed="false">실행·기타 <span>4</span></button></div>
 
       <section class="game-err-card" data-group="install">
       <header class="game-err-head"><h3 id="steam-disk-write-error">Steam 디스크 쓰기 오류·콘텐츠 파일 잠김 · Disk Write Error · Content File Locked</h3><div class="game-err-badges"><span class="game-err-chip">설치/저장장치</span><span class="game-err-chip game-err-chip--ref">참고 자료 있음</span></div></header>
@@ -124,7 +125,8 @@
           <li><strong>2단계 - 다운로드 지역 변경 (Steam 공식 안내):</strong><br>① Steam을 실행하고 왼쪽 위 'Steam' 메뉴 → '설정'(Settings)을 엽니다.<br>② '다운로드' 탭의 '다운로드 지역'에서 지금과 다르지만 비교적 가까운 지역을 선택합니다.<br>③ 게임 실행이나 설치를 다시 시도합니다.</li>
           <li><strong>3단계 - 손상된 Steam 파일 복구 (Steam 공식 안내):</strong><br>① Steam 문서는 시간이 지나며 Steam 파일이 손상될 수 있다고 안내합니다.<br>② Steam을 완전히 종료합니다.<br>③ 파일 탐색기에서 Steam 설치 폴더(기본 C:\Program Files (x86)\Steam\)로 이동합니다.<br>④ 폴더 안에서 steam.exe와 steamapps 폴더만 남기고 나머지를 모두 삭제합니다. steamapps에는 게임 파일이 들어 있으니 지우지 마세요.<br>⑤ Steam을 다시 실행해 오류가 사라졌는지 봅니다. (삭제 전에 어떤 파일이 있는지 확인하세요: 일반 주의)</li>
           <li><strong>4단계 - 연결 환경 확인 (Steam 공식 안내):</strong><br>① Steam 문서는 Steam이 네트워크 DMZ(비무장 지대)를 통한 연결을 지원하지 않으므로 공유기에서 DMZ 설정을 꺼야 한다고 안내합니다.<br>② 방화벽이나 공유기가 Steam 통신을 막는 경우가 많다고도 설명합니다.</li>
-          <li><strong>5단계 - 다운로드 캐시 지우기와 방화벽 규칙 재확인 (문서 외 일반 점검):</strong><br>① Steam 설정 → 다운로드 → '다운로드 캐시 지우기' 실행 후 Steam 재시작<br>② Steam 업데이트 후 기존 방화벽 규칙이 오래됐는지 확인하고 Steam을 허용 앱으로 다시 등록</li>
+          <li><strong>5단계 - Steam 네트워크 상태와 구매 반영 확인 (Steam 공식 안내):</strong><br>① Steam 문서는 접속량이 많거나 네트워크가 일시적으로 꺼져 있으면 바로 쓰지 못할 수 있다며 Steam Network Status 페이지에서 상태를 확인하라고 안내합니다.<br>② 게임을 설치하거나 등록하다가 이 오류가 났다면 최근 구매가 아직 반영되지 않았을 수 있습니다. 문서는 Steam 왼쪽 위 'Steam' 메뉴 → '계정 변경'(Change Account)으로 로그아웃했다가 다시 로그인하면 다운로드·설치가 가능해질 수 있다고 안내합니다.</li>
+          <li><strong>6단계 - 다운로드 캐시 지우기와 방화벽 규칙 재확인 (문서 외 일반 점검):</strong><br>① Steam 설정 → 다운로드 → '다운로드 캐시 지우기' 실행 후 Steam 재시작<br>② Steam 업데이트 후 기존 방화벽 규칙이 오래됐는지 확인하고 Steam을 허용 앱으로 다시 등록</li>
       </ol>
       <h4>참고 자료</h4>
       <div class="link-list"><a href="https://help.steampowered.com/en/faqs/view/4B5B-79DC-EF45-15DC" target="_blank" rel="noopener noreferrer">Steam Support: Steam Servers Are Currently Unavailable or Too Busy</a></div>
@@ -148,15 +150,30 @@
       <h4>참고 자료</h4>
       <div class="link-list"><a href="https://help.steampowered.com/en/faqs/view/3A2A-BF2D-15FF-7963" target="_blank" rel="noopener noreferrer">Steam Support: Failed to Start Game (Missing Executable)</a></div>
       </section>
+      <section class="game-err-card" data-group="info">
+      <header class="game-err-head"><h3 id="steam-app-control-0x11c7">0x11C7이 표시되며 게임 실행이 차단되는 문제 · 0x11C7 · 0x800711C7</h3><div class="game-err-badges"><span class="game-err-chip">실행/보안</span><span class="game-err-chip game-err-chip--ref">참고 자료 있음</span></div></header>
+      <p>Steam에서 게임을 실행할 때 0x11C7이 표시되며 시작되지 않는 경우입니다. 0x800711C7은 같은 값을 Windows HRESULT 형식으로 쓴 것입니다. 0x11C7은 10진수로 4551이며, 이 번호는 "애플리케이션 제어 정책이 이 파일을 차단했다"(An Application Control policy has blocked this file)는 오류로 보고됩니다. Windows 11의 Smart App Control 같은 앱 제어 기능이 원인으로 자주 언급됩니다. 다만 Valve의 공식 설명은 찾지 못했고, Microsoft의 시스템 오류 코드 목록에서도 4551 항목은 확인하지 못했습니다.</p>
+      <h4>가능한 원인</h4>
+      <ul class="mini-list">
+          <li>Smart App Control이 서명이 없거나 서명이 유효하지 않은 앱을 신뢰할 수 없는 것으로 판단해 차단한 경우 (Microsoft 지원 문서의 차단 기준)</li><li>문서 외 가능성: 회사·학교 PC에 관리자가 설정한 앱 제어 정책이 실행 파일을 막는 경우</li><li>문서 외 가능성: 새로 나왔거나 업데이트된 게임의 실행 파일에 서명이 없는 경우</li>
+      </ul>
+      <h4>점검 순서</h4>
+      <ol class="mini-list">
+          <li><strong>1단계 - 무엇이 막았는지 확인 (Microsoft App Control 문서 기준):</strong><br>① 이벤트 뷰어에서 응용 프로그램 및 서비스 로그 → Microsoft → Windows → CodeIntegrity → Operational을 엽니다.<br>② 이벤트 ID 3077은 적용 중인 정책이 파일을 차단한 기록, 3076은 감사 모드에서 차단 대상이었던 기록, 3089는 그 파일의 서명 정보입니다.<br>③ 이 설명은 App Control for Business 문서의 것이고, 문서에 Smart App Control은 따로 언급되어 있지 않습니다.</li><li><strong>2단계 - 게임 업데이트와 파일 무결성 확인 (Steam 공식 절차):</strong><br>① 게임과 Steam을 최신 상태로 업데이트합니다.<br>② 라이브러리에서 게임 우클릭 → 속성 → 설치된 파일 → 게임 파일 무결성 확인을 실행합니다. 파일 손상 여부를 먼저 배제하기 위한 단계이며, 앱 제어 차단 자체를 푸는 방법은 아닙니다.</li><li><strong>3단계 - 게임 개발사에 알리기 (Microsoft 지원 문서):</strong><br>① Microsoft는 개발사에 유효한 서명을 적용해 달라고 요청하는 방법을 안내합니다.<br>② 게임 이름, 오류 화면, 이벤트 3077에 나온 파일 이름을 함께 보냅니다.</li><li><strong>4단계 - Smart App Control 상태 확인 (Microsoft 지원 문서):</strong><br>① Windows 보안 앱의 설정에서 Smart App Control 상태를 확인합니다.<br>② Microsoft 문서에 따르면 앱 하나만 예외로 허용하는 방법은 없습니다. 백신 프로그램의 설정을 바꿔도 이 차단은 풀리지 않습니다.<br>③ 끄면 다른 앱에 대한 보호도 함께 사라지므로 먼저 권하지 않습니다. 파일 출처를 믿을 수 있는지 확인하고 직접 판단하세요. 최근 업데이트가 적용된 PC에서는 Windows를 다시 설치하지 않고 다시 켤 수 있다고 안내합니다(기기에서 지원하는 경우).<br>④ 회사·학교 PC라면 임의로 바꾸지 말고 관리자에게 문의합니다.</li>
+      </ol>
+      <h4>참고 자료</h4>
+      <div class="link-list"><a href="https://support.microsoft.com/en-us/windows/smart-app-control-frequently-asked-questions-285ea03d-fa88-4d56-882e-6698afdb7003" target="_blank" rel="noopener noreferrer">Microsoft 지원: Smart App Control 자주 묻는 질문</a><a href="https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/operations/event-id-explanations" target="_blank" rel="noopener noreferrer">Microsoft Learn: App Control 이벤트 ID 설명</a><a href="https://help.steampowered.com/en/faqs/view/0C48-FCBD-DA71-93EB" target="_blank" rel="noopener noreferrer">Steam Support: 게임 파일 무결성 확인</a><a href="https://learn.microsoft.com/en-us/answers/questions/6086348/trusted-signing-validly-signed-installer-blocked-b" target="_blank" rel="noopener noreferrer">제3자·커뮤니티 자료: 서명 관련 설치 파일이 4551 오류로 차단됐다는 Microsoft Q&amp;A 글. 공식 문서가 아닌 질문·답변입니다.</a></div>
+      </section>
       <section class="game-err-card" data-group="net">
       <header class="game-err-head"><h3 id="steam-secure-connection-vac">Steam 보안 연결 또는 VAC 서버에 접속하지 못하는 문제 · Secure Connection Failed · VAC 서버 연결 실패</h3><div class="game-err-badges"><span class="game-err-chip">접속/보안</span><span class="game-err-chip game-err-chip--ref">참고 자료 있음</span></div></header>
       <p>보안 게임 서버 연결 실패, Steam 로그인 실패, VAC 서버 연결 불가 메시지가 표시되는 경우입니다. 인터넷 자체보다 방화벽 규칙, 보안 프로그램, 백그라운드 네트워크 도구가 원인일 수 있습니다.</p>
       <h4>가능한 원인</h4>
       <ul class="mini-list">
           <li>Steam 업데이트 후 방화벽의 이전 허용 규칙이 맞지 않는 경우</li>
-          <li>백신·방화벽·VPN·트래픽 제한 프로그램이 Steam 통신을 차단하는 경우</li>
+          <li>백신·방화벽·트래픽 제한 프로그램이 Steam 통신을 차단하는 경우</li>
           <li>공유기·무선 연결·인터넷 회선이 불안정한 경우</li>
           <li>다른 안티치트나 P2P 프로그램이 VAC 연결과 충돌하는 경우</li>
+          <li>공유기가 Dual WAN이거나 두 개 이상의 방화벽을 함께 쓰는 경우</li>
       </ul>
       <h4>점검 순서</h4>
       <ol class="mini-list">
@@ -164,7 +181,9 @@
           <li><strong>2단계 - 방화벽·공유기 포트 확인 후 Steam 재시작 (Steam 공식 안내):</strong><br>① 방화벽이 있는 공유기 뒤에 있다면 Steam이 쓰는 포트를 열어야 한다고 안내합니다. 포트 목록은 'Required Ports for Steam' 문서를 따릅니다.<br>② 공유기나 방화벽 설정을 바꾼 뒤에는 Steam을 완전히 종료하고 다시 시작한 다음 접속해야 합니다.</li>
           <li><strong>3단계 - 공유기 문제 가려내기 (Steam 공식 안내):</strong><br>① 공유기, 특히 무선 공유기가 연결 문제를 일으킬 수 있다고 안내합니다.<br>② 독립 공유기를 쓴다면 공유기를 건너뛰고 PC를 모뎀에 직접 연결해 문제가 사라지는지 확인합니다.<br>③ Steam 문서는 Dual WAN 공유기가 Steam과 호환되지 않는다고 안내합니다.</li>
           <li><strong>4단계 - 인터넷 연결 안정성 점검 (Steam 공식 안내):</strong><br>① 불안정한 연결은 다운로드가 잘못되고 게임 서버 연결 시간 초과를 일으킬 수 있다고 안내합니다. 연결 품질 점검 사이트로 안정성을 확인합니다.</li>
-          <li><strong>5단계 - VPN·P2P 프로그램 종료와 서버 구분 (문서 외 일반 점검):</strong><br>① VPN·트래픽 제한·P2P 프로그램을 종료<br>② 다른 Steam 기능도 안 되는지 확인하고, 서버 점검이 아니라면 오류 시각과 네트워크 환경을 기록해 Steam 지원에 문의</li>
+          <li><strong>5단계 - 보안 프로그램·방화벽 설정 (Steam 공식 안내):</strong><br>① 보안·방화벽·백신 프로그램에서 Steam.exe와 HL.exe, HL2.exe를 신뢰하는 프로그램으로 등록합니다.<br>② Steam 업데이트 직후에 연결 문제가 생겼다면 방화벽이 원인일 가능성이 크다고 안내합니다. 방화벽 허용 목록에서 Steam.exe·HL.exe·HL2.exe 항목을 모두 지워 다시 학습시키라고 하며, 이미 허용 항목이 있어도 올바른 권한이라는 뜻은 아니고 Steam 클라이언트가 업데이트될 때마다 방화벽 권한을 다시 설정해야 한다고 설명합니다.<br>③ 방화벽 프로그램은 한 번에 하나만 쓰라고 안내합니다. Windows 방화벽과 공유기 방화벽, 타사 방화벽, 메인보드 내장 방화벽(주로 nForce)을 동시에 쓰면 서로 충돌할 수 있습니다.<br>④ PeerGuardian은 Steam과 호환되지 않으니 Steam을 켜기 전에 꺼 둡니다.<br>⑤ 설정을 바꾼 뒤에는 Steam을 완전히 종료하고 다시 시작한 다음 보안 서버에 접속합니다.</li>
+          <li><strong>6단계 - 백그라운드 프로그램 종료와 타사 안티치트 (Steam 공식 안내):</strong><br>① BitTorrent·eMule 같은 P2P 프로그램은 대역폭을 많이 쓰니 백그라운드에서 실행하지 말고, Apache·MySQL·IIS 같은 FTP·웹 서버 프로그램도 마찬가지라고 안내합니다. 종료 뒤 Steam을 재시작합니다.<br>② 바이러스·스파이웨어에 감염되면 연결 문제가 생길 수 있어 Steam을 쓰지 않을 때 바이러스 검사를 하라고 권하고, Cybersitter·Netlimiter·X-Fire·Steganos Anonymous Internet 같은 프로그램도 Steam을 켜기 전에 끄라고 안내합니다.<br>③ 서버·클라이언트 쪽 타사 안티치트 프로그램은 필요 없고 위 오류의 원인이 될 수 있으니 VAC 보안 서버에서는 쓰지 말라고 안내합니다.</li>
+          <li><strong>7단계 - VPN 종료와 서버 구분 (문서 외 일반 점검):</strong><br>① VPN을 사용 중이면 끄고 다시 시도<br>② 다른 Steam 기능도 안 되는지 확인하고, 서버 점검이 아니라면 오류 시각과 네트워크 환경을 기록해 Steam 지원에 문의</li>
       </ol>
       <h4>참고 자료</h4>
       <div class="link-list"><a href="https://help.steampowered.com/en/faqs/view/6C09-ED6F-3A21-D2AB" target="_blank" rel="noopener noreferrer">Steam Support: Secure connection failed or VAC connection failed</a></div>
@@ -217,37 +236,39 @@
       </section>
       <section class="game-err-card" data-group="login">
       <header class="game-err-head"><h3 id="steam-guard-mobile-auth-fail">Steam Guard 모바일 인증 코드가 계속 틀리다고 나오며 로그인이 안 되는 문제 · Steam Guard 모바일 인증 실패</h3><div class="game-err-badges"><span class="game-err-chip">계정/로그인</span><span class="game-err-chip game-err-chip--ref">참고 자료 있음</span></div></header>
-      <p>로그인 시 Steam 모바일 앱의 Steam Guard 코드를 입력해도 '잘못된 코드'로 반복 거부되는 경우입니다. Steam 지원 문서는 인증기를 다른 기기로 옮긴 경우 새 기기에서 인증기 이동(Move Authenticator)을 쓰고, 앱으로 로그인하기 어려우면 지원 사이트에서 계정을 복구하라고 안내합니다. 기기 시간·앱 버전·네트워크 차단은 문서 외 일반 점검입니다.</p>
+      <p>로그인 시 Steam 모바일 앱의 Steam Guard 코드를 입력해도 '잘못된 코드'로 반복 거부되는 경우입니다. Steam 지원 문서는 코드가 틀리면 먼저 폰의 시간이 정확한지(코드는 폰의 시간으로 만들어짐), 인증기가 여러 계정에 있다면 맞는 계정의 코드를 입력했는지 확인하라고 안내합니다. 인증기를 다른 기기로 옮긴 경우에는 새 기기에서 인증기 이동(Move Authenticator)을 쓰고, 앱으로 로그인하기 어려우면 지원 사이트에서 계정을 복구하라고도 안내합니다. 앱 버전과 PC 쪽 네트워크 차단은 문서 외 일반 점검입니다.</p>
       <h4>가능한 원인</h4>
       <ul class="mini-list">
           <li>인증기가 다른 기기로 옮겨져 이전 기기의 코드가 더 이상 맞지 않는 경우 (Steam 안내에서 확인되는 경우)</li>
-          <li>스마트폰의 날짜·시간이 자동 설정이 아니어서 코드와 서버 시간이 어긋난 경우 (문서 외 일반 해석)</li>
+          <li>스마트폰의 시간이 정확하지 않아 코드가 틀리게 만들어지는 경우 (Steam 안내에서 확인되는 경우)</li>
+          <li>인증기가 여러 계정에 있는데 다른 계정의 코드를 입력한 경우 (Steam 안내에서 확인되는 경우)</li>
           <li>PC의 방화벽·보안 프로그램이 Steam의 인증 통신을 차단하는 경우 (문서 외 일반 해석)</li>
           <li>Steam 모바일 앱 자체가 오래된 버전인 경우 (문서 외 일반 해석)</li>
       </ul>
       <h4>점검 순서</h4>
       <ol class="mini-list">
-          <li><strong>1단계 - 인증기를 옮긴 적이 있는지 확인 (Steam 안내):</strong><br>① 예전 기기에서 쓰던 인증기가 아직 있다면, 새 기기의 Steam 모바일 앱에 로그인한 뒤 Steam Guard에서 인증기 이동(Move Authenticator)을 선택</li>
-          <li><strong>2단계 - 스마트폰 시간 동기화 (문서 외 일반 점검):</strong><br>① 스마트폰 설정 → 날짜 및 시간에서 '자동으로 설정' 활성화<br>② Steam 모바일 앱을 재시작하고 새로 생성된 코드로 재시도</li>
-          <li><strong>3단계 - 앱 업데이트 확인 (문서 외 일반 점검):</strong><br>① 스마트폰 앱스토어에서 Steam 앱을 최신 버전으로 업데이트<br>② 업데이트 후에도 실패하면 앱을 재설치</li>
-          <li><strong>4단계 - 계정 복구 (Steam 안내):</strong><br>① 기기를 분실했거나 앱으로 로그인할 수 없으면 Steam 지원 사이트(help.steampowered.com)에서 계정 복구 절차를 진행<br>② 평소 비상용 백업 코드를 인쇄해 두면 긴급할 때 쓸 수 있다고 Steam이 권장</li>
+          <li><strong>1단계 - 인증기를 옮긴 적이 있는지 확인 (Steam 안내):</strong><br>① 새 기기에 Steam 모바일 앱을 설치하고 계정에 로그인합니다.<br>② 예전 인증기에 아직 접근할 수 있다면, 새 기기의 Steam Guard에서 인증기 이동(Move Authenticator)을 선택합니다.<br>③ 예전 인증기에 접근할 수 없다면 로그인 확인 화면에서 'I no longer have access to my authenticator' 선택지를 고르고, 앱의 안내에 따라 계정에 등록된 휴대폰 번호로 받는 SMS 코드로 새 기기에 옮깁니다.<br>④ Steam 문서는 인증기를 옮기면 보호를 위해 2일간 거래·마켓 제한이 걸린다고 안내합니다.</li>
+          <li><strong>2단계 - 스마트폰 시간 확인 (Steam 안내):</strong><br>① Steam 문서는 인증 코드가 폰의 시간으로 만들어지므로 시간이 어긋나 있으면 코드가 틀린다고 안내합니다. 폰의 시간이 정확한지 확인합니다.<br>② 스마트폰 설정 → 날짜 및 시간에서 '자동으로 설정'을 켜 두면 시간이 맞춰집니다(메뉴 이름은 기기마다 다릅니다).<br>③ Steam 모바일 앱을 재시작하고 새로 생성된 코드로 재시도합니다.</li>
+          <li><strong>3단계 - 맞는 계정의 코드인지 확인 (Steam 안내):</strong><br>① 인증기가 여러 Steam 계정에 설정돼 있다면 지금 로그인하려는 계정의 코드를 입력하고 있는지 확인합니다.</li>
+          <li><strong>4단계 - 앱 업데이트 확인 (문서 외 일반 점검):</strong><br>① 스마트폰 앱스토어에서 Steam 앱을 최신 버전으로 업데이트<br>② 업데이트 후에도 실패하면 앱을 재설치</li>
+          <li><strong>5단계 - 계정 복구와 백업·복구 코드 (Steam 안내):</strong><br>① 문서는 인증기로 로그인하기 어려우면 Steam 지원 사이트(help.steampowered.com)에서 계정을 복구하라고 안내합니다.<br>② 백업 코드: 로그인할 수 있을 때 프로필 이름 → 계정 세부 정보 → Steam Guard 관리 → 백업 코드 받기에서 만듭니다(휴대폰으로 받는 SMS 코드가 필요). 폰 대신 입력할 수 있는 코드이며, 컴퓨터에 저장하거나 스크린샷을 찍지 말고 인쇄해 두라고 안내합니다.<br>③ 복구 코드: Steam 모바일 앱의 Steam Guard 화면에서 톱니바퀴 아이콘 → 'Recovery Code'에서 찾을 수 있습니다.</li>
       </ol>
       <h4>참고 자료</h4>
       <div class="link-list"><a href="https://help.steampowered.com/en/faqs/view/7EFD-3CAE-64D3-1C31" target="_blank" rel="noopener noreferrer">Steam Support: Steam Guard Mobile Authenticator</a></div>
       </section>
       <section class="game-err-card" data-group="login">
-      <header class="game-err-head"><h3 id="steam-login-e84-e87">Steam 로그인 시 'Error Code: e84·e87'과 함께 로그인에 실패하는 문제</h3><div class="game-err-badges"><span class="game-err-chip">계정/로그인</span><span class="game-err-chip game-err-chip--ref">공식 정의 없음 · 제3자 보고 기준</span></div></header>
-      <p>Steam 로그인 중 "로그인하는 동안 문제가 발생했습니다. 나중에 다시 시도해 주세요" 같은 메시지와 함께 e84 또는 e87이 표시되는 경우입니다. Valve 공식 지원 문서에서 이 코드를 정의한 페이지는 확인되지 않았고, 제3자 글과 Steam 커뮤니티 글의 보고를 바탕으로 한 일반 점검만 안내합니다. 공식 정의가 확인되면 이 항목을 고칩니다.</p>
+      <header class="game-err-head"><h3 id="steam-login-e84-e87">Steam 로그인 시 'Error Code: e84·e87'과 함께 로그인에 실패하는 문제</h3><div class="game-err-badges"><span class="game-err-chip">계정/로그인</span><span class="game-err-chip game-err-chip--ref">참고 자료 있음</span></div></header>
+      <p>Steam 로그인 중 "로그인하는 동안 문제가 발생했습니다. 나중에 다시 시도해 주세요" 같은 메시지와 함께 e84 또는 e87이 표시되는 경우입니다. Valve의 Steamworks 문서는 결과 코드 84를 "일시적인 요청 한도 초과, 나중에 다시 시도", 87을 "로그인 시도가 실패했고, 공격 가능성에 대비해 응답을 제한함"으로 정의합니다. 화면의 e84·e87이 이 번호와 같다는 것은 번호 일치에 따른 해석이며 Valve가 로그인 화면 기준으로 직접 밝힌 것은 아닙니다. 일반 사용자용 공식 지원 문서는 확인되지 않았습니다.</p>
       <h4>가능한 원인</h4>
       <ul class="mini-list">
-          <li>Steam 로그인 서버나 PC의 인터넷 연결에 일시적인 문제가 있는 경우 (제3자 글 보고, 공식 확인 전)</li><li>PC의 날짜·시간이 어긋난 경우 (제3자 글 보고, 공식 확인 전)</li><li>클라이언트의 임시 로그인 정보가 꼬인 경우 (문서 외 일반 해석)</li>
+          <li>짧은 시간에 로그인 요청이 많아 일시적으로 요청 한도를 넘은 경우 (Steamworks 결과 코드 84 정의)</li><li>로그인 실패가 이어져 Steam이 공격 가능성에 대비해 로그인 응답을 제한한 경우 (Steamworks 결과 코드 87 정의)</li><li>같은 네트워크 주소(공유기·공용 망)에서 로그인 시도가 몰린 경우 (제3자 글 보고, 공식 확인 전)</li><li>PC의 날짜·시간이 어긋난 경우 (Steam 커뮤니티 이용자 보고, 공식 확인 전)</li>
       </ul>
       <h4>점검 순서</h4>
       <ol class="mini-list">
-          <li><strong>1단계 - Steam 완전 종료 후 다시 실행 (문서 외 일반 점검):</strong><br>① 작업 표시줄 트레이의 Steam 아이콘을 우클릭해 종료하고, 작업 관리자에 steam 프로세스가 남아 있지 않은지 확인한 뒤 다시 실행합니다.</li><li><strong>2단계 - PC 시간 동기화 (제3자 글 안내):</strong><br>① 설정 → 시간 및 언어 → 날짜 및 시간에서 '시간 자동 설정'을 켜고 '지금 동기화'를 누릅니다.</li><li><strong>3단계 - QR 코드로 로그인 (문서 외 일반 점검):</strong><br>① 비밀번호 입력 대신 Steam 모바일 앱의 QR 로그인으로 시도해 비밀번호 로그인 쪽 문제인지 구분합니다.</li><li><strong>4단계 - 시간을 두고 재시도하고 문의 (문서 외 일반 점검):</strong><br>① 몇 분에서 몇 시간 뒤 다시 시도하고, 계속되면 Steam 지원(help.steampowered.com)에 e84 또는 e87 코드를 함께 알립니다.</li>
+          <li><strong>1단계 - 재시도를 멈추고 기다리기 (Steamworks 정의 기준):</strong><br>① 두 코드 모두 "나중에 다시 시도" 성격의 제한이므로 로그인 버튼을 연달아 누르지 않습니다.<br>② 제한이 풀리는 시간은 Valve가 공개하지 않았습니다. 제3자 글은 1시간에서 하루 정도를 말하지만 확인된 수치는 아닙니다.</li><li><strong>2단계 - Steam 완전 종료 후 다시 실행 (문서 외 일반 점검):</strong><br>① 작업 표시줄 트레이의 Steam 아이콘을 우클릭해 종료하고, 작업 관리자에 steam 프로세스가 남아 있지 않은지 확인한 뒤 다시 실행합니다.</li><li><strong>3단계 - PC 시간 동기화 (Steam 커뮤니티 이용자 보고):</strong><br>① 설정 → 시간 및 언어 → 날짜 및 시간에서 '시간 자동 설정'을 켜고 '지금 동기화'를 누릅니다.</li><li><strong>4단계 - 로그인 방법·네트워크 바꿔 보기 (문서 외 일반 점검):</strong><br>① 비밀번호 대신 Steam 모바일 앱의 QR 로그인으로 시도해 비밀번호 로그인 쪽 문제인지 구분합니다.<br>② 같은 네트워크에서 요청이 몰린 것이 의심되면 스마트폰 핫스팟 같은 다른 네트워크로 한 번만 시도합니다.</li><li><strong>5단계 - 오래 지속되면 문의 (문서 외 일반 점검):</strong><br>① 한참 기다려도 같으면 Steam 지원(help.steampowered.com)에 e84 또는 e87 코드와 발생 시각을 함께 알립니다.</li>
       </ol>
       <h4>참고 자료</h4>
-      <div class="link-list"><a href="https://steamcommunity.com/discussions/forum/1/3392923906944531423" target="_blank" rel="noopener noreferrer">제3자·커뮤니티 자료: Steam 커뮤니티 도움말 포럼에 올라온 'Error …</a></div>
+      <div class="link-list"><a href="https://partner.steamgames.com/doc/api/steam_api" target="_blank" rel="noopener noreferrer">Steamworks 문서: EResult 결과 코드 정의(84·87) — 개발자용 문서</a><a href="https://steamcommunity.com/discussions/forum/1/3392923906944531423" target="_blank" rel="noopener noreferrer">제3자·커뮤니티 자료: Steam 커뮤니티 도움말 포럼에 올라온 'Error Code: e84' 로그인 실패 보고 글(공식 답변 아님)</a></div>
       </section>
       <h3>자주 묻는 질문</h3>
       <ul class="mini-list">
@@ -255,13 +276,14 @@
           <li><strong>디스크 쓰기 오류가 나오면 바로 SSD를 교체해야 하나요?</strong> 아닙니다. 파일 잠금이나 백신 격리도 흔한 원인일 수 있습니다. 여러 게임에서 반복되거나 SMART 경고·파일 복사 오류가 동반될 때 백업과 저장장치 점검을 우선하세요.</li>
           <li><strong>Steam 폴더를 통째로 삭제해도 되나요?</strong> 게임 파일과 세이브가 영향을 받을 수 있으므로 먼저 steamapps와 필요한 설정을 백업하세요. 공식 안내에서 제시한 범위와 순서를 확인한 뒤 런처 파일만 복구하는 방식이 안전합니다.</li>
       </ul>
-      <p class="muted">최종 검토일: 2026-11-26</p>
+      <p class="muted">최종 검토일: 2026-12-24</p>
       <p><a href="games-diagnostic.html?game=steam">진단 도구에서 Steam 오류 검색하기</a></p>
     <div class="ad-unit" style="margin:20px 0"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9907102461716567" data-ad-slot="1101059097" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
 </article>
   <aside class="game-side" aria-label="게임 오류 안내">
     <div class="game-side-cta"><p class="game-side-eyebrow">게임 문제가 아닌 것 같다면</p><p class="game-side-title">PC를 원격으로 점검해 드립니다</p><p class="game-side-sub">원격 점검 30분 1만원 · 전국 가능</p><a class="game-side-kakao" href="https://pf.kakao.com/_xgExbWX" target="_blank" rel="noopener">카카오톡 문의</a></div>
-    <nav class="game-side-list" aria-label="다른 게임 오류"><h3>다른 게임 오류</h3><ul><li><a href="game-battlenet.html"><span>Battle.net</span><small>오류 10</small></a></li><li><a href="game-valorant.html"><span>발로란트</span><small>오류 30</small></a></li><li><a href="game-lol.html"><span>리그 오브 레전드</span><small>오류 18</small></a></li><li><a href="game-lostark.html"><span>로스트아크</span><small>오류 14</small></a></li><li><a href="game-roblox.html"><span>로블록스</span><small>오류 6</small></a></li></ul><a class="game-side-more" href="games-diagnostic.html">전체 게임 보기 →</a></nav>
+    <nav class="game-side-list" aria-label="다른 게임 오류"><h3>다른 게임 오류</h3><ul><li><a href="game-battlenet.html"><span>Battle.net</span><small>오류 11</small></a></li><li><a href="game-valorant.html"><span>발로란트</span><small>오류 30</small></a></li><li><a href="game-lol.html"><span>리그 오브 레전드</span><small>오류 19</small></a></li><li><a href="game-lostark.html"><span>로스트아크</span><small>오류 14</small></a></li><li><a href="game-roblox.html"><span>로블록스</span><small>오류 14</small></a></li></ul><a class="game-side-more" href="games-diagnostic.html">전체 게임 보기 →</a></nav>
+    <nav class="game-side-list" aria-label="관련 해결 가이드"><h3>관련 해결 가이드</h3><ul><li><a href="error-code-steam-connection-fail.html"><span>스팀 서버 연결 실패</span></a></li><li><a href="windows-game-launch-error.html"><span>게임 실행 오류 해결 가이드</span></a></li><li><a href="game-common.html"><span>게임 공통 오류 점검 순서</span></a></li></ul></nav>
   </aside>
 
   </main>
@@ -269,12 +291,12 @@
     <p>© <span data-year>2026</span> PC 윈도우 진단 센터</p>
     <p class="footer-links"><a href="about.html">소개</a> · <a href="editorial-policy.html">작성 기준</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="terms.html">이용약관</a> · <a href="games-diagnostic.html">게임</a> · <a href="nas-diagnostic.html">NAS</a> · <a href="community-cases.html">해결 사례</a> · <a href="remote-support.html">원격지원</a> · <a href="contact.html">문의</a> · <a href="https://blog.naver.com/itcode21" target="_blank" rel="noopener">블로그</a></p>
   </footer>
-  <script defer src="site.js?v=nav-lang-20261129a"></script>
-  <script defer src="search-index.js?v=e7-idx-1207b"></script><script defer src="ui-init.js?v=init-cmd-20261120d"></script><script defer src="search-core.js"></script>
+  <script defer src="site.js?v=hubs-20261224d"></script>
+  <script defer src="search-index.js?v=dhcp-alias-20261227a"></script><script defer src="ui-init.js?v=anno-skip-20261227"></script><script defer src="search-core.js"></script>
   <script defer src="search.js"></script>
-  <script defer src="repair-cta.js?v=cta-rel-20261204a"></script>
+  <script defer src="repair-cta.js?v=mheader-20261227a"></script>
   <script defer src="game-status.js?v=gstatus-20261117dx"></script>
-  <script defer src="hub-steps.js?v=hubsteps-20261126a"></script>
+  <script defer src="hub-steps.js?v=hubsteps-20261211a"></script>
   <script defer src="admin-cmd-note.js?v=adminnote-20261029"></script>
 </body>
 </html>

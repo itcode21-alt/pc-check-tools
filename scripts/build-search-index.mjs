@@ -43,6 +43,8 @@ const GAME_SLUGS = {
   "스페셜포스": "specialforce",
   "리니지 클래식": "lineageclassic",
   "로블록스": "roblox",
+  "에픽게임즈 런처": "epic",
+  "원신": "genshin",
 };
 
 const entries = [];
@@ -69,13 +71,27 @@ for (const item of DATA.symptoms || []) {
 }
 
 for (const item of DATA.eventViewerCodes || []) {
-  addEntry(`이벤트 ID ${item.id} · ${item.source}`, item.detailPage, "이벤트", [item.summary]);
+  // searchAliases: 화면 문장·흔한 검색 표현(예: "DHCP 서버를 찾을 수 없음"). 검색 색인에만 쓰고 화면에는 표시하지 않는다.
+  addEntry(`이벤트 ID ${item.id} · ${item.source}`, item.detailPage, "이벤트", [item.summary, ...(item.searchAliases || [])]);
 }
+
+// 뱅가드 VAN 코드는 게임 진단 화면이 아니라 뱅가드 오류 페이지의 코드별 앵커(#van-57, 음수는 #van-m101)로 보낸다
+// (2026-12-27 사용자 결정). 앵커는 실제 페이지에서 읽어 와, 앵커가 없는 코드(예: VAN 51·59)는 게임 진단으로 둔다.
+const VANGUARD_PAGE = "error-code-vanguard-error.html";
+const vanguardAnchors = new Set(
+  [...readFileSync(join(root, VANGUARD_PAGE), "utf8").matchAll(/id="(van-[a-z0-9]+)"/g)].map((m) => m[1]),
+);
+const vanguardUrl = (errorCode) => {
+  const m = /^VAN\s+(-?\d+)/i.exec(String(errorCode || "").trim());
+  if (!m) return null;
+  const id = `van-${m[1].replace("-", "m")}`;
+  return vanguardAnchors.has(id) ? `${VANGUARD_PAGE}#${id}` : null;
+};
 
 for (const item of gameErrors || []) {
   const slug = GAME_SLUGS[item.game];
   if (!slug) continue;
-  addEntry(`${item.game} - ${item.title}`, `games-diagnostic.html?game=${slug}`, "게임 오류", [
+  addEntry(`${item.game} - ${item.title}`, vanguardUrl(item.errorCode) || `games-diagnostic.html?game=${slug}`, "게임 오류", [
     item.errorCode,
     item.overview,
   ]);
@@ -115,6 +131,7 @@ const MANUAL_PAGES = [
   ["파워(Power Supply Unit, PSU) 용량 계산기", "psu-calculator.html", "파워서플라이 PSU 용량 비교 계산"],
   ["UPS 용량 계산기", "ups-calculator.html", "무정전전원장치 용량 계산"],
   ["SSD 건강 판정", "ssd-health-check.html", "SSD 곧 죽음 고장 수명 SMART 건강 상태 백업 교체 디스크 여유 공간 마모율 온도 S.M.A.R.T"],
+  ["CPU 모델별 최대 허용 온도", "cpu-temperature-limits.html", "CPU 온도 95도 95℃ 정상 온도 최대 온도 허용 온도 Tjmax Tjunction 인텔 AMD 라이젠 X3D 89도 부스트 쿨러 발열 과열 씨피유"],
   ["SSD 수명(TBW) 계산기", "ssd-tbw-calculator.html", "SSD 총 쓰기량 수명 계산"],
   ["NAS·RAID 용량 계산기", "raid-calculator.html", "RAID SHR 실사용 용량 계산"],
   ["모니터 PPI·시청거리 계산기", "monitor-calculator.html", "모니터 픽셀 밀도 시청거리 계산"],

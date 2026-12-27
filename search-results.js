@@ -32,8 +32,16 @@
       summary.textContent = `"${query}"에 대한 검색 결과가 없습니다.`;
       list.innerHTML = `
         <div class="search-results-empty">
-          <p>다른 표현으로 다시 검색해 보시거나, 아래에서 찾아보세요.</p>
-          <p><a href="diagnostic.html">진단 도구에서 증상·오류 코드로 찾기 →</a></p>
+          <p>다시 찾을 때는 이렇게 넣어 보세요.</p>
+          <ul>
+            <li>오류 코드는 코드만: <code>800f081f</code>, <code>0x709</code>처럼 0x나 앞자리 0은 있어도 없어도 됩니다.</li>
+            <li>코드가 없으면 화면에 뜬 문장 일부: 예) 원본 파일을 찾을 수 없음</li>
+            <li>게임 오류는 게임 이름과 번호를 함께: 예) VAN 57, 메이플 실행 오류</li>
+          </ul>
+          <p><a href="error-codes-index.html">오류 코드 전체 목록에서 찾기 →</a></p>
+          <p><a href="diagnostic.html">증상으로 진단하기 →</a></p>
+          <p><a href="games-diagnostic.html">게임 오류 진단 →</a></p>
+          <p><a href="minidump-analyzer.html">블루스크린 덤프 파일 분석하기 →</a></p>
           <p><a href="guides.html">전체 가이드 목록 보기 →</a></p>
         </div>
       `;

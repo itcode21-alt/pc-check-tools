@@ -3,6 +3,78 @@
 // 옮겨야 하며, 손으로 이 파일만 따로 고치지 말 것.
 window.__initDiagnosticTool = function (__deps) {
   const { CONFIDENCE_LABEL, MISSING_EVENT_KEY, buildAddToBasketButton, buildEventEvidence, buildSaveCardButton, data, escapeEventText, findErrorCode, getErrorCodeIcon, getErrorCodeKind, getErrorCodeLabel, getEventTone, getSupplementalChecks, lookupDriverModule, normalizeCode, normalizeEventSource, readMissingEventReports, readRecentCodes, storageKey } = __deps;
+  // 분석이 금방 끝나도 결과가 화면 밖에 생겨, 끝난 줄 모르고 기다리는 경우가 있다.
+  // 결과가 화면에 안 보일 때만 '분석 완료 · 결과 보기' 알림을 띄운다. (로그·이벤트·덤프·시간축·종합 분석 공용)
+  let analysisToast = null;
+  let analysisToastWatcher = null;
+  let analysisToastScroll = null;
+  const hideAnalysisDone = () => {
+    analysisToastWatcher?.disconnect();
+    if (analysisToastScroll) window.removeEventListener("scroll", analysisToastScroll);
+    analysisToastScroll = null;
+    analysisToastWatcher = null;
+    analysisToast?.remove();
+    analysisToast = null;
+  };
+  const showAnalysisDone = (box) => {
+    hideAnalysisDone();
+    if (!box || !box.offsetParent) return;
+    const rect = box.getBoundingClientRect();
+    const above = rect.bottom <= 0;
+    if (!above && rect.top < window.innerHeight * 0.6) return;
+    analysisToast = document.createElement("div");
+    analysisToast.className = "analysis-done-toast";
+    analysisToast.setAttribute("role", "status");
+    analysisToast.innerHTML = `<span>✅ 분석이 완료됐습니다</span><button type="button">결과 보기 <span data-toast-arrow></span></button>`;
+    // 알림이 뜬 뒤에도 스크롤할 수 있으므로 화살표는 결과의 현재 위치를 따라간다.
+    const arrow = analysisToast.querySelector("[data-toast-arrow]");
+    analysisToastScroll = () => { arrow.textContent = box.getBoundingClientRect().top < 0 ? "↑" : "↓"; };
+    analysisToastScroll();
+    window.addEventListener("scroll", analysisToastScroll, { passive: true });
+    analysisToast.querySelector("button").addEventListener("click", () => {
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      hideAnalysisDone();
+      box.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    });
+    document.body.appendChild(analysisToast);
+    if ("IntersectionObserver" in window) {
+      // 직접 스크롤해서 결과가 보이면 알림을 치운다.
+      analysisToastWatcher = new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) hideAnalysisDone();
+      }, { rootMargin: "0px 0px -40% 0px" });
+      analysisToastWatcher.observe(box);
+    }
+  };
+  // 다른 진단 탭으로 옮기면 알림을 치운다.
+  const hwinfoIntake = {};
+  if (typeof document !== "undefined") {
+    document.addEventListener("click", (event) => {
+      if (event.target.closest?.("[data-diagnostic-mode],[data-diagnostic-goto]")) hideAnalysisDone();
+    });
+    // HWiNFO 판정에 쓰는 정보(기기 종류·파워 용량 등). 로그 탭과 종합진단 탭의 칸을 같은 값으로 맞추고, 이미 나온 판정을 다시 그린다.
+    const onIntake = (event) => {
+      const field = event.target.closest?.("[data-hwinfo-field]");
+      if (!field) return;
+      const key = field.dataset.hwinfoField;
+      // 칸을 벗어날 때 나오는 change로 다시 그리면, 바로 누른 버튼이 사라져 클릭이 먹지 않는다. 값이 바뀌었을 때만 그린다.
+      if ((hwinfoIntake[key] || "") === field.value.trim()) return;
+      hwinfoIntake[key] = field.value.trim();
+      document.querySelectorAll(`[data-hwinfo-field="${key}"]`).forEach((other) => { if (other !== field) other.value = field.value; });
+      document.querySelectorAll("[data-hwinfo-rules]").forEach((box) => { const html = window.ITSVC_HwinfoRules.rerender(box.dataset.hwinfoRules, hwinfoIntake); if (html) box.outerHTML = html; });
+    };
+    document.addEventListener("input", onIntake);
+    document.addEventListener("change", onIntake);
+    document.addEventListener("click", async (event) => {
+      const button = event.target.closest?.("[data-hwinfo-copy]");
+      if (!button) return;
+      const kakao = button.dataset.hwinfoCopy === "kakao", box = button.closest("[data-hwinfo-rules]");
+      // 팝업 차단을 피하려고 클릭 직후에 창을 먼저 연다(카카오 채널은 문구를 미리 채울 수 없어 복사 후 붙여넣기).
+      if (kakao) window.open("https://pf.kakao.com/_xgExbWX/chat", "_blank", "noopener,noreferrer");
+      let done = false;
+      try { await navigator.clipboard.writeText(box.querySelector("[data-hwinfo-summary]").textContent); done = true; } catch (error) { console.warn("판정 요약 복사 실패", error); }
+      box.querySelector("[data-hwinfo-copy-msg]").textContent = done ? (kakao ? "복사했습니다. 카카오톡 채팅창에 붙여넣어 주세요." : "복사했습니다.") : "복사하지 못했습니다. '복사될 내용 미리 보기'를 열어 직접 복사해 주세요.";
+    });
+  }
 const kindFilters = [
     { key: "all", label: "전체", className: "general" },
     { key: "boot", label: "부팅", className: "boot" },
@@ -186,25 +258,49 @@ const looksLikeHdd = (name) => {
 };
 
 const parseHWiNFOCsv = (text) => {
-    const rawLines = text.replace(/^\uFEFF/, "").split("\n").map((line) => line.trim()).filter(Boolean);
+    // 다른 프로그램의 기록·보고서이거나 읽을 측정값이 없으면, 이상 패턴 판정 자리에 이유와 다시 기록하는 방법을 보여 준다.
+    const rules = typeof window !== "undefined" ? window.ITSVC_HwinfoRules : null;
+    const unreadable = () => ({ metrics: [], sampleCount: 0, quality: null, hwinfoRules: rules ? { version: rules.VERSION, unsupported: rules.detectWrongFile(text) || "HWiNFO 센서 기록(CSV)의 머리글을 찾지 못했습니다. HWiNFO 센서 창 아래의 기록 시작 버튼으로 만든 CSV를 고치지 않고 올려 주세요." } : null });
+    // 탭으로 나뉜 줄은 앞뒤의 빈 칸이 열이라 다듬지 않는다.
+    const rawLines = text.replace(/^\uFEFF/, "").split("\n").map((line) => (line.includes("\t") ? line.replace(/\r$/, "") : line.trim())).filter((line) => line.trim());
     const headerIndex = rawLines.findIndex((line) => {
       const lower = line.toLowerCase();
       return /date[ /-]?time|timestamp|^date\b|날짜\s*[/-]?\s*시간|^시간\b/.test(lower)
-        && /[,;]/.test(line)
+        && /[,;\t]/.test(line)
         && /cpu|gpu|temperature|power|fan|voltage|clock|load|usage|온도|전력|팬|전압|클럭|사용량|사용률|부하/i.test(line);
     });
-    if (headerIndex < 0) return { metrics: [], sampleCount: 0, quality: null };
+    if (headerIndex < 0) return unreadable();
     const headerLine = rawLines[headerIndex];
-    const delimiter = (headerLine.match(/;/g) || []).length > (headerLine.match(/,/g) || []).length ? ";" : ",";
+    const delimiter = [",", ";", "\t"].map((mark) => [mark, headerLine.split(mark).length]).sort((a, b) => b[1] - a[1])[0][0];
     const headers = parseDelimitedRow(headerLine, delimiter).map((value) => value.replace(/^\uFEFF/, ""));
-    if (headers.length < 3) return { metrics: [], sampleCount: 0, quality: null };
+    if (headers.length < 3) return unreadable();
     const dataLines = rawLines.slice(headerIndex + 1);
     const minimumCells = Math.max(3, Math.floor(headers.length * 0.55));
-    let rows = dataLines.map((line) => parseDelimitedRow(line, delimiter)).filter((row) => row.length >= minimumCells);
+    let rows = dataLines.map((line) => parseDelimitedRow(line, delimiter));
+    // PC가 꺼지면서 끊긴 로그는 마지막 줄이 중간에 잘린다. 가장 중요한 순간이므로 버리지 않고 빈 칸으로 채운다. 잘린 칸의 값은 믿을 수 없어 비운다.
+    const lastRow = rows[rows.length - 1];
+    if (lastRow && lastRow.length >= 3 && lastRow.length < headers.length && lastRow.length < (rows[rows.length - 2] || headers).length
+      && /^\d{1,4}[./-]\d{1,2}[./-]\d{1,4}$/.test(lastRow[0]) && /^\d{1,2}:\d{1,2}:\d{1,2}/.test(lastRow[1])) {
+      lastRow[lastRow.length - 1] = "";
+      while (lastRow.length < headers.length) lastRow.push("");
+    }
+    rows = rows.filter((row) => row.length >= minimumCells);
+    // 유럽식 지역 설정에서는 소수점이 쉼표다("11,875"). 세미콜론으로 나뉘었거나 "45,3"처럼 천 단위일 수 없는 값이 있고,
+    // 점 소수가 하나도 없을 때만 쉼표를 소수점으로 읽는다. 날짜·시각 칸은 보지 않는다.
+    const decimalComma = (() => {
+      let comma = false;
+      for (const row of rows.slice(0, 200)) {
+        for (const cell of row) {
+          if (/^[-+]?\d+\.\d+$/.test(cell)) return false;
+          if (delimiter === ";" ? /^[-+]?\d+,\d+$/.test(cell) : /^[-+]?\d+,(?:\d{1,2}|\d{4,})$/.test(cell)) comma = true;
+        }
+      }
+      return comma;
+    })();
     const numericValue = (value) => {
       const raw = String(value || "").replace(/\u00a0/g, " ").trim();
-      if (!raw || /^(n\/a|na|--|unknown|not available)$/i.test(raw)) return null;
-      const normalized = raw.replace(/,(?=\d{3}(?:\D|$))/g, "");
+      if (!raw || /^(n\/a|na|--|unknown|not available|-9999(?:[.,]0+)?)$/i.test(raw)) return null;
+      const normalized = decimalComma ? raw.replace(",", ".") : raw.replace(/,(?=\d{3}(?:\D|$))/g, "");
       // 값이 "숫자로 시작하고 뒤에는 짧은 단위만" 오는 경우만 숫자로 본다. 예전에는
       // 문자열 어디서든 첫 숫자를 뽑아서, HWiNFO가 로그 끝에 덧붙이는 센서 이름
       // 행("ASUS H110M-K"→110, "SAMSUNG MZVLQ512…"→512, "Intel HD Graphics 510"
@@ -284,12 +380,15 @@ const parseHWiNFOCsv = (text) => {
     // 행으로 인정해, 이런 꼬리 행이 표본으로 집계되지 않게 한다.
     const rowsBeforeDateFilter = rows.length;
     let footerRowList = [];
+    let endsWithFooter = false;
     if (dateColIndex >= 0 && timeColIndex >= 0 && dateColIndex !== timeColIndex) {
       const allRows = rows;
       rows = allRows.filter((row) => /^\d{1,4}[./-]\d{1,2}[./-]\d{1,4}$/.test(String(row[dateColIndex] || "").trim())
         && /^\d{1,2}:\d{1,2}:\d{1,2}/.test(String(row[timeColIndex] || "").trim()));
       const kept = new Set(rows);
       footerRowList = allRows.filter((row) => !kept.has(row));
+      // 이어 쓴 로그는 꼬리 행이 중간에도 있다. 마지막 기록 뒤에 꼬리가 있을 때만 직접 멈춘 기록이다.
+      endsWithFooter = allRows.length > 0 && !kept.has(allRows[allRows.length - 1]);
     }
     // HWiNFO는 로그를 정상 종료하면 끝에 센서마다의 출처 행("CPU [#0]: AMD Ryzen 9 5900X",
     // "dGPU [#0]: NVIDIA GeForce …", "시스템: GIGABYTE …")을 덧붙인다. PC의 CPU·그래픽·메인보드
@@ -391,7 +490,7 @@ const parseHWiNFOCsv = (text) => {
       // 단어를 아예 쓰지 않는 경우가 많다. cpu/시피유 접두어만 요구하면 이런
       // 로그에서는 CPU 온도를 통째로 못 찾는다 — 대신 gpu/그래픽/디스크 계열
       // 헤더는 부정형 전방탐색으로 명시적으로 제외해 오탐을 막는다.
-      { key: "cpuTemp", label: "CPU 온도", unit: "°C", pattern: /^(?!.*(?:gpu|그래픽|디스크|disk|drive|ssd|nvme|vrm|vddcr|vdd[_ ]?misc|vdd[_ ]?soc)).*(?:cpu|시피유|코어|core|package|다이|tctl|tdie).*(?:tctl|tdie|temp|temperature|온도)/i, thresholds: [85, 95] },
+      { key: "cpuTemp", label: "CPU 온도", unit: "°C", pattern: /^(?!.*(?:gpu|그래픽|디스크|disk|drive|ssd|nvme|vrm|vddcr|vdd[_ ]?misc|vdd[_ ]?soc)).*(?:cpu|시피유|코어|core|package|다이|tctl|tdie).*(?:tctl|tdie|temp|temperature|온도)|^cpu\s*(?:package|패키지)\s*\[[^\]\w]*c\]\s*$/i, thresholds: [85, 95] },
       { key: "gpuTemp", label: "GPU 코어 온도", unit: "°C", pattern: /(?:gpu|그래픽).*(?:temp|temperature|온도)/i, thresholds: [80, 90] },
       { key: "gpuHotspot", label: "GPU 핫스팟", unit: "°C", pattern: /(?:gpu|그래픽).*(?:hot[ -]?spot|junction|핫스팟|접합)/i, thresholds: [95, 105] },
       // CPU VRM(전원부) 온도: 보드 전원부가 과열되면 CPU/GPU 코어 온도는
@@ -457,7 +556,15 @@ const parseHWiNFOCsv = (text) => {
       return new Date(ms).toLocaleString("ko-KR", { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" });
     };
     const metrics = [];
-    for (const category of categories) {
+    // 12V 레일의 7V대 값이나 110°C를 넘는 메인보드 온도처럼 불가능한 값이 이어지는 열은 센서 오류라 판정에서 뺀다.
+    const ruleEngine = typeof window !== "undefined" ? window.ITSVC_HwinfoRules : null;
+    const isBrokenRail = (header, index) => Boolean(ruleEngine) && ruleEngine.isBrokenRail(header, () => rows.map((row) => numericValue(row[index])));
+    // CPU 최대 작동 온도는 모델마다 다르다(2세대 스레드리퍼 68°C ~ 일부 노트북 110°C). 꼬리 행에서 모델명을 읽었고
+    // 제조사 공식값이 cpu-temps.js에 있으면 고정 기준(85/95°C) 대신 그 값으로 판정한다.
+    // 한계에 닿는 것 자체는 부스트 동작일 수 있어 "한계 근처(5°C 이내)"는 주의, 한계를 3°C 이상 넘을 때만 위험으로 둔다.
+    const cpuLimit = typeof window !== "undefined" && window.ITSVC_CpuTemps ? window.ITSVC_CpuTemps.lookup(devices.cpu) : null;
+    for (const baseCategory of categories) {
+      let category = baseCategory;
       const candidates = headers.map((header, index) => ({ header, index }))
         .filter(({ header }) => category.pattern.test(header)
           && !/\[\s*(?:yes\s*\/\s*no|예\s*\/\s*아니[오요])\s*\]/i.test(header)
@@ -469,7 +576,9 @@ const parseHWiNFOCsv = (text) => {
           && !(category.unit === "%" && /\[[^\]%]*\]\s*$/.test(header.trim()))
           // GPU 사용률에 VRAM(메모리) 사용량이 섞이지 않게 한다. HWiNFO 영문판의 "GPU Memory Usage [%]"도 해당.
           && !(category.key === "gpuUsage" && /메모리|memory|vram|dedicated|shared|전용|공유/i.test(header))
-          && !/maximum|minimum|average|최대|최소|평균/i.test(header));
+          && !/maximum|minimum|average|최대|최소|평균/i.test(header))
+        .filter(({ header, index }) => !isBrokenRail(header, index));
+      if (category.key === "cpuTemp" && cpuLimit) category = { ...category, thresholds: [cpuLimit.t - 5, cpuLimit.t + 3], limit: cpuLimit.t, limitModel: cpuLimit.name };
       const summaries = candidates.map(({ header, index }) => {
         const points = rows.map((row, rowIndex) => ({ value: numericValue(row[index]), rowIndex }))
           .filter((point) => point.value !== null && Math.abs(point.value) < 100000);
@@ -488,7 +597,8 @@ const parseHWiNFOCsv = (text) => {
         const criticalSamples = thresholds ? values.filter((value) => (isLow ? value <= thresholds[1] : value >= thresholds[1])).length : 0;
         // "디스크 기류 온도(Airflow Temperature)"는 SMART 보조 속성이라 드라이브 본체
         // 온도("디스크 온도")보다 값이 높게 나오는 일이 흔하다. 같은 조건이면 본체 온도를 대표로 삼는다.
-        const score = (/(package|tdie|tctl|core|effective|total|junction|hotspot)/i.test(header) ? 2 : 0)
+        // 인텔 로그의 "CPU Package [°C]"는 열 이름에 온도라는 말이 없고 단위로만 구분된다. 코어 평균 온도보다 이 열을 대표로 쓴다.
+        const score = (category.key === "cpuTemp" && /^cpu\s*(?:package|패키지)/i.test(header.trim()) ? 1 : 0) + (/(package|tdie|tctl|core|effective|total|junction|hotspot)/i.test(header) ? 2 : 0)
           + (/(average|maximum|minimum)/i.test(header) ? -3 : 0)
           + (/airflow|기류/i.test(header) ? -1 : 0)
           // GPU 사용률은 엔진별 열(비디오 디코드·컴퓨팅·D3D)보다 GPU 전체 활용률 열을 대표로 삼는다.
@@ -512,12 +622,17 @@ const parseHWiNFOCsv = (text) => {
         };
       }).filter(Boolean);
       if (!summaries.length) continue;
+      if (category !== baseCategory) {
+        // 아래에서 쓰는 대표 열이 Tctl 전용이면(초기 라이젠은 Tctl이 실제 온도보다 높게 표시됨) 공식 한계와 비교하지 않는다.
+        const top = summaries.slice().sort((a, b) => b.score - a.score || b.samples - a.samples || b.max - a.max)[0];
+        if (/tctl/i.test(top.header) && !/tdie/i.test(top.header)) category = baseCategory;
+      }
       const thresholds = category.thresholds;
       const isLow = category.direction === "low";
       const buildMetric = (best) => {
         const worstValue = isLow ? best.min : best.max;
         const status = thresholds
-          ? ((isLow ? worstValue <= thresholds[1] : worstValue >= thresholds[1]) || (best.highRatio >= 0.2 && best.sustainedSeconds >= 30)
+          ? ((isLow ? worstValue <= thresholds[1] : worstValue >= thresholds[1]) || (!category.limit && best.highRatio >= 0.2 && best.sustainedSeconds >= 30)
             ? "high"
             : (isLow ? worstValue <= thresholds[0] : worstValue >= thresholds[0]) ? "medium" : "normal")
           : "info";
@@ -595,19 +710,36 @@ const parseHWiNFOCsv = (text) => {
       if (/sli|gpuboost\s*sync/i.test(header)) return "sync";
       return "other";
     };
+    // 플래그가 서로 떨어진 한두 줄에서만 켜진 것은 센서가 상태가 바뀌는 순간에 잠깐 찍는 값(순간 튐)이다.
+    // 실제 로그(5900X·RTX 3060, 19,079줄)에서 "성능 제한 - 전력 소비"가 GPU 22W(TDP 14%)·45°C 대기 중에
+    // 떨어진 1줄씩 3번 켜졌는데, 1번만 켜져도 "높음"을 내던 탓에 정상 PC에 전력 제한 쓰로틀링 경고가 떴다.
+    // 그래서 연속으로 THROTTLE_MIN_RUN줄 이상 켜진 적이 없으면 transient로 표시하고 경고·사건 판정에서 뺀다.
+    // 로그 마지막 줄까지 이어진 구간은 기록이 끊겨 짧게 보일 수 있으므로(크래시 직전) 짧아도 지속으로 본다.
+    const THROTTLE_MIN_RUN = 3;
     const throttleEvents = throttleColumns.map(({ header, index }) => {
       const activePoints = rows.map((row, rowIndex) => ({ active: throttleFlagActive(row[index]), rowIndex })).filter((point) => point.active);
       const kind = classifyThrottleKind(header);
-      if (!activePoints.length) return { header, kind, activeCount: 0, ratio: 0, firstTime: null };
+      if (!activePoints.length) return { header, index, kind, activeCount: 0, ratio: 0, firstTime: null };
+      let longestRun = 0;
+      let run = 0;
+      activePoints.forEach((point, i) => {
+        run = i && point.rowIndex === activePoints[i - 1].rowIndex + 1 ? run + 1 : 1;
+        longestRun = Math.max(longestRun, run);
+      });
+      const reachesLogEnd = activePoints[activePoints.length - 1].rowIndex === rows.length - 1;
       return {
         header,
+        index,
         kind,
         activeCount: activePoints.length,
         ratio: rows.length ? activePoints.length / rows.length : 0,
         firstTime: formatPeakTime(activePoints[0].rowIndex),
         sustainedSeconds: medianInterval ? activePoints.length * medianInterval : 0,
+        longestRun,
+        transient: longestRun < THROTTLE_MIN_RUN && !reachesLogEnd,
       };
     }).filter((event) => event.activeCount > 0);
+    const sustainedThrottleColumns = throttleColumns.filter(({ index }) => throttleEvents.some((event) => event.index === index && !event.transient));
 
     // PMIC(메모리 전원부) 과전압/저전압 플래그. 거의 항상 "아니요"로 찍히지만
     // 켜진 적이 있다면 RAM 전원부·메인보드 VRM 고장의 강한 물증이라 별도로 뽑는다.
@@ -637,6 +769,17 @@ const parseHWiNFOCsv = (text) => {
       if (ratio === null || ratio >= 0.75) return null;
       return { label, avgHighLoadClock, maxClock: clockMetric.max, ratio, sampleCount: pairedHighLoad.length };
     };
+    // 공식 한계 근처 온도가 "무거운 작업 중"인지 "가벼운 사용 중"인지 같은 행의 CPU 사용률로 나눈다.
+    const cpuTempMetric = metrics.find((metric) => metric.key === "cpuTemp" && metric.limit);
+    const cpuUsageMetric = metrics.find((metric) => metric.key === "cpuUsage");
+    if (cpuTempMetric && cpuUsageMetric) {
+      // 가벼운 사용 구간(사용률 30% 이하)의 절반 이상이 한계까지 10°C도 안 남았다면 부스트로 설명하기 어렵다. 잠깐 튄 값은 세지 않는다.
+      const light = rows.map((row) => ({ temp: numericValue(row[cpuTempMetric.index]), usage: numericValue(row[cpuUsageMetric.index]) }))
+        .filter((point) => point.temp !== null && point.usage !== null && point.usage <= 30);
+      const lightHot = light.filter((point) => point.temp >= cpuTempMetric.limit - 10).length;
+      cpuTempMetric.lowLoadHot = lightHot >= 5 && lightHot / light.length >= 0.5;
+      if (cpuTempMetric.lowLoadHot && cpuTempMetric.status === "normal") cpuTempMetric.status = "medium";
+    }
     const throttleInferences = [
       inferThrottle("cpuUsage", "cpuClock", "CPU"),
       inferThrottle("gpuUsage", "gpuClock", "GPU"),
@@ -722,7 +865,7 @@ const parseHWiNFOCsv = (text) => {
         });
       });
       const tailFlags = (columns, filterKind) => tailRows.map(({ i }) => (columns.some(({ header, index }) => (!filterKind || filterKind.includes(classifyThrottleKind(header))) && throttleFlagActive(rows[i][index])) ? 1 : 0));
-      tail.throttle = tailFlags(throttleColumns, ["power", "thermal"]);
+      tail.throttle = tailFlags(sustainedThrottleColumns, ["power", "thermal"]);
       tail.pmic = tailFlags(pmicColumns, null);
       // 전력·온도 제한(쓰로틀링)과 메모리 전원부(PMIC) 이상 플래그가 켜진 구간
       const flagBuckets = (columns, filterKind) => {
@@ -733,10 +876,12 @@ const parseHWiNFOCsv = (text) => {
         });
         return flags;
       };
-      return { startMs, endMs, bucketMs, count, series, tail, absoluteTime: itsvcUtcIndex >= 0, throttle: flagBuckets(throttleColumns, ["power", "thermal"]), pmic: flagBuckets(pmicColumns, null) };
+      return { startMs, endMs, bucketMs, count, series, tail, absoluteTime: itsvcUtcIndex >= 0, throttle: flagBuckets(sustainedThrottleColumns, ["power", "thermal"]), pmic: flagBuckets(pmicColumns, null) };
     })();
 
-    return { metrics, sampleCount: rows.length, quality, throttleEvents, throttleInferences, pmicEvents, devices, wheaMax, wheaColumns, hardwareSignals, timeline };
+    const hwinfoRules = ruleEngine ? ruleEngine.analyze({ headers, rows, timestamps, sourceRow, devices, cpuLimit, number: numericValue, cleanStop: endsWithFooter, wrongFile: ruleEngine.detectWrongFile(text) }) : null;
+
+    return { hwinfoRules, metrics, sampleCount: rows.length, quality, throttleEvents, throttleInferences, pmicEvents, devices, wheaMax, wheaColumns, hardwareSignals, timeline };
   };
 
 // dxdiag·msinfo32 내보내기는 "라벨: 값"(dxdiag) 또는 "라벨<탭>값"(msinfo32) 형식이고,
@@ -1590,6 +1735,28 @@ const analyzeHardwareLog = (rawValue, forcedFormat) => {
           focus: ["칩셋/메인보드 온도"],
         },
       };
+      // CPU 모델의 공식 최대 작동 온도를 아는 경우: 한계 근처는 "정상 부스트일 수도, 냉각 부족일 수도" 있으므로
+      // 같은 로그의 다른 기록(쓰로틀링 플래그·부하 중 클럭·저부하 고온)을 함께 적어 판단을 돕는다.
+      const cpuKnown = otherThermal.find((metric) => metric.key === "cpuTemp" && metric.limit && metric.status !== "normal");
+      const cpuThermalFlag = hwinThrottleEvents.some((event) => event.kind === "thermal" && !/gpu|그래픽/i.test(event.header));
+      const cpuClockDrop = hwinThrottleInferences.some((inference) => inference.label === "CPU");
+      if (cpuKnown) {
+        const over = cpuKnown.max - cpuKnown.limit;
+        const lowLoad = Boolean(cpuKnown.lowLoadHot);
+        const signs = [
+          cpuThermalFlag ? "온도 제한(쓰로틀링) 플래그가 함께 기록됐습니다" : "",
+          cpuClockDrop ? "사용률 90% 이상에서 평균 클럭이 관측 최대보다 크게 낮았습니다" : "",
+          lowLoad ? "CPU 사용률이 30% 이하인 구간에서도 절반 이상이 한계 근처(10°C 이내)였습니다" : "",
+        ].filter(Boolean);
+        addDiagnosis(over >= 3 || lowLoad ? "high" : "medium",
+          over >= 3 ? "CPU 온도가 이 모델의 공식 한계를 넘었습니다" : over >= -1 ? "CPU가 이 모델의 공식 온도 한계까지 올라갔습니다" : "CPU 온도가 이 모델의 공식 한계에 가깝습니다",
+          `${cpuKnown.limitModel}의 제조사 최대 작동 온도는 ${cpuKnown.limit}°C이고, 로그 최대는 ${cpuKnown.max.toFixed(1)}°C·평균 ${cpuKnown.average.toFixed(1)}°C입니다. ${over >= 3 ? "한계를 넘긴 값이므로 냉각 상태와 BIOS의 오버클럭·온도 한계 설정부터 확인하세요." : "무거운 작업 중 한계 근처까지 오르는 것은 정상 부스트 동작일 수 있어, 온도만으로는 냉각 이상을 확정할 수 없습니다."} ${signs.length ? `다만 ${signs.join(", ")}. 쿨러 밀착·써멀구리스·팬/펌프 회전을 먼저 확인하세요.` : "이 로그에서는 CPU 온도 제한 플래그, 부하 중 큰 클럭 저하, 저부하 고온이 확인되지 않았습니다(해당 센서가 기록되지 않았을 수도 있습니다). 예전보다 온도가 올랐거나 대기 중에도 높다면 냉각을 점검하세요."}`,
+          over >= 3 || lowLoad ? "high" : "verify");
+        addLink("CPU 모델별 최대 허용 온도", "cpu-temperature-limits.html");
+      } else if (otherThermal.some((metric) => metric.key === "cpuTemp" && !metric.limit && metric.status !== "normal")) {
+        addDiagnosis("info", "CPU 온도는 모델에 따라 판정이 달라집니다", `이 로그의 CPU를 공식 허용 온도와 짝지을 수 없어(이름이 기록되지 않았거나 표에 없는 모델) 일반 기준(주의 85°C, 위험 95°C)을 적용했습니다. 제조사 최대 작동 온도는 모델에 따라 68~110°C로 다르므로, 95°C라도 정상 부스트일 수도 있고 냉각 이상일 수도 있습니다. 아래 "CPU 모델별 최대 허용 온도"에서 내 CPU를 확인하세요. HWiNFO 기록을 정상 종료하면 파일 끝에 CPU 이름이 저장되어 모델 기준으로 판정할 수 있습니다.`);
+        addLink("CPU 모델별 최대 허용 온도", "cpu-temperature-limits.html");
+      }
       const groupedHot = new Map();
       otherHot.forEach((metric) => {
         const key = heatGroupOf(metric);
@@ -1601,7 +1768,8 @@ const analyzeHardwareLog = (rawValue, forcedFormat) => {
         reportThermalFault = true;
         groupedHot.forEach((group, key) => {
           const advice = HEAT_ADVICE[key] || HEAT_ADVICE.cpuTemp;
-          addDiagnosis("high", `${advice.name} 발열이 기준을 넘었습니다`, `${group.map(describeMetric).join(", ")}가 감지되었습니다. ${advice.detail(group)} 증상이 발생한 시각과 위 시간을 대조해 보세요.`, "high");
+          if (group.some((metric) => metric.limit)) addDiagnosis("info", "CPU 냉각 점검 방법", advice.detail(group));
+          else addDiagnosis("high", `${advice.name} 발열이 기준을 넘었습니다`, `${group.map(describeMetric).join(", ")}가 감지되었습니다. ${advice.detail(group)} 증상이 발생한 시각과 위 시간을 대조해 보세요.`, "high");
           advice.parts.forEach((value) => addItem(parts, value));
           advice.settings.forEach((value) => addItem(settings, value));
           advice.steps.forEach((value) => addItem(steps, value));
@@ -1615,18 +1783,22 @@ const analyzeHardwareLog = (rawValue, forcedFormat) => {
       }
       if (otherWarm.length && !otherHot.length) {
         const warmGroups = new Map();
-        otherWarm.forEach((metric) => {
+        otherWarm.filter((metric) => !metric.limit).forEach((metric) => {
           const key = heatGroupOf(metric);
           if (!warmGroups.has(key)) warmGroups.set(key, []);
           warmGroups.get(key).push(metric);
         });
         const lines = [...warmGroups.entries()].map(([key, group]) => `${group.map((metric) => `${metric.label} ${metric.max.toFixed(1)}°C`).join(", ")} → 먼저 볼 곳: ${(HEAT_ADVICE[key] || HEAT_ADVICE.cpuTemp).first}`);
-        addDiagnosis("medium", "온도 여유가 크지 않아 재현 조건을 확인하세요", `${lines.join(" / ")}. 같은 작업을 기본 팬 프로필과 측면 패널을 연 상태에서 비교해 냉각 문제인지 분리하세요.`, "verify");
+        if (lines.length) addDiagnosis("medium", "온도 여유가 크지 않아 재현 조건을 확인하세요", `${lines.join(" / ")}. 같은 작업을 기본 팬 프로필과 측면 패널을 연 상태에서 비교해 냉각 문제인지 분리하세요.`, "verify");
         warmGroups.forEach((group, key) => {
           const advice = HEAT_ADVICE[key] || HEAT_ADVICE.cpuTemp;
           advice.parts.slice(0, 1).forEach((value) => addItem(parts, value));
           advice.focus.slice(0, 1).forEach((value) => addItem(focus, value));
         });
+        if (otherWarm.some((metric) => metric.limit)) {
+          addItem(parts, HEAT_ADVICE.cpuTemp.parts[0]);
+          addItem(focus, HEAT_ADVICE.cpuTemp.focus[0]);
+        }
         addItem(settings, "팬 곡선/쿨링 프로필");
         addItem(steps, "같은 작업을 기본 팬 프로필·측면 패널 개방 상태로 재현해 온도 비교");
       }
@@ -1659,6 +1831,13 @@ const analyzeHardwareLog = (rawValue, forcedFormat) => {
         addItem(steps, "전압 처짐 시각과 재부팅·다운 시각을 대조");
         addItem(steps, "가능하다면 여유 있는 다른 PSU로 교차 테스트");
         addItem(focus, "PSU 12V/5V 전압 안정성");
+        // 같은 파워의 12V를 보드는 낮게, 그래픽카드 입력은 정상으로 읽으면 파워 출력보다 보드 쪽(센서·12V 경로)일 수 있다.
+        const boardRail = railMetrics.find((metric) => metric.key === "psuMain12v");
+        const gpuRail = railMetrics.find((metric) => metric.key === "gpu12vInput");
+        if (boardRail && gpuRail && gpuRail.status === "normal" && Number.isFinite(boardRail.average) && Number.isFinite(gpuRail.average) && gpuRail.average - boardRail.average >= 0.5) {
+          addDiagnosis("info", "보드 +12V만 낮게 읽힙니다 — 파워보다 보드 쪽을 먼저 보세요", `같은 파워에서 나온 12V인데 그래픽카드 입력은 평균 ${gpuRail.average.toFixed(2)}V로 정상이고 보드 +12V는 평균 ${boardRail.average.toFixed(2)}V로 ${(gpuRail.average - boardRail.average).toFixed(1)}V 낮습니다. 파워 출력이 처진 것이라면 두 값이 함께 낮아야 하므로, 보드의 12V 경로(24핀·CPU 전원 커넥터 접촉, 보드 전원부)나 보드 센서 쪽일 가능성이 있습니다. 보드 센서는 오차가 커서 단독 근거로 쓰지 말고, 다른 부품에서도 증상이 반복되는지와 함께 판단하세요(단일 PC 관찰 기반).`);
+          addItem(parts, "메인보드 전원부·24핀/CPU 전원 커넥터");
+        }
       }
       const powerMetrics = hwinMetrics.filter((metric) => ["cpuPower", "gpuPower"].includes(metric.key));
       if (powerMetrics.length) {
@@ -1668,10 +1847,14 @@ const analyzeHardwareLog = (rawValue, forcedFormat) => {
       // 한계는 정상 부스트 동작 중에도 거의 항상 걸려 있어 그 자체로는 고장의
       // 증거가 아니다 — 이걸 구분하지 않으면 정상적인 로그에도 매번 "높음"
       // 경고가 떠서 실제 이상 신호와 구별이 안 된다.
-      const meaningfulThrottle = hwinThrottleEvents.filter((event) => event.kind === "power" || event.kind === "thermal");
+      const limitThrottle = hwinThrottleEvents.filter((event) => event.kind === "power" || event.kind === "thermal");
+      const meaningfulThrottle = limitThrottle.filter((event) => !event.transient);
+      const transientThrottle = limitThrottle.filter((event) => event.transient);
       const benignThrottle = hwinThrottleEvents.filter((event) => event.kind === "benign-voltage-cap");
       if (meaningfulThrottle.length) {
-        addDiagnosis("high", "전력/온도 제한으로 인한 쓰로틀링이 기록되었습니다", `${meaningfulThrottle.map((event) => `${event.header} ${event.activeCount}회(${Math.round(event.ratio * 100)}%)${event.firstTime ? `, 최초 ${event.firstTime}` : ""}`).join(" · ")}. 로그 자체가 전력/온도 제한에 걸렸다고 기록한 구간입니다 — 발열·전력 여유를 최우선으로 확인하세요.`, "high");
+        // 전력 제한은 설계된 동작이라 단독으로는 고장 신호가 아니다. 온도 제한이 함께 있을 때만 "높음"으로 둔다.
+        const powerOnly = meaningfulThrottle.every((event) => event.kind === "power");
+        addDiagnosis(powerOnly ? "info" : "high", "전력/온도 제한으로 인한 쓰로틀링이 기록되었습니다", `${meaningfulThrottle.map((event) => `${event.header} ${event.activeCount}회(${Math.round(event.ratio * 100)}%)${event.firstTime ? `, 최초 ${event.firstTime}` : ""}`).join(" · ")}. ${powerOnly ? "전력 제한에만 걸린 구간입니다. 설정된 전력 상한에 맞춘 정상 동작인 경우가 많아 고장 신호로 보지 않습니다. 성능이 아쉬울 때 전력 제한 설정을 확인하세요." : "로그 자체가 온도 제한에 걸렸다고 기록한 구간입니다 — 발열을 먼저 확인하세요."}`, powerOnly ? "low" : "high");
         addItem(parts, "CPU/GPU 쿨러와 통풍");
         addItem(settings, "전력 제한(PL1/PL2) 또는 고성능 모드");
         addItem(software, "오버클럭/튜닝 프로그램 확인 후 제거하고 재현");
@@ -1683,6 +1866,9 @@ const analyzeHardwareLog = (rawValue, forcedFormat) => {
         addItem(software, "오버클럭/튜닝 프로그램 확인 후 제거하고 재현");
         addItem(steps, "같은 부하로 HWiNFO 로깅을 다시 켜고 쓰로틀링 플래그가 뜨는지 재확인");
         addItem(focus, "쓰로틀링과 전력 제한");
+      }
+      if (transientThrottle.length && !meaningfulThrottle.length) {
+        addDiagnosis("info", "전력·온도 제한 플래그는 순간적으로만 켜졌습니다", `${transientThrottle.map((event) => `${event.header} ${event.activeCount}회(최장 연속 ${event.longestRun}줄)${event.firstTime ? `, 최초 ${event.firstTime}` : ""}`).join(" · ")}. 기록 내내 이어진 구간 없이 떨어진 한두 줄에서만 켜졌습니다. 센서가 상태가 바뀌는 순간에 잠깐 찍는 값일 가능성이 높아 쓰로틀링이나 파워(PSU) 문제의 근거로 보지 않습니다.`, "low");
       }
       if (benignThrottle.length && !meaningfulThrottle.length) {
         addDiagnosis("info", "GPU 전압 상한은 정상 부스트 동작일 가능성이 높습니다", `${benignThrottle.map((event) => `${event.header} ${Math.round(event.ratio * 100)}%`).join(" · ")} 구간에서 활성화되었습니다. 이는 NVIDIA/AMD 부스트 알고리즘이 신뢰성 전압·최대 작동 전압 상한에 걸어두는 정상적인 동작으로, 대부분의 정상 카드에서도 항상 관측됩니다. 전력 소비·온도 제한 사유가 함께 뜨지 않는 한 단독으로는 고장 근거로 보기 어렵습니다.`, "low");
@@ -1717,9 +1903,9 @@ const analyzeHardwareLog = (rawValue, forcedFormat) => {
         addDiagnosis("medium", "센서 구성이 기록 중에 바뀌었습니다", `${cc.atText ? `${cc.atText}부터 ` : ""}행의 열 수가 ${cc.from}개에서 ${cc.to}개로 바뀌었습니다(${cc.changedRows.toLocaleString()}개 행). ${more ? `새로 잡힌 센서 ${cc.to - cc.from}개는 헤더에 이름이 없어 분석에서 제외했습니다.` : "일부 센서 값이 빠진 행입니다."} 기존 센서 값은 그대로 분석했지만, 기록 중 장치가 연결·분리됐을 수 있으니 이 시각 전후의 결과는 주의해서 보세요. HWiNFO 기록을 새로 시작하면 헤더가 다시 만들어집니다.`);
       }
       if (hwinQuality?.gapCount) {
-        addDiagnosis("medium", "센서 기록에 시간 공백이 있습니다", `기록 간격이 평소보다 크게 벌어진 구간이 ${hwinQuality.gapCount}개 있습니다. 화면 꺼짐이나 재부팅 시각이 이 공백과 겹치면 로그만으로는 원인을 확정하기 어렵습니다.`);
+        addDiagnosis("medium", "센서 기록에 시간 공백이 있습니다", `기록 간격이 평소보다 크게 벌어진 구간이 ${hwinQuality.gapCount}개 있습니다. 화면 꺼짐이나 재부팅 시각이 이 공백과 겹치면 로그만으로는 원인을 확정하기 어렵습니다. 공백이 꺼짐이 아니라 Windows가 시계를 갑자기 맞춘 것(NTP 시간 동기화, 이벤트 로그 Kernel-General 1)일 수도 있으니, 이벤트 로그를 함께 올려 같은 시각에 시계 변경 기록이 있는지 확인하세요.`);
       }
-      const sustainedHot = otherThermal.filter((metric) => metric.sustainedSeconds >= 30);
+      const sustainedHot = otherThermal.filter((metric) => metric.sustainedSeconds >= 30 && !metric.limit);
       if (sustainedHot.length) {
         addDiagnosis("high", "고온이 순간 피크가 아니라 지속되었습니다", `${sustainedHot.map((metric) => `${metric.label} 약 ${Math.round(metric.sustainedSeconds)}초 이상`).join(", ")} 임계 구간이 이어졌습니다. 순간 스파이크가 아니라 방열이 계속 부족한 상태이므로, 위 부품별 점검(${[...new Set(sustainedHot.map((metric) => (HEAT_ADVICE[heatGroupOf(metric)] || HEAT_ADVICE.cpuTemp).first))].join(" · ")})을 우선하세요.`, "high");
       }
@@ -1978,6 +2164,7 @@ const analyzeHardwareLog = (rawValue, forcedFormat) => {
       batteryVerdicts: battery ? battery.batteries : [],
       metrics: hwinMetrics,
       timeline: hwinData.timeline || null,
+      hwinfoRules: hwinData.hwinfoRules || null,
       hardwareSignals: hwinData.hardwareSignals || [],
       sampleCount: hwinData.sampleCount,
       quality: hwinQuality,
@@ -2061,7 +2248,7 @@ const renderLogAnalysis = (report, keySuffix = "") => {
       </div>
       ${report.sampleCount ? `<p class="log-metric-note">HWiNFO 시간별 샘플 ${report.sampleCount}개를 집계했습니다. 최대값은 부하 순간, 평균값은 전체 기록의 경향을 보여줍니다.</p>` : ""}
       ${report.quality ? `<p class="log-quality-note">데이터 품질: ${report.quality.acceptedRows}/${report.quality.dataRows}개 행 분석 · ${report.quality.timestampCount ? `기록 ${Math.max(0, Math.round(report.quality.durationSeconds / 60))}분 · 중앙 간격 ${report.quality.medianInterval ? `${report.quality.medianInterval.toFixed(1)}초` : "확인 불가"}` : "시간 열 확인 불가"}${report.quality.droppedRows ? ` · 제외 ${report.quality.droppedRows}행` : ""}${report.quality.gapCount ? ` · 큰 공백 ${report.quality.gapCount}회` : ""}</p>` : ""}
-      ${report.throttleEvents?.length ? `<p class="log-metric-note log-metric-note--warn">쓰로틀링 기록: ${report.throttleEvents.map((event) => `${escapeEventText(event.header)} ${event.activeCount}회(${Math.round(event.ratio * 100)}%)`).join(", ")}</p>` : ""}
+      ${report.throttleEvents?.length ? `<p class="log-metric-note log-metric-note--warn">쓰로틀링 기록: ${report.throttleEvents.map((event) => `${escapeEventText(event.header)} ${event.activeCount}회(${event.transient ? "순간 튐" : `${Math.round(event.ratio * 100)}%`})`).join(", ")}</p>` : ""}
     ` : "";
     const prioritizedDiagnoses = rankDiagnosticFindings(report.diagnoses);
     const diagnosticRanks = new Map(prioritizedDiagnoses.map((item, index) => [item, index + 1]));
@@ -2093,6 +2280,7 @@ const renderLogAnalysis = (report, keySuffix = "") => {
         ${fileName}
       </div>
       <p class="log-summary">${report.summary}</p>
+      ${report.hwinfoRules ? window.ITSVC_HwinfoRules.render(report.hwinfoRules, { intake: hwinfoIntake }) : ""}
       ${fieldList}
       ${metricList}
       ${renderDiskVerdictCard(report.diskVerdicts)}
@@ -3288,6 +3476,11 @@ if (diagnosticRoot) {
       { key: "power", label: "전원" },
       { key: "device", label: "장치" },
       { key: "performance", label: "성능" },
+      { key: "display", label: "화면·그래픽" },
+      { key: "storage", label: "저장장치" },
+      { key: "laptop", label: "노트북" },
+      { key: "print", label: "프린터·네트워크" },
+      { key: "nas", label: "NAS" },
     ];
     const symptomGroupMap = {
       boot: new Set(["auto-repair", "bsod-critical-process", "update-fail-loop", "startup-slow", "win11-upgrade-blocked"]),
@@ -3297,7 +3490,24 @@ if (diagnosticRoot) {
     };
     let selectedSymptomGroup = "all";
     let selectedSymptomId = "";
-    const symptomMatchesGroup = (item, group) => group === "all" || symptomGroupMap[group]?.has(item.id);
+    // 분야가 없던 증상 43개를 기존 4개 분야에 채운다(이전에는 '전체'에서만 보였음).
+    ["windows-11-24h2-update-fail", "bootmgr-missing-boot-device-not-found", "bitlocker-recovery-key-screen", "login-screen-freeze"].forEach((id) => symptomGroupMap.boot.add(id));
+    ["microphone-not-detected", "webcam-not-detected", "keyboard-specific-keys-not-working", "earphone-one-side-no-sound", "gamepad-controller-not-detected", "laptop-touchpad-not-working", "phone-link-not-working", "hdd-clicking-noise", "external-drive-not-detected"].forEach((id) => symptomGroupMap.device.add(id));
+    ["windows-click-unresponsive", "game-lag-fps-drop", "kakaotalk-pc-not-launching", "certificate-not-recognized", "c-drive-storage-full", "pc-overall-slow", "windows-search-not-working", "windows-shell-multiple-apps-not-opening", "file-in-use-cannot-delete", "cpu-usage-100", "dxgi-device-removed-game-crash", "display-driver-crash"].forEach((id) => symptomGroupMap.performance.add(id));
+    // 새 분야는 증상 id의 낱말로 묶는다. NAS 증상은 NAS에만 넣는다.
+    const symptomGroupPattern = {
+      display: /display|monitor|gpu|screen|dxgi|flicker|tearing/,
+      storage: /drive|hdd|disk|nvme|ssd|storage|bitlocker|file-in-use/,
+      laptop: /^laptop-/,
+      print: /print|network|wifi|shared/,
+    };
+    const symptomMatchesGroup = (item, group) => {
+      if (group === "all") return true;
+      const id = String(item.id);
+      if (group === "nas") return id.startsWith("nas-");
+      if (symptomGroupPattern[group]) return !id.startsWith("nas-") && symptomGroupPattern[group].test(id);
+      return Boolean(symptomGroupMap[group]?.has(id));
+    };
     // 전원 불안정 계열 증상: 원인이 겹치는 경우가 많아 다른 증상을 함께 담아
     // 종합진단하도록 유도하고, 이번 달 Windows 업데이트 이슈도 함께 안내한다.
     const POWER_INSTABILITY_SYMPTOM_IDS = new Set(["gaming-reboot", "overheat-shutdown", "sleep-resume-fail", "no-power", "no-display", "amd-cpu-cooler-pressure-no-post"]);
@@ -3321,6 +3531,32 @@ if (diagnosticRoot) {
 
     document.querySelector('.diagnostic-static')?.setAttribute('hidden', '');
     diagnosticRoot.innerHTML = `
+      <section class="diag-start" aria-labelledby="diag-start-title">
+        <h3 id="diag-start-title" class="diag-start__title">어디서 시작할까요? <span>파일이 없어도 괜찮아요</span></h3>
+        <div class="diag-start__cards">
+          <article class="diag-start__card">
+            <span class="diag-start__badge diag-start__badge--easy">추천 · 쉬움</span>
+            <h4>증상만 고르기</h4>
+            <p>보이는 문제를 고르면 원인 후보와 점검 순서가 나옵니다.</p>
+            <button type="button" class="btn primary" data-diagnostic-goto="symptom">증상으로 시작</button>
+            <p class="diag-start__note">내용은 브라우저에서 처리합니다.</p>
+          </article>
+          <article class="diag-start__card">
+            <span class="diag-start__badge">빠름</span>
+            <h4>오류 코드 입력</h4>
+            <p>화면에 뜬 코드를 넣어 주세요. 예: 0x800f081f</p>
+            <button type="button" class="btn secondary" data-diagnostic-goto="code">코드로 찾기</button>
+            <p class="diag-start__note">내용은 브라우저에서 처리합니다.</p>
+          </article>
+          <article class="diag-start__card">
+            <span class="diag-start__badge diag-start__badge--adv">고급</span>
+            <h4>로그 파일 올리기</h4>
+            <p>이벤트 로그·덤프(블루스크린 기록)·센서 기록이 있을 때만 쓰세요.</p>
+            <a class="btn secondary" href="#diag-file-start" data-diag-skip-to-files>파일 선택으로 이동</a>
+            <p class="diag-start__note">덤프는 분석 서버로 전송, 나머지는 브라우저에서만 처리합니다.</p>
+          </article>
+        </div>
+      </section>
       <div class="diagnostic-mode-tabs" role="tablist" aria-label="진단 방법 선택">
         <button type="button" class="diagnostic-mode-tab active" role="tab" aria-selected="true" aria-controls="diagnostic-symptom" data-diagnostic-mode="symptom"><strong>증상</strong><span>보이는 문제로 찾기</span></button>
         <button type="button" class="diagnostic-mode-tab" role="tab" aria-selected="false" aria-controls="diagnostic-code" data-diagnostic-mode="code"><strong>오류 코드</strong><span>코드 직접 입력</span></button>
@@ -3365,8 +3601,19 @@ if (diagnosticRoot) {
           <div><p class="eyebrow">오류 코드 입력</p><h3>오류 코드를 단서로 원인을 좁혀 보세요</h3></div>
           <p class="muted">예: 0xC000021A, 0x0000007B, 0x80070002</p>
         </div>
-        <section class="code-analysis-guide" aria-labelledby="code-analysis-guide-title">
-          <h4 id="code-analysis-guide-title">오류 코드는 이렇게 분석하세요</h4>
+        <div class="code-search">
+          <label class="sr-only" for="error-code-input">에러 코드</label>
+          <span class="code-input-wrap"><input id="error-code-input" class="code-input" type="text" placeholder="에러 코드 입력" inputmode="text" autocomplete="off"><button type="button" class="code-input-x" data-code-input-x aria-label="입력한 코드 지우기" hidden>×</button></span>
+          <div class="code-actions">
+            <button class="btn primary code-button" type="button" data-code-search>확인</button>
+            <button class="btn secondary code-button" type="button" data-code-clear>지우기</button>
+          </div>
+        </div>
+        <p class="code-input-hint">화면에 뜬 코드를 그대로 넣어 주세요. <code>0x</code> 뒤 숫자만(예: 800f081f)도 찾습니다.</p>
+        <div class="code-quick" aria-label="자주 찾는 코드"><span class="code-quick__label">자주 찾는 코드</span>${["0x800f081f", "0xC000021A", "0x80070002", "0x0000007B"].map((c) => `<button type="button" class="code-quick__chip" data-quick-code="${c}">${c}</button>`).join("")}</div>
+        ${renderKindFilters()}
+        <details class="code-analysis-guide" aria-labelledby="code-analysis-guide-title">
+          <summary id="code-analysis-guide-title">오류 코드는 이렇게 분석하세요 (펼쳐 보기)</summary>
           <p>코드 하나만으로 고장 부품을 확정하지 않습니다. <strong>발생 시점, 직전에 한 작업, 반복 여부</strong>를 코드와 함께 비교해야 원인 범위를 줄일 수 있습니다.</p>
           <ol class="code-analysis-steps">
             <li><strong>코드를 원문 그대로 기록</strong><span>앞의 <code>0x</code>와 숫자·문자를 포함해 블루스크린, 이벤트 뷰어, 설치 화면에 표시된 값을 입력합니다.</span></li>
@@ -3376,16 +3623,7 @@ if (diagnosticRoot) {
           </ol>
           <div class="code-analysis-note"><strong>입력 전에 같이 적어 두면 좋은 정보</strong><span>발생 시각 · 최근 설치·업데이트 · 온도·전원 상태 · 이벤트 ID · 덤프 파일 생성 여부</span></div>
           <p class="code-analysis-links"><a href="event-viewer-guide.html">이벤트 뷰어 기록 확인 방법</a><a href="common-error-codes.html">오류 코드 해석 기준 보기</a></p>
-        </section>
-        ${renderKindFilters()}
-        <div class="code-search">
-          <label class="sr-only" for="error-code-input">에러 코드</label>
-          <input id="error-code-input" class="code-input" type="text" placeholder="에러 코드 입력" inputmode="text" autocomplete="off">
-          <div class="code-actions">
-            <button class="btn primary code-button" type="button" data-code-search>확인</button>
-            <button class="btn secondary code-button" type="button" data-code-clear>지우기</button>
-          </div>
-        </div>
+        </details>
         <div class="code-suggestions" data-code-suggestions hidden></div>
         <div class="code-history" data-code-history hidden></div>
         <div class="code-result result-box" data-code-result>
@@ -3502,7 +3740,8 @@ if (diagnosticRoot) {
               <span class="log-drop-icon" aria-hidden="true">💾</span>
               <span>파일을 끌어다 놓아도 됩니다 <span class="muted">(.txt · .log · .csv)</span></span>
             </div>
-            <p class="log-privacy-note">파일을 선택하거나 끌어다 놓으면 "분석" 버튼을 누르지 않아도 바로 분석 결과가 표시됩니다. HWiNFO CSV는 여러 개를 한 번에 선택하면 재부팅으로 나뉜 세션들을 함께 비교합니다.</p>
+            <p class="log-privacy-note">파일을 선택하거나 끌어다 놓으면 "분석" 버튼을 누르지 않아도 바로 분석 결과가 표시됩니다. HWiNFO CSV는 여러 개를 한 번에 선택하면 재부팅으로 나뉜 세션들을 함께 비교합니다. 수리 전과 후의 로그 2개를 고르면 수치 변화도 보여 줍니다.</p>
+            ${window.ITSVC_HwinfoRules ? window.ITSVC_HwinfoRules.renderIntake() : ""}
           </div>
           ${renderImproveConsentHtml("log", "원본 로그 파일과 장치 이름·일련번호는 서버에 저장하지 않습니다. 체크하면 분석 결과 요약(로그 종류, 최고 온도, 주의 신호 제목)만 사이트 진단 규칙 개선용으로 저장하고, 이 요약은 90일 뒤 삭제합니다.")}
           <div class="result-box log-result" data-log-result>
@@ -3622,7 +3861,7 @@ if (diagnosticRoot) {
         <div class="code-panel-head">
           <div><p class="eyebrow">종합진단</p><h3>로그 파일을 올려 진단하거나, 모아 둔 진단 결과를 한 번에 분석합니다</h3></div>
         </div>
-        <section class="timeline-report" data-timeline-report aria-labelledby="timeline-report-title" style="border:1px solid var(--line);border-radius:12px;padding:1rem;margin:0 0 1rem;background:var(--panel)">
+        <section class="timeline-report" id="diag-file-start" data-timeline-report aria-labelledby="timeline-report-title" style="border:1px solid var(--line);border-radius:12px;padding:1rem;margin:0 0 1rem;background:var(--panel)">
           <details class="tl-collector" style="border:1px dashed var(--line);border-radius:10px;padding:.7rem .9rem;margin:0 0 .9rem;background:var(--bg-soft)">
             <summary style="cursor:pointer;font-weight:700">아직 파일이 없나요? 로그 수집 파일 내려받기 <span class="muted" style="font-weight:400">(더블클릭 한 번으로 이벤트 로그·덤프 모으기)</span></summary>
             <p class="muted" style="margin:.4rem 0">이벤트 로그를 손으로 내보내다 필터가 걸리거나 기간이 빠지는 실수를 막고, 시스템·응용 프로그램 로그와 미니덤프를 <strong>바탕화면 폴더 하나</strong>로 모읍니다.</p>
@@ -3666,6 +3905,7 @@ if (diagnosticRoot) {
             </label>
             <button type="button" class="btn secondary code-button" data-timeline-clear hidden>지우기</button>
           </div>
+          ${window.ITSVC_HwinfoRules ? window.ITSVC_HwinfoRules.renderIntake() : ""}
           <details class="tl-settings" data-tl-settings style="margin-top:.6rem;border:1px solid var(--line);border-radius:10px;padding:.5rem .8rem">
             <summary style="cursor:pointer;font-weight:700">시각 보정·보고서·전송 설정 <span class="muted" style="font-weight:400">(필요할 때만)</span></summary>
             <p class="muted" style="margin:.4rem 0">HWiNFO 시각이 사건과 어긋나면 결과에 보정 안내가 뜨고 이 칸이 자동으로 펼쳐집니다.</p>
@@ -3783,6 +4023,13 @@ if (diagnosticRoot) {
         activateDiagnosticMode(modeButton.dataset.diagnosticMode);
         return;
       }
+      const skipToFiles = event.target.closest("[data-diag-skip-to-files]");
+      if (skipToFiles) {
+        event.preventDefault();
+        if (document.getElementById("diagnostic-combined")?.hidden) activateDiagnosticMode("combined");
+        document.getElementById("diag-file-start")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+        return;
+      }
       const gotoButton = event.target.closest("[data-diagnostic-goto]");
       if (gotoButton) {
         activateDiagnosticMode(gotoButton.dataset.diagnosticGoto);
@@ -3825,12 +4072,29 @@ if (diagnosticRoot) {
       `;
       historyBox.hidden = false;
     };
+    let lastCodeSummary = "";
+    codeResult.addEventListener("click", async (event) => {
+      const btn = event.target.closest("[data-code-sum-copy], [data-code-sum-kakao]");
+      if (!btn) return;
+      const kakao = btn.hasAttribute("data-code-sum-kakao");
+      // 팝업 차단을 피하려고 클릭 직후 같은 동작 안에서 창을 먼저 연다(카카오 채널은 문구를 미리 채울 수 없어 복사 후 붙여넣기).
+      if (kakao) window.open("https://pf.kakao.com/_xgExbWX/chat", "_blank", "noopener,noreferrer");
+      let ok = false;
+      try { await navigator.clipboard.writeText(lastCodeSummary); ok = true; } catch (error) { ok = false; }
+      const msg = codeResult.querySelector("[data-code-sum-msg]");
+      if (msg) msg.textContent = ok ? (kakao ? "진단 요약이 복사됐어요. 카카오톡 채팅창에 붙여넣어 주세요." : "복사했습니다.") : "복사하지 못했습니다. 내용을 직접 선택해 복사해 주세요.";
+    });
     const renderCodeResult = (rawValue) => {
       const code = findErrorCode(rawValue);
       if (!code) {
         codeResult.innerHTML = `
-          <p><strong>일치하는 코드가 없습니다.</strong></p>
-          <p class="muted">입력 형식을 다시 확인하거나 증상 선택 진단을 이용해 주세요.</p>
+          <p><strong>입력한 코드의 결과를 찾지 못했어요</strong></p>
+          <ul class="code-nomatch-tips">
+            <li><code>0x</code> 뒤 숫자만 넣어 보세요. 예: 800f081f</li>
+            <li>숫자 0과 영문 O, 숫자 1과 영문 I를 헷갈리지 않았는지 확인해 보세요.</li>
+            <li>코드가 아니라 증상으로 찾으려면 <button type="button" class="btn secondary" data-diagnostic-goto="symptom">증상으로 찾기</button></li>
+            <li>그래도 모르겠으면 코드를 적어 <a href="https://pf.kakao.com/_xgExbWX/chat" target="_blank" rel="noopener">카카오톡으로 문의</a>해 주세요.</li>
+          </ul>
         `;
         return;
       }
@@ -3868,7 +4132,26 @@ if (diagnosticRoot) {
           })}
           <p class="log-privacy-note">서버 전송 없이 브라우저에서 이미지가 만들어집니다.</p>
         </div>
+        <div class="result-card-actions code-sum-actions">
+          <button type="button" class="btn secondary" data-code-sum-copy>요약 복사</button>
+          <button type="button" class="btn secondary" data-code-sum-kakao>요약 복사하고 카카오톡 열기</button>
+          <span class="muted" data-code-sum-msg aria-live="polite"></span>
+          <p class="log-privacy-note">요약에는 개인정보가 들어가지 않습니다. 보내기 전에 내용을 확인해 주세요.</p>
+        </div>
       `;
+      const plain = (v) => { const d = document.createElement("div"); d.innerHTML = String(v); return d.textContent.replace(/\s+/g, " ").trim(); };
+      // 요약은 짧게: 항목마다 첫 문장만 쓰고 길면 줄임표로 자른다(전체 설명은 상담 중 화면에서 확인).
+      const brief = (v, max) => { const t = plain(v); const first = t.split(/(?<=[.다요])\s/)[0] || t; return first.length > max ? first.slice(0, max - 1) + "…" : first; };
+      const checks = [...code.checks, ...getSupplementalChecks(code)].slice(0, 2).map((v) => brief(v, 80));
+      lastCodeSummary = [
+        "[itsvc 오류 코드 진단]",
+        `[오류 코드] ${code.code} · ${plain(code.title)}`,
+        `[의미] ${brief(code.summary, 100)}`,
+        `[흔한 원인] ${code.causes.slice(0, 2).map((v) => brief(v, 70)).join(" / ")}`,
+        `[먼저 할 일] ${checks.join(" → ")}`,
+        `[진단 페이지] ${location.origin}${location.pathname}`,
+        "[상태] 아직 해결되지 않았고, 코드 정보만 정리했습니다."
+      ].join("\n");
     };
     const clearSearch = () => {
       codeInput.value = "";
@@ -3887,6 +4170,7 @@ if (diagnosticRoot) {
       ? `<div class="event-batch-actions"><p>업로드한 ${lastLogBasketBundle.sessions.length}개 로그 세션의 분석 결과를 하나로 묶습니다.</p><button type="button" class="btn primary code-button" data-basket-add-all-logs>이 결과로 종합진단 계속하기</button></div>`
       : "";
     const renderHardwareLog = (value) => {
+      hideAnalysisDone();
       // selectedLogFormat: 사용자가 로그 종류 칩을 직접 선택했다면 그 형식을
       // 그대로 강제 적용한다(아래에서 선언되지만, 이 함수는 이벤트로만
       // 호출되므로 실행 시점에는 이미 초기화되어 있다).
@@ -3933,6 +4217,7 @@ if (diagnosticRoot) {
         clearTimeout(timeout);
         if (!res.ok) throw new Error(`status ${res.status}`);
         const data = await res.json();
+        if (data.answer) data.answer = cleanAiAnswer(data.answer);
         const answerHtml = data.answer
           ? renderMarkdownLite(data.answer)
           : `${renderAiMissingNotice("AI가 응답을 만들지 못했습니다.")}<p class="muted">위 점검 항목을 순서대로 확인해 주세요.</p>`;
@@ -4577,7 +4862,7 @@ if (diagnosticRoot) {
         suggestionsBox.innerHTML = "";
         return;
       }
-      suggestionsBox.innerHTML = matches.map((item) => `
+      suggestionsBox.innerHTML = `<p class="suggestion-count" role="status">관련 코드 ${matches.length}건</p>` + matches.map((item) => `
         <button type="button" class="suggestion-item" data-code-value="${item.code}">
           <span class="code-icon code-icon--${getErrorCodeKind(item).className}">${getErrorCodeIcon(item)}</span>
           <strong>${getErrorCodeLabel(item)}</strong>
@@ -4613,6 +4898,7 @@ if (diagnosticRoot) {
     });
     diagnosticRoot.querySelector("[data-log-analyze]").addEventListener("click", () => {
       renderHardwareLog(logInput.value);
+      if (lastLogReport && !lastLogReport.empty) showAnalysisDone(logResult);
     });
     diagnosticRoot.querySelector("[data-log-clear]").addEventListener("click", () => {
       openConfirmDialog({
@@ -4625,6 +4911,7 @@ if (diagnosticRoot) {
     eventForm.addEventListener("submit", (event) => {
       event.preventDefault();
       analyzeEventViewer();
+      if (!eventResult.querySelector(".event-empty")) showAnalysisDone(eventResult);
     });
     diagnosticRoot.querySelector("[data-event-clear]").addEventListener("click", () => {
       openConfirmDialog({
@@ -4727,6 +5014,7 @@ if (diagnosticRoot) {
       }
       analyzeEventViewer();
       eventResult.insertAdjacentHTML("afterbegin", truncatedNote + skippedNote + rangeNote + fileNote);
+      showAnalysisDone(eventResult);
     };
     eventTextInput.addEventListener("input", () => { eventBlocksOverride = null; });
     eventFileInput.addEventListener("change", () => {
@@ -4918,11 +5206,19 @@ if (diagnosticRoot) {
       const res = await postImprovement("feedback", { kind, helpful: button.dataset.feedbackVote === "up", rules, sample_id: improveState.sampleId[kind] || null });
       box.innerHTML = `<span style="font-size:.88rem">${res ? "의견 감사합니다." : "의견을 저장하지 못했습니다. 잠시 후 다시 시도해 주세요."}</span>`;
     });
+    // 서버가 title 자리에 설명 문장을 보내는 경우가 있어, 사이트 검색 색인의 페이지 제목을 우선 쓴다.
+    const aiSourceTitle = (s) => {
+      const hit = (window.SEARCH_INDEX || []).find((entry) => entry.u === s.detailPage);
+      if (hit && hit.t) return hit.t;
+      const raw = String(s.title || s.id || "");
+      return raw.length > 60 ? s.id : raw;
+    };
+    const cleanAiAnswer = (text) => String(text || "").replace(/^\s*제공된\s*\[?참고\s*자료\]?(?:와|과)\s*질문에\s*근거하여\s*답변합니다\.?\s*/, "");
     const renderAiSources = (sources) => {
       if (!sources || !sources.length) return "";
       const links = sources
         .filter((s) => s.detailPage)
-        .map((s) => `<a href="${s.detailPage}">${escapeEventText(s.title || s.id)}</a>`)
+        .map((s) => `<a href="${s.detailPage}">${escapeEventText(aiSourceTitle(s))}</a>`)
         .join("");
       return links ? `<p><strong>관련 문서</strong></p><div class="link-list">${links}</div>` : "";
     };
@@ -4948,6 +5244,7 @@ if (diagnosticRoot) {
         clearTimeout(timeout);
         if (!res.ok) throw new Error(`status ${res.status}`);
         const data = await res.json();
+        if (data.answer) data.answer = cleanAiAnswer(data.answer);
         const answerHtml = data.answer
           ? renderMarkdownLite(data.answer)
           : `${renderAiMissingNotice("AI가 답변을 만들지 못했습니다.")}<p class="muted">아래 관련 문서를 확인해 주세요.</p>`;
@@ -5023,6 +5320,7 @@ if (diagnosticRoot) {
     let swapState = {};   // 부품 교체·정상 여부 확인 답: { psu: { result: "repeated", date: "2026-12-08T21:00" }, ... }
     let basketAnalysisText = "";
     let finalAnalysisText = "";   // 체크를 마치고 받은 최종 종합 결과(AI 부분)
+    let lastVerdictHeadline = ""; // 분석 서버 판정의 한 줄 결론(요약 복사용, 저장된 세션을 불러오면 비어 있음)
     // 맥미니의 AI는 한 번에 한 질문만 처리한다. 종합 분석이 끝나기 전에 최종 결과를 요청하면 줄을 서서 기다리다
     // 서버 제한 시간(110초)을 넘겨 빈 답이 왔다. 종합 분석·최종 분석이 도는 동안에는 최종 결과 버튼을 잠근다.
     let combinedPending = false;
@@ -5299,7 +5597,7 @@ if (diagnosticRoot) {
       { key: "panel", name: "케이스 전원 버튼 배선", kind: "swap", q: "케이스 전원 버튼 배선을 빼고(또는 케이스 밖 최소 구성으로) 켜도 증상이 똑같나요?", yes: "예, 그래도 똑같음", no: "아니요, 그 뒤로 사라짐", how: "케이스 전원·리셋 버튼 배선(F_PANEL)을 뽑고 PWR 핀을 드라이버로 잠깐 맞대 켜거나, 케이스 밖에서 최소 구성으로 켜 봅니다." },
       { key: "disktest", name: "저장장치 상태 검사", kind: "test", q: "저장장치 상태 검사(CrystalDiskInfo 등)에서 이상이 없다고 나왔나요?", yes: "예, 이상 없음", no: "아니요, 주의·나쁨이 나옴", how: "CrystalDiskInfo나 제조사 도구로 저장장치 상태(SMART)를 확인합니다." },
       { key: "storage", name: "SSD/HDD", kind: "swap", q: "다른 SSD에 Windows를 새로 설치해 써도 증상이 똑같나요?", yes: "예, 바꿔도 똑같음", no: "아니요, 바꾼 뒤 사라짐", how: "다른 SSD에 Windows를 새로 설치해 그 디스크로 부팅해 봅니다." },
-      { key: "temptest", name: "부하 중 온도 확인", kind: "test", q: "HWiNFO로 기록하며 부하를 걸었을 때 온도가 정상 범위였나요?", yes: "예, 정상 범위", no: "아니요, 과열됨", how: "HWiNFO로 센서를 기록하면서 OCCT·Cinebench 같은 부하를 10~20분 걸어 CPU 95℃·그래픽카드 핫스팟 100℃를 넘는지 봅니다. 기록(.csv)은 수집 폴더에 넣어 함께 올리면 분석에 쓰입니다." },
+      { key: "temptest", name: "부하 중 온도 확인", kind: "test", q: "HWiNFO로 기록하며 부하를 걸었을 때 온도가 정상 범위였나요?", yes: "예, 정상 범위", no: "아니요, 과열됨", how: "HWiNFO로 센서를 기록하면서 OCCT·Cinebench 같은 부하를 10~20분 걸어 CPU가 모델별 공식 온도 한계(모델마다 다름)에 닿은 채 클럭이 떨어지는지, 그래픽카드 핫스팟이 100℃를 넘는지 봅니다. 기록(.csv)은 수집 폴더에 넣어 함께 올리면 분석에 쓰입니다." },
       { key: "cooling", name: "쿨러·서멀·청소", kind: "swap", q: "쿨러 재장착·서멀 재도포·청소 뒤에도 증상이 똑같나요?", yes: "예, 그래도 똑같음", no: "아니요, 그 뒤로 사라짐", how: "쿨러 재장착·서멀 재도포·먼지 청소 뒤 온도를 기록하며 써 봅니다." },
       { key: "systest", name: "Windows 시스템 파일 검사", kind: "test", q: "시스템 파일 검사(DISM·sfc /scannow)에서 손상이 없다고 나왔나요?", yes: "예, 손상 없음", no: "아니요, 손상이 발견됨", how: "관리자 명령 프롬프트에서 DISM /Online /Cleanup-Image /RestoreHealth를 실행한 뒤 sfc /scannow를 실행합니다." },
       { key: "os", name: "Windows 재설치", kind: "swap", q: "Windows를 다시 설치(초기화)해도 증상이 똑같나요?", yes: "예, 재설치해도 똑같음", no: "아니요, 재설치 후 사라짐", how: "Windows를 초기화(재설치)하고 드라이버를 최소로 설치한 상태에서 지켜봅니다." },
@@ -5330,7 +5628,7 @@ if (diagnosticRoot) {
     const swapSignalText = (item) => {
       let evidence = "";
       // 센서 측정값 목록(HWiNFO의 'GPU 온도 65°C' 같은 열 이름·값)은 고장 신호가 아니라서 뺀다. 진단·경고·이벤트·사건 판정만 본다.
-      const SKIP = new Set(["metrics", "fields", "highlights", "quality", "eventTemperature", "counts", "note", "sampleCount", "occurrences", "rangeText", "levelText"]);
+      const SKIP = new Set(["hwinfoRules", "metrics", "fields", "highlights", "quality", "eventTemperature", "counts", "note", "sampleCount", "occurrences", "rangeText", "levelText"]);
       try { evidence = JSON.stringify(item.evidence || {}, (key, value) => (SKIP.has(key) ? undefined : value)).slice(0, 40000); } catch { evidence = ""; }
       return [item.title, item.summary, ...(item.causes || []), evidence].join(" ").replace(/메모리 덤프/g, "덤프");
     };
@@ -5618,6 +5916,7 @@ if (diagnosticRoot) {
         setFinalRunState();
         box.innerHTML = `<section class="final-result">${head}<p class="muted">답을 분석 서버 판정에 반영하는 중입니다…</p></section>`;
         try { verdict = await tlVerdictBridge.run(true); } catch { verdict = null; }
+        lastVerdictHeadline = verdict?.headline ? String(verdict.headline) : "";
       }
       const rule = renderFinalRuleSummary(verdict);
       const verdictSection = verdict ? [
@@ -5798,6 +6097,50 @@ if (diagnosticRoot) {
         },
       });
     };
+    // 종합진단 요약: AI 문장은 넣지 않고, 담은 자료의 종류·코드와 점검·답·서버 판정 한 줄만 정리한다.
+    // 파일명·경로·이메일 형태의 제목은 종류 이름으로 바꿔 개인정보가 섞이지 않게 한다.
+    const SUM_TYPE = { symptom: "증상", code: "오류코드", event: "이벤트", log: "센서 로그", minidump: "덤프", ai: "AI 질문" };
+    const riskyText = (t) => /[A-Za-z]:\\|\\\\|\/Users\/|\.(dmp|evtx|csv|txt|xml|log)\b|@/i.test(t);
+    const buildBasketSummary = () => {
+      const groups = {};
+      basketItems.forEach((item) => {
+        const label = SUM_TYPE[item.type] || "자료";
+        const raw = String((item.type === "code" ? String(item.key || "").replace(/^code:/, "") : item.title) || "").replace(/\s+/g, " ").trim();
+        const text = !raw || riskyText(raw) ? "" : (raw.length > 40 ? raw.slice(0, 39) + "…" : raw);
+        (groups[label] = groups[label] || []).push(text);
+      });
+      const material = Object.entries(groups).map(([label, texts]) => {
+        const named = texts.filter(Boolean);
+        const shown = named.slice(0, 2).join(", ");
+        const rest = texts.length - Math.min(named.length, 2);
+        return `${label}: ${shown}${rest > 0 ? `${shown ? " 외 " : ""}${rest}건` : ""}`;
+      }).join(" / ");
+      const items = getChecklistItems();
+      const done = items.filter((item) => checklistState[item.id]).length;
+      const answers = getSwapAnswers();
+      const swapLine = answers.slice(0, 3).map((a) => `${a.q} → ${swapAnswerLabel(a, a.result)}`).join(" / ") + (answers.length > 3 ? ` 외 ${answers.length - 3}개` : "");
+      const finished = !!finalAnalysisText || !!lastVerdictHeadline;
+      return [
+        "[itsvc 종합진단 결과]",
+        `[담은 자료] ${material || "(없음)"}`,
+        items.length ? `[권장 점검] ${done}/${items.length} 완료` : "",
+        answers.length ? `[교체·검사 답] ${swapLine}` : "",
+        lastVerdictHeadline ? `[분석 서버 판정] ${lastVerdictHeadline.replace(/\s+/g, " ").trim().slice(0, 120)}` : "",
+        `[진단 페이지] ${location.origin}${location.pathname}`,
+        finished ? "[상태] 3단계 최종 결과까지 확인했습니다." : "[상태] 진단을 끝까지 하지 않고 지금까지의 내용만 정리했습니다."
+      ].filter(Boolean).join("\n");
+    };
+    basketRoot.addEventListener("click", async (event) => {
+      const btn = event.target.closest("[data-basket-sum-copy], [data-basket-sum-kakao]");
+      if (!btn) return;
+      const kakao = btn.hasAttribute("data-basket-sum-kakao");
+      // 팝업 차단을 피하려고 클릭 직후 같은 동작 안에서 창을 먼저 연다(카카오 채널은 문구를 미리 채울 수 없어 복사 후 붙여넣기).
+      if (kakao) window.open("https://pf.kakao.com/_xgExbWX/chat", "_blank", "noopener,noreferrer");
+      let ok = false;
+      try { await navigator.clipboard.writeText(buildBasketSummary()); ok = true; } catch (error) { ok = false; console.warn("요약 복사 실패", error); }
+      const msg = basketRoot.querySelector("[data-basket-sum-msg]");
+      if (msg) msg.textContent = ok ? (kakao ? "진단 요약이 복사됐어요. 카카오톡 채팅창에 붙여넣어 주세요." : "복사했습니다.") : "복사하지 못했습니다. 내용을 직접 선택해 복사해 주세요.";
+    });
     const renderBasket = () => {
       if (basketTabBadge) {
         basketTabBadge.textContent = String(basketItems.length);
@@ -5846,6 +6189,7 @@ if (diagnosticRoot) {
           <button type="button" class="btn ${basketAnalysisText ? "secondary" : "primary"} code-button" data-basket-analyze>${basketAnalysisText ? "자료를 바꿨다면 다시 분석" : "1단계 종합 분석 시작"}</button>
         </div>
         <div class="basket-chip-list">${chips}</div>
+  <div class="basket-sumbar"><div class="result-card-actions"><button type="button" class="btn secondary" data-basket-sum-copy>${finalAnalysisText ? "요약 복사" : "지금까지 요약 복사"}</button><button type="button" class="btn secondary" data-basket-sum-kakao>요약 복사하고 카카오톡 열기</button><span class="muted" data-basket-sum-msg aria-live="polite"></span></div><p class="log-privacy-note">요약에는 개인정보가 들어가지 않습니다. 보내기 전에 내용을 확인해 주세요.</p></div>
         ${details ? `<section aria-label="자료별 분석 근거">${details}</section>` : ""}
         ${renderTimeAnalysis()}
         <div class="basket-analysis-result" data-basket-analysis-result></div>
@@ -6127,6 +6471,7 @@ if (diagnosticRoot) {
         clearTimeout(timeout);
         if (!res.ok) throw new Error(`status ${res.status}`);
         const data = await res.json();
+        if (data.answer) data.answer = cleanAiAnswer(data.answer);
         const answerHtml = data.answer
           ? renderMarkdownLite(data.answer)
           : buildBasketFallback(analysisItems, "AI가 종합 분석 결과를 만들지 못했습니다.");
@@ -6142,6 +6487,7 @@ if (diagnosticRoot) {
         const againBtn = basketRoot.querySelector("[data-basket-analyze]");
         if (againBtn) { againBtn.textContent = "자료를 바꿨다면 다시 분석"; againBtn.classList.replace("primary", "secondary"); }
         if (stepNext) stepNext.innerHTML = `<div class="step-next" role="status"><p><strong>1단계 종합 분석이 끝났습니다. 다음: 2단계 점검하고 체크하기</strong><br><span class="muted">위 분석${verdictFlow() ? "과 로그 규칙 판정" : ""}을 보고 권장 점검을 해 본 뒤 체크하고, 부품 교체·검사 결과를 답하세요.</span></p><button type="button" class="btn primary code-button" data-goto-check>2단계로 이동 ↓</button></div>`;
+        showAnalysisDone(resultBox);
       }
     };
     renderBasket();
@@ -6342,9 +6688,25 @@ if (diagnosticRoot) {
         suggestionsBox.hidden = true;
       }
     });
+    const xBtn = diagnosticRoot.querySelector("[data-code-input-x]");
+    const syncX = () => { if (xBtn) xBtn.hidden = !codeInput.value; };
     codeInput.addEventListener("input", () => {
       renderSuggestions(codeInput.value);
+      syncX();
     });
+    xBtn?.addEventListener("click", () => {
+      codeInput.value = "";
+      suggestionsBox.hidden = true;
+      suggestionsBox.innerHTML = "";
+      syncX();
+      codeInput.focus();
+    });
+    diagnosticRoot.querySelectorAll("[data-quick-code]").forEach((chip) => chip.addEventListener("click", () => {
+      codeInput.value = chip.dataset.quickCode;
+      suggestionsBox.hidden = true;
+      renderCodeResult(codeInput.value);
+      syncX();
+    }));
     codeInput.addEventListener("focus", () => {
       renderSuggestions(codeInput.value);
     });
@@ -6526,6 +6888,11 @@ if (diagnosticRoot) {
         `;
       }
 
+      // HWiNFO 로그가 정확히 2개면 수리 전후 비교로도 쓸 수 있게 수치 변화를 보여 준다.
+      if (allHwinfo && haveTimes.length === 2 && sessions.length === 2 && sessions.every((s) => s.report.hwinfoRules)) {
+        summaryHtml += window.ITSVC_HwinfoRules.renderCompare(sessions[0].report.hwinfoRules, sessions[1].report.hwinfoRules, { names: sessions.map((s) => s.file.name), intake: hwinfoIntake });
+      }
+
       const individualHtml = sessions.map((s, i) => `
         <div style="margin-top:1.1rem;padding-top:1.1rem;border-top:1px solid var(--border)">
           <h4 style="margin:0 0 .5rem">${allHwinfo ? "세션" : "파일"} ${i + 1} · ${escapeEventText(s.file.name)}</h4>
@@ -6562,6 +6929,7 @@ if (diagnosticRoot) {
       const text = await decodeHardwareFile(file);
       logInput.value = text;
       renderHardwareLog(text);
+      if (lastLogReport && !lastLogReport.empty) showAnalysisDone(logResult);
     };
     const LOG_EXTENSIONS = ["csv", "txt", "log"];
     const hasLogExtension = (file) => LOG_EXTENSIONS.includes(String(file.name || "").split(".").pop().toLowerCase());
@@ -6569,7 +6937,7 @@ if (diagnosticRoot) {
     // 이것으로 먼저 알아보고(다른 종류의 키워드가 센서 이름에 섞여 있어도 흔들리지 않게),
     // 나머지는 공용 판별기를 쓰되 판별하지 못하면 사용자가 고른 종류를 따른다.
     const pickLogFormat = (text) => {
-      if (/^\s*"?(?:Date|날짜)"?\s*,\s*"?(?:Time|시간)"?\s*,/i.test(text.slice(0, 400))) return "hwinfo";
+      if (/^\s*"?(?:Date|날짜)"?\s*[,;\t]\s*"?(?:Time|시간)"?\s*[,;\t]/i.test(text.slice(0, 400))) return "hwinfo";
       const detected = detectHardwareLogSource(text);
       return detected.key !== "generic" ? detected.key : (selectedLogFormat || undefined);
     };
@@ -6610,10 +6978,13 @@ if (diagnosticRoot) {
       logResult.innerHTML = rejectedNote + renderMultiLogAnalysis(items);
       logResult.insertAdjacentHTML("beforeend", renderFeedbackHtml("hwinfo"));
       items.slice(0, 5).forEach((item) => maybeSubmitLogSample(item.report));
+      showAnalysisDone(logResult);
     };
-    logInput.addEventListener("input", () => {
+    logInput.addEventListener("input", (event) => {
       currentHardwareLogMeta = null;
       renderHardwareLog(logInput.value);
+      // 직접 타자 치는 중에는 띄우지 않고, 붙여넣기일 때만 알린다.
+      if (event.inputType === "insertFromPaste" && lastLogReport && !lastLogReport.empty) showAnalysisDone(logResult);
     });
     logFileInput.addEventListener("change", async () => {
       await readAndRenderLogFiles(logFileInput.files);
@@ -6722,6 +7093,7 @@ if (diagnosticRoot) {
       selectedSymptomId = symptom.id;
       const box = diagnosticRoot.querySelector("[data-result-box]");
       box.innerHTML = `
+        <p class="result-back-wrap"><button type="button" class="result-back" data-symptom-back>↑ 증상 목록으로</button></p>
         <h4>${symptom.title}</h4>
         ${symptom.overview ? `<p class="detail-overview">${symptom.overview}</p>` : ""}
         <p><strong>가능성 높은 원인</strong></p>
@@ -6742,6 +7114,18 @@ if (diagnosticRoot) {
         ${buildPowerInstabilityHints(symptom)}
       `;
       diagnosticRoot.querySelectorAll(".diag-card").forEach((card) => card.classList.toggle("active", card.dataset.symptom === symptom.id));
+      // 결과 패널이 목록 아래로 쌓이는 화면(모바일 등)에서는 결과로 바로 이동한다.
+      // 옆에 나란히 보이는 화면에서는 움직이지 않는다.
+      const panel = box.closest(".result-panel") || box;
+      const grid = diagnosticRoot.querySelector(".diag-grid");
+      if (grid && panel.getBoundingClientRect().top >= grid.getBoundingClientRect().bottom - 8) {
+        panel.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+      }
+    });
+    diagnosticRoot.addEventListener("click", (event) => {
+      if (!event.target.closest("[data-symptom-back]")) return;
+      const target = diagnosticRoot.querySelector(".symptom-toolbar") || diagnosticRoot.querySelector(".diag-grid");
+      target?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
     });
 
     // ── 미니덤프 분석 패널 ───────────────────────────────────────────
@@ -6912,6 +7296,7 @@ if (diagnosticRoot) {
         const failures = results.filter((item) => item.error).map((item) => ({ name: item.name, message: item.error }));
         if (results.length === 1 && failures.length) { renderDmpError(failures[0].message); return; }
         renderDmpBatch(results, failures);
+        showAnalysisDone(resultBox);
       };
 
       dropZone.addEventListener("dragover", (e) => { e.preventDefault(); dropZone.classList.add("drag-over"); });
@@ -6970,6 +7355,8 @@ if (diagnosticRoot) {
       // 같은 app-diagnostic-tool.js를 Worker 안에서 불러오면 document가 없어 파서만 돌려준다(파일 맨 앞쪽 참고).
       // 별도 파일 없이 Blob으로 만든다. Worker를 만들 수 없거나 실패하면 runInWorker가 null을 돌려주고, 호출한 쪽이 예전처럼 직접 처리한다.
       const diagScriptSrc = document.querySelector('script[src*="app-diagnostic-tool.js"]')?.src || "";
+      // CPU 모델별 한계와 이상 패턴 규칙도 Worker에 함께 넣어, 화면에서 바로 분석할 때와 결과가 같게 한다.
+      const workerScripts = ["cpu-temps.js", "hwinfo-rules.js"].map((name) => document.querySelector(`script[src*="${name}"]`)?.src).filter(Boolean).concat(diagScriptSrc);
       let parseWorker = null;
       let parseWorkerUrl = "";
       let workerBroken = !diagScriptSrc || typeof Worker === "undefined" || typeof Blob === "undefined";
@@ -6977,9 +7364,9 @@ if (diagnosticRoot) {
       const workerJobs = new Map();
       let cancelRequested = false;
       let dumpAbort = null;
-      const workerBoot = (src) => `self.window = self;
+      const workerBoot = (srcs) => `self.window = self;
 let api = null, bootError = "";
-try { importScripts(${JSON.stringify(src)}); api = self.__initDiagnosticTool({ data: {}, escapeEventText: (v) => String(v == null ? "" : v) }); } catch (e) { bootError = String((e && e.message) || e); }
+try { importScripts(...${JSON.stringify(srcs)}); api = self.__initDiagnosticTool({ data: {}, escapeEventText: (v) => String(v == null ? "" : v) }); } catch (e) { bootError = String((e && e.message) || e); }
 self.onmessage = async (event) => {
   const { id, op, file, text, meta } = event.data || {};
   if (!api || !api.parseEvtxArrayBuffer) { self.postMessage({ id, error: bootError || "parser unavailable", broken: true }); return; }
@@ -7014,7 +7401,7 @@ self.onmessage = async (event) => {
         if (workerBroken) return null;
         if (parseWorker) return parseWorker;
         try {
-          parseWorkerUrl = URL.createObjectURL(new Blob([workerBoot(diagScriptSrc)], { type: "text/javascript" }));
+          parseWorkerUrl = URL.createObjectURL(new Blob([workerBoot(workerScripts)], { type: "text/javascript" }));
           parseWorker = new Worker(parseWorkerUrl);
           parseWorker.onmessage = (event) => {
             const msg = event.data || {};
@@ -7079,7 +7466,7 @@ self.onmessage = async (event) => {
         if (!fields.id || !time) return null;
         return { t: time.getTime(), id: String(fields.id), source: String(fields.source || ""), level: levelOf(fields.level), bugcheck: String(fields.bugcheckCode || "") };
       };
-      const isHwinfoText = (text) => /^\s*"?(?:Date|날짜)"?\s*,\s*"?(?:Time|시간)"?\s*,/i.test(text.slice(0, 500));
+      const isHwinfoText = (text) => /^\s*"?(?:Date|날짜)"?\s*[,;\t]\s*"?(?:Time|시간)"?\s*[,;\t]/i.test(text.slice(0, 500));
       // 덤프는 서버로 올려 분석하는 네트워크 요청이라 파일마다 몇 초~십수 초가
       // 걸릴 수 있는데, 전부 끝날 때까지 "읽는 중입니다…" 문구가 그대로라 덤프가
       // 여러 개면(특히 EVTX와 함께) 화면이 멈춘 것처럼 보였다(실사용 화면에서
@@ -7182,7 +7569,7 @@ self.onmessage = async (event) => {
                   if (event) { next.events.push(event); added += 1; }
                 });
                 receipt.kind = "이벤트 텍스트";
-                if (!added) fail("HWiNFO 로그도 이벤트 기록도 아님(시간·ID를 읽지 못함)");
+                if (!added) fail(window.ITSVC_HwinfoRules?.detectWrongFile(text) || "HWiNFO 로그도 이벤트 기록도 아님(시간·ID를 읽지 못함)");
                 else receipt.status = "ok";
                 next.sizes.events += added;
               }
@@ -7711,6 +8098,8 @@ self.onmessage = async (event) => {
           }).join("<br>")}</p><p class="muted">기존 센서 값은 그대로 분석했습니다. 기록 중 장치가 연결·분리됐을 수 있으니 그 시각 전후 결과는 주의해서 보세요.</p></div>`);
         }
         html.push(...hints);
+        const ruled = model.sessions.filter((s) => s.report.hwinfoRules);
+        ruled.forEach((s) => html.push(window.ITSVC_HwinfoRules.render(s.report.hwinfoRules, { title: `HWiNFO 로그 이상 패턴 판정${ruled.length > 1 ? ` · ${s.name}` : ""}`, intake: hwinfoIntake })));
         if (!analysis.incidents.length) {
           html.push(`<div class="log-alert log-alert--low"><strong>재부팅·블루스크린 사건을 찾지 못했습니다</strong><p>이벤트 기록에 Kernel-Power 41이 없고 덤프도 없습니다. 증상이 있었던 날의 시스템 이벤트 로그(.evtx)와 덤프(.dmp)를 함께 올려 보세요.</p></div>`);
         }
@@ -8019,6 +8408,7 @@ self.onmessage = async (event) => {
         }
         render();
         resultBox.removeAttribute("aria-busy");
+        showAnalysisDone(resultBox);
         const rc = model.receipts || [];
         const n = (st) => rc.filter((r) => r.status === st).length;
         const parts = [["ok", "성공"], ["partial", "부분 성공"], ["fail", "실패"], ["skip", "건너뜀"]].filter(([st]) => n(st)).map(([st, label]) => `${label} ${n(st)}개`);
@@ -8098,6 +8488,8 @@ self.onmessage = async (event) => {
       }
     };
     applyHashMode();
+    // 특정 진단 방법 주소(#diagnostic-…)로 바로 들어온 방문자는 이미 고른 것이므로 시작 카드를 접어 본문이 위로 올라오게 한다.
+    if (/^#diagnostic-/.test(window.location.hash)) diagnosticRoot.querySelector(".diag-start")?.setAttribute("hidden", "");
     // 네비게이션의 "진단" 드롭다운 항목(증상으로 찾기 등)은 전부 이 페이지 안의
     // 해시 링크다. 같은 문서 안에서 해시만 바뀌는 이동은 브라우저가 페이지를 다시
     // 불러오지 않아 이 아래의 초기 실행(applyHashMode 첫 호출)이 다시 돌지 않고,

@@ -137,7 +137,7 @@ def process_file(path):
     is_dm = 'device-manager' in path.name
 
     # 1. CSS 버전 통일
-    content = re.sub(r'style\.css\?v=[^"]+', 'style.css?v=layout-20260723b', content)
+    content = re.sub(r'style\.css\?v=[^"]+', 'style.css?v=mheader-20261227a', content)
 
     # 2. main 클래스 수정
     content = content.replace(

@@ -25,7 +25,7 @@
     .some((script) => script.src.includes("site.js"));
   if (!siteJsAlreadyLoaded && !document.querySelector('script[data-itsvc-site-shell]')) {
     const siteShell = document.createElement("script");
-    siteShell.src = "site.js?v=nav-lang-20261129a";
+    siteShell.src = "site.js?v=hubs-20261224d";
     siteShell.defer = true;
     siteShell.dataset.itsvcSiteShell = "true";
     document.head.append(siteShell);
@@ -359,6 +359,22 @@
           <p class="muted">아직 등록된 해결 사례가 없습니다. 이 방법으로 해결하셨다면 첫 사례를 남겨 다른 사용자에게 도움을 주세요.</p>
           <a class="btn secondary" href="community-cases.html">해결 사례 공유하기</a>
         </section>`;
+    }
+    const confirmed = cases.filter((c) => c.confirmed);
+    if (confirmed.length) {
+      const others = cases.filter((c) => !c.confirmed);
+      return `
+        <section class="${wrapperClass}">
+          <h3>확인된 사례</h3>
+          <p class="muted">운영자가 확인한 사례를 요약한 것입니다. 원인과 해결 방법은 해당 PC에서의 결과라 환경에 따라 다를 수 있습니다.</p>
+          ${confirmed.map((c) => `
+            <div class="community-case">
+              <p class="community-case-title">${c.title || ""}</p>
+              <p>${c.summary}</p>
+              <p class="community-case-insight"><strong>포인트:</strong> ${c.insight}</p>
+            </div>
+          `).join("")}
+        </section>${others.length ? renderCommunityCases(others, wrapperClass) : ""}`;
     }
     const allSourced = cases.every((c) => c.sourceUrl);
     if (allSourced) {
@@ -1460,7 +1476,16 @@
     ],
     "disk-usage-100": [
       { label: "Microsoft: Windows PC 성능 개선", href: "https://support.microsoft.com/windows/tips-to-improve-pc-performance-in-windows-b3b3ef5b-5953-fb6a-2528-4bbed82fba96" },
-      { label: "Microsoft: Windows 드라이브 공간 확보", href: "https://support.microsoft.com/en-us/windows/free-up-drive-space-in-windows-85529ccb-c365-490d-b548-831022bc9b32" }
+      { label: "Microsoft: Windows 드라이브 공간 확보", href: "https://support.microsoft.com/en-us/windows/free-up-drive-space-in-windows-85529ccb-c365-490d-b548-831022bc9b32" },
+      { label: "Microsoft Learn: 디스크 응답 시간(지연) 기준과 프로세스별 I/O 확인(Windows Server 문서)", href: "https://learn.microsoft.com/en-us/troubleshoot/windows-server/performance/troubleshoot-performance-problems-in-windows" }
+    ],
+    "gamepad-controller-not-detected": [
+      { label: "Xbox 지원: Xbox 컨트롤러를 PC에 연결하는 방법(USB·무선 어댑터·블루투스, Xbox 컨트롤러 기준)", href: "https://support.xbox.com/en-US/help/hardware-network/controller/connect-xbox-wireless-controller-to-pc" },
+      { label: "Xbox 지원: Xbox 컨트롤러가 연결되지 않거나 켜지지 않을 때(Xbox 컨트롤러 기준)", href: "https://support.xbox.com/en-US/help/hardware-network/controller/wireless-controller-solution" }
+    ],
+    "specific-website-not-loading": [
+      { label: "Microsoft Learn: DNS 클라이언트 문제 해결(nslookup·ipconfig /flushdns, Windows Server 문서)", href: "https://learn.microsoft.com/en-us/windows-server/networking/dns/troubleshoot/troubleshoot-dns-client" },
+      { label: "Microsoft Learn: ipconfig 명령 설명", href: "https://learn.microsoft.com/ko-kr/windows-server/administration/windows-commands/ipconfig" }
     ],
     "bluetooth-not-found": [
       { label: "Microsoft: Windows Bluetooth 문제 해결", href: "https://support.microsoft.com/en-us/windows/fix-bluetooth-problems-in-windows-723e092f-03fa-858b-5c80-131ec3fba75c" },
@@ -2098,6 +2123,29 @@
         if (/(교체|분해|납땜|서비스\s*센터|A\/S)/.test(checksText)) level = "방문 권장";
         return { level, hint: levels[level], own: true };
       })();
+      // 정적 본문(STATIC_FALLBACK)에 손으로 적은 "최종 검토일"은 아래 덮어쓰기로 사라지므로 먼저 읽어 둔다.
+      const reviewedDate = ((detailRoot.textContent || "").match(/최종 검토일:\s*(\d{4}-\d{2}-\d{2})/) || [])[1] || "";
+      // 코드별 바로가기(data.js codeJump: { prefix: "VAN", note }): decisionSteps 조건 문장에 적힌 번호만 뽑아
+      // 각 단계에 고정 id(#van-9001, 음수는 #van-m104)를 붙이고, 본문 앞에 "내 코드 찾기" 목록을 만든다.
+      const jumpPrefix = code.codeJump && code.codeJump.prefix;
+      const stepCodeIds = (condition) => {
+        if (!jumpPrefix) return [];
+        const m = String(condition).match(new RegExp(`${jumpPrefix}\\s*(-?\\d+(?:·-?\\d+)*)`));
+        return m ? m[1].split("·").map((n) => ({ n, id: `${jumpPrefix.toLowerCase()}-${n.startsWith("-") ? `m${n.slice(1)}` : n}` })) : [];
+      };
+      const jumpCodes = (() => {
+        const seen = new Map();
+        (code.decisionSteps || []).forEach((item) => stepCodeIds(item.condition).forEach((c) => { if (!seen.has(c.id)) seen.set(c.id, c); }));
+        return [...seen.values()].sort((a, b) => Number(a.n) - Number(b.n));
+      })();
+      const renderCodeJump = () => jumpCodes.length ? `
+        <nav class="code-jump" aria-label="내 코드 찾기">
+          <details${window.matchMedia("(min-width: 768px)").matches ? " open" : ""}>
+            <summary><h3>내 코드 찾기 <span class="muted">(${jumpPrefix} 코드 ${jumpCodes.length}개)</span></h3></summary>
+            <p class="muted">화면에 뜬 ${jumpPrefix} 번호를 누르면 그 코드의 안내로 이동합니다.${code.codeJump.note ? ` ${code.codeJump.note}` : ""}</p>
+            <ul class="code-jump-list">${jumpCodes.map((c) => `<li><a href="#${c.id}">${jumpPrefix} ${c.n}</a></li>`).join("")}</ul>
+          </details>
+        </nav>` : "";
       detailRoot.innerHTML = `
         <p class="eyebrow">에러 코드 상세</p>
         <div class="code-heading">
@@ -2106,6 +2154,7 @@
           <span class="code-chip code-chip--${kind.className}">${kind.label}</span>
         </div>
         <p class="lead">${code.summary}</p>
+        ${(code.gameHubs || []).length ? renderQuickAnswer(code) : ""}
         <p class="jump-steps" style="margin:6px 0 12px;font-weight:700"><a href="#error-first-checks">첫 점검 항목으로 바로 가기 ↓</a></p>
         ${(() => {
           // 한눈에 보기: 화면에 이미 있는 데이터의 개수만 요약한다(같은 문장을 반복하지 않음).
@@ -2124,7 +2173,8 @@
           ${third}
         </section>`;
         })()}
-        ${renderQuickAnswer(code)}
+        ${(code.gameHubs || []).length ? "" : renderQuickAnswer(code)}
+        ${renderCodeJump()}
         ${code.screenshot ? `<a href="${code.screenshot.src}" target="_blank" rel="noopener" class="guide-image-link"><img src="${code.screenshot.src}" alt="${code.screenshot.alt}" loading="lazy" width="${code.screenshot.width}" height="${code.screenshot.height}" class="guide-image"></a>` : ""}
         ${renderErrorCaptures(code.captures, "top")}
         ${overviewText ? `<p class="detail-overview">${overviewText}</p>` : ""}
@@ -2151,7 +2201,7 @@
         ${(code.decisionSteps && code.decisionSteps.length) ? `
         <section class="card">
           <h3>확인 결과에 따른 다음 단계</h3>
-          <ol class="decision-flow">${code.decisionSteps.map((item, index) => `<li><span class="flow-step">${index + 1}</span><div><strong>${item.condition}</strong><p>${item.action}</p></div></li>`).join("")}</ol>
+          <ol class="decision-flow">${code.decisionSteps.map((item, index) => { const ids = stepCodeIds(item.condition); return `<li${ids.length ? ` id="${ids[0].id}"` : ""}>${ids.slice(1).map((c) => `<span id="${c.id}" class="code-anchor"></span>`).join("")}<span class="flow-step">${index + 1}</span><div><strong>${item.condition}</strong><p>${item.action}</p>${item.more ? `<p class="decision-more"><a href="${item.more.href}">${item.more.label} →</a></p>` : ""}</div></li>`; }).join("")}</ol>
         </section>` : ""}
         ${renderGameHubs(code.gameHubs)}
         ${renderCommunityCases(code.communityCases)}
@@ -2219,6 +2269,7 @@
             </details>
           `).join("")}</div>
         </section>` : ""}
+        ${reviewedDate ? `<p class="muted review-date">최종 검토일: ${reviewedDate}</p>` : ""}
         <section class="card code-feedback" data-code-feedback>
           <h3>해결되셨나요?</h3>
           <div class="code-feedback-buttons">
@@ -2234,6 +2285,36 @@
       `;
       placeInContentAd(detailRoot, ".error-context-card");
       hydrateCategoryShopLink(detailRoot, kind);
+      // 본문을 스크립트로 그리므로 브라우저의 기본 #앵커 이동이 먼저 끝나 버린다. 그린 뒤에 한 번 더 이동한다.
+      // 사이트 기본값인 부드러운 스크롤(scroll-behavior: smooth)로 멀리 이동하면, 이동 중에 위쪽 내용 높이가
+      // 바뀌어 카드가 화면 아래쪽에 멈췄다(2026-12-27 확인: 즉시 이동 160px, 부드러운 이동 420px).
+      // 그래서 즉시 이동하고, 2.5초 동안 위치가 어긋나면 다시 맞춘다. 방문자가 직접 스크롤하면 바로 멈춘다.
+      let userScrolled = false;
+      ["wheel", "touchstart", "keydown", "mousedown"].forEach((type) =>
+        window.addEventListener(type, () => { userScrolled = true; }, { once: true, passive: true }));
+      let settleTimer = 0;
+      const focusHashTarget = () => {
+        const id = decodeURIComponent(window.location.hash.slice(1));
+        const target = id && detailRoot.querySelector(`[id="${id.replace(/"/g, "")}"]`);
+        if (!target) return;
+        const li = target.closest("li") || target;
+        li.classList.add("is-target");
+        const align = () => li.scrollIntoView({ block: "start", behavior: "instant" });
+        align();
+        const wanted = parseFloat(getComputedStyle(li).scrollMarginTop) || 0;
+        const startedAt = Date.now();
+        clearInterval(settleTimer);
+        settleTimer = setInterval(() => {
+          if (userScrolled || Date.now() - startedAt > 2500) { clearInterval(settleTimer); return; }
+          if (Math.abs(li.getBoundingClientRect().top - wanted) > 8) align();
+        }, 200);
+      };
+      if (jumpCodes.length) {
+        requestAnimationFrame(focusHashTarget);
+        // 광고·이미지가 늦게 자리를 잡으면 위치가 밀리므로 다 불러온 뒤 한 번 더 맞춘다.
+        window.addEventListener("load", () => setTimeout(() => { if (!userScrolled) focusHashTarget(); }, 300), { once: true });
+        window.addEventListener("hashchange", () => { detailRoot.querySelectorAll(".is-target").forEach((el) => el.classList.remove("is-target")); focusHashTarget(); });
+      }
       // 명령어 복사: 브라우저 클립보드에 해당 명령어만 복사한다(서버로 보내는 값 없음).
       // 점검 단계 버튼: 서버로 보내는 값 없이 화면의 열림 상태만 바꾼다.
       const stepsRoot = detailRoot.querySelector("#error-first-checks");

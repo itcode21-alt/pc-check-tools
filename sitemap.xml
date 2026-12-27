@@ -2,16 +2,19 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://itsvc.co.kr/about.html</loc><lastmod>2026-11-18</lastmod></url>
   <url><loc>https://itsvc.co.kr/backup-storage-calculator.html</loc><lastmod>2026-11-22</lastmod></url>
-  <url><loc>https://itsvc.co.kr/beginner-guide.html</loc><lastmod>2026-11-18</lastmod></url>
+  <url><loc>https://itsvc.co.kr/beginner-guide.html</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://itsvc.co.kr/bios-boot-guide.html</loc><lastmod>2026-11-17</lastmod></url>
   <url><loc>https://itsvc.co.kr/bluescreen-code-finder.html</loc><lastmod>2026-11-22</lastmod></url>
   <url><loc>https://itsvc.co.kr/bluescreen-find-stop-code-guide.html</loc><lastmod>2026-11-15</lastmod></url>
+  <url><loc>https://itsvc.co.kr/case-5600x-no-power-motherboard.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://itsvc.co.kr/case-gpu-signal-loss-motherboard.html</loc><lastmod>2026-11-18</lastmod></url>
   <url><loc>https://itsvc.co.kr/case-hdd-intermittent-psu-replacement.html</loc><lastmod>2026-11-18</lastmod></url>
+  <url><loc>https://itsvc.co.kr/case-ram-one-stick-boot-bsod.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://itsvc.co.kr/case-windows-setup-drive-not-found-ahci.html</loc><lastmod>2026-11-23</lastmod></url>
   <url><loc>https://itsvc.co.kr/common-error-codes.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://itsvc.co.kr/community-cases.html</loc><lastmod>2026-11-20</lastmod></url>
   <url><loc>https://itsvc.co.kr/contact.html</loc><lastmod>2026-11-18</lastmod></url>
+  <url><loc>https://itsvc.co.kr/cpu-temperature-limits.html</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://itsvc.co.kr/device-manager-code-finder.html</loc><lastmod>2026-11-22</lastmod></url>
   <url><loc>https://itsvc.co.kr/device-manager-codes.html</loc><lastmod>2026-11-18</lastmod></url>
   <url><loc>https://itsvc.co.kr/device-test.html</loc><lastmod>2026-11-22</lastmod></url>
@@ -118,15 +121,15 @@
   <url><loc>https://itsvc.co.kr/en/event-tpm-15.html</loc><lastmod>2026-11-22</lastmod></url>
   <url><loc>https://itsvc.co.kr/en/event-tpm-30.html</loc><lastmod>2026-11-22</lastmod></url>
   <url><loc>https://itsvc.co.kr/en/event-tpm-wmi-1040.html</loc><lastmod>2026-11-22</lastmod></url>
-  <url><loc>https://itsvc.co.kr/en/event-tpm-wmi-1801.html</loc><lastmod>2026-11-22</lastmod></url>
+  <url><loc>https://itsvc.co.kr/en/event-tpm-wmi-1801.html</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://itsvc.co.kr/en/event-user-profile-service-1530.html</loc><lastmod>2026-11-22</lastmod></url>
   <url><loc>https://itsvc.co.kr/en/event-user32-1074.html</loc><lastmod>2026-11-22</lastmod></url>
   <url><loc>https://itsvc.co.kr/en/event-volmgr-161.html</loc><lastmod>2026-11-22</lastmod></url>
-  <url><loc>https://itsvc.co.kr/en/event-volmgr-162.html</loc><lastmod>2026-11-22</lastmod></url>
+  <url><loc>https://itsvc.co.kr/en/event-volmgr-162.html</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://itsvc.co.kr/en/event-volsnap-25.html</loc><lastmod>2026-11-22</lastmod></url>
   <url><loc>https://itsvc.co.kr/en/event-volsnap-36.html</loc><lastmod>2026-11-22</lastmod></url>
   <url><loc>https://itsvc.co.kr/en/event-vss-8193.html</loc><lastmod>2026-11-22</lastmod></url>
-  <url><loc>https://itsvc.co.kr/en/event-vss-8194.html</loc><lastmod>2026-11-22</lastmod></url>
+  <url><loc>https://itsvc.co.kr/en/event-vss-8194.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://itsvc.co.kr/en/event-wer-1001.html</loc><lastmod>2026-11-22</lastmod></url>
   <url><loc>https://itsvc.co.kr/en/event-whea-logger-1.html</loc><lastmod>2026-11-22</lastmod></url>
   <url><loc>https://itsvc.co.kr/en/event-whea-logger-17.html</loc><lastmod>2026-11-22</lastmod></url>
@@ -183,7 +186,7 @@
   <url><loc>https://itsvc.co.kr/error-code-0x000000d8.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://itsvc.co.kr/error-code-0x000000ea.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://itsvc.co.kr/error-code-0x000000ed.html</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://itsvc.co.kr/error-code-0x000000ef.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://itsvc.co.kr/error-code-0x000000ef.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://itsvc.co.kr/error-code-0x000000f2.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://itsvc.co.kr/error-code-0x000000f4.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://itsvc.co.kr/error-code-0x000000f7.html</loc><lastmod>2026-12-03</lastmod></url>
@@ -202,9 +205,9 @@
   <url><loc>https://itsvc.co.kr/error-code-0x00000139.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://itsvc.co.kr/error-code-0x0000013a.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://itsvc.co.kr/error-code-0x00000144.html</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://itsvc.co.kr/error-code-0x00000154.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://itsvc.co.kr/error-code-0x00000154.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://itsvc.co.kr/error-code-0x00000164.html</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://itsvc.co.kr/error-code-0x00000709.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://itsvc.co.kr/error-code-0x00000709.html</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://itsvc.co.kr/error-code-0x80004005.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://itsvc.co.kr/error-code-0x80070002.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://itsvc.co.kr/error-code-0x80070003.html</loc><lastmod>2026-12-03</lastmod></url>
@@ -232,7 +235,7 @@
   <url><loc>https://itsvc.co.kr/error-code-0x80073712.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://itsvc.co.kr/error-code-0x80073cf9.html</loc><lastmod>2026-11-18</lastmod></url>
   <url><loc>https://itsvc.co.kr/error-code-0x800b0101.html</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://itsvc.co.kr/error-code-0x800f081f.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://itsvc.co.kr/error-code-0x800f081f.html</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://itsvc.co.kr/error-code-0x800f0821.html</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://itsvc.co.kr/error-code-0x800f0831.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://itsvc.co.kr/error-code-0x800f0922.html</loc><lastmod>2026-11-18</lastmod></url>
@@ -292,7 +295,7 @@
   <url><loc>https://itsvc.co.kr/error-code-suddenattack-error.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://itsvc.co.kr/error-code-sysmain-disk-100.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://itsvc.co.kr/error-code-tiworker-disk-100.html</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://itsvc.co.kr/error-code-vanguard-error.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://itsvc.co.kr/error-code-vanguard-error.html</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://itsvc.co.kr/error-code-windows-audio-service-stopped.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://itsvc.co.kr/error-codes-index.html</loc><lastmod>2026-11-18</lastmod></url>
   <url><loc>https://itsvc.co.kr/event-application-error-1000.html</loc><lastmod>2026-11-18</lastmod></url>
@@ -397,16 +400,16 @@
   <url><loc>https://itsvc.co.kr/event-tpm-15.html</loc><lastmod>2026-11-18</lastmod></url>
   <url><loc>https://itsvc.co.kr/event-tpm-30.html</loc><lastmod>2026-11-18</lastmod></url>
   <url><loc>https://itsvc.co.kr/event-tpm-wmi-1040.html</loc><lastmod>2026-11-18</lastmod></url>
-  <url><loc>https://itsvc.co.kr/event-tpm-wmi-1801.html</loc><lastmod>2026-11-18</lastmod></url>
+  <url><loc>https://itsvc.co.kr/event-tpm-wmi-1801.html</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://itsvc.co.kr/event-user-profile-service-1530.html</loc><lastmod>2026-11-18</lastmod></url>
   <url><loc>https://itsvc.co.kr/event-user32-1074.html</loc><lastmod>2026-11-18</lastmod></url>
   <url><loc>https://itsvc.co.kr/event-viewer-guide.html</loc><lastmod>2026-11-18</lastmod></url>
   <url><loc>https://itsvc.co.kr/event-volmgr-161.html</loc><lastmod>2026-11-18</lastmod></url>
-  <url><loc>https://itsvc.co.kr/event-volmgr-162.html</loc><lastmod>2026-11-18</lastmod></url>
+  <url><loc>https://itsvc.co.kr/event-volmgr-162.html</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://itsvc.co.kr/event-volsnap-25.html</loc><lastmod>2026-11-18</lastmod></url>
   <url><loc>https://itsvc.co.kr/event-volsnap-36.html</loc><lastmod>2026-11-18</lastmod></url>
   <url><loc>https://itsvc.co.kr/event-vss-8193.html</loc><lastmod>2026-11-18</lastmod></url>
-  <url><loc>https://itsvc.co.kr/event-vss-8194.html</loc><lastmod>2026-11-18</lastmod></url>
+  <url><loc>https://itsvc.co.kr/event-vss-8194.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://itsvc.co.kr/event-wer-1001.html</loc><lastmod>2026-11-18</lastmod></url>
   <url><loc>https://itsvc.co.kr/event-whea-logger-1.html</loc><lastmod>2026-11-18</lastmod></url>
   <url><loc>https://itsvc.co.kr/event-whea-logger-17.html</loc><lastmod>2026-11-18</lastmod></url>
@@ -425,26 +428,28 @@
   <url><loc>https://itsvc.co.kr/game-aion2.html</loc><lastmod>2026-11-23</lastmod></url>
   <url><loc>https://itsvc.co.kr/game-apex.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://itsvc.co.kr/game-battlegrounds.html</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://itsvc.co.kr/game-battlenet.html</loc><lastmod>2026-11-26</lastmod></url>
+  <url><loc>https://itsvc.co.kr/game-battlenet.html</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://itsvc.co.kr/game-blackdesert.html</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://itsvc.co.kr/game-common.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://itsvc.co.kr/game-common.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://itsvc.co.kr/game-dfo.html</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://itsvc.co.kr/game-diablo4.html</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://itsvc.co.kr/game-fconline.html</loc><lastmod>2026-11-23</lastmod></url>
+  <url><loc>https://itsvc.co.kr/game-diablo4.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://itsvc.co.kr/game-fconline.html</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://itsvc.co.kr/game-lineageclassic.html</loc><lastmod>2026-11-23</lastmod></url>
-  <url><loc>https://itsvc.co.kr/game-lol.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://itsvc.co.kr/game-lol.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://itsvc.co.kr/game-lostark.html</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://itsvc.co.kr/game-maplestory.html</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://itsvc.co.kr/game-minecraft.html</loc><lastmod>2026-11-26</lastmod></url>
+  <url><loc>https://itsvc.co.kr/game-maplestory.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://itsvc.co.kr/game-minecraft.html</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://itsvc.co.kr/game-overwatch2.html</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://itsvc.co.kr/game-poe2.html</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://itsvc.co.kr/game-roblox.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://itsvc.co.kr/game-poe2.html</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://itsvc.co.kr/game-roblox.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://itsvc.co.kr/game-genshin.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://itsvc.co.kr/game-epic.html</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://itsvc.co.kr/game-emulator.html</loc><lastmod>2026-11-23</lastmod></url>
   <url><loc>https://itsvc.co.kr/game-specialforce.html</loc><lastmod>2026-11-23</lastmod></url>
-  <url><loc>https://itsvc.co.kr/game-starcraft2.html</loc><lastmod>2026-11-23</lastmod></url>
-  <url><loc>https://itsvc.co.kr/game-steam.html</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://itsvc.co.kr/game-suddenattack.html</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://itsvc.co.kr/game-valorant.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://itsvc.co.kr/game-starcraft2.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://itsvc.co.kr/game-steam.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://itsvc.co.kr/game-suddenattack.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://itsvc.co.kr/game-valorant.html</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://itsvc.co.kr/games-diagnostic.html</loc><lastmod>2026-11-18</lastmod></url>
   <url><loc>https://itsvc.co.kr/gpu-upgrade-guide.html</loc><lastmod>2026-10-29</lastmod></url>
   <url><loc>https://itsvc.co.kr/graphics-driver-guide.html</loc><lastmod>2026-10-29</lastmod></url>
@@ -453,17 +458,17 @@
   <url><loc>https://itsvc.co.kr/hardware-amd-cpu-cooler-pressure-no-post.html</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://itsvc.co.kr/hardware-bluetooth-not-found.html</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://itsvc.co.kr/hardware-condensation-damage-guide.html</loc><lastmod>2026-11-18</lastmod></url>
-  <url><loc>https://itsvc.co.kr/hardware-ddr5-dual-channel-xmp-issue.html</loc><lastmod>2026-11-18</lastmod></url>
-  <url><loc>https://itsvc.co.kr/hardware-dual-monitor-dp-not-detected.html</loc><lastmod>2026-11-18</lastmod></url>
+  <url><loc>https://itsvc.co.kr/hardware-ddr5-dual-channel-xmp-issue.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://itsvc.co.kr/hardware-dual-monitor-dp-not-detected.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://itsvc.co.kr/hardware-earphone-one-side-no-sound.html</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://itsvc.co.kr/hardware-external-drive-not-detected.html</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://itsvc.co.kr/hardware-external-monitor-connect-blackout.html</loc><lastmod>2026-11-21</lastmod></url>
-  <url><loc>https://itsvc.co.kr/hardware-fan-noise.html</loc><lastmod>2026-11-21</lastmod></url>
-  <url><loc>https://itsvc.co.kr/hardware-game-lag-fps-drop.html</loc><lastmod>2026-11-21</lastmod></url>
-  <url><loc>https://itsvc.co.kr/hardware-gamepad-controller-not-detected.html</loc><lastmod>2026-11-18</lastmod></url>
-  <url><loc>https://itsvc.co.kr/hardware-gaming-reboot.html</loc><lastmod>2026-11-21</lastmod></url>
+  <url><loc>https://itsvc.co.kr/hardware-fan-noise.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://itsvc.co.kr/hardware-game-lag-fps-drop.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://itsvc.co.kr/hardware-gamepad-controller-not-detected.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://itsvc.co.kr/hardware-gaming-reboot.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://itsvc.co.kr/hardware-gpu-artifacts.html</loc><lastmod>2026-11-21</lastmod></url>
-  <url><loc>https://itsvc.co.kr/hardware-gpu-coil-whine.html</loc><lastmod>2026-11-21</lastmod></url>
+  <url><loc>https://itsvc.co.kr/hardware-gpu-coil-whine.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://itsvc.co.kr/hardware-gpu-not-detected.html</loc><lastmod>2026-11-18</lastmod></url>
   <url><loc>https://itsvc.co.kr/hardware-gpu-tdr-pcie-whea-combination.html</loc><lastmod>2026-11-18</lastmod></url>
   <url><loc>https://itsvc.co.kr/hardware-hdd-clicking-noise.html</loc><lastmod>2026-11-21</lastmod></url>
@@ -475,18 +480,18 @@
   <url><loc>https://itsvc.co.kr/hardware-microphone-not-detected.html</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://itsvc.co.kr/hardware-monitor-color-abnormal.html</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://itsvc.co.kr/hardware-monitor-refresh-rate-stuck.html</loc><lastmod>2026-11-21</lastmod></url>
-  <url><loc>https://itsvc.co.kr/hardware-no-display.html</loc><lastmod>2026-11-21</lastmod></url>
+  <url><loc>https://itsvc.co.kr/hardware-no-display.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://itsvc.co.kr/hardware-no-power.html</loc><lastmod>2026-11-24</lastmod></url>
-  <url><loc>https://itsvc.co.kr/hardware-nvidia-app-install-error.html</loc><lastmod>2026-11-18</lastmod></url>
+  <url><loc>https://itsvc.co.kr/hardware-nvidia-app-install-error.html</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://itsvc.co.kr/hardware-nvme-delay.html</loc><lastmod>2026-11-21</lastmod></url>
-  <url><loc>https://itsvc.co.kr/hardware-overheat-shutdown.html</loc><lastmod>2026-11-22</lastmod></url>
+  <url><loc>https://itsvc.co.kr/hardware-overheat-shutdown.html</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://itsvc.co.kr/hardware-pawnio-driver-guide.html</loc><lastmod>2026-11-18</lastmod></url>
   <url><loc>https://itsvc.co.kr/hardware-print-spooler-stuck.html</loc><lastmod>2026-11-18</lastmod></url>
   <url><loc>https://itsvc.co.kr/hardware-rtx-50-driver-issues.html</loc><lastmod>2026-11-18</lastmod></url>
-  <url><loc>https://itsvc.co.kr/hardware-screen-flicker.html</loc><lastmod>2026-11-21</lastmod></url>
-  <url><loc>https://itsvc.co.kr/hardware-screen-tearing.html</loc><lastmod>2026-11-18</lastmod></url>
-  <url><loc>https://itsvc.co.kr/hardware-sound-not-working.html</loc><lastmod>2026-11-21</lastmod></url>
-  <url><loc>https://itsvc.co.kr/hardware-usb-not-detected.html</loc><lastmod>2026-11-21</lastmod></url>
+  <url><loc>https://itsvc.co.kr/hardware-screen-flicker.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://itsvc.co.kr/hardware-screen-tearing.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://itsvc.co.kr/hardware-sound-not-working.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://itsvc.co.kr/hardware-usb-not-detected.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://itsvc.co.kr/hardware-webcam-not-detected.html</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://itsvc.co.kr/hardware-wifi-disconnect.html</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://itsvc.co.kr/hourly-wage-converter.html</loc><lastmod>2026-11-22</lastmod></url>
@@ -497,7 +502,10 @@
   <url><loc>https://itsvc.co.kr/laptop-upgrade-guide.html</loc><lastmod>2026-10-29</lastmod></url>
   <url><loc>https://itsvc.co.kr/loan-calculator.html</loc><lastmod>2026-11-22</lastmod></url>
   <url><loc>https://itsvc.co.kr/exchange-rate-calculator.html</loc><lastmod>2026-11-26</lastmod></url>
-  <url><loc>https://itsvc.co.kr/memory-test-guide.html</loc><lastmod>2026-11-18</lastmod></url>
+  <url><loc>https://itsvc.co.kr/memory-test-guide.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://itsvc.co.kr/nvidia-driver-ssd-write-guide.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://itsvc.co.kr/used-pc-parts-check-guide.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://itsvc.co.kr/memtest86-usb-guide.html</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://itsvc.co.kr/minidump-analyzer.html</loc><lastmod>2026-11-22</lastmod></url>
   <url><loc>https://itsvc.co.kr/display-resolution-check.html</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://itsvc.co.kr/en/display-resolution-check.html</loc><lastmod>2026-11-28</lastmod></url>
@@ -514,7 +522,7 @@
   <url><loc>https://itsvc.co.kr/nas-usb-not-detected.html</loc><lastmod>2026-11-18</lastmod></url>
   <url><loc>https://itsvc.co.kr/network-connection-guide.html</loc><lastmod>2026-11-17</lastmod></url>
   <url><loc>https://itsvc.co.kr/network-err-connection-refused.html</loc><lastmod>2026-11-21</lastmod></url>
-  <url><loc>https://itsvc.co.kr/network-specific-website-not-loading.html</loc><lastmod>2026-11-21</lastmod></url>
+  <url><loc>https://itsvc.co.kr/network-specific-website-not-loading.html</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://itsvc.co.kr/news.html</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://itsvc.co.kr/office-it.html</loc><lastmod>2026-11-22</lastmod></url>
   <url><loc>https://itsvc.co.kr/parts-support.html</loc><lastmod>2026-11-21</lastmod></url>
@@ -559,17 +567,18 @@
   <url><loc>https://itsvc.co.kr/ups-calculator.html</loc><lastmod>2026-11-22</lastmod></url>
   <url><loc>https://itsvc.co.kr/weekly-holiday-pay-calculator.html</loc><lastmod>2026-11-22</lastmod></url>
   <url><loc>https://itsvc.co.kr/windbg-dump-analysis-guide.html</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://itsvc.co.kr/windows-10-support-ended-guide.html</loc><lastmod>2026-11-18</lastmod></url>
+  <url><loc>https://itsvc.co.kr/windows-10-support-ended-guide.html</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://itsvc.co.kr/windows-11-24h2-update-fail.html</loc><lastmod>2026-11-18</lastmod></url>
   <url><loc>https://itsvc.co.kr/windows-11-25h2-upgrade-issues.html</loc><lastmod>2026-11-18</lastmod></url>
-  <url><loc>https://itsvc.co.kr/windows-11-26h2-update-guide.html</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://itsvc.co.kr/windows-11-upgrade-blocked.html</loc><lastmod>2026-11-18</lastmod></url>
+  <url><loc>https://itsvc.co.kr/windows-11-26h2-update-guide.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://itsvc.co.kr/windows-11-without-tpm-problems.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://itsvc.co.kr/windows-11-upgrade-blocked.html</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://itsvc.co.kr/windows-activation-error.html</loc><lastmod>2026-11-18</lastmod></url>
   <url><loc>https://itsvc.co.kr/windows-app-not-launching.html</loc><lastmod>2026-11-18</lastmod></url>
   <url><loc>https://itsvc.co.kr/windows-auto-repair-loop.html</loc><lastmod>2026-11-21</lastmod></url>
-  <url><loc>https://itsvc.co.kr/windows-bitlocker-recovery-key.html</loc><lastmod>2026-11-18</lastmod></url>
+  <url><loc>https://itsvc.co.kr/windows-bitlocker-recovery-key.html</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://itsvc.co.kr/windows-shared-printer-not-working.html</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://itsvc.co.kr/windows-black-screen-after-login.html</loc><lastmod>2026-11-21</lastmod></url>
+  <url><loc>https://itsvc.co.kr/windows-black-screen-after-login.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://itsvc.co.kr/windows-bootmgr-missing.html</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://itsvc.co.kr/windows-browser-not-responding.html</loc><lastmod>2026-11-18</lastmod></url>
   <url><loc>https://itsvc.co.kr/windows-bsod-critical-process.html</loc><lastmod>2026-11-22</lastmod></url>
@@ -579,21 +588,21 @@
   <url><loc>https://itsvc.co.kr/windows-click-unresponsive.html</loc><lastmod>2026-11-18</lastmod></url>
   <url><loc>https://itsvc.co.kr/windows-copy-paste-not-working.html</loc><lastmod>2026-11-18</lastmod></url>
   <url><loc>https://itsvc.co.kr/windows-cpu-usage-100.html</loc><lastmod>2026-11-21</lastmod></url>
-  <url><loc>https://itsvc.co.kr/windows-disk-usage-100.html</loc><lastmod>2026-11-21</lastmod></url>
-  <url><loc>https://itsvc.co.kr/windows-display-driver-crash.html</loc><lastmod>2026-11-21</lastmod></url>
+  <url><loc>https://itsvc.co.kr/windows-disk-usage-100.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://itsvc.co.kr/windows-display-driver-crash.html</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://itsvc.co.kr/windows-dxgi-device-removed-error.html</loc><lastmod>2026-11-21</lastmod></url>
-  <url><loc>https://itsvc.co.kr/windows-explorer-freeze.html</loc><lastmod>2026-11-24</lastmod></url>
+  <url><loc>https://itsvc.co.kr/windows-explorer-freeze.html</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://itsvc.co.kr/windows-file-in-use-cannot-delete.html</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://itsvc.co.kr/windows-game-connection-error.html</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://itsvc.co.kr/windows-game-launch-error.html</loc><lastmod>2026-11-22</lastmod></url>
   <url><loc>https://itsvc.co.kr/windows-install-failure.html</loc><lastmod>2026-11-18</lastmod></url>
   <url><loc>https://itsvc.co.kr/windows-kakaotalk-pc-not-launching.html</loc><lastmod>2026-11-18</lastmod></url>
   <url><loc>https://itsvc.co.kr/windows-keyboard-mouse-not-detected.html</loc><lastmod>2026-11-21</lastmod></url>
-  <url><loc>https://itsvc.co.kr/windows-login-screen-freeze.html</loc><lastmod>2026-11-18</lastmod></url>
+  <url><loc>https://itsvc.co.kr/windows-login-screen-freeze.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://itsvc.co.kr/windows-ms-account-login-fail.html</loc><lastmod>2026-11-18</lastmod></url>
-  <url><loc>https://itsvc.co.kr/windows-network-drive-error.html</loc><lastmod>2026-11-21</lastmod></url>
-  <url><loc>https://itsvc.co.kr/windows-pc-slow.html</loc><lastmod>2026-11-21</lastmod></url>
-  <url><loc>https://itsvc.co.kr/windows-phone-link-not-working.html</loc><lastmod>2026-11-18</lastmod></url>
+  <url><loc>https://itsvc.co.kr/windows-network-drive-error.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://itsvc.co.kr/windows-pc-slow.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://itsvc.co.kr/windows-phone-link-not-working.html</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://itsvc.co.kr/windows-printer-add-freeze.html</loc><lastmod>2026-11-18</lastmod></url>
   <url><loc>https://itsvc.co.kr/windows-printer-offline.html</loc><lastmod>2026-11-18</lastmod></url>
   <url><loc>https://itsvc.co.kr/windows-remote-desktop-not-connecting.html</loc><lastmod>2026-11-18</lastmod></url>
@@ -606,8 +615,8 @@
   <url><loc>https://itsvc.co.kr/windows-storage-space-leak.html</loc><lastmod>2026-11-18</lastmod></url>
   <url><loc>https://itsvc.co.kr/windows-store-error.html</loc><lastmod>2026-11-18</lastmod></url>
   <url><loc>https://itsvc.co.kr/windows-taskbar-freeze.html</loc><lastmod>2026-11-18</lastmod></url>
-  <url><loc>https://itsvc.co.kr/windows-update-errors-guide.html</loc><lastmod>2026-11-18</lastmod></url>
+  <url><loc>https://itsvc.co.kr/windows-update-errors-guide.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://itsvc.co.kr/windows-update-fail-loop.html</loc><lastmod>2026-11-18</lastmod></url>
   <url><loc>https://itsvc.co.kr/windows-update-network-broken.html</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://itsvc.co.kr/windows-update-tracker.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://itsvc.co.kr/windows-update-tracker.html</loc><lastmod>2026-12-19</lastmod></url>
 </urlset>

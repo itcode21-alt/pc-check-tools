@@ -296,7 +296,7 @@ export const eventEn5 = {
       "Several backup vendors' documents report that this record is also left in environments where the backup completes normally, but you cannot assume it is harmless in every environment. Move on to the permission check when the backup result shows a failure or vssadmin list writers shows an error state."
     ],
     conditions: ["It is left every time a backup or restore program runs", "An error when running vssadmin list writers", "VSS 8193 records are logged with it"],
-    causes: ["The service account (Network Service and so on) has no access permission to the COM component VSS requested", "Security software or a policy limits the service's permissions", "A service-permission configuration in a cluster environment"],
+    causes: ["The service account (Network Service and so on) has no access permission to the COM component VSS requested", "Security software or a policy limits the service's permissions"],
     checks: [
       "Write down the error code in the event body (such as 0x80070005) and the component that was called. Start with what is easy to undo so you can narrow the range without risk.",
       "In an administrator command prompt, check with vssadmin list writers whether any writer is in an error state. Compare with the first check to narrow the cause candidates.",
@@ -313,7 +313,7 @@ export const eventEn5 = {
       ["Will changing DCOM permissions fix it?", "In an environment where lacking permission is the cause it may help, but it is hard to undo once changed. Proceed only after securing the manufacturer's and Microsoft's guidance and a restore point."]
     ],
     refs: [
-      ["https://support.microsoft.com/en-us/help/2991246", "Microsoft Support: “Access denied” error when running a backup or vssadmin list (KB2991246, hotfix for cluster environments)"]
+      ["https://learn.microsoft.com/en-us/windows/win32/vss/security-considerations-for-requestors", "Microsoft Learn: Security Considerations for Requesters (VSS) · COM callback access permissions (developer documentation)"]
     ],
     related: ["vss-8193", "volsnap-36", "volsnap-25"]
   },

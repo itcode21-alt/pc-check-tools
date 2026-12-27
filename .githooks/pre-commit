@@ -114,6 +114,18 @@ if [ $status -ne 0 ]; then
   exit 1
 fi
 
+# 진단 도구(로그·이벤트·시간축)가 불러오는 파일이 바뀌면 분석기 자체 점검을 실제 Chrome으로 돌립니다
+# (2026-12-13, 본문 자동 링크가 판정 문장을 가른 것을 이틀 뒤에 발견). 관련 파일이 없으면 바로 건너뜁니다.
+# 자세한 배경: scripts/check-analyzer.mjs 상단 주석 참고.
+node scripts/check-analyzer.mjs --staged
+status=$?
+
+if [ $status -ne 0 ]; then
+  echo ""
+  echo "❌ 커밋 중단: 위 분석기 점검 실패를 고치세요(판정을 일부러 바꿨다면 tests/analyzer-cases.js의 기대값도 함께 고칩니다)."
+  exit 1
+fi
+
 # 커밋하는 HTML을 모바일(375px)에서 실제 Chrome으로 열어 화면 깨짐(가로 스크롤, 본문 밖에 뜬 요소,
 # 눌려서 세로로 쌓인 글자, 깨진 이미지)을 잡습니다. Chrome이 없으면 건너뜁니다. 많이 바뀐 커밋은 표본만 봅니다.
 # 공용 CSS·JS를 고쳤다면 push 전에 node scripts/check-layout.mjs --all 도 한 번 돌리세요(약 3분).
