@@ -621,3 +621,7 @@ https://itsvc.co.kr/hardware-laptop-battery-not-charging.html
 - https://itsvc.co.kr/error-code-sysmain-disk-100.html
 - https://itsvc.co.kr/error-code-tiworker-disk-100.html
 - https://itsvc.co.kr/error-code-windows-audio-service-stopped.html
+
+## 2026-12-31 제출 (Muse, 1개 접수)
+
+- https://itsvc.co.kr/windows-bitlocker-recovery-key.html

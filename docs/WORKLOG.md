@@ -199,6 +199,7 @@
 - **색인·수집 요청 후보(신규 페이지)**: `remote-support`, `device-test`, `inspection-report`, `as-center-finder`, `parts-support`, `hardware-pawnio-driver-guide` — 구글·네이버·Bing 요청 여부 미확인. 다른 장치에서 이미 요청했다면 알려 주세요.
 
 ## 작업 이력 (최신순)
+- 12/31 맥북: **네이버 수집 요청 `windows-bitlocker-recovery-key` 1개 제출(사용자 지시, Muse 대신 제출)**. 00:41:20 접수 확인. 네이버 대기 목록 0개.
 - 12/31 맥북: **네 번째 쇼츠(`UFV9ionIx58`, 12/29 20:00 공개)를 `error-code-0x00000709.html`에 삽입**. 위치는 본문 `section[data-error-code-page]` 바로 앞(본문은 `app.js`가 다시 그려서 안에 넣으면 사라짐), 포스터 `assets/video/printer-709-poster.jpg`, VideoObject 구조화 데이터 추가. 영상 칸이 본문 밖이라 화면 깨짐 점검의 stray에 걸려, 화면 확인 후 BitLocker 페이지처럼 `layout-allowlist.json`에 예외로 등록. 12/29 자동 작업은 커밋 안 된 파일이 있어 멈췄고, 사용자 확인 뒤 진행. 구글 2단계·네이버 대기 목록에 추가(제출은 안 함).
 - 12/27 맥북: **네이버 수집 요청 49개 제출(사용자 지시, Muse 앱이 대신 제출)**. 사용자가 네이버에 로그인한 뒤 6묶음 4개(뱅가드·메인보드 사례·업데이트 가이드·0x709)·7묶음 7개(제목 변경)·5묶음 38개 모두 접수, 한도·설정 변경 없음. 전달 목록에서 `windows-bitlocker-recovery-key` 1개가 빠져 대기로 남김. 이력은 `docs/naver-request-submitted.md`.
 - 12/27 맥북: **점수 비중(%)·하드웨어 가설 배지도 근거 등급으로(사용자 지시)**. 서버: 등급 함수를 `evidence_grade.py`로 옮기고 5가지 범주 후보·부품 가설·부품 표(componentRisk)·점수 목록에 `grade`(+`gradeBasis`)를 붙임, 증상만으로 시작한 참고용 순위는 언제나 참고 신호(테스트 추가, 기존 실패 3건은 그대로). 화면: 종합 판단의 "원인 후보별 점수 비중" 막대·% 삭제(같은 후보가 위 점검 우선순위에 등급과 함께 이미 나옴), `minidump-insights.js`의 범주 후보·부품 확인 카드 배지와 부품 표(상대 의심도·증거 수준·비중 → 근거 등급·등급 이유), 직접 확인 반영 순위·분석 단계 비교·텍스트 요약·인쇄도 등급 표기. 직접 확인으로 다시 계산한 순위는 서버 등급이 없어 가능성에서 보수적으로 대체(강한 근거 안 줌). 토큰 `minidump-insights.js?v=grade-20261227b`. 남은 일: 실제 덤프로 화면 확인, 모듈 반복 표의 신뢰도(높음/중간)는 드라이버 반복 횟수 표시라 그대로 둠.
