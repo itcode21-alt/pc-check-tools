@@ -199,6 +199,8 @@
 - **색인·수집 요청 후보(신규 페이지)**: `remote-support`, `device-test`, `inspection-report`, `as-center-finder`, `parts-support`, `hardware-pawnio-driver-guide` — 구글·네이버·Bing 요청 여부 미확인. 다른 장치에서 이미 요청했다면 알려 주세요.
 
 ## 작업 이력 (최신순)
+
+- 12/31 GPT · 일반 증상 문장 검색과 전체 결과 첫 순위를 일치시키고 한글 조합 중 엔터 이동을 방지. 검색 92건 통과, 30개 질의의 헤더·전체·Ctrl+K 첫 결과 대조. 모바일 홈에 증상 8개와 로그 진단, #shorts에 공개 영상 4편과 가이드·블로그 연결. 라이젠 내장 그래픽 확인 예시, 진단 부품도 지연 로딩. 검색 제출 건수 구간(pc_search_submit), 선택 순위(pc_search_select), 홈 선택(pc_home_choice) 추가. 검색어를 신규 이벤트 값으로 보내지 않음. GA4 실측·검색엔진 수집 상태는 배포 후 확인.
 - 12/31 맥북: 네이버 대기 목록에 `error-code-0x00000709`를 다시 추가(영상 추가 뒤 아직 제출하지 않았는데 BitLocker 제출 기록 때 함께 지워짐). 대기 1개.
 - 12/31 맥북: **네이버 수집 요청 `windows-bitlocker-recovery-key` 1개 제출(사용자 지시, Muse 대신 제출)**. 00:41:20 접수 확인. 네이버 대기 목록 0개.
 - 12/31 맥북: **네 번째 쇼츠(`UFV9ionIx58`, 12/29 20:00 공개)를 `error-code-0x00000709.html`에 삽입**. 위치는 본문 `section[data-error-code-page]` 바로 앞(본문은 `app.js`가 다시 그려서 안에 넣으면 사라짐), 포스터 `assets/video/printer-709-poster.jpg`, VideoObject 구조화 데이터 추가. 영상 칸이 본문 밖이라 화면 깨짐 점검의 stray에 걸려, 화면 확인 후 BitLocker 페이지처럼 `layout-allowlist.json`에 예외로 등록. 12/29 자동 작업은 커밋 안 된 파일이 있어 멈췄고, 사용자 확인 뒤 진행. 구글 2단계·네이버 대기 목록에 추가(제출은 안 함).

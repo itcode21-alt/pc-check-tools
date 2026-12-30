@@ -4,6 +4,28 @@
 
   const INDEX = window.SEARCH_INDEX;
   const MAX_RESULTS = 8;
+  // 검색어·전체 URL을 추가로 보내지 않는다. 제출 또는 결과 선택 때만 집계한다.
+  const countGroup = n => n === 0 ? "0" : n < 4 ? "1-3" : n <= 8 ? "4-8" : "9+";
+  const track = (name, fields) => {
+    if (typeof window.gtag !== "function" || location.pathname.endsWith("/search-results.html")) return;
+    try { window.gtag("event", name, fields); } catch { /* 통계 오류가 탐색을 막지 않게 한다. */ }
+  };
+  const trackSubmit = value => track("pc_search_submit", {
+    result_group: countGroup(window.siteSearchQuery(value, INDEX).length)
+  });
+  const trackChoice = (place, i) => track("pc_search_select", { place, position: i + 1 });
+  document.addEventListener("click", event => {
+    const a = event.target.closest("a");
+    if (!a) return;
+    if (a.matches(".site-search-result")) trackChoice("header", Number(a.dataset.resultIndex));
+    if (a.matches(".cmdk-row")) trackChoice("palette", Number(a.closest("[data-cmdk-i]").dataset.cmdkI));
+    if (a.closest(".hero-home, #shorts")) {
+      const action = a.hostname === "www.youtube.com" ? "video" : a.hostname === "blog.naver.com" ? "blog"
+        : a.hash === "#shorts" ? "shorts" : a.hash === "#diagnostic-symptom" ? "symptom"
+        : a.hash === "#diagnostic-combined" ? "combined" : a.closest("#shorts") ? "guide" : "tool";
+      track("pc_home_choice", { action, target_path: a.pathname });
+    }
+  });
 
   const escapeHtml = (value) => String(value || "")
     .replaceAll("&", "&amp;")
@@ -32,15 +54,13 @@
       button.setAttribute("aria-label", "검색");
       button.textContent = "검색";
       button.addEventListener("click", () => {
-        if (input.value.trim()) window.location.href = resultsPageUrl(input.value);
+        if (input.value.trim()) { trackSubmit(input.value); window.location.href = resultsPageUrl(input.value); }
       });
       input.insertAdjacentElement("afterend", button);
     }
 
     let activeIndex = -1;
     let currentMatches = [];
-    let currentQuery = "";
-    let currentTotal = 0;
 
     // 오래된 CSS가 브라우저·CDN 캐시에 남아도 검색 결과의 대비를 보장한다.
     // 검색 패널은 밝은 사이트 공통 UI이므로, 다크 테마 색상을 직접 상속받지 않게 한다.
@@ -55,14 +75,13 @@
     const render = (query, allMatches) => {
       const matches = allMatches.slice(0, MAX_RESULTS);
       currentMatches = matches;
-      currentQuery = query;
-      currentTotal = allMatches.length;
       activeIndex = -1;
       applyReadableResultTheme();
       if (!allMatches.length) {
         results.innerHTML = `
           <p class="site-search-empty" style="color:#4e6670">일치하는 결과가 없습니다.</p>
-          <a href="${resultsPageUrl(query)}" class="site-search-viewall" data-result-index="viewall" style="color:#087ea4">다른 표현으로 전체 검색 결과 보기 →</a>
+          <a href="${resultsPageUrl(query)}" class="site-search-viewall" data-result-index="viewall" style="color:#087ea4">검색 도움말 보기 →</a>
+          <a href="diagnostic.html" class="site-search-viewall" style="color:#087ea4">증상으로 진단하기 →</a>
         `;
         results.hidden = false;
         return;
@@ -85,14 +104,10 @@
       results.innerHTML = "";
       activeIndex = -1;
       currentMatches = [];
-      currentQuery = "";
-      currentTotal = 0;
     };
 
     const renderSuggestions = () => {
       currentMatches = [];
-      currentQuery = "";
-      currentTotal = 0;
       activeIndex = -1;
       applyReadableResultTheme();
       const chips = POPULAR_SEARCHES.map((term, i) => `
@@ -114,16 +129,18 @@
     input.addEventListener("focus", () => search(input.value));
 
     input.addEventListener("keydown", (event) => {
+      if (event.isComposing || event.keyCode === 229) return;
       if (event.key === "Enter" && (results.hidden || activeIndex < 0)) {
         // 아무 항목도 화살표로 선택하지 않은 상태에서 엔터를 누르면
         // 전체 검색 결과 페이지로 이동한다.
         if (input.value.trim()) {
           event.preventDefault();
+          trackSubmit(input.value);
           window.location.href = resultsPageUrl(input.value);
         }
         return;
       }
-      const items = Array.from(results.querySelectorAll("[data-result-index]"));
+      const items = Array.from(results.querySelectorAll("[data-result-index], a.site-search-viewall"));
       if (results.hidden || !items.length) return;
       if (event.key === "ArrowDown") {
         event.preventDefault();
@@ -142,9 +159,10 @@
         if (el.dataset.suggestion) {
           input.value = el.dataset.suggestion;
           search(input.value);
-        } else if (el.dataset.resultIndex === "viewall") {
-          window.location.href = resultsPageUrl(currentQuery);
+        } else if (el.matches("a.site-search-viewall")) {
+          window.location.href = el.href;
         } else if (currentMatches[activeIndex]) {
+          trackChoice("header", activeIndex);
           window.location.href = currentMatches[activeIndex].u;
         }
       } else if (event.key === "Escape") {
@@ -284,13 +302,14 @@
   };
 
   function onKey(e) {
+    if (e.isComposing || e.keyCode === 229) return;
     if (e.key === "Escape") { e.preventDefault(); closePalette(); }
     else if (e.key === "ArrowDown" && matches.length) { e.preventDefault(); active = Math.min(active + 1, matches.length - 1); markActive(true); }
     else if (e.key === "ArrowUp" && matches.length) { e.preventDefault(); active = Math.max(active - 1, 0); markActive(true); }
     else if (e.key === "Enter") {
       e.preventDefault();
-      if (matches[active]) window.location.href = matches[active].u;
-      else if (input.value.trim()) window.location.href = resultsPageUrl(input.value);
+      if (matches[active]) { trackChoice("palette", active); window.location.href = matches[active].u; }
+      else if (input.value.trim()) { trackSubmit(input.value); window.location.href = resultsPageUrl(input.value); }
     } else if (e.key === "Tab") {
       // 창 안에서만 포커스가 돈다(입력창 ↔ 닫기 버튼 ↔ 아래 링크).
       const f = Array.from(back.querySelectorAll("input,button,a[href]")).filter((el) => el.offsetParent !== null);
