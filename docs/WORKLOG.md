@@ -199,6 +199,7 @@
 - **색인·수집 요청 후보(신규 페이지)**: `remote-support`, `device-test`, `inspection-report`, `as-center-finder`, `parts-support`, `hardware-pawnio-driver-guide` — 구글·네이버·Bing 요청 여부 미확인. 다른 장치에서 이미 요청했다면 알려 주세요.
 
 ## 작업 이력 (최신순)
+- 12/31 맥북: 네이버 대기 목록에 `error-code-0x00000709`를 다시 추가(영상 추가 뒤 아직 제출하지 않았는데 BitLocker 제출 기록 때 함께 지워짐). 대기 1개.
 - 12/31 맥북: **네이버 수집 요청 `windows-bitlocker-recovery-key` 1개 제출(사용자 지시, Muse 대신 제출)**. 00:41:20 접수 확인. 네이버 대기 목록 0개.
 - 12/31 맥북: **네 번째 쇼츠(`UFV9ionIx58`, 12/29 20:00 공개)를 `error-code-0x00000709.html`에 삽입**. 위치는 본문 `section[data-error-code-page]` 바로 앞(본문은 `app.js`가 다시 그려서 안에 넣으면 사라짐), 포스터 `assets/video/printer-709-poster.jpg`, VideoObject 구조화 데이터 추가. 영상 칸이 본문 밖이라 화면 깨짐 점검의 stray에 걸려, 화면 확인 후 BitLocker 페이지처럼 `layout-allowlist.json`에 예외로 등록. 12/29 자동 작업은 커밋 안 된 파일이 있어 멈췄고, 사용자 확인 뒤 진행. 구글 2단계·네이버 대기 목록에 추가(제출은 안 함).
 - 12/27 맥북: **네이버 수집 요청 49개 제출(사용자 지시, Muse 앱이 대신 제출)**. 사용자가 네이버에 로그인한 뒤 6묶음 4개(뱅가드·메인보드 사례·업데이트 가이드·0x709)·7묶음 7개(제목 변경)·5묶음 38개 모두 접수, 한도·설정 변경 없음. 전달 목록에서 `windows-bitlocker-recovery-key` 1개가 빠져 대기로 남김. 이력은 `docs/naver-request-submitted.md`.
