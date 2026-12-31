@@ -1,6 +1,6 @@
 # 구글 서치 콘솔 색인 요청 목록
 
-마지막 갱신: 2026-12-31 · 1단계 대기 없음 · 2단계 1개 · 3단계 8일차 `event-kernel-general-12`부터 이어서(남은 16개, 10일차까지)
+마지막 갱신: 2027-01-01 · 1·2단계 대기 없음 · 3단계 8일차 `event-kernel-processor-power-55`부터 이어서(남은 12개, 10일차까지)
 
 이 파일 하나로 어느 PC에서든 이어서 할 수 있게 정리했습니다. 지난 기록은 [google-index-request-history.md](google-index-request-history.md)에 있습니다.
 
@@ -34,12 +34,7 @@ git pull 한 뒤 docs/google-index-request-list.md 를 읽고, 대기 목록을 
 12/20에 대기 목록을 모두 처리했습니다. 새 페이지를 만들면 여기에 전체 주소를 적습니다.
 
 ### 2단계 · 등록된 뒤 본문이 바뀐 페이지
-**2개 대기** — 12/31 쇼츠 영상 추가(0x709), 1/1 메이플 월드 접속 카드 보강(마지막 크롤링이 변경일보다 앞설 때만 요청).
-
-```
-https://itsvc.co.kr/error-code-0x00000709.html
-https://itsvc.co.kr/game-maplestory.html
-```
+1/1에 대기 2개를 확인해 `game-maplestory`는 접수했고, `error-code-0x00000709`는 마지막 크롤링(1/1 01:12)이 수정(12/31)보다 뒤라 요청하지 않았습니다. 본문을 크게 고치면 여기에 전체 주소를 적습니다.
 
 12/24까지의 대기 목록은 모두 처리했습니다. 본문을 크게 고치면 여기에 전체 주소를 적습니다.
 
@@ -48,13 +43,9 @@ https://itsvc.co.kr/game-maplestory.html
 ### 3단계 · 한국어 이벤트 해설 (발견됨, 급하지 않음) — 하루 8개씩
 12/16 서치콘솔 "발견됨" 보고서에서 한국어 이벤트 해설만 뽑아 검색 수요가 큰 순서로 나눴습니다. 영문 `en/` 86개는 요청하지 않습니다. 이미 등록돼 있으면 건너뛰고, "할당량 초과"가 뜨면 그날은 멈춥니다. 이 단계는 1·2단계를 모두 끝낸 뒤에 합니다.
 
-**8일차 (5개 남음 — `event-kernel-general-12`부터)**
+**8일차 (1개 남음 — `event-kernel-processor-power-55`)**
 
 ```
-https://itsvc.co.kr/event-kernel-general-12.html
-https://itsvc.co.kr/event-kernel-general-13.html
-https://itsvc.co.kr/event-kernel-pnp-219.html
-https://itsvc.co.kr/event-kernel-pnp-411.html
 https://itsvc.co.kr/event-kernel-processor-power-55.html
 ```
 
@@ -86,6 +77,7 @@ https://itsvc.co.kr/event-info-security-vbs.html
 4. 새 페이지를 만들면 1단계에, 본문을 크게 고치면 2단계에 전체 주소를 한 줄씩 적습니다.
 
 ## 최근 접수
+- 1/1 맥북: 2단계 `game-maplestory`(마지막 크롤링 12/11 < 수정 1/1) + 3단계 8일차 4건(`event-kernel-general-12`·`13`·`event-kernel-pnp-219`·`411`) — 총 5건 접수, 모두 미등록. `error-code-0x00000709`는 마지막 크롤링(1/1 01:12)이 수정(12/31)보다 뒤라 건너뜀. `event-kernel-processor-power-55`에서 "할당량 초과"(다음 첫 번째). 요청 창은 30초 넘게 걸릴 때가 있어 40초 기다린 뒤 확인. 서치 콘솔 화면 폭에 따라 요청 버튼 좌표가 달라짐(이번 프레임 1324x824: 버튼 약 (1229,362)).
 - 12/27 맥북: 2단계 `windows-bitlocker-recovery-key`(마지막 크롤링 12/6 < 수정 12/25)·`error-code-vanguard-error`(12/20 < 12/25) + 3단계 7일차 6건 전부(`event-service-7045`·`event-deviceassociationservice-3502`·`event-diagnostics-performance-200`·`event-distributedcom-10005`·`10029`·`event-driverframeworks-10110`) + 8일차 3건(`event-e1rexpress-27`·`event-e2fexpress-32`·`event-kernel-general-1`) — 총 11건 접수, 3단계는 모두 미등록. `event-kernel-general-12`에서 "할당량 초과"(다음 첫 번째). 두 2단계 페이지는 모두 "크롤링됨 - 현재 색인이 생성되지 않음" 상태였음.
 - 12/24 맥북(이어서): 3단계 7일차 `event-volsnap-36`·`event-windowsupdateclient-31` 2건 접수 후 `event-service-7045`에서 "할당량 초과"로 멈춤(같은 날 앞서 13건 접수한 뒤라 한도 도달). 7일차는 `event-service-7045`부터 다음 번에. 서치 콘솔은 `Browser 1`에서 권한 확인됨.
 - 12/24 맥북: 2단계 `event-volmgr-162`(마지막 크롤링 12/20 < 수정 12/24) + 3단계 5일차 5건(`event-msiinstaller-1033`·`11708`·`event-dotnet-runtime-1026`·`event-time-service-134`·`158`) + 6일차 7건(`event-tpm-wmi-1040`·`event-tpm-30`·`event-user-profile-service-1530`·`event-winmgmt-10`·`event-powershell-4104`·`event-security-1102`·`event-vss-8194`) — 총 13건 접수, 모두 미등록이라 요청, 할당량 초과 없음. 7일차는 다음 번에. 서치 콘솔은 이번엔 `Browser 1`(deviceId abb2ca87…)에서 권한 확인됨. 요청 버튼 좌표는 화면 크기에 따라 달라 스크린샷으로 확인.
