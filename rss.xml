@@ -5,7 +5,14 @@
   <link>https://itsvc.co.kr/</link>
   <description>부팅·블루스크린·USB 미인식 등 PC 증상 자가진단 가이드. 오류 코드·이벤트 로그·게임 오류·Windows 업데이트 문제를 실제 사례와 공식 자료로 확인하세요.</description>
   <language>ko-KR</language>
-  <lastBuildDate>Sat, 26 Dec 2026 16:19:22 GMT</lastBuildDate>
+  <lastBuildDate>Wed, 30 Dec 2026 15:39:17 GMT</lastBuildDate>
+  <item>
+    <title>0x00000709 네트워크 프린터 연결 안 됨 · OS 버전별 해결</title>
+    <link>https://itsvc.co.kr/error-code-0x00000709.html</link>
+    <guid isPermaLink="true">https://itsvc.co.kr/error-code-0x00000709.html</guid>
+    <description>0x00000709는 공유(네트워크) 프린터에 연결하거나 기본 프린터로 지정할 때 나타납니다. 공유 PC와 연결 PC의 Windows 버전 조합별 해결 순서를 정리했습니다.</description>
+    <pubDate>Wed, 30 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
   <item>
     <title>VSS 이벤트 8194 IVssWriterCallback 액세스 거부 점검</title>
     <link>https://itsvc.co.kr/event-vss-8194.html</link>
@@ -75,13 +82,6 @@
     <guid isPermaLink="true">https://itsvc.co.kr/windows-update-errors-guide.html</guid>
     <description>Windows 업데이트가 반복 실패할 때 먼저 확인할 공통 절차부터, 자주 발생하는 오류 코드 21개를 네트워크·디스크·시스템 파일 손상 등 원인별로 정리해 각 코드의 상세 점검 페이지로 안내합니다.</description>
     <pubDate>Sun, 20 Dec 2026 15:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>0x00000709 네트워크 프린터 연결 안 됨 · OS 버전별 해결</title>
-    <link>https://itsvc.co.kr/error-code-0x00000709.html</link>
-    <guid isPermaLink="true">https://itsvc.co.kr/error-code-0x00000709.html</guid>
-    <description>0x00000709는 공유(네트워크) 프린터에 연결하거나 기본 프린터로 지정할 때 나타납니다. 공유 PC와 연결 PC의 Windows 버전 조합별 해결 순서를 정리했습니다.</description>
-    <pubDate>Sat, 19 Dec 2026 15:00:00 GMT</pubDate>
   </item>
   <item>
     <title>뱅가드 오류(VAN 코드) 해결방법 · 발로란트·롤 실행 안 될 때 | PC 윈도우 진단 센터</title>

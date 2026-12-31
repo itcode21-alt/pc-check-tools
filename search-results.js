@@ -10,7 +10,7 @@
     return;
   }
 
-  const CATEGORY_ORDER = ["증상", "오류코드", "이벤트", "게임 오류", "페이지"];
+
 
   const escapeHtml = (value) => String(value || "")
     .replaceAll("&", "&amp;")
@@ -55,11 +55,8 @@
       if (!groups.has(item.c)) groups.set(item.c, []);
       groups.get(item.c).push(item);
     });
-    const orderedCategories = [
-      ...CATEGORY_ORDER.filter((c) => groups.has(c)),
-      ...[...groups.keys()].filter((c) => !CATEGORY_ORDER.includes(c)),
-    ];
-
+    // 첫 번째 검색 결과가 속한 분류부터 표시한다.
+    const orderedCategories = [...groups.keys()];
     list.innerHTML = orderedCategories.map((category) => `
       <div class="search-results-group">
         <h2>${escapeHtml(category)} <span class="search-results-group-count">${groups.get(category).length}건</span></h2>

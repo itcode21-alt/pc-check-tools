@@ -122,9 +122,65 @@ window.siteSearchQuery = (() => {
     return scored.map((s) => s.item);
   };
 
+  // 증상을 문장으로 묻는 경우 제목의 일부 단어만 우연히 일치하는 결과보다
+  // 직접 답하는 자료를 우선한다. 전체 구문이 맞을 때만 적용해 게임명·코드를 보존한다.
+  // 제목은 실제 도착 페이지의 범위를 밝히고, 존재하는 색인 항목만 사용한다.
+  const SYMPTOMS = [
+    [/^(?:(?:컴퓨터|pc|본체|전원|팬|쿨러)(?:이|가|은|는)?(?:켜지는데|켜져있는데|들어오는데|돌아가는데|도는데|돌지만|켜지지만))?(?:컴퓨터|pc|노트북)?(?:모니터화면|모니터|화면)(?:이|가|은|는)?(?:안나옴|안나오네|안나오나|안나와|안나오는데|안나온다|안나옵니다|안나올|안나와서|안보여|안떠|안들어와|안켜짐|미출력|없음|없어)$/, [
+      ["hardware-no-display", "전원은 켜지는데 화면이 안 나올 때"],
+      ["pc-display-check"],
+    ]],
+    [/^(?:메인보드|보드)?(?:냉납|냉땜)(?:불량|사례|이란|원인)?$/, [
+      ["case-5600x-no-power-motherboard", "메인보드 냉납 의심 사례 · 기울일 때만 켜졌던 PC"],
+    ]],
+    [/^(?:그래픽카드|글카|gpu)?(?:코일(?:와인|와이닝|휘인)|coilwhine|고주파)(?:소리|소음|증상|줄이기)?$/, [
+      ["hardware-gpu-coil-whine", "그래픽카드 고주파 소음(코일와인)"],
+    ]],
+    [/^(?:amd)?(?:라이젠|ryzen)?(?:내장그래픽(?:카드)?|내장글카|igpu)(?:확인|유무|지원|화면안나옴)?$/, [
+      ["pc-display-check", "라이젠 내장 그래픽 확인과 화면 자가진단"],
+      ["hardware-no-display"],
+    ]],
+    [/^(?:(?:컴퓨터|노트북|피씨|pc|윈도우)(?:이|가|는|은)?(?:갑자기|너무|많이)?(?:느려짐|느려졌어|느려졌네|느려졌습니다|느려졌다|느려져|느립니다|느려|느림|버벅거려|버벅임)|느려진(?:컴퓨터|pc|노트북))$/, [
+      ["windows-pc-slow"], ["pc-slow-check"],
+    ]],
+    [/^(?:(?:실수로)?(?:영구)?(?:지운|지워진|삭제한|삭제된|삭제|날린)?(?:파일|사진|문서|자료|폴더|데이터)(?:을|를)?(?:영구)?(?:삭제|지움)?(?:복구|복원|되살리기|살리기)|(?:파일|사진|문서|폴더)(?:을|를)?(?:지웠어|삭제했어|지워버렸어|삭제했습니다)|휴지통(?:비운후|삭제)?복구)(?:하기|하는법|프로그램)?$/, [
+      ["pc-storage-check", "지운 파일 복구 전 확인 · 저장장치·자료 자가진단"],
+    ]],
+    [/^(?:(?:윈도우|윈도|windows|win)(?:10|11)?)?업데이트(?:가|중|설치중)?(?:\d{1,3}%(?:에서)?)?(?:멈춤|멈췄어|멈췄습니다|멈춰|정지|안끝남|멈춰있어|멈췄는데|무한로딩|멈춘경우)$/, [
+      ["windows-update-fail-loop", "윈도우 업데이트가 멈추거나 반복 실패할 때"],
+      ["windows-update-errors-guide"],
+    ]],
+    [/^(?:(?:와이파이|wifi)(?:는|가)?(?:연결(?:됐는데|되는데|됨|되어있는데|은되는데))?)?인터넷(?:이|만)?(?:없음|안됨|안돼|안되|안됩니다|연결안됨)$/, [
+      ["pc-network-check", "인터넷 연결 문제 자가진단"], ["network-connection-guide"],
+    ]],
+    [/^(?:램|ram|메모리)(?:접촉불량|다시꽂기|재장착)$/, [
+      ["hardware-no-display", "메모리 장착 상태 점검 · 화면이 안 나올 때"], ["case-ram-one-stick-boot-bsod"],
+    ]],
+    [/^(?:램|ram|메모리)(?:호환|호환성|업그레이드|추가|증설|사기전)(?:확인|가능여부)?$/, [
+      ["ram-upgrade-checker"], ["parts-compatibility"],
+    ]],
+    [/^(?:노트북)?배터리(?:교체시기|수명확인|교체|수명)$/, [["hardware-laptop-battery-drains-fast"]]],
+    [/^(?:메인보드)?디버그led(?:확인|보는법)?$/, [["hardware-no-display"]]],
+    [/^(?:컴퓨터|pc|스피커)?소리(?:가)?(?:안남|안나|안나와|안나옴|안들려|안들림)$/, [["hardware-sound-not-working"]]],
+    [/^usb(?:가|를)?(?:꽂았는데)?인식(?:이)?(?:안됨|안돼|안되|못함)$/, [["hardware-usb-not-detected"]]],
+  ];
+  const symptomMatches = (query, index) => {
+    const phrase = normalize(query).replace(/[\s?!？！~]+/g, "")
+      .replace(/^(?:갑자기|혹시|왜)/, "")
+      .replace(/(?:해결방법|해결법|해결|증상|방법|어떻게하나요|요|때)$/, "");
+    const rule = SYMPTOMS.find(([pattern]) => pattern.test(phrase));
+    if (!rule) return [];
+    return rule[1].flatMap(([page, title]) => {
+      const hit = index.find((entry) => entry.u === page + ".html");
+      return hit ? [title ? { ...hit, t: title } : hit] : [];
+    });
+  };
+
   // query와 index를 받아 관련도 점수 내림차순으로 정렬된 전체 매칭 결과를
   // 반환한다(개수 제한 없음 — 몇 개만 쓸지는 호출하는 쪽이 정한다).
   return function siteSearchQuery(query, index) {
+    const direct = symptomMatches(query, index);
+    if (direct.length) return direct;
     const rawTokens = normalize(splitCodeHangul(applyColloquial(String(query || "")))).split(" ").filter(Boolean);
     if (!rawTokens.length) return [];
     // 불용어를 뺀 나머지로 매칭하되, 전부 불용어뿐이면(예: 검색어가 "현상"

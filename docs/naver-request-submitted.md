@@ -569,3 +569,59 @@ https://itsvc.co.kr/hardware-laptop-battery-not-charging.html
 - 2026-12-09: 19순위 2개·20순위 3개를 모두 제출 완료(이력은 `docs/naver-request-submitted.md`). 대기 없음.
 - 2026-12-10: 21순위 5개(Steam·Battle.net 카드 보강, 증상 가이드 3개 공식 자료 추가)를 대기 목록에 추가(제출 전).
 - 2026-12-10: 21순위에 `game-fconline`(FC 온라인 카드 4개 넥슨 문서 기준 수정)·`game-poe2`(출시 일정·문구) 2개 추가(제출 전, 총 7개). 링크만 바꾼 4개(`game-diablo4`·`game-overwatch2`·`windows-game-connection-error`·`error-code-battlenet-error`)는 의도적으로 제외.
+
+## 2026-12-27 제출 (Muse, 49개 모두 접수)
+
+- https://itsvc.co.kr/error-code-vanguard-error.html
+- https://itsvc.co.kr/case-5600x-no-power-motherboard.html
+- https://itsvc.co.kr/windows-update-errors-guide.html
+- https://itsvc.co.kr/error-code-0x00000709.html
+- https://itsvc.co.kr/game-starcraft2.html
+- https://itsvc.co.kr/game-fconline.html
+- https://itsvc.co.kr/game-overwatch2.html
+- https://itsvc.co.kr/game-blackdesert.html
+- https://itsvc.co.kr/game-lostark.html
+- https://itsvc.co.kr/psu-tester-guide.html
+- https://itsvc.co.kr/game-suddenattack.html
+- https://itsvc.co.kr/error-code-0x00000079.html
+- https://itsvc.co.kr/error-code-0x0000008e.html
+- https://itsvc.co.kr/error-code-0x0000009e.html
+- https://itsvc.co.kr/error-code-0x000000b4.html
+- https://itsvc.co.kr/error-code-0x000000c2.html
+- https://itsvc.co.kr/error-code-0x000000c4.html
+- https://itsvc.co.kr/error-code-0x000000d8.html
+- https://itsvc.co.kr/error-code-0x000000f7.html
+- https://itsvc.co.kr/error-code-0x000000fe.html
+- https://itsvc.co.kr/error-code-0x0000010e.html
+- https://itsvc.co.kr/error-code-0x00000119.html
+- https://itsvc.co.kr/error-code-0x00000122.html
+- https://itsvc.co.kr/error-code-0x0000012b.html
+- https://itsvc.co.kr/error-code-0x00000135.html
+- https://itsvc.co.kr/error-code-0x00000144.html
+- https://itsvc.co.kr/error-code-0x00000164.html
+- https://itsvc.co.kr/error-code-0x80070102.html
+- https://itsvc.co.kr/error-code-0x800704b3.html
+- https://itsvc.co.kr/error-code-0x80070570.html
+- https://itsvc.co.kr/error-code-0x80070718.html
+- https://itsvc.co.kr/error-code-0x8007232b.html
+- https://itsvc.co.kr/error-code-0xc000000f.html
+- https://itsvc.co.kr/error-code-1618.html
+- https://itsvc.co.kr/error-code-1719.html
+- https://itsvc.co.kr/error-code-1935.html
+- https://itsvc.co.kr/error-code-aw-snap.html
+- https://itsvc.co.kr/error-code-browser-not-responding.html
+- https://itsvc.co.kr/error-code-c0000022.html
+- https://itsvc.co.kr/error-code-device-manager-code-19.html
+- https://itsvc.co.kr/error-code-explorer-black-screen.html
+- https://itsvc.co.kr/error-code-explorer-network-drive-freeze.html
+- https://itsvc.co.kr/error-code-install-access-denied.html
+- https://itsvc.co.kr/error-code-modern-standby-resume-fail.html
+- https://itsvc.co.kr/error-code-print-spooler-not-responding.html
+- https://itsvc.co.kr/error-code-shell-extension-conflict.html
+- https://itsvc.co.kr/error-code-sysmain-disk-100.html
+- https://itsvc.co.kr/error-code-tiworker-disk-100.html
+- https://itsvc.co.kr/error-code-windows-audio-service-stopped.html
+
+## 2026-12-31 제출 (Muse, 1개 접수)
+
+- https://itsvc.co.kr/windows-bitlocker-recovery-key.html

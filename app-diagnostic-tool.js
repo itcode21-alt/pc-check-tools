@@ -3391,6 +3391,7 @@ const renderBoardArtwork = () => `
     <div class="board-artwork">
       <img
         class="board-image"
+        loading="lazy"
         src="assets/diagnostic-pc-parts-v2.jpg"
         width="1672"
         height="941"

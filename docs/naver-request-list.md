@@ -1,83 +1,18 @@
-# 네이버 서치어드바이저 수집 요청 목록 (2026-12-25 갱신)
+# 네이버 서치어드바이저 수집 요청 목록 (2026-12-31 갱신)
 
-사용자가 직접 제출합니다(클로드 도구는 searchadvisor.naver.com 접속이 차단됨). **위에서부터 순서대로** 제출하고, 한도 안내가 뜨면 거기서 멈춘 뒤 어디까지 했는지 알려 주면 됩니다.
+사용자가 직접 제출하거나, 사용자가 지시하면 Muse(맥 앱)가 사용자 로그인 상태로 제출합니다(클로드 도구는 searchadvisor.naver.com 접속이 차단됨). **위에서부터 순서대로** 제출하고, 한도 안내가 뜨면 거기서 멈춘 뒤 어디까지 했는지 알려 주면 됩니다.
 
-| 묶음 | 내용 | 개수 | 급한 정도 |
-|---|---|---|---|
-| 6 | 본문 보강(BitLocker 복구 키 영상, 뱅가드 오류 제목·코드 목록, 메인보드 냉납 사례 영상, 업데이트 제거 안내, 공유 프린터 0x00000709) | 5 | 먼저 |
-| 7 | 제목·설명 변경(스타·FC·오버워치·검은사막·로스트아크·파워 테스트·서든) | 7 | 6번 다음 |
-| 5 | 제출 기록이 없는 오류 코드(`0x00000079`부터 이어서) | 38 | 급하지 않음 |
-
-합계 50개. 하루에 들어가는 수는 일정하지 않았다(11/17 8개에서 한도, 11/19 하루 50개).
+대기 합계 1개.
 
 ## 대기 목록
 
-**6. 본문 보강 (5개)** — 먼저
+**본문 보강 (1개)** — 12/27 제출 뒤 12/31에 쇼츠 영상 추가
 
 ```
-https://itsvc.co.kr/windows-bitlocker-recovery-key.html
-https://itsvc.co.kr/error-code-vanguard-error.html
-https://itsvc.co.kr/case-5600x-no-power-motherboard.html
-https://itsvc.co.kr/windows-update-errors-guide.html
 https://itsvc.co.kr/error-code-0x00000709.html
 ```
 
-**7. 제목·설명 변경 (7개)** — 6번 다음에
-
-```
-https://itsvc.co.kr/game-starcraft2.html
-https://itsvc.co.kr/game-fconline.html
-https://itsvc.co.kr/game-overwatch2.html
-https://itsvc.co.kr/game-blackdesert.html
-https://itsvc.co.kr/game-lostark.html
-https://itsvc.co.kr/psu-tester-guide.html
-https://itsvc.co.kr/game-suddenattack.html
-```
-
-**5. 제출 기록이 없는 오류 코드 (38개)** — `error-code-0x00000079`부터 이어서(12/20 한도 초과로 중단)
-
-```
-https://itsvc.co.kr/error-code-0x00000079.html
-https://itsvc.co.kr/error-code-0x0000008e.html
-https://itsvc.co.kr/error-code-0x0000009e.html
-https://itsvc.co.kr/error-code-0x000000b4.html
-https://itsvc.co.kr/error-code-0x000000c2.html
-https://itsvc.co.kr/error-code-0x000000c4.html
-https://itsvc.co.kr/error-code-0x000000d8.html
-https://itsvc.co.kr/error-code-0x000000f7.html
-https://itsvc.co.kr/error-code-0x000000fe.html
-https://itsvc.co.kr/error-code-0x0000010e.html
-https://itsvc.co.kr/error-code-0x00000119.html
-https://itsvc.co.kr/error-code-0x00000122.html
-https://itsvc.co.kr/error-code-0x0000012b.html
-https://itsvc.co.kr/error-code-0x00000135.html
-https://itsvc.co.kr/error-code-0x00000144.html
-https://itsvc.co.kr/error-code-0x00000164.html
-https://itsvc.co.kr/error-code-0x80070102.html
-https://itsvc.co.kr/error-code-0x800704b3.html
-https://itsvc.co.kr/error-code-0x80070570.html
-https://itsvc.co.kr/error-code-0x80070718.html
-https://itsvc.co.kr/error-code-0x8007232b.html
-https://itsvc.co.kr/error-code-0xc000000f.html
-https://itsvc.co.kr/error-code-1618.html
-https://itsvc.co.kr/error-code-1719.html
-https://itsvc.co.kr/error-code-1935.html
-https://itsvc.co.kr/error-code-aw-snap.html
-https://itsvc.co.kr/error-code-browser-not-responding.html
-https://itsvc.co.kr/error-code-c0000022.html
-https://itsvc.co.kr/error-code-device-manager-code-19.html
-https://itsvc.co.kr/error-code-explorer-black-screen.html
-https://itsvc.co.kr/error-code-explorer-network-drive-freeze.html
-https://itsvc.co.kr/error-code-install-access-denied.html
-https://itsvc.co.kr/error-code-modern-standby-resume-fail.html
-https://itsvc.co.kr/error-code-print-spooler-not-responding.html
-https://itsvc.co.kr/error-code-shell-extension-conflict.html
-https://itsvc.co.kr/error-code-sysmain-disk-100.html
-https://itsvc.co.kr/error-code-tiworker-disk-100.html
-https://itsvc.co.kr/error-code-windows-audio-service-stopped.html
-```
-
-"제출 기록 없음"은 네이버가 수집하지 않았다는 뜻이 아니다(사이트맵·RSS로 이미 수집됐을 수 있다). 5번을 넣기 전에 서치어드바이저에서 한두 개의 수집 상태를 확인해, 이미 수집돼 있으면 건너뛰어도 된다.
+"제출 기록 없음"은 네이버가 수집하지 않았다는 뜻이 아니다(사이트맵·RSS로 이미 수집됐을 수 있다). 오래된 페이지를 넣기 전에 서치어드바이저에서 한두 개의 수집 상태를 확인해, 이미 수집돼 있으면 건너뛰어도 된다.
 
 **넣지 않은 것**: 12/19 자가진단·진단 화면 개편(`diagnostic`·`pc-*-check` 등, 화면 동작 위주)·`minidump-analyzer`(푸터 교체)·`tools`(카드 3줄)·`community-cases`·`privacy`(문구 소폭), 링크 삭제·개수 표시만 바뀐 게임 허브 7개(12/13 `game-diablo4` 등), 카드 1개만 늘어난 `tools`, 화면 동작만 바뀐 `diagnostic`·`minidump-analyzer`, 제출 기록이 없는 이벤트 해설·NAS·계산기·소개 페이지.
 
@@ -89,6 +24,10 @@ https://itsvc.co.kr/error-code-windows-audio-service-stopped.html
 - 제외: `error-code-80070643`(noindex 리다이렉트), 캐시 토큰만 바뀐 페이지, `en/`, 관리자 페이지.
 
 ## 요청 기록 (최근)
+- 2026-12-31: BitLocker 제출 기록 때 함께 지워진 `error-code-0x00000709`(영상 추가 뒤 미제출)를 다시 추가. 대기 합계 1개.
+- 2026-12-31: Muse가 `windows-bitlocker-recovery-key` 1개 제출, 00:41:20 접수 확인(다른 설정 변경 없음). 대기 0개.
+- 2026-12-31: 6묶음 맨 앞에 `error-code-0x00000709`(쇼츠 영상 추가) 추가. 대기 합계 2개.
+- 2026-12-27: 사용자 지시로 Muse(맥 앱)가 사용자 로그인 뒤 49개 제출, 49개 모두 접수(04:25~04:40, 한도·경고 없음, 다른 설정 변경 없음). 6묶음 4개·7묶음 7개·5묶음 38개 완료. 남은 것은 전달 때 빠진 `windows-bitlocker-recovery-key` 1개.
 - 2026-12-23: 7묶음(제목·설명 변경 7개) 추가. 대기 합계 48개.
 - 2026-12-20: 4묶음 29개와 5묶음 앞 12개(`0xc000021a`~`0x0000005c`) 제출 완료(사용자 확인). `error-code-0x00000079`에서 한도 초과로 중단(다음 첫 번째). 대기 합계 38개. 이날 제출은 6묶음 16개를 더해 57개.
 - 2026-12-20: 6묶음 16개 제출 완료(사용자 확인). 대기 합계 79개(4·5묶음, 급하지 않음).

@@ -31,6 +31,11 @@
       <p class="eyebrow">DISPLAY CHECK</p>
       <h2>화면 문제 자가진단</h2>
       <p class="lead">화면 깜빡임, 줄무늬·깨짐, 외부 모니터 인식, 색상 이상, 주사율, 로그인 후 검은 화면까지 증상을 질문 몇 개로 나눕니다. 단계마다 준비물과 따라 할 방법을 보여 주고, 직접 하기 어려우면 문의로 이어집니다.</p>
+      <details class="mini-list" id="igpu">
+        <summary>라이젠 내장 그래픽이 있는지 확인하려면?</summary>
+        <p>CPU의 전체 모델명으로 AMD 제품 사양에서 ‘Graphics Model’을 확인하세요. 예를 들어 <a href="https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-5-7500f.html">라이젠 5 7500F</a>는 별도 그래픽카드가 필요하지만, <a href="https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-7-9800x3d.html">라이젠 7 9800X3D</a>는 내장 그래픽이 있습니다.</p>
+        <p>별도 그래픽카드가 필요하다면 모니터 케이블을 그래픽카드의 출력 단자에 연결하세요. 전원을 켜도 화면이 안 나오면 <a href="hardware-no-display.html">화면 미출력 점검 순서</a>를 확인하세요.</p>
+      </details>
       <p class="lang-switch"><a href="en/pc-display-check.html" hreflang="en" lang="en">English version</a></p>
       <p class="tool-badge tool-badge--local"><span aria-hidden="true">🔒</span> 브라우저에서만 처리 · 서버로 전송되지 않음</p>
 
@@ -70,8 +75,8 @@
   <script defer src="wizard-meta.js?v=20261216a"></script>
   <script defer src="symptom-wizard.js?v=wiz-resume-20261219"></script>
 
-  <script defer src="search-index.js?v=dhcp-alias-20261227a"></script><script defer src="ui-init.js?v=anno-skip-20261227"></script><script defer src="search-core.js"></script>
-  <script defer src="search.js"></script>
+  <script defer src="search-index.js?v=dhcp-alias-20261227a"></script><script defer src="ui-init.js?v=anno-skip-20261227"></script><script defer src="search-core.js?v=find-20261231a"></script>
+  <script defer src="search.js?v=find-20261231a"></script>
   <script defer src="repair-cta.js?v=mheader-20261227a" data-banner-only></script>
   <script defer src="tool-ads.js?v=ta-20261122a"></script>
 </body>
