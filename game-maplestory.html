@@ -8,7 +8,7 @@
   <meta name="description" content="메이플스토리에서 자주 보고되는 오류 15가지의 원인과 해결 순서를 정리했습니다. 로그인·패치·실행 실패, 무선랜 연결 시 튕김, 게임 설치 중 문제 발생 (NGM 오류) 등 실제 사례 기준입니다.">
   <meta name="author" content="아이티에스">
   <link rel="canonical" href="https://itsvc.co.kr/game-maplestory.html">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"메이플스토리 오류 모음과 점검 순서","description":"메이플스토리에서 자주 보고되는 오류 15가지의 원인과 해결 순서를 정리했습니다. 로그인·패치·실행 실패, 무선랜 연결 시 튕김, 게임 설치 중 문제 발생 (NGM 오류) 등 실제 사례 기준입니다.","url":"https://itsvc.co.kr/game-maplestory.html","mainEntityOfPage":"https://itsvc.co.kr/game-maplestory.html","inLanguage":"ko-KR","dateModified":"2026-12-11","author":{"@type":"Organization","name":"PC 윈도우 진단 센터","url":"https://itsvc.co.kr/about.html"},"publisher":{"@type":"Organization","name":"PC 윈도우 진단 센터","url":"https://itsvc.co.kr/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"메이플스토리 오류 모음과 점검 순서","description":"메이플스토리에서 자주 보고되는 오류 15가지의 원인과 해결 순서를 정리했습니다. 로그인·패치·실행 실패, 무선랜 연결 시 튕김, 게임 설치 중 문제 발생 (NGM 오류) 등 실제 사례 기준입니다.","url":"https://itsvc.co.kr/game-maplestory.html","mainEntityOfPage":"https://itsvc.co.kr/game-maplestory.html","inLanguage":"ko-KR","dateModified":"2027-01-01","author":{"@type":"Organization","name":"PC 윈도우 진단 센터","url":"https://itsvc.co.kr/about.html"},"publisher":{"@type":"Organization","name":"PC 윈도우 진단 센터","url":"https://itsvc.co.kr/"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://itsvc.co.kr/"},{"@type":"ListItem","position":2,"name":"게임 오류 진단 센터","item":"https://itsvc.co.kr/games-diagnostic.html"},{"@type":"ListItem","position":3,"name":"메이플스토리","item":"https://itsvc.co.kr/game-maplestory.html"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"에러복구프로그램은 어디서 받나요?","acceptedAnswer":{"@type":"Answer","text":"넥슨 공식 고객센터 또는 메이플스토리 공식 홈페이지의 다운로드·지원 항목에서 받을 수 있습니다. 실행 오류가 있다면 재설치보다 이 프로그램을 먼저 실행해보는 것이 빠릅니다."}},{"@type":"Question","name":"무선랜에서만 접속이 튕기는 이유는 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"무선 연결은 유선보다 순간적인 신호 끊김에 취약해 패킷 손실이 잦습니다. 가능하다면 유선 연결로 재현 여부를 비교하고, 무선 공유기의 절전 설정도 함께 확인하세요."}}]}</script>
   <meta property="og:title" content="메이플스토리 오류 모음 · 실행 안 됨·로그인·패치 실패 · 무선랜 튕김">
@@ -39,7 +39,7 @@
         <div class="game-hero-titlerow"><h2>메이플스토리 오류 모음 — 원인과 해결 방법</h2><span class="game-genre-badge genre-mmorpg">MMORPG</span></div>
         <p class="game-hero-meta">대표 오류 15개 · 원인과 점검 순서</p>
       </div></header>
-      <nav class="hub-quick" aria-label="대표 증상 바로가기"><strong>대표 증상 바로가기</strong><ul><li><a href="#maplestory-launch-unresponsive">실행해도 화면이 안 뜸</a></li><li><a href="#maplestory-error-recovery">로그인·패치·실행 오류</a></li><li><a href="#maplestory-directx11-launch-fail">DirectX 11 이후 접속 안 됨</a></li></ul></nav>
+      <nav class="hub-quick" aria-label="대표 증상 바로가기"><strong>대표 증상 바로가기</strong><ul><li><a href="#maplestory-launch-unresponsive">실행해도 화면이 안 뜸</a></li><li><a href="#maplestory-error-recovery">로그인·패치·실행 오류</a></li><li><a href="#maplestory-directx11-launch-fail">DirectX 11 이후 접속 안 됨</a></li><li><a href="#maplestory-world-server-connect-fail">월드 대기열·접속 지연</a></li></ul></nav>
       <details class="hub-check"><summary>서버 문제일까, 내 PC 문제일까? 30초 확인</summary><ol><li><a href="https://maplestory.nexon.com/" target="_blank" rel="noopener noreferrer">메이플스토리 공식 홈페이지</a>에 점검·장애 공지가 있는지 봅니다. 있으면 PC 설정을 바꾸지 말고 기다립니다.</li><li>같은 시간에 다른 사람이나 다른 PC도 같은 증상이면 서버 쪽 문제일 수 있습니다.</li><li>내 PC에서만 반복되고 인터넷·다른 게임은 정상이면 위의 증상 항목부터 점검합니다.</li></ol><p class="hub-check-note">공식 공지 확인 외의 구분은 문서 외 일반 점검입니다.</p></details>
       <p class="lead">메이플스토리는 넥슨이 제공하는 자체 에러복구프로그램이 따로 있어, 수동으로 파일을 손대기보다 이 도구를 먼저 활용하는 것이 권장되는 경우가 많습니다.</p>
       <h3>바로 이동</h3>
@@ -48,7 +48,7 @@
         <section class="jump-group"><div class="jump-group-head"><span class="tile-icon"><img src="assets/icons/gamegroups/net.svg" alt="" width="44" height="44" loading="lazy"></span><span><b>접속·네트워크</b><small>3개 항목</small></span></div><ul class="jump-items">
           <li><a href="#maplestory-wifi-disconnect"><span class="jump-item-title">Wi-Fi(무선랜)로 접속할 때만 반복되는 튕김 현상 (무선랜 연결 시 튕김)</span><span class="jump-tag">접속/네트워크</span></a></li>
           <li><a href="#maplestory-launch-unresponsive"><span class="jump-item-title">게임을 실행해도 화면이 뜨지 않고 응답이 없는 문제 (실행 후 무반응)</span><span class="jump-tag">접속/실행</span></a></li>
-          <li><a href="#maplestory-world-server-connect-fail"><span class="jump-item-title">특정 월드에 접속되지 않거나 시스템 오류가 발생하는 문제 (월드 접속 불가)</span><span class="jump-tag">접속/네트워크</span></a></li>
+          <li><a href="#maplestory-world-server-connect-fail"><span class="jump-item-title">특정 월드에 접속되지 않거나 접속 대기열·지연이 생기는 문제 (월드 접속 불가 · 대기열)</span><span class="jump-tag">접속/네트워크</span></a></li>
         </ul></section>
         <section class="jump-group"><div class="jump-group-head"><span class="tile-icon"><img src="assets/icons/gamegroups/install.svg" alt="" width="44" height="44" loading="lazy"></span><span><b>설치·업데이트</b><small>1개 항목</small></span></div><ul class="jump-items">
           <li><a href="#maplestory-install-ngm-error"><span class="jump-item-title">넥슨 게임 매니저(NGM) 설치 오류로 게임을 설치할 수 없음 (게임 설치 중 문제 발생 (NGM 오류))</span><span class="jump-tag">런처/설치</span></a></li>
@@ -271,21 +271,26 @@
       <div class="link-list"><a href="https://maplestory.nexon.com/Guide/N23GameInformation/Articles/452" target="_blank" rel="noopener noreferrer">권장하지 않는 플레이 방식 안내 - 메이플스토리</a></div>
       </section>
       <section class="game-err-card" data-group="net">
-      <header class="game-err-head"><h3 id="maplestory-world-server-connect-fail">특정 월드에 접속되지 않거나 시스템 오류가 발생하는 문제 · 월드 접속 불가</h3><div class="game-err-badges"><span class="game-err-chip">접속/네트워크</span><span class="game-err-chip game-err-chip--ref">참고 자료 있음</span></div></header>
-      <p>일부 플레이어 대상으로 월드 접속 불가 현상이 발생하는 경우로, 넥슨은 무중단 패치를 통해 대응하고 있습니다.</p>
+      <header class="game-err-head"><h3 id="maplestory-world-server-connect-fail">특정 월드에 접속되지 않거나 접속 대기열·지연이 생기는 문제 · 월드 접속 불가 · 대기열</h3><div class="game-err-badges"><span class="game-err-chip">접속/네트워크</span><span class="game-err-chip game-err-chip--ref">참고 자료 있음</span></div></header>
+      <p>특정 월드만 접속이 안 되거나 대기열이 뜨는 경우는 서버 쪽 사정인 때가 많습니다. 2026년 12월에도 새 시즌을 시작한 챌린저스 월드에 이용자가 몰려 넥슨이 대기열을 적용했고, 12월 31일 새벽에는 서버 불안정과 긴급 점검이 있었습니다. 이런 공지가 있을 때는 PC 설정을 바꿔도 해결되지 않으니 공지를 먼저 확인합니다.</p>
       <h4>가능한 원인</h4>
       <ul class="mini-list">
-          <li>서버 측 일시적 시스템 오류</li>
-          <li>임시 파일 손상으로 인한 클라이언트 측 접속 실패</li>
+          <li>접속자가 몰려 넥슨이 해당 월드에 접속 대기열을 적용한 경우(넥슨 공지 기준)</li>
+          <li>서버 불안정이나 긴급 점검으로 해당 월드만 접속이 지연되는 경우(넥슨 공지 기준)</li>
+          <li>패치 직후 클라이언트가 최신 상태가 아닌 경우(넥슨 공지의 재접속 안내 기준)</li>
+          <li>임시 파일 손상으로 인한 클라이언트 측 접속 실패(오래된 공지 기준, 지금도 같은지는 확인하지 못함)</li>
       </ul>
       <h4>점검 순서</h4>
       <ol class="mini-list">
-          <li><strong>1단계 - 공식 공지 확인:</strong><br>① 메이플스토리 공식 홈페이지 공지사항에서 월드 접속 관련 안내가 있는지 확인</li>
-          <li><strong>2단계 - 브라우저 임시 파일 삭제 후 다시 실행 (넥슨 공지 기반):</strong><br>① 넥슨은 2007년 접속 오류 공지에서, 점검 뒤에도 게임이 실행되지 않으면 임시 인터넷 파일과 쿠키를 지운 뒤 웹페이지를 모두 닫고 새로 실행하라고 안내했습니다. 당시 익스플로러 기준의 오래된 공지라 지금 환경에서 같은 효과가 있는지는 확인하지 못했습니다.<br>② 지금 쓰는 브라우저(크롬·엣지)에서 Ctrl + Shift + Delete를 누릅니다.<br>③ '쿠키 및 기타 사이트 데이터'와 '캐시된 이미지 및 파일'에 체크하고 '삭제'를 누릅니다. 쿠키를 지우면 로그인이 풀립니다.<br>④ 브라우저 창을 모두 닫았다가 새로 열어 메이플스토리 홈페이지에서 다시 게임을 시작합니다.</li>
-          <li><strong>3단계 - 고객센터 문의:</strong><br>① 계속되면 고객센터(1588-7701)에 문의</li>
+          <li><strong>1단계 - 공식 공지에서 서버 문제인지 확인 (넥슨 공식 안내):</strong><br>① 메이플스토리 홈페이지 '뉴스 → 공지사항'에서 접속하려는 월드 이름으로 대기열·접속 장애·점검 공지가 있는지 봅니다.<br>② 2026년 12월 사례: 넥슨은 이용자가 몰린 챌린저스 1 월드에 대기열을 적용했고, 12월 31일 오전 0시 30분부터는 챌린저스·챌린저스2 월드에도 대기열을 적용했다고 공지했습니다.<br>③ 같은 날 챌린저스 월드는 오전 0시 30분부터 4시까지 서버 불안정으로 지연이 있었고, 오전 4시~4시 30분 서버 점검으로 해결됐다고 안내했습니다. 이때 챌린저스2~4 월드와 다른 월드는 정상이었습니다.<br>④ 이런 공지가 있으면 PC 문제가 아니므로 설정을 바꾸지 말고 점검·안정화가 끝날 때까지 기다립니다.</li>
+          <li><strong>2단계 - 덜 붐비는 월드 이용 (넥슨 공식 안내):</strong><br>① 챌린저스 1 월드에 대기열을 적용할 때 넥슨은 새로 육성할 계획이라면 챌린저스 2·3 월드에 캐릭터를 만들면 더 쾌적하다고 안내했습니다.<br>② 이미 키우던 캐릭터가 있는 월드라면 대기열을 기다리는 수밖에 없습니다.</li>
+          <li><strong>3단계 - 패치 직후라면 재접속해 클라이언트 최신화 (넥슨 공식 안내):</strong><br>① 넥슨은 무중단 마이너 패치 공지마다, 문제를 겪는 이용자는 재접속해 패치를 받으라고 안내합니다.<br>② 12월 31일 오후 2시 7분 패치(1.2.422 마이너버전 6)에는 '특정 상황에서 과도한 서버 지연이 발생하는 현상 완화'가 들어 있었습니다. 지연이 계속되면 게임을 완전히 종료한 뒤 다시 실행해 최신 패치를 받습니다.</li>
+          <li><strong>4단계 - 장애 보상 확인 (넥슨 공식 안내):</strong><br>① 12월 31일 챌린저스 월드 장애 보상은 2027년 1월 6일(수) 오후 11시 59분까지 빠른 이동이나 주요 마을의 '메이플 운영자' NPC에서 받을 수 있습니다.<br>② 대상은 챌린저스 월드뿐이며(챌린저스2~4 제외) 메이플ID당 1회입니다.</li>
+          <li><strong>5단계 - 공지가 없는데 나만 안 될 때 브라우저 임시 파일 삭제 (오래된 넥슨 공지 기반):</strong><br>① 넥슨은 2007년 접속 오류 공지에서, 점검 뒤에도 게임이 실행되지 않으면 임시 인터넷 파일과 쿠키를 지운 뒤 웹페이지를 모두 닫고 새로 실행하라고 안내했습니다. 당시 익스플로러 기준의 오래된 공지라 지금 환경에서 같은 효과가 있는지는 확인하지 못했습니다.<br>② 지금 쓰는 브라우저(크롬·엣지)에서 Ctrl + Shift + Delete를 누릅니다.<br>③ '쿠키 및 기타 사이트 데이터'와 '캐시된 이미지 및 파일'에 체크하고 '삭제'를 누릅니다. 쿠키를 지우면 로그인이 풀립니다.<br>④ 브라우저 창을 모두 닫았다가 새로 열어 메이플스토리 홈페이지에서 다시 게임을 시작합니다.</li>
+          <li><strong>6단계 - 고객센터 문의:</strong><br>① 공지도 없고 다른 월드도 안 되는 상태가 계속되면 고객센터(1588-7701)에 문의합니다.</li>
       </ol>
       <h4>참고 자료</h4>
-      <div class="link-list"><a href="https://maplestory.nexon.com/News/Notice/Notice/70170" target="_blank" rel="noopener noreferrer">게임접속 오류 안내 - 공지사항 - 메이플스토리</a></div>
+      <div class="link-list"><a href="https://maplestory.nexon.com/News/Notice/All/150734" target="_blank" rel="noopener noreferrer">챌린저스 월드 접속 장애 및 서버 점검 보상 안내(2026.12.31) - 메이플스토리</a><a href="https://maplestory.nexon.com/News/Notice/All/150731" target="_blank" rel="noopener noreferrer">챌린저스, 챌린저스2 월드 접속 대기열 적용 안내(2026.12.31) - 메이플스토리</a><a href="https://maplestory.nexon.com/News/Notice/All/150661" target="_blank" rel="noopener noreferrer">챌린저스 1 월드 접속 대기열 적용 안내(2026.12) - 메이플스토리</a><a href="https://maplestory.nexon.com/News/Notice/All/150740" target="_blank" rel="noopener noreferrer">12/31 ver1.2.422 마이너버전(6) 패치 - 메이플스토리</a><a href="https://maplestory.nexon.com/News/Notice/Notice/70170" target="_blank" rel="noopener noreferrer">게임접속 오류 안내(2007) - 공지사항 - 메이플스토리</a></div>
       </section>
       <section class="game-err-card" data-group="info">
       <header class="game-err-head"><h3 id="maplestory-event-reward-not-received">이벤트 참여 조건을 만족했는데 보상을 받지 못한 문제 · 이벤트 보상 미지급</h3><div class="game-err-badges"><span class="game-err-chip">기타</span><span class="game-err-chip game-err-chip--ref">참고 자료 있음</span></div></header>
@@ -337,7 +342,7 @@
           <li><a href="network-connection-guide.html">인터넷이 자꾸 끊길 때 점검 순서</a> — 무선랜으로 접속할 때만 튕긴다면 연결 상태부터 확인합니다.</li>
           <li><a href="hardware-game-lag-fps-drop.html">게임 렉·프레임 드랍 원인과 해결</a> — 고사양 PC에서도 렉이 생길 때 병목을 가려냅니다.</li>
       </ul>
-      <p class="muted">최종 검토일: 2026-11-23</p>
+      <p class="muted">최종 검토일: 2027-01-01</p>
       <p><a href="games-diagnostic.html?game=maplestory">진단 도구에서 메이플스토리 오류 검색하기</a></p>
     <div class="ad-unit" style="margin:20px 0"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9907102461716567" data-ad-slot="1101059097" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
 </article>
@@ -353,7 +358,7 @@
     <p class="footer-links"><a href="about.html">소개</a> · <a href="editorial-policy.html">작성 기준</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="terms.html">이용약관</a> · <a href="games-diagnostic.html">게임</a> · <a href="nas-diagnostic.html">NAS</a> · <a href="community-cases.html">해결 사례</a> · <a href="remote-support.html">원격지원</a> · <a href="contact.html">문의</a> · <a href="https://blog.naver.com/itcode21" target="_blank" rel="noopener">블로그</a></p>
   </footer>
   <script defer src="site.js?v=hubs-20261224d"></script>
-  <script defer src="search-index.js?v=dhcp-alias-20261227a"></script><script defer src="ui-init.js?v=anno-skip-20261227"></script><script defer src="search-core.js?v=find-20261231a"></script>
+  <script defer src="search-index.js?v=maple-20270101a"></script><script defer src="ui-init.js?v=anno-skip-20261227"></script><script defer src="search-core.js?v=find-20261231a"></script>
   <script defer src="search.js?v=find-20261231a"></script>
   <script defer src="repair-cta.js?v=mheader-20261227a"></script>
   <script defer src="game-status.js?v=gstatus-20261117dx"></script>
